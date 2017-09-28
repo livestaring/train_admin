@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta content="yes" name="apple-mobile-web-app-capable">
+    <meta content="yes" name="apple-touch-fullscreen">
+    <meta content="telephone=no,email=no" name="format-detection">
+    <meta name="wap-font-scale" content="no">
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>试卷编辑</title>
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/mui.min.css">
+    <link rel="stylesheet" href="../css/main_train.css">
+    <script src="../js/asset/flexible_css.debug.js"></script>
+    <script src="../js/asset/flexible.debug.js"></script>
+</head>
+<body>
+<div id="back-btn-wrap">
+    <a class="back-btn" href="javascript:void(0)"></a>试卷编辑
+</div>
+
+<div class="content-main">
+    <form action="" id="questions-form-wrap" onsubmit="return false;">
+        <ul class="questions-wrap">
+            <li class="questions-item clearfix"><span class="fl">1</span> <textarea name="" id="question" placeholder="编辑题目"></textarea></li>
+            <li class="option-item clearfix"><span class="fl">A</span> <textarea name="" id="contentA" placeholder="编辑选项内容"></textarea></li>
+            <li class="option-item clearfix"><span class="fl">B</span> <textarea name="" id="contentB" placeholder="编辑选项内容"></textarea></li>
+            <li class="option-item clearfix"><span class="fl">C</span> <textarea name="" id="contentC" placeholder="编辑选项内容"></textarea></li>
+        </ul>
+        <!--<section class="questions-wrap">
+            <div class="questions-item clearfix">
+                <span class="num-now-wrap">1、</span><div class="right-item"><textarea placeholder="请输入题目" name="" id=""></textarea></div>
+            </div>
+            <div class="option-item clearfix">
+                <span>A、</span><div class="right-item"><textarea placeholder="请输入选项A" name="" id=""></textarea></div>
+            </div>
+            <div class="option-item clearfix">
+                <span>B、</span><div class="right-item"><textarea placeholder="请输入选项B" name="" id=""></textarea></div>
+            </div>
+            <div class="option-item clearfix">
+                <span>C、</span><div class="right-item"><textarea placeholder="请输入选项C" name="" id=""></textarea></div>
+            </div>
+            <div class="options-wrap">
+                <span>正确答案：</span><label for="optionA">A</label><input type="radio" name="correct-options" id="optionA"><label for="optionB">B</label><input type="radio" name="correct-options" id="optionB"><label for="optionC">C</label><input type="radio" name="correct-options" id="optionC">
+            </div>
+        </section>-->
+        <div class="options-wrap">
+            <span>正确答案：</span><label for="optionA">A</label><input type="radio" value="1" name="correct-options" id="optionA"><label for="optionB">B</label><input value="2" type="radio" name="correct-options" id="optionB"><label for="optionC">C</label><input value="3" type="radio" name="correct-options" id="optionC">
+        </div>
+
+        <button id="btn-next" class="btn1">下一题</button>
+        <p class="num-wrap"><i class="num-now">1</i><i>/50</i></p>
+        <div class="btn2-wrap">
+            <button id="btn-submit" class="btn2" onclick="">提交</button>
+        </div>
+    </form>
+</div>
+
+
+<script src="../js/asset/jquery.min.js"></script>
+<script src="../js/asset/common.js"></script>
+<script src="../js/asset/mui.min.js"></script>
+<script src="../js/asset/jrrpc.js"></script>
+<script src="../js/asset/autosize.js"></script>
+
+<script>
+    function exitEdit(){
+        var btnArray = ['确定', '取消'];
+        mui.confirm('题目尚未提交，退出将会清除所有编辑，你确定退出吗', '退出编辑', btnArray, function(e) {
+            if (e.index == 1) {
+//                    继续答题 不做处理
+            } else {
+                if(iService.getUserAgent.isiOS){
+                    editFinishPaper(0);
+                }else {
+                    h5button.editFinishPaper(0);
+                }
+            }
+        });
+    }
+    $(function(){
+        mui.init();
+        var appParam = iService.getAppParam();
+
+        $(".back-btn").on('click',exitEdit);
+
+        $('textarea').autosize();
+        document.getElementById('btn-next').addEventListener('click',function(e){
+            e.preventDefault();
+            var postdata = 'Question/add';
+            questionSubmit(postdata,subSubmit);
+        });
+
+        document.getElementById('btn-submit').addEventListener('click',function(e){
+            e.preventDefault();
+            var postdata = 'Question/addPost';
+            questionSubmit(postdata,allSubmit);
+        });
+
+        function questionSubmit(postdata,submitFun){
+            var param = {
+                postData:postdata,
+                data: {
+                    topic:$('#question').val(),
+                    option_a:$('#contentA').val(),
+                    option_b:$('#contentB').val(),
+                    option_c:$('#contentC').val(),
+                    option:$('input[name=correct-options]:checked').val()
+                }
+            };
+            $.extend(param.data,appParam);
+            $.JsonRpc(param,submitFun);
+        }
+        function subSubmit(result){
+            var num_now = parseInt($(".num-now").html())+1;
+            if(result.data.count==49){
+                $("#btn-next").css('visibility','hidden');
+            }
+            $(".num-now").html(num_now);
+            $(".num-now-wrap").html(num_now+"、");
+            $('#questions-form-wrap')[0].reset();
+            $(".questions-wrap").html(
+                    '<li class="questions-item clearfix"><span class="fl">'+(num_now)+'</span> <textarea name="" id="question" placeholder="编辑题目"></textarea></li>'+
+                    '<li class="option-item clearfix"><span class="fl">A</span> <textarea name="" id="contentA" placeholder="编辑选项内容"></textarea></li>'+
+                    '<li class="option-item clearfix"><span class="fl">B</span> <textarea name="" id="contentB" placeholder="编辑选项内容"></textarea></li>'+
+                    '<li class="option-item clearfix"><span class="fl">C</span> <textarea name="" id="contentC" placeholder="编辑选项内容"></textarea></li>');
+            $('textarea').autosize();
+        }
+        function allSubmit(result){
+            console.log(result);
+            if(result.code==200){
+                mui.toast(result.data.message);
+                $('#questions-form-wrap')[0].reset();
+                $(".questions-wrap").html(
+                        '<li class="questions-item clearfix"><span class="fl">'+1+'</span> <textarea name="" id="question" placeholder="编辑题目"></textarea></li>'+
+                        '<li class="option-item clearfix"><span class="fl">A</span> <textarea name="" id="contentA" placeholder="编辑选项内容"></textarea></li>'+
+                        '<li class="option-item clearfix"><span class="fl">B</span> <textarea name="" id="contentB" placeholder="编辑选项内容"></textarea></li>'+
+                        '<li class="option-item clearfix"><span class="fl">C</span> <textarea name="" id="contentC" placeholder="编辑选项内容"></textarea></li>');
+                $('.num-now').html(1);
+//              提交成功后给app的方法
+                if(iService.getUserAgent.isiOS){
+                    editFinishPaper(1);
+                }else {
+                    h5button.editFinishPaper(1);
+                }
+            }
+        }
+    })
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
