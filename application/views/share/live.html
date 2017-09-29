@@ -34,7 +34,7 @@
         .top{
             width: 100%;
             position: absolute;
-            top: 26px;
+            top: 40px;
             left: 0;
             height: 60px;
             padding: 10px 16px;
@@ -60,6 +60,7 @@
         }
         .top .info .host-name{
             display: block;
+            height: 50%;
         }
         .top .host-sid {
             float: right;
@@ -249,8 +250,8 @@
             text-align: center;
             background: rgba(0,0,0,0.3);
             color: #fff;
-            height: 26px;
-            line-height: 26px;
+            height: 40px;
+            line-height: 40px;
             position: absolute;
             top: 0;
             left: 0;
@@ -437,7 +438,7 @@
         </h3>
         <section class="top">
             <div class="top-left-wrap">
-                <img class="host-avatar" src=<?=$info['avatar']?>>
+                <img class="host-avatar" src='../img/avatar.png'>
                 <article class="info">
                     <span class="host-name"><?=$info['nickname']?></span>
                     <span class="fans-num"><?=$info['click']?></span>在线
@@ -471,7 +472,7 @@
         </h3>
         <section class="top">
             <div class="top-left-wrap">
-                <img class="host-avatar" src=<?=$info['avatar']?>>
+                <img class="host-avatar" src='../img/avatar.png' />
                 <article class="info">
                     <span class="host-name"><?=$info['nickname']?></span>
                     <span class="fans-num"><?=$info['viewing']?></span>观看
@@ -484,7 +485,7 @@
 
     <!--直播结束页面展示-->
     <div class="playback-tips-wrap" style=" display: none;">
-        <img class="avatar" src="<?=$info['avatar']?>" />
+        <img class="avatar" src="../img/avatar.png" />
         <p class="teach"><?=$info['name']?>:<?=$info['nickname']?></p>
         <h3>直播已结束</h3>
         <div class="back-info-wrap">
@@ -563,7 +564,7 @@
         }else if(live_code==9){
             $('#back_video').show();
             play_wrap = 'back_video';
-        }else if(live_code==5){
+        }else{
             $('.playback-tips-wrap').show();
         }
 
@@ -594,8 +595,7 @@
             live_height = Math.ceil(live_width*16/9);
         }
 
-
-        var player =  new TcPlayer('play_video', {
+        var player =  new TcPlayer(play_wrap, {
             "m3u8": live_url,
             "flv":  live_flv_url, //增加了一个flv的播放地址，用于PC平台的播放
             "autoplay" : false,      //iOS下safari浏览器是不开放这个能力的
