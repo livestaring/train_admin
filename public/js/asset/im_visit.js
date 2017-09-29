@@ -530,6 +530,7 @@ $(function(){
         }, function (err) {
             webim.Log.error("发消息失败:" + err.ErrorInfo);
             console.log("========================发消息失败:" + err.ErrorInfo);
+            window.location.href = location.href+'?time='+((new Date()).getTime());
         });
     }
 
@@ -583,6 +584,7 @@ $(function(){
             },
             function (err) {
                 if(err.ErrorCode==10010){
+                    window.location.href = location.href+'?time='+((new Date()).getTime());
                     //console.log("========================房间不存在，主播可能暂时离开房间");
                 }
                 console.log(err.ErrorInfo);
