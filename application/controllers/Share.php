@@ -20,16 +20,18 @@ class ShareController extends Controller
             ->where(['ll.id'=>$llid])
             ->find();
         $url = $this->getPlayUrl($info['channel']);
-        $user['sdkAppID'] = 1400043256;
-        $user['accountType'] = 17845;
-        $user['nickname'] = '客户';
-        $user['udid'] = mt_rand(100000000, 999999999);
-        $message = new Messages();
-        $user['tim'] = $message->usrsig($user['udid']);
-        $message->account_import([(string)$user['udid'],$user['nickname']]);
-        $this->getView()->assign("url", $url);
+        if($info['status'] == 2){
+            $user['sdkAppID'] = 1400043256;
+            $user['accountType'] = 17845;
+            $user['nickname'] = '客户';
+            $user['udid'] = mt_rand(100000000, 999999999);
+            $message = new Messages();
+            $user['tim'] = $message->usrsig($user['udid']);
+            $message->account_import([(string)$user['udid'],$user['nickname']]);
+            $this->getView()->assign("user", $user);
+            $this->getView()->assign("url", $url);
+        }
         $this->getView()->assign("info", $info);
-        $this->getView()->assign("user", $user);
     }
     /**
      * 获取播放地址
