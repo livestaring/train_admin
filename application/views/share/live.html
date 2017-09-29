@@ -484,21 +484,20 @@
 
     <!--直播结束页面展示-->
     <div class="playback-tips-wrap" style=" display: none;">
-        <img class="avatar" src="../img/logo.png" />
-        <p class="teach">人事培训：刘老师</p>
+        <img class="avatar" src="<?=$info['avatar']?>" />
+        <p class="teach"><?=$info['name']?>:<?=$info['nickname']?></p>
         <h3>直播已结束</h3>
         <div class="back-info-wrap">
             <div class="item">
-                <p class="content">02:28:30</p>
+                <p class="content"><?=$info['play']?></p>
                 <p class="title">直播时长</p>
             </div>
             <div class="item">
-                <p class="content">188</p>
+                <p class="content"><?=$info['viewing']?></p>
                 <p class="title">观看人数</p>
             </div>
         </div>
     </div>
-
 </div>
 
 <script src="../js/asset/jquery.min.js"></script>
