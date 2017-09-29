@@ -274,7 +274,6 @@ $(function(){
                 var tpl1 =
                     '<li>'+
                     '<div class="inline-bg">'+
-                    '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
                     '<span class="fans-name">'+msg_test.nickName+'</span>'+
                     '<span class="comments_text">：'+msg_test.msg+'</span>'+
                     '</div>'+
@@ -289,7 +288,6 @@ $(function(){
                 var tpl2=
                     '<li>'+
                     '<div class="inline-bg">'+
-                    '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
                     '<span class="fans-name">'+msg_test.nickName+'</span>'+
                     '<span class="comments_text">：'+msg_test.msg+'</span>'+
                     '</div>'+
@@ -302,7 +300,6 @@ $(function(){
                 var tpl3=
                     '<li>'+
                     '<div class="inline-bg">'+
-                    '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
                     '<span class="fans-name">'+msg_test.nickName+'</span>'+
                     '<span class="comments_text">：'+msg_test.msg+'</span>'+
                     '</div>'+
