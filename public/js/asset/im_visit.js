@@ -261,9 +261,7 @@ $(function(){
             "MSG_STAR_RED_PACKAGE":7, //红包消息
             "MSG_FANS_GIFT":8,          //粉丝发送礼物消息
             "MSG_STAR_EXITLIVE":9     //明星退出直播间
-
         };
-
 
         var fansInNum = $(".fans-num");
 
@@ -436,7 +434,7 @@ $(function(){
         }else if(msgtype==8){
             msgtosend = gift_msg;
         }else if(msgtype==3){
-            msgtosend = "退出了直播间";
+            msgtosend = "退出了房间";
         }
         var msgLen = webim.Tool.getStrBytes(msgtosend);
         if (msgtosend.length < 1) {
@@ -557,7 +555,7 @@ $(function(){
                     var subType;//消息子类型
                     subType = webim.GROUP_MSG_SUB_TYPE.MSG_NONE;
                     var msg = new webim.Msg(selSess, isSend, seq, random, msgTime, loginInfo.identifier, subType, loginInfo.identifierNick);
-                    var msgtosend = "进入了直播间";
+                    var msgtosend = "进入房间";
                     //解析文本和表情
                     var expr = /\[[^[\]]{1,3}\]/mg;
                     var emotions = msgtosend.match(expr);
@@ -566,7 +564,7 @@ $(function(){
                         text_obj = new webim.Msg.Elem.Text(get_msg_string(msgtosend,webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE));
                         msg.addText(text_obj);
                     }
-                    /*webim.sendMsg(msg, function (resp) {
+                    webim.sendMsg(msg, function (resp) {
                         //showMsg(msg);
                         console.log("进群成功+++++++++++++++++");
                         webim.Log.info("发消息成功");
@@ -576,7 +574,7 @@ $(function(){
                     }, function (err) {
                         webim.Log.error("发消息失败:" + err.ErrorInfo);
                         console.log("========================发消息失败:" + err.ErrorInfo);
-                    });*/
+                    });
                     //    进入直播间=========ENDENDENDENDENDENDENDENDENDEND
                 } else {
                     console.log('========================进群失败');
@@ -670,12 +668,13 @@ $(function(){
     }
     sdkLogin();
 
-   /* window.onbeforeunload = function(event){
-        if(notify.ReportType == 5){
+    window.onbeforeunload = function(event){
+        quitBigGroup();
+        /*if(notify.ReportType == 5){
         }else {
             quitBigGroup();
-        }
-    };*/
+        }*/
+    };
 
     //游客发送消息
     btn_send.on("click",function(){
