@@ -7,31 +7,27 @@
  */
 
 Yaf_Loader::import(CONTROLLERS_PATH.'Controller.php');
+Yaf_Loader::import(EXTEND_PATH.'/qmessage/Messages.php');
 
 class ShareController extends Controller
 {
     public function liveAction()
     {
-        $token = $this->getRequest()->get("token");
-        $user =$this->authentication($token);
-        if($user){
-            $llid=$this->getRequest()->get("llid");
-            $info = Db::name('live_list')
-                ->field('ll.id as llid,ll.name,ll.play,ll.click,ll.viewing,ll.channel,ll.status,ud.nickname,ud.avatar')->alias('ll')
-                ->join('users_detail ud','ll.udid = ud.id')
-                ->where(['ll.id'=>$llid,'ll.firm'=>$user['data']['firm']])
-                ->find();
-            $url = $this->getPlayUrl($info['channel']);
-            $tim = $user['tim'];
-            $user = $user['data'];
-        }else{
-            $info='登录超时、请重新登录';
-            $url ='分享链接已超时';
-            $tim ='用户登录失效';
-            $user ='用户信息失效';
-        }
+        $llid=$this->getRequest()->get("llid");
+        $info = Db::name('live_list')
+            ->field('ll.id as llid,ll.name,ll.play,ll.click,ll.viewing,ll.channel,ll.status,ud.nickname,ud.avatar')->alias('ll')
+            ->join('users_detail ud','ll.udid = ud.id')
+            ->where(['ll.id'=>$llid])
+            ->find();
+        $url = $this->getPlayUrl($info['channel']);
+        $user['sdkAppID'] = 1400043256;
+        $user['accountType'] = 17845;
+        $user['nickname'] = '客户';
+        $user['udid'] = mt_rand(100000000, 999999999);
+        $message = new Messages();
+        $user['tim'] = $message->usrsig($user['udid']);
+        $message->account_import([(string)$user['udid'],$user['nickname']]);
         $this->getView()->assign("url", $url);
-        $this->getView()->assign("tim", $tim);
         $this->getView()->assign("info", $info);
         $this->getView()->assign("user", $user);
     }
@@ -51,4 +47,5 @@ class ShareController extends Controller
         ];
         return $url;
     }
+
 }

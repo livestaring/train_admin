@@ -9,7 +9,7 @@
     <meta http-equiv="Cache-Control" content="no-cache">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="-1">
-    <title>liveTraining</title>
+    <title>liveTraining<?=$title?></title>
     <script src="../js/asset/sdk/TcPlayer-2.2.0.js"></script>
     <script type="text/javascript" src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
     <style>
@@ -429,7 +429,7 @@
     </cross-domain-policy>
 </head>
 <body>
-
+<?=$geturl['ad']?>
 <div class="main">
     <!--直播wrap-->
     <div id="play_video" class="common-wrap" style="width:100%; overflow: hidden; display: none; ">
@@ -517,13 +517,13 @@
     function getLogInfo (){
         //调用后台接口得到用户im信息以及视频状态
         var loginInfo = {
-            'sdkAppID': "1400043256", //用户所属应用id,必填
-            'appIDAt3rd': "1400043256", //用户所属应用id，必填
-            'accountType': "17845", //用户所属应用帐号类型，必填
-            'identifier': "<?=$user['id']?>", //当前用户ID,必须是否字符串类型，选填
+            'sdkAppID': "<?=$user['sdkAppID']?>", //用户所属应用id,必填
+            'appIDAt3rd': "<?=$user['sdkAppID']?>", //用户所属应用id，必填
+            'accountType': "<?=$user['accountType']?>", //用户所属应用帐号类型，必填
+            'identifier': "<?=$user['udid']?>", //当前用户ID,必须是否字符串类型，选填
             'identifierNick': "<?=$user['nickname']?>", //当前用户昵称，选填
-            'userSig': "<?=$tim?>", //当前用户身份凭证，必须是字符串类型，选填
-            'headurl': "<?=$user['avatar']?>", //当前用户默认头像，选填
+            'userSig': "<?=$user['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
+            'headurl': "", //当前用户默认头像，选填
         };
         return loginInfo;
     }
