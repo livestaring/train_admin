@@ -1319,16 +1319,35 @@ p.option-text {
   left: 9px;
 }
 
+p.sm-tips {
+  margin: 10px;
+}
+
+[data-dpr="1"] p.sm-tips {
+  padding-top: 64px;
+  font-size: 12px;
+}
+
+[data-dpr="2"] p.sm-tips {
+  padding-top: 128px;
+  font-size: 24px;
+}
+
+[data-dpr="3"] p.sm-tips {
+  padding-top: 192px;
+  font-size: 36px;
+}
+
 [data-dpr="1"] #sm-wrap {
-  padding: 64px 10px 60px;
+  padding: 0 10px 60px;
 }
 
 [data-dpr="2"] #sm-wrap {
-  padding: 128px 20px 120px;
+  padding: 0 20px 120px;
 }
 
 [data-dpr="3"] #sm-wrap {
-  padding: 192px 30px 180px;
+  padding: 0 30px 180px;
 }
 
 .send-tool-wrap {
