@@ -19,11 +19,12 @@ class ShareController extends Controller
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.id'=>$llid])
             ->find();
-        $url = $this->getPlayUrl($info['channel']);
         if($info['status'] == 2){
+            Db::name('live_list')->where(['id'=>$info['llid']])->inc('click')->setInc('viewing');
+            $url = $this->getPlayUrl($info['channel']);
             $user['sdkAppID'] = 1400043256;
             $user['accountType'] = 17845;
-            $user['nickname'] = '客户';
+            $user['nickname'] = '学员';
             $user['udid'] = mt_rand(100000000, 999999999);
             $message = new Messages();
             $user['tim'] = $message->usrsig($user['udid']);
