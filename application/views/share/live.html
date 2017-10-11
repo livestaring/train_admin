@@ -9,7 +9,7 @@
     <meta http-equiv="Cache-Control" content="no-cache">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="-1">
-    <title>liveTraining<?=$title?></title>
+    <title>LiveTraining<?=$title?></title>
     <script src="../js/asset/sdk/TcPlayer-2.2.0.js"></script>
     <script type="text/javascript" src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
     <style>
@@ -18,12 +18,20 @@
             margin: 0;
             padding: 0;
         }
+        a,a:hover,a:active,a:visited,a:link,a:focus{
+            -webkit-tap-highlight-color:rgba(0,0,0,0);
+            -webkit-tap-highlight-color: transparent;
+            outline:none;
+            background: none;
+            text-decoration: none;
+        }
         html,body{
             height: 100%;
             -webkit-user-select:none;
             -moz-user-select:none;
             -o-user-select:none;
             user-select:none;
+            overflow-y: hidden;
         }
         body{
             padding-bottom: 0;
@@ -58,9 +66,13 @@
             float: left;
             font-size: 14px;
         }
+        .top .info{
+            padding-top: 4px;
+            font-size: 14px;
+            line-height: 18px;
+        }
         .top .info .host-name{
             display: block;
-            height: 50%;
         }
         .top .host-sid {
             float: right;
@@ -170,8 +182,8 @@
         }
         .comments-list-wrap li span.comments_text {
             color: #fff;
+            margin-right: 4px;
         }
-
         /*粉丝等级图标引入*/
         /*用户等级图标*/
         .user_leval_mark{
@@ -256,7 +268,7 @@
             top: 0;
             left: 0;
             z-index: 1;
-            font-weight: 200;
+            font-weight: 400;
         }
         .footer{
             width: 100%;
@@ -317,6 +329,7 @@
             line-height: 26px;
             word-break: break-all;
             margin-bottom: 4px;
+            font-size: 14px;
         }
         .vcp-poster-pic.cover{
             height: 100%!important;
@@ -381,7 +394,8 @@
             display: inline-block;
             background: rgba(0,0,0,0.3);
             border-radius: 20px;
-            min-width: 120px;
+            min-width: 100px;
+            max-width: 300px;
             padding-right: 20px;
         }
 
@@ -434,14 +448,14 @@
     <!--直播wrap-->
     <div id="play_video" class="common-wrap" style="width:100%; overflow: hidden; display: none; ">
         <h3 class="share-title" style="">
-            liveTraining
+            LiveTraining
         </h3>
         <section class="top">
             <div class="top-left-wrap">
                 <img class="host-avatar" src='../img/avatar.png'>
                 <article class="info">
                     <span class="host-name"><?=$info['nickname']?></span>
-                    <span class="fans-num"><?=$info['click']?></span>在线
+                    <span class="fans-num"><?=$info['click']?>在线</span>
                 </article>
             </div>
             <span class="host-sid">ID:<?=$info['llid']?></span>
