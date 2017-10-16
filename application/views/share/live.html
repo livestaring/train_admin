@@ -515,6 +515,7 @@
     </div>
 </div>
 
+<?=json_encode($url);?>
 <script src="../js/asset/jquery.min.js"></script>
 <script src="../js/asset/common.js"></script>
 <script src="../js/asset/sdk/webim.js"></script>
@@ -575,11 +576,17 @@
         if(live_code==2){
             $('#play_video').show();
             play_wrap = 'play_video';
+            live_url = "<?=$url['2']?>";
+            live_flv_url = "<?=$url['1']?>";
         }else if(live_code==9){
             $('#back_video').show();
             play_wrap = 'back_video';
+            live_url = "<?=$url['transcodeList'][0]['url']?>";
+            live_flv_url = "<?=$url['transcodeList'][1]['url']?>";
         }else{
             $('.playback-tips-wrap').show();
+            live_url = "";
+            live_flv_url = "";
         }
 
         function IsPC() {
@@ -597,8 +604,6 @@
             return flag;
         }
 
-        live_url = "<?=$url['2']?>";
-        live_flv_url = "<?=$url['1']?>";
         if(flag){
             $(".main").width(500).css({"position":"relative","overflow":"hidden"});
             live_width =500;

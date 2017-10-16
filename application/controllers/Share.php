@@ -8,6 +8,7 @@
 
 Yaf_Loader::import(CONTROLLERS_PATH.'Controller.php');
 Yaf_Loader::import(EXTEND_PATH.'/qmessage/Messages.php');
+Yaf_Loader::import(EXTEND_PATH.'/qvideo/Videos.php');
 
 class ShareController extends Controller
 {
@@ -15,23 +16,28 @@ class ShareController extends Controller
     {
         $llid=$this->getRequest()->get("llid");
         $info = Db::name('live_list')
-            ->field('ll.id as llid,ll.name,ll.play,ll.click,ll.viewing,ll.channel,ll.status,ud.nickname,ud.avatar')->alias('ll')
+            ->field('ll.id as llid,ll.name,ll.play,ll.click,ll.viewing,ll.channel,ll.status,ll.video,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.id'=>$llid])
             ->find();
+        $user['sdkAppID'] = 1400043256;
+        $user['accountType'] = 17845;
+        $user['nickname'] = '学员';
+        $user['udid'] = mt_rand(100000000, 999999999);
         if($info['status'] == 2){
             Db::name('live_list')->where(['id'=>$info['llid']])->inc('click')->setInc('viewing');
             $url = $this->getPlayUrl($info['channel']);
-            $user['sdkAppID'] = 1400043256;
-            $user['accountType'] = 17845;
-            $user['nickname'] = '学员';
-            $user['udid'] = mt_rand(100000000, 999999999);
             $message = new Messages();
             $user['tim'] = $message->usrsig($user['udid']);
             $message->account_import([(string)$user['udid'],$user['nickname']]);
-            $this->getView()->assign("user", $user);
-            $this->getView()->assign("url", $url);
+        }elseif ($info['status'] == 9){
+            $video = new Videos();
+            $url = $video->getVideoInfo($info['video']);
+        }else{
+            $url = [];
         }
+        $this->getView()->assign("url", $url);
+        $this->getView()->assign("user", $user);
         $this->getView()->assign("info", $info);
     }
     /**
