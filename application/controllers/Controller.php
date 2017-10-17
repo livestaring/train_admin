@@ -8,18 +8,22 @@
 
 class Controller extends Yaf_Controller_Abstract
 {
-    protected $key='v001';
-
+    protected $key='v002';
     /**
      * 登录验证
      */
-    public function authentication($token)
+    public function authentication()
     {
-        $key = $this->passport_decrypt($token);
-        $redis = Yaf_Registry::get('redis');
-        $jsToken = json_decode($redis->get('User-'.$key),true);
-        if($jsToken['token'] == $token) {
-            return $jsToken;
+        $session = Yaf_Session::getInstance();
+        if(!empty($session->token)){
+            $key = $this->passport_decrypt($session->token);
+            $redis = Yaf_Registry::get('redis');
+            $jsToken = json_decode($redis->get('User-'.$key),true);
+            if($jsToken['token'] == $session->token) {
+                return $jsToken;
+            }else{
+                return false;
+            }
         }else{
             return false;
         }
@@ -30,9 +34,6 @@ class Controller extends Yaf_Controller_Abstract
      */
     public function returnApi($data = [], $code = 100, $content = [])
     {
-        header("Access-Control-Allow-Origin:*");
-        header('Access-Control-Allow-Methods: POST');
-        header('Access-Control-Max-Age: 600');
         unset($content['s']);
         $content['token'] = '你是不是傻？';
         $result = [
@@ -42,7 +43,8 @@ class Controller extends Yaf_Controller_Abstract
             'content'  => $content,
         ];
         Log::write(json_encode($result),'info');
-        echo json_encode($result);die;
+        echo json_encode($result);
+        Yaf_Dispatcher::getInstance()->disableView();
     }
 
     /**
