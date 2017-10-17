@@ -149,7 +149,6 @@ $(function(){
             }
         );
     }
-
     //显示一条群组系统消息
     function showGroupSystemMsg(type, typeCh, group_id, group_name, msg_content, msg_time) {
         if(type==5){
