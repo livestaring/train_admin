@@ -155,8 +155,8 @@
 
             $.ajax({
                 type: "post",
-//                url: "http://192.168.1.111:8090/v001/About/upload",
-                url: "http://train.api.livestaring.com/v001/About/upload",
+//                url: "http://192.168.1.111:8090/v002/About/upload",
+                url: "http://train.api.livestaring.com/v002/About/upload",
                 data: file_form,
                 processData:false,
                 contentType:false,
@@ -172,7 +172,7 @@
                     if (data.code == 200) {
                         $("#token-wrap").attr({"data-file":data.data.file,"data-path":data.data.path});
 //                      var img_src = 'http://192.168.1.111:8092/v001/Default/'+data.data.path+data.data.file;
-                        var img_src = 'http://train.img.livestaring.com/v001/Default/'+data.data.path+data.data.file;
+                        var img_src = 'http://train.img.livestaring.com/v002/Default/'+data.data.path+data.data.file;
                         $('.upload-btn-wrap').before(
                             '<div class="pic-wrap" data-path="'+data.data.path+'" data-file="'+data.data.file+'">'+
                             '<span class="fs-pic-wrap"><img src="'+img_src+'" alt=""></span>'+
