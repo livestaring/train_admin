@@ -3,49 +3,53 @@
 error_reporting(E_ALL ^E_NOTICE);
 date_default_timezone_set('Asia/Chongqing');
 
-define('CUR_DATE',      date('Y-m/d'));
-define('CUR_DATETIME',  date('Y-m-d H:i:s'));
+define('CUR_YEAR',      date('Ym/'));
+define('CUR_DAY',      date('d'));
 define('CUR_TIMESTAMP', time());
 define('ENV', strtoupper(ini_get('yaf.environ')));
 
 switch(ENV) {
     case 'DEV':
         ini_set('display_errors', 'on');
-        define('HTTP_LIVESTAR',  'http://192.168.1.111:8090');
+        define('HTTP_LIVESTAR',  'http://192.168.1.111:8091');
         define('HTTP_WEB', 'http://192.168.1.111:8092/');
-        define('VERSION_LIVESTAR', 'v001');
+        define('VERSION_LIVESTAR', 'v002');
         break;
     case 'PRODUCT':
-        $logFile = APP_PATH.'/runtime/'.CUR_DATE.'php.log';
+        $logPath = APP_PATH.'/runtime/php/'.CUR_YEAR;
+        if (!is_dir($logPath)) {
+            mkdir($logPath, 0755, true) ;
+        }
+        $logFile = $logPath.CUR_DAY.'.log';
         ini_set('display_errors', 'off');
         ini_set('log_errors', 'on');
         ini_set('error_log', $logFile);
 
         define('HTTP_WEB', 'http://train.img.livestaring.com/');
-        define('HTTP_LIVESTAR',  'http://train.api.livestaring.com/');
-        define('VERSION_LIVESTAR', 'v001');
+        define('HTTP_LIVESTAR',  'http://train.livestaring.com/');
+        define('VERSION_LIVESTAR', 'v002');
         break;
 }
 
-define('IMG_LIVESTAR', APP_PATH.'/../LiveTrain-IMG/');
+define('IMG_LIVESTAR', APP_PATH.'/../trainimg_livestar/');
 // 以下为需要 define 的常量
 define('LIB_PATH',     APP_PATH.'/application/library');
 define('START_TIME', microtime(true));
 define('START_MEM', memory_get_usage());
-define('MODULES_PATH',  APP_PATH.'/application/modules/');
+define('MODELS_PATH',  APP_PATH.'/application/models/');
 define('CONTROLLERS_PATH',  APP_PATH.'/application/controllers/');
 define('EXTEND_PATH',  APP_PATH.'/application/extend/');
-define('PAGE_NUMBER',  3);
+define('PAGE_NUMBER',  20);
 
 // PHP log file
 define('LOG_FILE', $logFile);
 
 function yofErrorHandler($errno, $errstr, $errfile, $errline, $sql = ''){
     if(ENV != 'DEV'){
-        file_put_contents(LOG_FILE, CUR_DATETIME.' '.$errno.PHP_EOL,   FILE_APPEND);
-        file_put_contents(LOG_FILE, CUR_DATETIME.' '.$errstr.PHP_EOL,  FILE_APPEND);
-        file_put_contents(LOG_FILE, CUR_DATETIME.' '.$errfile.PHP_EOL, FILE_APPEND);
-        file_put_contents(LOG_FILE, CUR_DATETIME.' '.$errline.PHP_EOL, FILE_APPEND);
+        $str = date('Y-m-d').'===============================LOG==============================='.date('H:i:s').PHP_EOL;
+        error_log($str,  3,LOG_FILE);
+        error_log($errstr.PHP_EOL,  3,LOG_FILE);
+        error_log($errfile.' - '.$errline.PHP_EOL, 3,LOG_FILE);
         /**
          *
         header('HTTP/1.1 500 Internal Server Error');
@@ -62,13 +66,6 @@ function yofErrorHandler($errno, $errstr, $errfile, $errline, $sql = ''){
             <link href="/css/bootstrap-responsive.min.css" rel="stylesheet">
             <link href="/css/docs.css" rel="stylesheet">
             <script src="/js/jquery-1.7.min.js"></script>';
-
-        $error .= '<style>
-                body{
-                        font-family:"ff-tisa-web-pro-1","ff-tisa-web-pro-2","Lucida Grande","Helvetica Neue",Helvetica,Arial,"Hiragino Sans GB","Hiragino Sans GB W3","Microsoft YaHei UI","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
-                        padding: 10px;
-                    }
-                </style>';
         $error .= '<link href="/css/prettify.css" rel="stylesheet">';
         $error .= "<script> 
                   $(function(){

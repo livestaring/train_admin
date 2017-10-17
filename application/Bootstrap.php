@@ -53,10 +53,12 @@ class Bootstrap extends Yaf_Bootstrap_Abstract{
             Yaf_Registry::set('redis', $redis);
         }
     }
-//
+
 //    public function _initLog() {
-//        $str = date('Y-m-d').'======================================LOG========================================'.date('H:i:s');
+//        $str = date('Y-m-d').'===============================LOG==============================='.date('H:i:s');
 //        Log::write($str,'info');
-//        Log::write($_REQUEST,'request');
+//        if(PHP_SAPI != 'cli'){
+//            Log::write($_REQUEST,'request');
+//        }
 //    }
 }
