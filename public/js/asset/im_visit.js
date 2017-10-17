@@ -154,7 +154,11 @@ $(function(){
     function showGroupSystemMsg(type, typeCh, group_id, group_name, msg_content, msg_time) {
         if(type==5){
             //群被解散
-            window.location.href = location.href+'?time='+((new Date()).getTime());
+            mui.alert('当前群组被解散，确定刷新页面', ' ', '确定', function(e) {
+                setTimeout(function(){
+                    window.location.href = location.href+'?time='+((new Date()).getTime());
+                },500);
+            });
             return false;
         }
         var sysMsgStr = "收到一条群系统消息: type=" + type + ", typeCh=" + typeCh + ",群ID=" + group_id + ", 群名称=" + group_name + ", 内容=" + msg_content + ", 时间=" + webim.Tool.formatTimeStamp(msg_time);
