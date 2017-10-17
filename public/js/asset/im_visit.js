@@ -531,7 +531,6 @@ $(function(){
             window.location.href = location.href+'?time='+((new Date()).getTime());
         });
     }
-
     //进入大群
     function applyJoinBigGroup(groupId) {
         var options = {
@@ -582,7 +581,12 @@ $(function(){
             },
             function (err) {
                 if(err.ErrorCode==10010){
-                    window.location.href = location.href+'?time='+((new Date()).getTime());
+                    mui.alert('网络异常，确定刷新页面', ' ', '确定', function(e) {
+                        setTimeout(function(){
+                            window.location.href = location.href+'?time='+((new Date()).getTime());
+                        },500);
+                    });
+                    //window.location.href = location.href+'?time='+((new Date()).getTime());
                     //console.log("========================房间不存在，主播可能暂时离开房间");
                 }
                 console.log(err.ErrorInfo);
