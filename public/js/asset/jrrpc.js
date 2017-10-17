@@ -10,7 +10,6 @@ $.fn.extend({
         });
     }
 });
-
 jQuery.extend({
 
     //ajax扩展

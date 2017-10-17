@@ -1,43 +1,305 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="" content="*">
-    <title>测试首页</title>
+    <title>LiveTraining</title>
+    <link rel="stylesheet" href="../../public/home/assets/css/amazeui.css">
+    <link rel="stylesheet" href="../../public/home/assets/css/reset.css">
+    <link rel="stylesheet" href="../../public/home/assets/js/layui-master/src/css/layui.css">
+    <link rel="stylesheet" href="../../public/home/assets/js/swiper/swiper.min.css">
+    <link rel="stylesheet" href="../../public/home/assets/css/main.css">
+    <script type="text/javascript" src="../../public/home/assets/js/common.js"></script>
+
 </head>
-
 <body>
+<div class="header noselect">
+    <div id="nav-bar" class="clearfix">
+        <img id="logo" class="fl" src="../../public/home/assets/img/logo.png" alt="">
+        <ul class="layui-nav" lay-filter="">
+            <li class="layui-nav-item"><a href="">首&nbsp;&nbsp;页</a></li>
+            <li class="layui-nav-item ">
+                <a href="">课程培训</a>
+                <dl class="layui-nav-child"> <!-- 二级菜单 -->
+                    <dd><a href="">正在直播</a></dd>
+                    <dd><a href="">精彩预告</a></dd>
+                    <dd><a href="">往期培训</a></dd>
+                </dl>
+            </li>
+            <li class="layui-nav-item"><a href="">优秀学员</a></li>
+            <li class="layui-nav-item"><a href="">论坛发帖</a></li>
+            <li class="layui-nav-item fr" id="nav-user">
+                <a href=""><img id="user-avatar" src="../../public/home/assets/img/logo.png" alt=""></a>
+                <div class="layui-nav-child user-info-wrap"> <!-- 二级菜单 -->
+                    <div class="top">
+                        <img src="../../public/home/assets/img/logo.png" alt="">
+                        <div class="user-info">
+                            <p><b class="user-name">王小丫</b>&nbsp;人事部</p>
+                            <p>成绩：88题&nbsp;&nbsp;第9名</p>
+                        </div>
+                    </div>
+                    <ul class="user-nav-bar clearfix">
+                        <li><a href=""><i class="am-icon-cog"></i>个人设置</a></li>
+                        <li><a href=""><i class="am-icon-calendar"></i>我的成绩</a></li>
+                        <li><a href=""><i class="layui-icon">&#xe658;</i>报名记录</a></li>
+                        <li><a href=""><i class="layui-icon">&#xe60e;</i>观看记录</a></li>
+                    </ul>
+                    <div class="bot clearfix">
+                        <a class="fl" href="">安全退出</a>
+                        <a class="fr" href="">充值中心</a>
+                    </div>
+                </div>
+            </li>
+            <li class="layui-nav-item fr"><a id="login-btn" href="javascript:void(0)">登录</a></li>
+            <li class="layui-nav-item fr">
+                <a href="">下载app</a>
+                <div class="layui-nav-child code-wrap"> <!-- 二级菜单 -->
+                    <img class="code fl" src="" alt="">
+                    <div class="fr">
+                        <p class="justify">扫一扫用手机观看</p>
+                        <a href=""><span class="am-icon-apple">&nbsp;&nbsp;</span>App Store下载</a>
+                        <a href=""><span class="am-icon-android">&nbsp;&nbsp;</span>Android下载</a>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<!--直播部分-->
+<div class="main-content">
+    <!--直播-->
+    <div class="home-live-content clearfix">
+        <div class="live-left-content ">
+            <div class="top">
+                <span class="btn-view-mini">培训时间</span>
+                <p class="train-time">2017年10月11日 20:00-21:00</p>
+            </div>
+            <div class="train-brief-wrap">
+                <div class="train-brief-sm-wrap">
+                    <h3>课程简介</h3>
+                    <p class="justify">
+                        考勤方式：管理人员、经营人员、工勤人员采用面部信息考勤，教师采用教师日志考勤。  （1）全体员工都必须执行学校公发的考勤制度；  （2）如果各二级学院在目前情况下认为应该给予教师面部考勤，由执行院长行文签字确定，人事处配合执行。
+                    </p>
+                </div>
+            </div>
+            <div class="slide-wrap swiper-container swiper-container-horizontal">
+                <!-- Add Pagination -->
+                <div class="top">
+                    <span class="title">课件</span>
+                    <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
+                </div>
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide swiper-slide-active" style="">Slide 1</div>
+                    <div class="swiper-slide swiper-slide-next" style="">Slide 2</div>
+                    <div class="swiper-slide" style="">Slide 3</div>
+                </div>
+                <!-- Add Arrows -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev swiper-button-disabled"></div>
 
+            </div>
+            <div class="code-wrap clearfix">
+                <img class="code fl" src="" alt="">
+                <div class="fr">
+                    <p class="justify">扫一扫用手机观看</p>
+                    <a href=""><span class="am-icon-apple">&nbsp;&nbsp;</span>App Store下载</a>
+                    <a href=""><span class="am-icon-android">&nbsp;&nbsp;</span>Android下载</a>
+                </div>
+            </div>
+        </div>
+        <div class="live-mid-content ">
+            <div class="top">
+                <img class="avatar" src=""  onerror = "iService.imgNoFind(this)" alt=""><div class="info">
+                    <p class="tips"><span>人事课程培训</span>讲师：<span class="host-name">王小丫</span></p>
+                    <p><span class="icon-view-2">考试</span><span class="icon-view-3"><b>在线</b><i>999999999</i></span></p>
+                </div>
+            </div>
+            <div id="video-train"></div>
+        </div>
+        <div class="live-right-content">
+            <div class="top">
+                <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
+            </div>
+            <div class="comment-out-wrap">
+                <div class="comment-wrap">
+                    <ul class="comment-list-wrap clearfix">
+                        <li class="clearfix">
+                            <img class="avatar" src="" onerror = "iService.imgNoFind(this)" alt="">
+                            <div class="comment-info fr">
+                                <span class="nickname">圆圆圆圆：</span>
+                                <p class="comment justify">培训是一种有组织的知识传递、技能传递、标准传递、信息传递、信念传递、管理训诫行为。</p>
+                            </div>
+                        </li>
+                        <li class="clearfix">
+                            <img class="avatar" src="" onerror = "iService.imgNoFind(this)" alt="">
+                            <div class="comment-info fr">
+                                <span class="nickname">圆圆圆圆：</span>
+                                <p class="comment justify">培训是一种有组织的知识传递、技能传递、标准传递、信息传递、信念传递、管理训诫行为。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="comment-tool-wrap">
+                    <input placeholder="和大家一起讨论吧" class="comment-input" type="text" />
+                    <i class="fr" id="btn-send">发送</i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--列表部分-->
+<div class="home-bot-wrap">
+    <div class="left-box">
+        <!--正在直播-->
+        <h1><span>正在直播</span><a class="fr" href="">更多</a></h1>
+        <hr>
+        <ul class="live-list-wrap clearfix">
+            <li class="fl">
+                <div class="pic-wrap">
+                    <img src="../../public/home/assets/img/live-bg.jpg" alt="">
+                    <p class="bot-description">
+                        <span class="fl">20:30-21:30</span>
+                        <span class="fr">9999人</span>
+                    </p>
+                </div>
+                <div class="font-wrap">
+                    <p>人事培训</p>
+                    <p>讲师：王小丫</p>
+                </div>
+            </li>
+            <li class="fl">
+                <div class="pic-wrap">
+                    <img src="../../public/home/assets/img/live-bg.jpg" alt="">
+                    <p class="bot-description">
+                        <span class="fl">20:30-21:30</span>
+                        <span class="fr">9999人</span>
+                    </p>
+                </div>
+                <div class="font-wrap">
+                    <p>人事培训</p>
+                    <p>讲师：王小丫</p>
+                </div>
+            </li>
+            <li class="fl">
+                <div class="pic-wrap">
+                    <img src="../../public/home/assets/img/live-bg.jpg" alt="">
+                    <p class="bot-description">
+                        <span class="fl">20:30-21:30</span>
+                        <span class="fr">9999人</span>
+                    </p>
+                </div>
+                <div class="font-wrap">
+                    <p>人事培训</p>
+                    <p>讲师：王小丫</p>
+                </div>
+            </li>
+            <li class="fl">
+                <div class="pic-wrap">
+                    <img src="../../public/home/assets/img/live-bg.jpg" alt="">
+                    <p class="bot-description">
+                        <span class="fl">20:30-21:30</span>
+                        <span class="fr">9999人</span>
+                    </p>
+                </div>
+                <div class="font-wrap">
+                    <p>人事培训</p>
+                    <p>讲师：王小丫</p>
+                </div>
+            </li>
+        </ul>
+        <!--预告-->
+        <h1><span>精彩预告</span><a class="fr" href="">更多</a></h1>
+        <hr>
+        <ul class="live-list-wrap clearfix">
+            <li class="fl">
+                <div class="pic-wrap">
+                    <img src="../../public/home/assets/img/live-bg.jpg" alt="">
+                    <p class="bot-description">
+                        <span class="fl">2017/10/10</span>
+                        <span class="fr">20:30-21:30</span>
+                    </p>
+                </div>
+                <div class="font-wrap">
+                    <p>人事培训</p>
+                    <p>
+                        讲师：王小丫
+                        <span class="fr user-num"><i class="am-icon-user"></i>&nbsp;666</span>
+                    </p>
+                </div>
+            </li>
+        </ul>
 
+        <!--回放-->
+        <h1><span>往期培训</span><a class="fr" href="">更多</a></h1>
+        <hr>
+        <ul class="live-list-wrap clearfix">
+            <li class="fl">
+                <div class="pic-wrap">
+                    <img src="../../public/home/assets/img/live-bg.jpg" alt="">
+                    <p class="bot-description">
+                        <span class="fl">时长：01:25:50</span>
+                        <span class="fr">2017/10/10</span>
+                    </p>
+                </div>
+                <div class="font-wrap">
+                    <p>人事培训</p>
+                    <p>
+                        讲师：王小丫
+                        <span class="fr thumbs-num"><i class="am-icon-thumbs-up"></i>&nbsp;1w+</span>
+                    </p>
+                </div>
+            </li>
+        </ul>
+
+    </div><div class="right-box">
+        <h1><span>优秀学员</span><b class="fr">2017年度总榜</b></h1>
+        <hr>
+        <ul class="good-list-wrap">
+            <li class="clearfix">
+                <i class="rank-num">1</i><img class="avatar" src="../../public/home/assets/img/logo.png" alt=""><div class="user-info">
+                    <p>王小丫</p>
+                    <p>人事部</p>
+                </div>
+                <span class="fr que-num"><i>100</i>题</span>
+            </li>
+            <li class="clearfix">
+                <i class="rank-num">2</i><img class="avatar" src="../../public/home/assets/img/logo.png" alt=""><div class="user-info">
+                <p>王小丫</p>
+                <p>人事部</p>
+            </div>
+                <span class="fr que-num"><i>100</i>题</span>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div class="footer">
+    <div class="clearfix layui-inline">
+        <ul class="fl clearfix">
+            <li><a href="">网站首页</a></li>
+            <li><a href="">友情链接</a></li>
+            <li><a href="">联系我们</a></li>
+        </ul>
+        <p class="fl">copyright © 2017 xxxxx.com | 京ICP备 00000000-1号</p>
+    </div>
+</div>
+<script type="text/javascript" src="../../public/home/assets/js/jquery.min.js"></script>
+<script type="text/javascript" src="../../public/home/assets/js/libs/jquery.cookie.js"></script>
+<script type="text/javascript" src="../../public/home/assets/js/libs/date_util.js"></script>
+<script type="text/javascript" src="../../public/home/assets/js/layui-master/src/layui.js"></script>
+<script type="text/javascript" src="../../public/home/assets/js/jrrpc.js"></script>
+<script type="text/javascript" src="../../public/home/assets/js/header.js"></script>
+<script type="text/javascript" src="../../public/home/assets/js/swiper/swiper.min.js"></script>
+<script>
+    navActive(0);
+    $(function(){
+        var swiper = new Swiper('.swiper-container', {
+            nextButton: '.swiper-button-next',
+            prevButton: '.swiper-button-prev',
+            pagination: '.swiper-pagination',
+            paginationType: 'fraction'
+        });
+    });
+
+</script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
