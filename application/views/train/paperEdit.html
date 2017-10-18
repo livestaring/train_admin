@@ -68,7 +68,7 @@
             if (e.index == 1) {
 //                    继续答题 不做处理
             } else {
-                if(iService.getUserAgent.isiOS){
+                if(iService.getUserAgent().isiOS){
                     editFinishPaper(0);
                 }else {
                     h5button.editFinishPaper(0);
@@ -136,7 +136,7 @@
                         '<li class="option-item clearfix"><span class="fl">C</span> <textarea name="" id="contentC" placeholder="编辑选项内容"></textarea></li>');
                 $('.num-now').html(1);
 //              提交成功后给app的方法
-                if(iService.getUserAgent.isiOS){
+                if(iService.getUserAgent().isiOS){
                     editFinishPaper(1);
                 }else {
                     h5button.editFinishPaper(1);

@@ -70,7 +70,7 @@
         });
 
         $(".back-btn").on('click',function(){
-            if(iService.getUserAgent.isiOS){
+            if(iService.getUserAgent().isiOS){
                 FinishPaper();
             }else {
                 h5button.FinishPaper();
@@ -78,7 +78,7 @@
         });
 
         $('.btn3').on('click',function(){
-            if(iService.getUserAgent.isiOS){
+            if(iService.getUserAgent().isiOS){
                 FinishPaper();
             }else {
                 h5button.FinishPaper();
