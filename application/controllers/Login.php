@@ -15,7 +15,7 @@ class LoginController extends Controller
         $this->authentication = $this->authentication();
         if($this->authentication)
         {
-            $this->redirect(HTTP_LIVESTAR.'/Home/index');
+            $this->redirect(HTTP_LIVESTAR.'Home/index');
             exit;
         }
         $this->login = new LoginModel();
@@ -24,7 +24,7 @@ class LoginController extends Controller
 
     public function indexAction()
     {
-//        $this->session->token = 'CTwAZQI/CGYAOVJnAGlUP1dgWmsCYQ==';
+        $this->session->token = 'CTwAZQI/CGYAOVJnAGlUP1dgWmsCYQ==';
 //        var_dump($this->session);
     }
 
