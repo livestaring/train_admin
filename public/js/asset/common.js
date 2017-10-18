@@ -133,7 +133,7 @@ var iService = function(){
     }
 
     function imgNoFind(that){
-        that.setAttribute('src','/themes/show/public/assets/img/logo.png');
+        that.setAttribute('src','/assets/img/logo.png');
     }
 
     function iosInput(){
