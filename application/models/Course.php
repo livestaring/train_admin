@@ -6,8 +6,18 @@
  * Time: 17:24
  */
 
-class HomeModel
+class CourseModel
 {
+    public function liveAction($user)
+    {
+        $data = Db::name('live_list')
+            ->field('ll.name,ll.section,ll.volume,ll.annex,ll.channel,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.click,ll.introduction,ud.nickname,ud.avatar')->alias('ll')
+            ->join('users_detail ud','ll.udid = ud.id')
+            ->where(['ll.firm'=>$user['firm'],'ll.status'=>2])
+            ->order('ll.id desc')
+            ->find();
+        return $data;
+    }
 
     public function liveListsAction($user,$page,$number=PAGE_NUMBER)
     {
