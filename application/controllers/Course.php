@@ -12,26 +12,31 @@ class CourseController extends Controller
             $this->redirect(HTTP_LIVESTAR);
             exit;
         }
-        $this->home = new HomeModel();
+        $this->course = new CourseModel();
         $this->getView()->assign("user", $this->authentication['data']);
-    }
-
-    public function liveAction()
-    {
-        $live = $this->home->liveListsAction($this->authentication['data'],1,4);
-        $this->getView()->assign("live", $live['lists']);
     }
 
     public function priorAction()
     {
-        $prior = $this->home->priorListsAction($this->authentication['data'],1,4);
-        $this->getView()->assign("prior", $prior['lists']);
+        $page=$this->getRequest()->get("page");
+        $user = $this->authentication['data'];
+        $prior = $this->course->priorListsAction($user,$page);
+        $this->getView()->assign("prior", $prior);
+    }
+
+    public function liveAction()
+    {
+        $page=$this->getRequest()->get("page");
+        $user = $this->authentication['data'];
+        $live = $this->course->liveListsAction($user,$page);
+        $this->getView()->assign("live", $live);
     }
 
     public function backAction()
     {
-        $back = $this->home->backListsAction($this->authentication['data'],1,4);
-        $this->getView()->assign("back", $back['lists']);
+        $page=$this->getRequest()->get("page");
+        $user = $this->authentication['data'];
+        $back = $this->course->backListsAction($user,$page);
+        $this->getView()->assign("back", $back);
     }
-
 }
