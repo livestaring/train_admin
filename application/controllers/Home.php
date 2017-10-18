@@ -2,7 +2,6 @@
 
 Yaf_Loader::import(CONTROLLERS_PATH.'Controller.php');
 Yaf_Loader::import(EXTEND_PATH.'/qvideo/Videos.php');
-Yaf_Loader::import(EXTEND_PATH.'/qmessage/Messages.php');
 
 class HomeController extends Controller
 {
@@ -27,8 +26,6 @@ class HomeController extends Controller
         $play = $this->course->liveAction($this->authentication['data']);
         $videos = new Videos();
         $video['url'] = $videos->getPlayUrl($play['channel']);
-        $messages = new Messages();
-        $message = $messages->
         $prior = $this->course->priorListsAction($this->authentication['data'],1,4);
         $live = $this->course->liveListsAction($this->authentication['data'],1,4);
         $back = $this->course->backListsAction($this->authentication['data'],1,4);
