@@ -12,18 +12,13 @@
         }
         #logo{
             display: block;
-            margin: 60px auto 60px;
+            margin: 60px auto 40px;
         }
-        .lg_rg_wra,.password_reset_wrap{
+        .lg_rg_wra{
             width: 374px;
-            /*height: px;*/
             background: #fff;
-            padding: 48px 32px 26px;
+            padding: 40px 32px 40px;
             margin: 0 auto;
-        }
-        .tab_wra{
-            text-align: center;
-            margin-bottom: 44px;
         }
         .tab_wra span{
             display: inline-block;
@@ -36,15 +31,6 @@
             line-height: 32px;
             cursor: pointer;
         }
-        .tab_wra span.active{
-            color: #04dd98;
-            border-bottom: 2px solid #04dd98;
-        }
-
-        .tab_wra span.password_reset{
-            width: 76px;
-        }
-
         .lg_rg_wra input,.password_reset_wrap input{
             width: 372px;
             height: 40px;
@@ -56,14 +42,7 @@
             font-size: 14px;
 
         }
-        #pw_find_btn{
-            display: block;
-            text-align: right;
-            color: #ff9f6f;
-            font-size: 12px;
-        }
-
-        #login_btn,#register_btn,#reset_btn{
+        #login_btn{
             display: block;
             width: 372px;
             height: 40px;
@@ -71,119 +50,16 @@
             background: #04dd98;
             color: #fff;
             text-align: center;
-            margin: 24px auto 50px;
         }
-        #reset_btn{
-            margin-bottom: 18px;
-        }
-        #login_tab{
-            display: block;
-            text-align: right;
-            color: #ff9f6f;
-            font-size: 12px;
-            margin-bottom: 28px;
-            cursor: pointer;
-        }
-        /*.lg_title .line_bg{
-            display: inline-block;
-            width: 124px;
-            height: 1px;
-            background: #ccc;
-        }
-        .lg_title .other{
-            margin: 6px 30px 0;
-            color: #ccc;
-            font-size: 12px;
-        }*/
-        .lg_title{
-            position: relative;
-            text-align: center;
-            color: #d2d2d2;
-            font-size: 12px;
-        }
-
-        .lg_title:before,.lg_title:after{
-            content: "";
-            border-top: 1px solid #b5b5b5;
-            display: block;
-            position: absolute;
-            width: 124px;
-            top: 7px;
-        }
-        .lg_title:before{
-            left: 0;
-        }
-        .lg_title:after{
-            right: 0;
-        }
-        .download{
-            display: block;
-            width: 372px;
-            height: 40px;
-            line-height: 40px;
-            border: 1px solid #04dd98;
-            color: #333;
-            text-align: center;
-            margin: 30px auto 0;
-        }
-
-        .verify_code,.note_code{
-            width: 170px!important;
-        }
-        .verify_img{
-            float: right;
-            border: 1px solid #ccc;
-        }
-
-        .get_code_btn{
-            float: right;
-            width: 170px;
-            height: 40px;
-            line-height: 40px;
-            color: #fff;
-            background: #04dd98;
-            text-align: center;
-        }
-        .disabled{
-            background: #7c7c7c;
-        }
-        .login_wx{
-            display: inline-block;
-            width: 28px;
-            height: 22px;
-            background: url("img/wx_logo.png") no-repeat;
-            margin: 30px 52px 0 134px;
-        }
-
-        .login_qq{
-            display: inline-block;
-            width: 18px;
-            height: 22px;
-            background: url("img/qq_logo.png") no-repeat;
-            margin-top: 30px;
-        }
-
     </style>
 </head>
-<!--审核live-train用-->
 <body>
 <img id="logo" src="img/logo2.png" alt="logo" />
 <div class="lg_rg_wra">
-    <div class="tab_wra">
-        <span class="active">登录</span>
-        <!--<span>注册</span>-->
-    </div>
     <form class="login_wra" action="">
         <input name="mobilePhone" class="mobilePhone" type="text" placeholder="手机号：">
         <input name="password" class="password" type="password" placeholder="密码：">
-        <a id="pw_find_btn" href="javascript:void(0)">忘记密码?</a>
         <a id="login_btn" href="javascript:void(0)">登录</a>
-        <!--第三方登录-->
-        <div>
-            <h4 class="lg_title">第三方登录</h4>
-            <a class="login_wx" href="javascript:void(0)"></a>
-            <a class="login_qq" href="javascript:void(0)"></a>
-        </div>
     </form>
 </div>
 </body>
