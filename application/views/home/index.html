@@ -89,121 +89,84 @@
         <h1><span>正在直播</span><a class="fr" href="">更多</a></h1>
         <hr>
         <ul class="live-list-wrap clearfix">
+            <?php foreach($live as $v):?>
             <li class="fl">
                 <div class="pic-wrap">
-                    <img src="/home/assets/img/live-bg.jpg" alt="">
+                    <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
                     <p class="bot-description">
-                        <span class="fl">20:30-21:30</span>
-                        <span class="fr">9999人</span>
+                        <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
+                        <span class="fr"><?=$v['click']?>人</span>
                     </p>
                 </div>
                 <div class="font-wrap">
-                    <p>人事培训</p>
-                    <p>讲师：王小丫</p>
+                    <p><?=$v['name']?></p>
+                    <p>讲师：<?=$v['nickname']?></p>
                 </div>
             </li>
-            <li class="fl">
-                <div class="pic-wrap">
-                    <img src="/home/assets/img/live-bg.jpg" alt="">
-                    <p class="bot-description">
-                        <span class="fl">20:30-21:30</span>
-                        <span class="fr">9999人</span>
-                    </p>
-                </div>
-                <div class="font-wrap">
-                    <p>人事培训</p>
-                    <p>讲师：王小丫</p>
-                </div>
-            </li>
-            <li class="fl">
-                <div class="pic-wrap">
-                    <img src="/home/assets/img/live-bg.jpg" alt="">
-                    <p class="bot-description">
-                        <span class="fl">20:30-21:30</span>
-                        <span class="fr">9999人</span>
-                    </p>
-                </div>
-                <div class="font-wrap">
-                    <p>人事培训</p>
-                    <p>讲师：王小丫</p>
-                </div>
-            </li>
-            <li class="fl">
-                <div class="pic-wrap">
-                    <img src="/home/assets/img/live-bg.jpg" alt="">
-                    <p class="bot-description">
-                        <span class="fl">20:30-21:30</span>
-                        <span class="fr">9999人</span>
-                    </p>
-                </div>
-                <div class="font-wrap">
-                    <p>人事培训</p>
-                    <p>讲师：王小丫</p>
-                </div>
-            </li>
+            <?php endforeach;?>
         </ul>
         <!--预告-->
         <h1><span>精彩预告</span><a class="fr" href="">更多</a></h1>
         <hr>
         <ul class="live-list-wrap clearfix">
+            <?php foreach($prior as $v):?>
             <li class="fl">
                 <div class="pic-wrap">
-                    <img src="/home/assets/img/live-bg.jpg" alt="">
+                    <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
                     <p class="bot-description">
-                        <span class="fl">2017/10/10</span>
-                        <span class="fr">20:30-21:30</span>
+                        <span class="fl"><?=$v['date']?></span>
+                        <span class="fr"><?=$v['start_time']?>-<?=$v['end_time']?></span>
                     </p>
                 </div>
                 <div class="font-wrap">
-                    <p>人事培训</p>
+                    <p><?=$v['name']?></p>
                     <p>
-                        讲师：王小丫
-                        <span class="fr user-num"><i class="am-icon-user"></i>&nbsp;666</span>
+                        讲师：<?=$v['nickname']?>
+                        <span class="fr user-num"><i class="am-icon-user"></i>&nbsp;<?=$v['enrol']?></span>
                     </p>
                 </div>
             </li>
+            <?php endforeach;?>
         </ul>
 
         <!--回放-->
         <h1><span>往期培训</span><a class="fr" href="">更多</a></h1>
         <hr>
         <ul class="live-list-wrap clearfix">
+            <?php foreach($back as $v):?>
             <li class="fl">
                 <div class="pic-wrap">
-                    <img src="/home/assets/img/live-bg.jpg" alt="">
+                    <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
                     <p class="bot-description">
-                        <span class="fl">时长：01:25:50</span>
-                        <span class="fr">2017/10/10</span>
+                        <span class="fl">时长：<?=$v['play']?></span>
+                        <span class="fr"><?=$v['play_time']?></span>
                     </p>
                 </div>
                 <div class="font-wrap">
-                    <p>人事培训</p>
+                    <p><?=$v['name']?></p>
                     <p>
-                        讲师：王小丫
-                        <span class="fr thumbs-num"><i class="am-icon-thumbs-up"></i>&nbsp;1w+</span>
+                        讲师：<?=$v['nickname']?>
+                        <span class="fr thumbs-num"><i class="am-icon-thumbs-up"></i>&nbsp;<?=$v['viewing']?></span>
                     </p>
                 </div>
             </li>
+            <?php endforeach;?>
         </ul>
 
-    </div><div class="right-box">
+    </div>
+    <div class="right-box">
         <h1><span>优秀学员</span><b class="fr">2017年度总榜</b></h1>
         <hr>
         <ul class="good-list-wrap">
+            <?php foreach($excellent as $k=>$v):?>
             <li class="clearfix">
-                <i class="rank-num">1</i><img class="avatar" src="/home/assets/img/logo.png" alt=""><div class="user-info">
-                    <p>王小丫</p>
-                    <p>人事部</p>
-                </div>
-                <span class="fr que-num"><i>100</i>题</span>
-            </li>
-            <li class="clearfix">
-                <i class="rank-num">2</i><img class="avatar" src="/home/assets/img/logo.png" alt=""><div class="user-info">
-                <p>王小丫</p>
-                <p>人事部</p>
+                <i class="rank-num"><?=$k+1?></i><img class="avatar" src="<?=$v['avatar']?>" alt="<?=$v['section']?>"><div class="user-info">
+                <p><?=$v['nickname']?></p>
+                <p><?=$v['section']?></p>
             </div>
-                <span class="fr que-num"><i>100</i>题</span>
+                <span class="fr que-num"><i><?=$v['correct']?></i>题</span>
             </li>
+            <?php endforeach;?>
         </ul>
     </div>
 </div>
