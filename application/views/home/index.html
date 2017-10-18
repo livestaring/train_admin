@@ -1,22 +1,22 @@
 <?php include COMMON_PATH.'/header.html' ?>
 <link rel="stylesheet" href="/home/assets/js/swiper/swiper.min.css">
 <!--直播部分-->
+<?php if(!empty($play)):?>
 <div class="main-content">
     <!--直播-->
     <div class="home-live-content clearfix">
         <div class="live-left-content ">
             <div class="top">
                 <span class="btn-view-mini">培训时间</span>
-                <p class="train-time">2017年10月11日 20:00-21:00</p>
+                <p class="train-time"><?=$play['date']?>  <?=$play['start_time']?>-<?=$play['end_time']?></p>
             </div>
             <div class="train-brief-wrap">
                 <div class="train-brief-sm-wrap">
                     <h3>课程简介</h3>
-                    <p class="justify">
-                        考勤方式：管理人员、经营人员、工勤人员采用面部信息考勤，教师采用教师日志考勤。  （1）全体员工都必须执行学校公发的考勤制度；  （2）如果各二级学院在目前情况下认为应该给予教师面部考勤，由执行院长行文签字确定，人事处配合执行。
-                    </p>
+                    <p class="justify"><?=$play['introduction']?></p>
                 </div>
             </div>
+            <?php if(!empty($play['annex'])):?>
             <div class="slide-wrap swiper-container swiper-container-horizontal">
                 <!-- Add Pagination -->
                 <div class="top">
@@ -24,15 +24,21 @@
                     <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
                 </div>
                 <div class="swiper-wrapper">
-                    <div class="swiper-slide swiper-slide-active" style="">Slide 1</div>
-                    <div class="swiper-slide swiper-slide-next" style="">Slide 2</div>
-                    <div class="swiper-slide" style="">Slide 3</div>
+
+                    <?php $annex = explode(',',$play['annex']);?>
+
+                    <?php foreach($annex as $v):?>
+                    <div class="swiper-slide swiper-slide-active" style="">
+                        <img class="avatar" src="<?=$v?>">
+                    </div>
+                    <?php endforeach;?>
                 </div>
                 <!-- Add Arrows -->
                 <div class="swiper-button-next"></div>
                 <div class="swiper-button-prev swiper-button-disabled"></div>
 
             </div>
+            <?php endif;?>
             <div class="code-wrap clearfix">
                 <img class="code fl" src="" alt="">
                 <div class="fr">
@@ -44,9 +50,9 @@
         </div>
         <div class="live-mid-content ">
             <div class="top">
-                <img class="avatar" src=""  onerror = "iService.imgNoFind(this)" alt=""><div class="info">
-                    <p class="tips"><span>人事课程培训</span>讲师：<span class="host-name">王小丫</span></p>
-                    <p><span class="icon-view-2">考试</span><span class="icon-view-3"><b>在线</b><i>999999999</i></span></p>
+                <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)" alt="<?=$play['section']?>"><div class="info">
+                    <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
+                    <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>在线</b><i><?=$play['click']?></i></span></p>
                 </div>
             </div>
             <div id="video-train"></div>
@@ -82,11 +88,12 @@
         </div>
     </div>
 </div>
+<?php endif;?>
 <!--列表部分-->
 <div class="home-bot-wrap">
     <div class="left-box">
         <!--正在直播-->
-        <h1><span>正在直播</span><a class="fr" href="">更多</a></h1>
+        <h1><span>正在直播</span><a class="fr" href="<?=HTTP_LIVESTAR?>/Course/live">更多</a></h1>
         <hr>
         <ul class="live-list-wrap clearfix">
             <?php foreach($live as $v):?>
@@ -106,7 +113,7 @@
             <?php endforeach;?>
         </ul>
         <!--预告-->
-        <h1><span>精彩预告</span><a class="fr" href="">更多</a></h1>
+        <h1><span>精彩预告</span><a class="fr" href="<?=HTTP_LIVESTAR?>/Course/prior">更多</a></h1>
         <hr>
         <ul class="live-list-wrap clearfix">
             <?php foreach($prior as $v):?>
@@ -130,7 +137,7 @@
         </ul>
 
         <!--回放-->
-        <h1><span>往期培训</span><a class="fr" href="">更多</a></h1>
+        <h1><span>往期培训</span><a class="fr" href="<?=HTTP_LIVESTAR?>/Course/back">更多</a></h1>
         <hr>
         <ul class="live-list-wrap clearfix">
             <?php foreach($back as $v):?>
