@@ -1,6 +1,8 @@
 <?php
 
 Yaf_Loader::import(CONTROLLERS_PATH.'Controller.php');
+Yaf_Loader::import(EXTEND_PATH.'/qvideo/Videos.php');
+Yaf_Loader::import(EXTEND_PATH.'/qmessage/Messages.php');
 
 class HomeController extends Controller
 {
@@ -12,51 +14,30 @@ class HomeController extends Controller
             $this->redirect(HTTP_LIVESTAR);
             exit;
         }
-        $this->home = new HomeModel();
+        $this->course = new CourseModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
     public function indexAction()
     {
-        $prior = $this->home->priorListsAction($this->authentication['data'],1,4);
-        $live = $this->home->liveListsAction($this->authentication['data'],1,4);
-        $back = $this->home->backListsAction($this->authentication['data'],1,4);
-        $excellent = $this->home->excellentAction($this->authentication['data']['firm'],1);
+        $video['sdkAppID'] = 1400043256;
+        $video['accountType'] = 17845;
+
+
+        $play = $this->course->liveAction($this->authentication['data']);
+        $videos = new Videos();
+        $video['url'] = $videos->getPlayUrl($play['channel']);
+        $messages = new Messages();
+        $message = $messages->
+        $prior = $this->course->priorListsAction($this->authentication['data'],1,4);
+        $live = $this->course->liveListsAction($this->authentication['data'],1,4);
+        $back = $this->course->backListsAction($this->authentication['data'],1,4);
+        $excellent = $this->course->excellentAction($this->authentication['data']['firm']);
+        $this->getView()->assign("play", $play);
         $this->getView()->assign("prior", $prior['lists']);
         $this->getView()->assign("live", $live['lists']);
         $this->getView()->assign("back", $back['lists']);
         $this->getView()->assign("excellent", $excellent['top']);
     }
 
-    public function priorAction()
-    {
-        $page=$this->getRequest()->get("page");
-        $user = $this->authentication['data'];
-        $prior = $this->home->priorListsAction($user,$page);
-        $this->getView()->assign("prior", $prior);
-    }
-
-    public function liveAction()
-    {
-        $page=$this->getRequest()->get("page");
-        $user = $this->authentication['data'];
-        $live = $this->home->liveListsAction($user,$page);
-        $this->getView()->assign("live", $live);
-    }
-
-    public function backAction()
-    {
-        $page=$this->getRequest()->get("page");
-        $user = $this->authentication['data'];
-        $back = $this->home->backListsAction($user,$page);
-        $this->getView()->assign("back", $back);
-    }
-
-    public function excellentAction()
-    {
-        $page=$this->getRequest()->get("page");
-        $user = $this->authentication['data'];
-        $excellent = $this->home->excellentAction($user['firm'],$page);
-        $this->getView()->assign("excellent", $excellent);
-    }
 }
