@@ -9,7 +9,7 @@ var iService = function(){
             isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/),
             agent = {
                 isAndroid:isAndroid,
-                isiOS:isAndroid
+                isiOS:isiOS
             };
         return agent;
     }

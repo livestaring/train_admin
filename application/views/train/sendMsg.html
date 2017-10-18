@@ -62,16 +62,15 @@
 <script src="../js/asset/jrrpc.js"></script>
 <script src="../js/asset/autosize.js"></script>
 
-
 <script>
     $(function(){
         mui.init();
         var flag = iService.getQueryString('flag');
         $('.back-btn').on('click',function(){
             if(flag){
-                if(iService.getUserAgent.isiOS){
+                if(iService.getUserAgent().isiOS){
                     webBack();
-                }else {
+                }else if(iService.getUserAgent().isAndroid){
                     h5button.webBack();
                 }
             }else {
