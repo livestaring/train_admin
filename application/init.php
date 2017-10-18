@@ -11,7 +11,7 @@ define('ENV', strtoupper(ini_get('yaf.environ')));
 switch(ENV) {
     case 'DEV':
         ini_set('display_errors', 'on');
-        define('HTTP_LIVESTAR',  'http://192.168.1.111:8091');
+        define('HTTP_LIVESTAR',  'http://192.168.1.111:8091/');
         define('HTTP_WEB', 'http://192.168.1.111:8092/');
         define('VERSION_LIVESTAR', 'v002');
         break;
