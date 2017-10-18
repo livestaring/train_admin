@@ -61,7 +61,7 @@
 ###
 
 <H3>设置</H3>
-> 1: MySQL 参数 application.ini: 默认支持读写分离, 若不分离, 设置为一样的值即可
+> 1: MySQL 参数 application.ini
 
 > 2: php.ini 中或调用 ini_set('yaf.environ') 来设置运行环境, 目前支持 dev, test, product
 
@@ -156,7 +156,7 @@
 
 <H3>模块的调用 </H3>
 
-> 1: 先在 APP_PATH.'/conf/application.ini' 中添加模拟, DEMO 中有 Index,User,Admin,Api 四个模块. 注 Index模块 必不可少
+> 1: 先在 APP_PATH.'/conf/application.ini' 中添加模拟, DEMO 中有 Index,Api 四个模块. 注 Index模块 必不可少
 
 > 2: 在 APP_PATH.'/application/modules' 中创建模块目录, 比如说DEMO 中的 Api 
 
@@ -167,10 +167,6 @@
     http://dev.yaf.com/api/article/index
 ###
 
-<H3>管理后台 Admin </H3>
-
-> DEMO 中处理方式是增加一个Module, 名为 Admin, 按照基本的 MVC 模式去写就好了
-
 <H3>API </H3>
 
 > DEMO 中处理方式是增加一个Module, 名为 Api, 按照基本的 MVC 模式去写就好了, 当然了别忘了给接口作安全验证
@@ -179,20 +175,7 @@
 
 > A: 借助 Library, 让其调用模型,出统一的数据. API,网站,手机网站的控制器调用 Library 中的方法即可
 
-> B: 如 APP_PATH.'/application/modules/User/controllers/User.php' 中的 ProfileAction 调用省市区三级联动
-###
-    $buffer['cityElement'] = new City()->generateCityElement($provinceID, $cityID, $regionID, 1);
-###
 
 <H3>事务支持</H3>
-
-> 1: 先加载一个模型,比如 $m_article = $this->load('Article');
-
-> 2: 启动事务: $m_article->beginTransaction();
-
-> 3: 执行业务 SQL ....
-
-> 4: 调用 Commit: $m_article->Commit(); 或 Rollback : $m_article->Rollback();
-
-> 当然, 你也可以使用 YOF 中的类来写得更优雅些
-    <a target="_blank" href="http://www.iloveyaf.com/2015/06/28/16%EF%BC%9Acurd/">请点击这里查看强大的 SQL 拼接方法, 支持Where, ORR, Order 无限次数调用</a>, 或者打开 application/controllers/Test.php 查看测试用例
+> 你可以使用 YOF 中的类来写得更优雅些
+    <a target="_blank" href="http://www.iloveyaf.com/2015/06/28/16%EF%BC%9Acurd/">请点击这里查看强大的 SQL 拼接方法, 支持Where, ORR, Order 无限次数调用</a>
