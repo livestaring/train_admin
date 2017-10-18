@@ -14,24 +14,24 @@
     <div id="nav-bar" class="clearfix">
         <img id="logo" class="fl" src="/home/assets/img/logo.png" alt="">
         <ul class="layui-nav" lay-filter="">
-            <li class="layui-nav-item layui-this"><a href="">首&nbsp;&nbsp;页</a></li>
+            <li class="layui-nav-item"><a href="<?=HTTP_LIVESTAR?>/Home/index">首&nbsp;&nbsp;页</a></li>
             <li class="layui-nav-item ">
-                <a href="">课程培训</a>
+                <a>课程培训</a>
                 <dl class="layui-nav-child"> <!-- 二级菜单 -->
-                    <dd><a href="">正在直播</a></dd>
-                    <dd><a href="">精彩预告</a></dd>
-                    <dd><a href="">往期培训</a></dd>
+                    <dd><a href="<?=HTTP_LIVESTAR?>/Course/live">正在直播</a></dd>
+                    <dd><a href="<?=HTTP_LIVESTAR?>/Course/prior">精彩预告</a></dd>
+                    <dd><a href="<?=HTTP_LIVESTAR?>/Course/back">往期培训</a></dd>
                 </dl>
             </li>
-            <li class="layui-nav-item"><a href="">优秀学员</a></li>
-            <li class="layui-nav-item"><a href="">论坛发帖</a></li>
+            <li class="layui-nav-item"><a href="<?=HTTP_LIVESTAR?>/Ranking/index">优秀学员</a></li>
+            <li class="layui-nav-item"><a href="<?=HTTP_LIVESTAR?>/Society/index">论坛发帖</a></li>
             <li class="layui-nav-item fr" id="nav-user">
-                <a href=""><img id="user-avatar" src="/home/assets/img/logo.png" alt=""></a>
+                <a><img id="user-avatar" src="<?=$user['avatar']?>" alt="<?=$user['nickname']?>"></a>
                 <div class="layui-nav-child user-info-wrap"> <!-- 二级菜单 -->
                     <div class="top">
-                        <img src="../../public/home/assets/img/logo.png" alt="">
+                        <img src="<?=$user['avatar']?>" alt="">
                         <div class="user-info">
-                            <p><b class="user-name">王小丫</b>&nbsp;人事部</p>
+                            <p><b class="user-name"><?=$user['nickname']?></b>&nbsp;<?=$user['section']?></p>
                             <p>成绩：88题&nbsp;&nbsp;第9名</p>
                         </div>
                     </div>
@@ -47,9 +47,8 @@
                     </div>
                 </div>
             </li>
-            <li class="layui-nav-item fr"><a id="login-btn" href="javascript:void(0)">登录</a></li>
             <li class="layui-nav-item fr">
-                <a href="">下载app</a>
+                <a>下载app</a>
                 <div class="layui-nav-child code-wrap"> <!-- 二级菜单 -->
                     <img class="code fl" src="" alt="">
                     <div class="fr">
