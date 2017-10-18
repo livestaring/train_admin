@@ -37,6 +37,17 @@
 <script>
     $(function(){
         mui.init();
+        function exitEdit(e){
+            e.preventDefault();
+//          回到app
+            if(iService.getUserAgent().isiOS){
+                ScoreList();
+            }else {
+                h5button.ScoreList();
+            }
+        }
+        $(".back-btn").on('click',exitEdit);
+
         var appParam = iService.getAppParam();
         var page = 1;
         var rankListWrap = $('.child-list-wrap');

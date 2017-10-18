@@ -17,14 +17,15 @@
                 </div>
             </div>
             <?php if(!empty($play['annex'])):?>
+
             <div class="slide-wrap swiper-container swiper-container-horizontal">
                 <!-- Add Pagination -->
                 <div class="top">
                     <span class="title">课件</span>
                     <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
                 </div>
+                <i class="icon-plus am-icon-search-plus"></i>
                 <div class="swiper-wrapper">
-
                     <?php $annex = explode(',',$play['annex']);?>
 
                     <?php foreach($annex as $v):?>
@@ -35,9 +36,10 @@
                 </div>
                 <!-- Add Arrows -->
                 <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev swiper-button-disabled"></div>
+                <div class="swiper-button-prev"></div>
 
             </div>
+
             <?php endif;?>
             <div class="code-wrap clearfix">
                 <img class="code fl" src="" alt="">
@@ -98,24 +100,30 @@
         <ul class="live-list-wrap clearfix">
             <?php foreach($live as $v):?>
             <li class="fl">
-                <div class="pic-wrap">
-                    <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
-                    <p class="bot-description">
-                        <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
-                        <span class="fr"><?=$v['click']?>人</span>
-                    </p>
-                </div>
-                <div class="font-wrap">
-                    <p><?=$v['name']?></p>
-                    <p>讲师：<?=$v['nickname']?></p>
-                </div>
+                <a href="">
+                    <div class="pic-wrap">
+                        <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
+                        <p class="bot-description">
+                            <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
+                            <span class="fr"><?=$v['click']?>人</span>
+                        </p>
+                        <div class="opacity-wrap">
+                            <i class="icon-play"></i>
+                        </div>
+                    </div>
+                    <div class="font-wrap">
+                        <p><?=$v['name']?></p>
+                        <p>讲师：<?=$v['nickname']?></p>
+                    </div>
+                </a>
+
             </li>
             <?php endforeach;?>
         </ul>
         <!--预告-->
         <h1><span>精彩预告</span><a class="fr" href="<?=HTTP_LIVESTAR?>/Course/prior">更多</a></h1>
         <hr>
-        <ul class="live-list-wrap clearfix">
+        <ul class="live-list-wrap advance-list-wrap clearfix">
             <?php foreach($prior as $v):?>
             <li class="fl">
                 <div class="pic-wrap">
@@ -124,6 +132,8 @@
                         <span class="fl"><?=$v['date']?></span>
                         <span class="fr"><?=$v['start_time']?>-<?=$v['end_time']?></span>
                     </p>
+                    <span class="btn-sure"></span>
+
                 </div>
                 <div class="font-wrap">
                     <p><?=$v['name']?></p>
@@ -142,20 +152,29 @@
         <ul class="live-list-wrap clearfix">
             <?php foreach($back as $v):?>
             <li class="fl">
-                <div class="pic-wrap">
-                    <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
-                    <p class="bot-description">
-                        <span class="fl">时长：<?=$v['play']?></span>
-                        <span class="fr"><?=$v['play_time']?></span>
-                    </p>
-                </div>
-                <div class="font-wrap">
-                    <p><?=$v['name']?></p>
-                    <p>
-                        讲师：<?=$v['nickname']?>
-                        <span class="fr thumbs-num"><i class="am-icon-thumbs-up"></i>&nbsp;<?=$v['viewing']?></span>
-                    </p>
-                </div>
+                <a href="">
+                    <div class="pic-wrap">
+                        <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
+                        <p class="bot-description">
+                            <span class="fl">时长：<?=$v['play']?></span>
+                            <span class="fr"><?=$v['play_time']?></span>
+                        </p>
+                        <div class="font-wrap">
+                            <p><?=$v['name']?></p>
+                            <p>讲师：<?=$v['nickname']?></p>
+                        </div>
+                        <div class="opacity-wrap">
+                            <i class="icon-play"></i>
+                        </div>
+                    </div>
+                    <div class="font-wrap">
+                        <p><?=$v['name']?></p>
+                        <p>
+                            讲师：<?=$v['nickname']?>
+                            <span class="fr thumbs-num"><i class="am-icon-thumbs-up"></i>&nbsp;<?=$v['viewing']?></span>
+                        </p>
+                    </div>
+                </a>
             </li>
             <?php endforeach;?>
         </ul>
@@ -183,12 +202,51 @@
 <script>
     navActive(0);
     $(function(){
-        var swiper = new Swiper('.swiper-container', {
+        var my_swiper = new Swiper('.swiper-container', {
             nextButton: '.swiper-button-next',
             prevButton: '.swiper-button-prev',
             pagination: '.swiper-pagination',
+            autoplay:'1500',
+            loop:true,
             paginationType: 'fraction'
         });
+
+        $('.advance-list-wrap .pic-wrap').on('click','.btn-sure,.btn-cancel',function(){
+            if($(this).hasClass('btn-sure')){
+                $(this).addClass('btn-cancel').removeClass('btn-sure')
+            }else {
+                $(this).addClass('btn-sure').removeClass('btn-cancel')
+            }
+        });
+
+        layui.use(['element','layer', 'laypage', 'laydate'], function(){
+            var layer = layui.layer //获得layer模块
+                    ,laypage = layui.laypage //获得laypage模块
+                    ,laydate = layui.laydate //获得laydate模块
+                    ,element = layui.element;
+
+            $('.icon-plus').on('click',function(){
+                my_swiper.stopAutoplay();
+                layer.open({
+                    area: ['500px', '500px'],
+                    type: 1,
+                    title: false,
+                    resize: false,
+                    shadeClose:false,
+                    content: '<div class="swiper-pic-wrap">'+$('.swiper-slide-active').html()+'</div>',
+                    success: function(layero, index){
+
+                    },
+                    cancel: function(index, layero){
+                        my_swiper.startAutoplay();
+
+                    }
+                });
+            });
+
+        });
+
+
     });
 
 </script>

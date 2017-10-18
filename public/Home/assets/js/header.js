@@ -1,8 +1,20 @@
 
 function navActive(index){
-    $('.layui-nav li').eq(index).addClass('layui-this')
+    $('.layui-nav').find('li').eq(index).addClass('layui-this')
 }
+
+function portalNavActive(index){
+    $('.user-result-wrap li').find('a').eq(index).addClass('active');
+}
+
 $(function(){
+
+
+    $('.home-bot-wrap .live-list-wrap li').hover(function(){
+        $(this).addClass('active').siblings('li').removeClass('active');
+    },function(){
+        $(this).removeClass('active');
+    });
 
     layui.use(['element','layer', 'laypage', 'laydate'], function(){
         var layer = layui.layer //获得layer模块
@@ -35,5 +47,12 @@ $(function(){
             });
         });
         iService.placehoder($('input[type=text]'));
+
+        $('.icon-plus').on('click',function(){
+
+        });
+
+
+
     });
 });
