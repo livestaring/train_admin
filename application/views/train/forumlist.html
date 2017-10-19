@@ -95,8 +95,7 @@
                     forumListWrap.attr('data-page',result.data.count);
                 }
                 var data = result.data.lists;
-                data.length = 0;
-                if(!data.length){
+                if(!data.length&&page==1){
                     if(me){
                         me.resetload();
                     }
@@ -105,7 +104,7 @@
                     $.each(data,function(i){
                         $(
                             '<li class="item clearfix">'+
-                            '<a href="forumDetail.html?sid='+data[i].sid+'">'+
+                            '<a href="forumDetail?sid='+data[i].sid+'">'+
                             '<div class="avatar-wrap fl">'+
                             '<img class="avatar" src="'+data[i].avatar+'" alt="">'+
                             '</div>'+

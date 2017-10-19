@@ -136,19 +136,24 @@
             }
 //            首次加载评论
             var com_html='';
-            $.each(data.comment,function(i){
-                com_html+=
-                '<li>'+
-                    '<span class="fl avatar" style="background: url('+data.comment[i].avatar+') center center no-repeat; background-size: cover;"></span>'+
-                    '<div class="fl info">'+
-                        '<p>'+data.comment[i].nickname+'</p>'+
-                        '<span>'+data.comment[i].createtime+'</span>'+
-                    '</div>'+
-                    '<p class="content-sub">'+data.comment[i].content+'</p>'+
-                '</li>';
-            });
-            $(com_html).appendTo('.comments-list');
-
+            if(data.comment.length){
+                $.each(data.comment,function(i){
+                    com_html+=
+                            '<li>'+
+                            '<span class="fl avatar" style="background: url('+data.comment[i].avatar+') center center no-repeat; background-size: cover;"></span>'+
+                            '<div class="fl info">'+
+                            '<p>'+data.comment[i].nickname+'</p>'+
+                            '<span>'+data.comment[i].createtime+'</span>'+
+                            '</div>'+
+                            '<p class="content-sub">'+data.comment[i].content+'</p>'+
+                            '</li>';
+                });
+                $(com_html).appendTo('.comments-list');
+            }else {
+                com_html = '<li class="dropload-noData">暂无数据</li>';
+                $(com_html).appendTo('.comments-list');
+                return false;
+            }
 //            下拉加载
             $('.comments-wrap').dropload({
 //                滑动区域
