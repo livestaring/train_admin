@@ -74,4 +74,45 @@ class CourseModel
             ->select();
         return $data;
     }
+
+    public function enrollAction($llid,$user)
+    {
+        $enroll = Db::name('enroll');
+        $where['udid'] = $user['id'];
+        $where['firm'] = $user['firm'];
+        $where['follow'] = $llid;
+        $enrollDb = $enroll->where($where)->find();
+        $status = 0;
+        if($enrollDb){
+            $status = $enrollDb['status'];
+        }
+        switch ($status){
+            case 1:
+                $msg['message'] = '您已取消关注';
+                $msg['status'] = '2';
+                $enroll->where($where)->setField('status', 2);
+                $liveList = Db::name('live_list');
+                $liveList->where('id',$llid)->setDec('enrol');
+                break;
+            case 2:
+                $msg['message'] = '关注成功';
+                $msg['status'] = '1';
+                $enroll->where($where)->setField('status', 1);
+                $liveList = Db::name('live_list');
+                $liveList->where('id',$llid)->setInc('enrol');
+                break;
+            default:
+                $msg['message'] = '关注成功';
+                $msg['status'] = '1';
+                $where['status'] = 1;
+                $enroll->insert($where);
+                $liveList = Db::name('live_list');
+                $liveList->where('id',$llid)->setInc('enrol');
+                break;
+        }
+        $liveListDb = $liveList->where('id',$llid)->find();
+        $msg['llid'] = $llid;
+        $msg['number'] = $liveListDb['enrol'];
+        return $msg;
+    }
 }
