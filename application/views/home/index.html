@@ -57,11 +57,16 @@
                     <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>在线</b><i><?=$play['click']?></i></span></p>
                 </div>
             </div>
-            <div id="video-train"></div>
+            <div id="video-train">
+                <?=$video['url'][0]?><br>
+                <?=$video['url'][1]?><br>
+                <?=$video['url'][2]?>
+            </div>
         </div>
         <div class="live-right-content">
             <div class="top">
                 <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
+                <?=HTTP_LIVESTAR?>Share/live?llid=<?=$play['llid']?>
             </div>
             <div class="comment-out-wrap">
                 <div class="comment-wrap">
