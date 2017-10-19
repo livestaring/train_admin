@@ -95,7 +95,7 @@
 <div class="home-bot-wrap">
     <div class="left-box">
         <!--正在直播-->
-        <h1><span>正在直播</span><a class="fr" href="<?=HTTP_LIVESTAR?>/Course/live">更多</a></h1>
+        <h1><span>正在直播</span><a class="fr" href="<?=HTTP_LIVESTAR?>Course/live">更多</a></h1>
         <hr>
         <ul class="live-list-wrap clearfix">
             <?php foreach($live as $v):?>
@@ -121,7 +121,7 @@
             <?php endforeach;?>
         </ul>
         <!--预告-->
-        <h1><span>精彩预告</span><a class="fr" href="<?=HTTP_LIVESTAR?>/Course/prior">更多</a></h1>
+        <h1><span>精彩预告</span><a class="fr" href="<?=HTTP_LIVESTAR?>Course/prior">更多</a></h1>
         <hr>
         <ul class="live-list-wrap advance-list-wrap clearfix">
             <?php foreach($prior as $v):?>
@@ -147,7 +147,7 @@
         </ul>
 
         <!--回放-->
-        <h1><span>往期培训</span><a class="fr" href="<?=HTTP_LIVESTAR?>/Course/back">更多</a></h1>
+        <h1><span>往期培训</span><a class="fr" href="<?=HTTP_LIVESTAR?>Course/back">更多</a></h1>
         <hr>
         <ul class="live-list-wrap clearfix">
             <?php foreach($back as $v):?>
@@ -171,7 +171,7 @@
                         <p><?=$v['name']?></p>
                         <p>
                             讲师：<?=$v['nickname']?>
-                            <span class="fr thumbs-num"><i class="am-icon-thumbs-up"></i>&nbsp;<?=$v['viewing']?></span>
+                            <span class="fr thumbs-num"><i class="am-icon-user"></i>&nbsp;<?=$v['viewing']?></span>
                         </p>
                     </div>
                 </a>
@@ -198,7 +198,23 @@
 </div>
 <?php include COMMON_PATH.'/footer.html' ?>
 <script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
+<script type="text/javascript">
+    var avChatRoomId = "<?=$video['channel']?>";//群组ID
+    function getLogInfo (){
+        //调用后台接口得到用户im信息以及视频状态
+        var loginInfo = {
+            'sdkAppID': "<?=$video['sdkAppID']?>", //用户所属应用id,必填
+            'appIDAt3rd': "<?=$video['sdkAppID']?>", //用户所属应用id，必填
+            'accountType': "<?=$video['accountType']?>", //用户所属应用帐号类型，必填
+            'identifier': "<?=$video['udid']?>", //当前用户ID,必须是否字符串类型，选填
+            'identifierNick': "<?=$video['nickname']?>", //当前用户昵称，选填
+            'userSig': "<?=$video['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
+            'headurl': "<?=$video['avatar']?>", //当前用户默认头像，选填
+        };
+        return loginInfo;
+    }
 
+</script>
 <script>
     navActive(0);
     $(function(){
