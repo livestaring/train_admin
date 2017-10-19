@@ -1,15 +1,72 @@
 <?php include COMMON_PATH.'/header.html' ?>
-优秀学员
+<div class="se-wrap clearfix">
+    <div class="fl left-box">
+        <div class="title">2017年度(共108题)</div>
+        <ul class="user-result-wrap">
+            <li class="first">
+                <img class="avatar" src="../../public/home/assets/img/logo.png" alt="">
+                <p><span class="am-icon-venus"></span>&nbsp;王小丫&nbsp;人事部主管</p>
+                <!--<p><span class="am-icon-mars-stroke"></span>王小丫 人事部主管</p>-->
+            </li>
+            <li>
+                <i class="am-icon-sort-amount-desc"></i><span class="justify">排名</span>：<b>9</b>
+            </li>
+            <li>
+                <i class="am-icon-check-circle"></i><span class="justify">正确题目</span>：<b>9</b>
+            </li>
+            <li>
+                <i class="am-icon-graduation-cap"></i><span class="justify">总答题数</span>：<b>40</b>
+            </li>
+            <li>
+                <i class="am-icon-pencil"></i><span class="justify">考试次数</span>：<b>2次</b>
+            </li>
+            <li class="last">
+                <i class="am-icon-file-text"></i><span class="justify">考试记录</span>：<b></b>
+                <ol>
+                    <li>1、人事培训考试</li>
+                    <li>2、财务培训考试</li>
+                    <li>3、礼仪培训考试</li>
+                </ol>
+            </li>
+        </ul>
+    </div>
+    <div class="fr right-box">
+        <div class="title">
+            <span>总排名</span>
+            <form class="fr staff-select item" action="">
+                <i class="am-icon-search"></i>
+                <span>输入姓名或部门查询成绩</span>
+                <input type="text">
+            </form>
+        </div>
+        <ul class="good-list-wrap">
+            <li class="clearfix">
+                <i class="rank-num">1</i><img class="avatar" src="../../public/home/assets/img/logo.png" alt=""><div class="user-info">
+                <p>王小丫</p>
+                <p>人事部</p>
+            </div>
+                <span class="fr que-num"><i>100</i>题</span>
+            </li>
+            <li class="clearfix">
+                <i class="rank-num">2</i><img class="avatar" src="../../public/home/assets/img/logo.png" alt=""><div class="user-info">
+                <p>王小丫</p>
+                <p>人事部</p>
+            </div>
+                <span class="fr que-num"><i>100</i>题</span>
+            </li>
+        </ul>
+    </div>
+</div>
 <?php include COMMON_PATH.'/footer.html' ?>
 <script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
 <script>
     navActive(2);
     $(function(){
-        var swiper = new Swiper('.swiper-container', {
-            nextButton: '.swiper-button-next',
-            prevButton: '.swiper-button-prev',
-            pagination: '.swiper-pagination',
-            paginationType: 'fraction'
+        $(".good-list-wrap li").hover(function(){
+            $(this).addClass('active').siblings('li').removeClass('active');
+        },function(){
+            $(this).removeClass('active');
+
         });
     });
 
