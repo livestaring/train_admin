@@ -20,6 +20,7 @@ class RankingController extends Controller
     {
         $excellent = $this->course->excellentAction($this->authentication['data']['firm'],1);
         $this->getView()->assign("excellent", $excellent['top']);
+        $this->getView()->assign("title", '学员');
     }
 
 }

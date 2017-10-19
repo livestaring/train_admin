@@ -22,6 +22,7 @@ class CourseController extends Controller
         $user = $this->authentication['data'];
         $prior = $this->course->priorListsAction($user,$page);
         $this->getView()->assign("prior", $prior);
+        $this->getView()->assign("title", '预告');
     }
 
     public function liveAction()
@@ -30,6 +31,7 @@ class CourseController extends Controller
         $user = $this->authentication['data'];
         $live = $this->course->liveListsAction($user,$page);
         $this->getView()->assign("live", $live);
+        $this->getView()->assign("title", '直播');
     }
 
     public function backAction()
@@ -38,5 +40,6 @@ class CourseController extends Controller
         $user = $this->authentication['data'];
         $back = $this->course->backListsAction($user,$page);
         $this->getView()->assign("back", $back);
+        $this->getView()->assign("title", '回放');
     }
 }

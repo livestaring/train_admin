@@ -17,6 +17,7 @@ class SocietyController extends Controller
 
     public function indexAction()
     {
+        $this->getView()->assign("title", '论坛');
     }
 
 }
