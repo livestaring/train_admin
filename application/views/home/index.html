@@ -137,8 +137,11 @@
                         <span class="fl"><?=$v['date']?></span>
                         <span class="fr"><?=$v['start_time']?>-<?=$v['end_time']?></span>
                     </p>
+                    <?php if($v['booked'] == 2):?>
+                    <span class="btn-cancel"></span>
+                    <?php else:?>
                     <span class="btn-sure"></span>
-
+                    <?php endif;?>
                 </div>
                 <div class="font-wrap">
                     <p><?=$v['name']?></p>
