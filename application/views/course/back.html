@@ -1,17 +1,39 @@
 <?php include COMMON_PATH.'/header.html' ?>
-回放
+<!--回放-->
+<div class="home-bot-wrap cl-live-wrap clearfix">
+    <div class="left-box">
+        <!--回放-->
+        <h1><span>往期培训</span></h1>
+        <hr>
+        <ul class="live-list-wrap clearfix">
+            <li class="fl">
+                <a href="">
+                    <div class="pic-wrap">
+                        <img src="../../public/home/assets/img/live-bg.jpg" alt="">
+                        <p class="bot-description">
+                            <span class="fl">时长：01:25:50</span>
+                            <span class="fr">2017/10/10</span>
+                        </p>
+                        <div class="opacity-wrap">
+                            <i class="icon-play"></i>
+                        </div>
+                    </div>
+                    <div class="font-wrap">
+                        <p>人事培训</p>
+                        <p>
+                            讲师：王小丫
+                            <span class="fr thumbs-num"><i class="am-icon-thumbs-up"></i>&nbsp;1w+</span>
+                        </p>
+                    </div>
+                </a>
+            </li>
+        </ul>
+        <div id="live-page-wrap"></div>
+    </div>
+</div>
+
 <?php include COMMON_PATH.'/footer.html' ?>
-<script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
 <script>
     navActive(1);
-    $(function(){
-        var swiper = new Swiper('.swiper-container', {
-            nextButton: '.swiper-button-next',
-            prevButton: '.swiper-button-prev',
-            pagination: '.swiper-pagination',
-            paginationType: 'fraction'
-        });
-    });
-
 </script>
 </html>

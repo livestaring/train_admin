@@ -13,7 +13,7 @@
             <div class="train-brief-wrap">
                 <div class="train-brief-sm-wrap">
                     <h3>课程简介</h3>
-                    <p class="justify"><?=$play['introduction']?></p>
+                    <p class=""><?=$play['introduction']?></p>
                 </div>
             </div>
             <?php if(!empty($play['annex'])):?>
@@ -234,25 +234,15 @@
             loop:true,
             paginationType: 'fraction'
         });
-
-        $('.advance-list-wrap .pic-wrap').on('click','.btn-sure,.btn-cancel',function(){
-            if($(this).hasClass('btn-sure')){
-                $(this).addClass('btn-cancel').removeClass('btn-sure')
-            }else {
-                $(this).addClass('btn-sure').removeClass('btn-cancel')
-            }
-        });
-
         layui.use(['element','layer', 'laypage', 'laydate'], function(){
             var layer = layui.layer //获得layer模块
                     ,laypage = layui.laypage //获得laypage模块
                     ,laydate = layui.laydate //获得laydate模块
                     ,element = layui.element;
-
             $('.icon-plus').on('click',function(){
                 my_swiper.stopAutoplay();
                 layer.open({
-                    area: ['500px', '500px'],
+                    area: ['1000px', '700px'],
                     type: 1,
                     title: false,
                     resize: false,
@@ -267,11 +257,18 @@
                     }
                 });
             });
+            $('.am-icon-weixin').on('click',function(){
+                layer.open({
+                    area: ['300px', '300px'],
+                    type: 1,
+                    title: false,
+                    resize: false,
+                    shadeClose:false,
+                    content: '<div class="code-share-wx-wrap"><img alt="分享二维码" src="../../public/home/assets/img/logo.png" /><p>使用微信扫一扫分享视频</p></div>'
+                });
+            })
 
         });
-
-
     });
-
 </script>
 </html>

@@ -1,17 +1,36 @@
 <?php include COMMON_PATH.'/header.html' ?>
-直播
+<!--直播-->
+<div class="home-bot-wrap cl-live-wrap clearfix">
+    <div class="left-box">
+        <h1><span>正在直播</span></h1>
+        <hr>
+        <ul class="live-list-wrap clearfix">
+            <li class="fl">
+                <a href="">
+                    <div class="pic-wrap">
+                        <img src="../../public/home/assets/img/live-bg.jpg" alt="">
+                        <p class="bot-description">
+                            <span class="fl">20:30-21:30</span>
+                            <span class="fr">9999人</span>
+                        </p>
+                        <div class="opacity-wrap">
+                            <i class="icon-play"></i>
+                        </div>
+                    </div>
+                    <div class="font-wrap">
+                        <p>人事培训</p>
+                        <p>讲师：王小丫</p>
+                    </div>
+                </a>
+            </li>
+        </ul>
+        <div id="live-page-wrap"></div>
+    </div>
+</div>
+
 <?php include COMMON_PATH.'/footer.html' ?>
 <script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
 <script>
     navActive(1);
-    $(function(){
-        var swiper = new Swiper('.swiper-container', {
-            nextButton: '.swiper-button-next',
-            prevButton: '.swiper-button-prev',
-            pagination: '.swiper-pagination',
-            paginationType: 'fraction'
-        });
-    });
-
 </script>
 </html>

@@ -9,12 +9,32 @@ function portalNavActive(index){
 
 $(function(){
 
-
     $('.home-bot-wrap .live-list-wrap li').hover(function(){
         $(this).addClass('active').siblings('li').removeClass('active');
     },function(){
         $(this).removeClass('active');
     });
+
+    $('.advance-list-wrap .pic-wrap').on('click','.btn-sure,.btn-cancel',function(){
+        if($(this).hasClass('btn-sure')){
+            $(this).addClass('btn-cancel').removeClass('btn-sure')
+        }else {
+            $(this).addClass('btn-sure').removeClass('btn-cancel')
+        }
+        var llid = '房间号';
+        var param = {
+            url:'Home/enroll',
+            data:{
+                llid:llid
+            }
+        };
+        function successFun(data){
+            console.log(data);
+
+        }
+        $.JsonRpc(param,successFun);
+    });
+
 
     layui.use(['element','layer', 'laypage', 'laydate'], function(){
         var layer = layui.layer //获得layer模块
@@ -50,6 +70,26 @@ $(function(){
 
         $('.icon-plus').on('click',function(){
 
+        });
+
+
+        laypage.render({
+            elem: 'live-page-wrap'
+            ,count: 1000   //数据总数，从服务端得到
+            ,pages:2
+            ,limit: 30
+            ,groups: 10
+            ,theme :'#1dddac'
+            ,layout: ['prev','page','next','skip']
+            ,curr:function(){
+                var page = location.search.match(/page=(\d+)/);
+                return page ? page[1] : 1;
+            }()
+            ,jump: function(obj, first){
+                if(!first){
+                    location.href = '?page='+obj.curr;
+                }
+            }
         });
 
 

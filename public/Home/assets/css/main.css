@@ -173,6 +173,22 @@ body{
 .code-wrap .fr a:nth-of-type(1){
     margin-bottom: 8px;
 }
+
+.code-share-wx-wrap{
+    text-align: center;
+    padding-top: 50px;
+}
+.code-share-wx-wrap img{
+    width: 200px;
+    border: 1px solid #f0f0f0;
+}
+.code-share-wx-wrap p{
+    line-height: 24px;
+    color: #222;
+    color: #535353;
+    margin-top: 10px;
+
+}
 /*导航结束*/
 .footer{
     height: 98px;
@@ -265,7 +281,7 @@ body{
 .live-left-content .slide-wrap{
     height: 232px;
     position: relative;
-    margin: 20px 0 18px;
+    margin-top: 20px;
     border: 1px solid #ededef;
 }
 .live-left-content .slide-wrap .top{
@@ -281,9 +297,17 @@ body{
 }
 .live-left-content .slide-wrap .swiper-slide{
     text-align: center;
+    position: relative;
 }
 .live-left-content .slide-wrap .swiper-slide img{
     min-height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+
 }
 .live-left-content .slide-wrap i.icon-plus{
     position: absolute;
@@ -296,14 +320,18 @@ body{
 }
 
 .swiper-pic-wrap{
-    width: 500px;
     height: auto;
     padding: 20px;
     text-align: center;
+    vertical-align: middle;
+    line-height: 640px;
+
 }
 .swiper-pic-wrap img{
     min-width: 200px;
     max-width: 100%;
+    max-height: 660px;
+    border: 1px solid #d0d0d0;
 }
 .live-left-content .slide-wrap .top .title{
     margin-left: 18px;
@@ -329,6 +357,13 @@ body{
     border-bottom-left-radius: 8px;
     border-bottom-right-radius: 8px;
     padding: 12px 20px;
+    margin-top: 18px;
+}
+.code-wrap img.code{
+    height: 104px;
+    width: 104px;
+    border: 1px solid #eee;
+    margin-top: 14px;
 }
 /*live*/
 .live-mid-content{
@@ -625,64 +660,7 @@ ul.good-list-wrap li span.que-num i{
     color: #505050;
     font-size: 26px;
 }
-/*login start*/
-#login-wrap{
-    width: 360px;
-    min-height: 366px;
-    padding: 0 20px 20px;
 
-}
-#login-wrap h1{
-    font-size: 24px;
-    color: #1dddac;
-    height: 50px;
-    line-height: 50px;
-    border-bottom: 1px solid #1dddac;
-    text-align: center;
-    margin-bottom: 30px;
-}
-#login-wrap div.item{
-    width: 320px;
-    height: 40px;
-    line-height: 40px;
-    position: relative;
-    border: 1px solid #ccc;
-    overflow: hidden;
-    padding: 0 8px;
-    margin: 20px auto;
-    color: #ccc;
-}
-#login-wrap div.item span{
-    position: absolute;
-    top: 0;
-    left: 8px;
-    z-index: -1;
-}
-#login-wrap div.item input{
-    width: 100%;
-    height: 100%;
-    vertical-align: top;
-    background: none;
-}
-#login-wrap .btn-getCode{
-    display: block;
-    color: #1dddac;
-    width: 100%;
-    text-align: right;
-}
-#login-wrap .btn-getCode.disable{
-    color: #ccc;
-}
-#login-wrap  #sub-login{
-    height: 50px;
-    line-height: 50px;
-    background: #1dddac;
-    text-align: center;
-    color: #fff;
-    clear: right;
-    margin: 70px auto 10px;
-    cursor: pointer;
-}
 /*优秀学员*/
 .se-wrap{
     width: 1280px;
@@ -915,15 +893,29 @@ ul.pr-record-list li b{
     margin-left: 26px;
 }
 
+/*正在直播*/
+.cl-wrap{
+    width: 1280px;
+    padding:  0 auto;
+}
 
 
 
+.home-bot-wrap.cl-live-wrap .left-box{
+    width: 100%;
 
-
-
-
-
-
+    /*margin: 0 atuo;*/
+}
+.home-bot-wrap.cl-live-wrap .live-list-wrap li{
+    margin: 0 20px 10px 0;
+}
+.home-bot-wrap.cl-live-wrap .live-list-wrap li:nth-of-type(6){
+    margin-right: 0px;
+}
+#live-page-wrap{
+    text-align: center;
+    margin-top: 20px;
+}
 
 
 
