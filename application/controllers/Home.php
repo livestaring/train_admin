@@ -6,6 +6,8 @@ Yaf_Loader::import(EXTEND_PATH.'/qmessage/Messages.php');
 
 class HomeController extends Controller
 {
+    protected $sdkAppID = 1400043256;
+    protected $accountType = 17845;
     public function init()
     {
         $this->authentication = $this->authentication();
@@ -22,8 +24,8 @@ class HomeController extends Controller
     {
         $play = $this->model->liveAction($this->authentication['data']);
         if($play){
-            $video['sdkAppID'] = 1400043256;
-            $video['accountType'] = 17845;
+            $video['sdkAppID'] = $this->sdkAppID;
+            $video['accountType'] = $this->accountType;
             $video['nickname'] = $this->authentication['data']['nickname'];
             $video['udid'] = $this->authentication['data']['id'];
             $video['avatar'] = $this->authentication['data']['avatar'];
@@ -52,8 +54,8 @@ class HomeController extends Controller
         if($play){
             $videos = new Videos();
             $video['url'] = $videos->getPlayUrl($play['channel']);
-            $video['sdkAppID'] = 1400043256;
-            $video['accountType'] = 17845;
+            $video['sdkAppID'] = $this->sdkAppID;
+            $video['accountType'] = $this->accountType;
             $video['nickname'] = $this->authentication['data']['nickname'];
             $video['udid'] = $this->authentication['data']['id'];
             $video['avatar'] = $this->authentication['data']['avatar'];
@@ -71,8 +73,8 @@ class HomeController extends Controller
         if($play){
             $videos = new Videos();
             $video['url'] = $videos->getVideoInfo($play['video']);
-            $video['sdkAppID'] = 1400043256;
-            $video['accountType'] = 17845;
+            $video['sdkAppID'] = $this->sdkAppID;
+            $video['accountType'] = $this->accountType;
             $video['nickname'] = $this->authentication['data']['nickname'];
             $video['udid'] = $this->authentication['data']['id'];
             $video['avatar'] = $this->authentication['data']['avatar'];
