@@ -1,7 +1,10 @@
 <div class="fl left-box">
     <ul class="user-result-wrap">
         <li class="first">
-            <img class="avatar" src="<?=$user['avatar']?>" alt="">
+            <div class="avatar-wrap">
+                <img class="avatar" src="<?=$user['avatar']?>" alt="">
+                <span class="opacity-wrap">修改头像</span>
+            </div>
         </li>
         <li>
             <a class="clearfix" href="<?=HTTP_LIVESTAR?>user/site"><i class="am-icon-cog"></i><span class="justify">个人设置</span>：<b class="fr layui-icon">&#xe623;</b></a>
