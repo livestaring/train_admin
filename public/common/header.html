@@ -36,14 +36,13 @@
                         </div>
                     </div>
                     <ul class="user-nav-bar clearfix">
-                        <li><a href=""><i class="am-icon-cog"></i>个人设置</a></li>
-                        <li><a href=""><i class="am-icon-calendar"></i>我的成绩</a></li>
-                        <li><a href=""><i class="layui-icon">&#xe658;</i>报名记录</a></li>
-                        <li><a href=""><i class="layui-icon">&#xe65e;</i>充值中心</a></li>
+                        <li><a href="<?=HTTP_LIVESTAR?>user/site"><i class="am-icon-cog"></i>个人设置</a></li>
+                        <li><a href="<?=HTTP_LIVESTAR?>user/result"><i class="am-icon-calendar"></i>我的成绩</a></li>
+                        <li><a href="<?=HTTP_LIVESTAR?>user/booked"><i class="layui-icon">&#xe658;</i>报名记录</a></li>
+                        <li><a href="<?=HTTP_LIVESTAR?>user/record"><i class="layui-icon">&#xe65e;</i>充值中心</a></li>
                     </ul>
                     <div class="bot clearfix">
-                        <a class="fr" href="">安全退出</a>
-                        <!--<a class="fr" href="">充值中心</a>-->
+                        <a class="fr" href="<?=HTTP_LIVESTAR?>login/signOut">安全退出</a>
                     </div>
                 </div>
             </li>
