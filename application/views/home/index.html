@@ -66,7 +66,6 @@
         <div class="live-right-content">
             <div class="top">
                 <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
-                <?=HTTP_LIVESTAR?>Share/live?llid=<?=$play['llid']?>
             </div>
             <div class="comment-out-wrap">
                 <div class="comment-wrap">
@@ -138,9 +137,9 @@
                         <span class="fr"><?=$v['start_time']?>-<?=$v['end_time']?></span>
                     </p>
                     <?php if($v['booked'] == 2):?>
-                    <span class="btn-cancel"></span>
+                    <span class="btn-cancel" data-llid="<?=$v['llid']?>" data-status="<?=$v['booked']?>"></span>
                     <?php else:?>
-                    <span class="btn-sure"></span>
+                    <span class="btn-sure" data-llid="<?=$v['llid']?>" data-status="<?=$v['booked']?>"></span>
                     <?php endif;?>
                 </div>
                 <div class="font-wrap">
@@ -264,7 +263,7 @@
                     title: false,
                     resize: false,
                     shadeClose:false,
-                    content: '<div class="code-share-wx-wrap"><img alt="分享二维码" src="../../public/home/assets/img/logo.png" /><p>使用微信扫一扫分享视频</p></div>'
+                    content: '<div class="code-share-wx-wrap"><img alt="分享二维码" src="../../public/home/assets/img/logo.png" /><p><?=HTTP_LIVESTAR?>Share/live?llid=<?=$play["llid"]?></p></div>'
                 });
             })
 
