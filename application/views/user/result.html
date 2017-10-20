@@ -1,8 +1,41 @@
 <?php include COMMON_PATH.'/header.html' ?>
-我的成绩
+<!--我的成绩-->
+<div class="pt-wrap ps-wrap clearfix">
+    <!--引入左侧导航-->
+    <?php include COMMON_PATH.'/left.html' ?>
+    <div class="fl right-box">
+        <div class="title">
+            <b>我的成绩</b>
+        </div>
+        <ul class="user-info-wrap">
+            <li class="clearfix">
+                <span class="justify">排名</span>：<b>2</b>
+            </li>
+            <li class="clearfix">
+                <span class="justify">正确题目</span>：<b>34</b>
+            </li>
+            <li class="clearfix">
+                <span class="justify">总答题数</span>：<b>45</b>
+            </li>
+            <li class="clearfix">
+                <span class="justify">考试次数</span>：<b>3次</b>
+            </li>
+            <li class="clearfix last">
+                <span class="justify">考试记录</span>：
+                <ol>
+                    <li>1、人事培训考试</li>
+                    <li>2、财务培训考试</li>
+                    <li>3、礼仪培训考试</li>
+                </ol>
+            </li>
+        </ul>
+    </div>
+</div>
+
+
 <?php include COMMON_PATH.'/footer.html' ?>
-<script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
 <script>
     navActive(4);
+    portalNavActive(1);
 </script>
 </html>

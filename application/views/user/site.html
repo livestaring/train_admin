@@ -1,8 +1,34 @@
 <?php include COMMON_PATH.'/header.html' ?>
-个人设置
+<!--个人设置-->
+
+<div class="pt-wrap clearfix">
+    <!--引入左侧导航-->
+    <?php include COMMON_PATH.'/left.html' ?>
+    <div class="fl right-box">
+        <div class="title">
+            <b>个人设置</b>
+            <span class="fr pt-info-edit"><i class="am-icon-edit"></i>编辑</span>
+        </div>
+        <ul class="user-info-wrap">
+            <li class="clearfix">
+                <span class="justify">姓名</span>：<b>王小丫</b>
+            </li>
+            <li class="clearfix">
+                <span class="justify">部门</span>：<b>人事部</b>
+            </li>
+            <li class="clearfix">
+                <span class="justify">职务</span>：<b>主管</b>
+            </li>
+            <li class="clearfix">
+                <span class="justify">性别</span>：<b>女</b>
+            </li>
+        </ul>
+    </div>
+</div>
+
 <?php include COMMON_PATH.'/footer.html' ?>
-<script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
 <script>
     navActive(4);
+    portalNavActive(0);
 </script>
 </html>
