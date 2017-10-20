@@ -40,7 +40,7 @@ define('MODELS_PATH',  APP_PATH.'/application/models/');
 define('CONTROLLERS_PATH',  APP_PATH.'/application/controllers/');
 define('EXTEND_PATH',  APP_PATH.'/application/extend/');
 define('COMMON_PATH',  APP_PATH.'/public/common/');
-define('PAGE_NUMBER',  20);
+define('PAGE_NUMBER',  36);
 
 // PHP log file
 define('LOG_FILE', $logFile);
