@@ -18,7 +18,7 @@ class LoginController extends Controller
             $this->redirect(HTTP_LIVESTAR.'Home/index');
             exit;
         }
-        $this->login = new LoginModel();
+        $this->model = new ModelModel();
         $this->session = Yaf_Session::getInstance();
     }
 
@@ -56,8 +56,8 @@ class LoginController extends Controller
                 $redis->del('Code-'.$content['phone']);
                 $code = 200;
                 $ip = $this->ip(1,true);
-                $data['data'] = $this->login->signInAction($content,$ip);
-                $data['share'] =  $this->login->shareAction($data['data']['firm']);
+                $data['data'] = $this->model->signInAction($content,$ip);
+                $data['share'] =  $this->model->shareAction($data['data']['firm']);
                 if(!empty($data['data'])){
                     $message = new Messages();
                     $message->account_import([(string)$data['data']['id'],$data['data']['nickname'],$data['data']['avatar']]);

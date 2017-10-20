@@ -12,7 +12,7 @@ class CourseController extends Controller
             $this->redirect(HTTP_LIVESTAR);
             exit;
         }
-        $this->course = new CourseModel();
+        $this->model = new ModelModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
@@ -20,7 +20,7 @@ class CourseController extends Controller
     {
         $page=$this->getRequest()->get("page");
         $user = $this->authentication['data'];
-        $prior = $this->course->priorListsAction($user,$page);
+        $prior = $this->model->priorListsAction($user,$page);
         $this->getView()->assign("prior", $prior);
         $this->getView()->assign("title", '预告');
     }
@@ -29,7 +29,7 @@ class CourseController extends Controller
     {
         $page=$this->getRequest()->get("page");
         $user = $this->authentication['data'];
-        $live = $this->course->liveListsAction($user,$page);
+        $live = $this->model->liveListsAction($user,$page);
         $this->getView()->assign("live", $live);
         $this->getView()->assign("title", '直播');
     }
@@ -38,7 +38,7 @@ class CourseController extends Controller
     {
         $page=$this->getRequest()->get("page");
         $user = $this->authentication['data'];
-        $back = $this->course->backListsAction($user,$page);
+        $back = $this->model->backListsAction($user,$page);
         $this->getView()->assign("back", $back);
         $this->getView()->assign("title", '回放');
     }
@@ -57,7 +57,7 @@ class CourseController extends Controller
                 'llid.exist' => '课程不存在',
             ]);
             if ($validate->check($content)) {
-                $data = $this->course->enrollAction($content['llid'],$this->authentication['data']);
+                $data = $this->model->enrollAction($content['llid'],$this->authentication['data']);
                 $code = 200;
             }else{
                 $code = 400;

@@ -12,13 +12,13 @@ class RankingController extends Controller
             $this->redirect(HTTP_LIVESTAR);
             exit;
         }
-        $this->course = new CourseModel();
+        $this->model = new ModelModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
     public function indexAction()
     {
-        $excellent = $this->course->excellentAction($this->authentication['data']['firm'],1);
+        $excellent = $this->model->excellentAction($this->authentication['data']['firm'],1);
         $this->getView()->assign("excellent", $excellent['top']);
         $this->getView()->assign("title", '学员');
     }
