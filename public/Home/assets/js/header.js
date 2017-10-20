@@ -49,12 +49,7 @@ $(function(){
             ,form = layui.form //获得laydate模块
             ,element = layui.element;
 
-
-
-
-
-
-        $("#login-btn").on('click',function(){
+        $("#login-btn").off('click').on('click',function(){
             layer.open({
                 type: 1,
                 title: false,
@@ -81,10 +76,6 @@ $(function(){
         });
         iService.placehoder($('input[type=text]'));
 
-        $('.icon-plus').on('click',function(){
-
-        });
-
         laypage.render({
             elem: 'live-page-wrap'
             ,count: 1000   //数据总数，从服务端得到
@@ -110,7 +101,7 @@ $(function(){
             $('.opacity-wrap').stop().fadeOut();
         });
 
-        $('.pt-info-edit').on('click',function(){
+        $('.pt-info-edit').off('click').on('click',function(){
             layer.open({
                 type: 1,
                 title: false,
@@ -162,7 +153,7 @@ $(function(){
         });
 
 
-        $('.user-result-wrap .avatar-wrap').on('click',function(){
+        $('.user-result-wrap .avatar-wrap').off('click').on('click',function(){
             layer.open({
                 type: 1,
                 title: false,
