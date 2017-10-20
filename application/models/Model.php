@@ -1,0 +1,280 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Administrator
+ * Date: 17/10/17
+ * Time: 17:24
+ */
+
+class ModelModel
+{
+    public function playAction($user,$llid)
+    {
+        $data = Db::name('live_list')
+            ->field('ll.id as llid,ll.name,ll.section,ll.volume,ll.annex,ll.channel,ll.status,ll.video,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.click,ll.introduction,ud.nickname,ud.avatar')->alias('ll')
+            ->join('users_detail ud','ll.udid = ud.id')
+            ->where(['ll.id'=>$llid,'ll.firm'=>$user['firm']])
+            ->order('ll.id desc')
+            ->find();
+        return $data;
+    }
+    public function liveAction($user)
+    {
+        $data = Db::name('live_list')
+            ->field('ll.id as llid,ll.name,ll.section,ll.volume,ll.annex,ll.channel,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.click,ll.introduction,ud.nickname,ud.avatar')->alias('ll')
+            ->join('users_detail ud','ll.udid = ud.id')
+            ->where(['ll.firm'=>$user['firm'],'ll.status'=>2])
+            ->order('ll.id desc')
+            ->find();
+        return $data;
+    }
+
+    public function liveListsAction($user,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists'] = Db::name('live_list')
+            ->field('ll.id as llid,ll.name,ll.section,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.click,ud.nickname,ud.avatar')->alias('ll')
+            ->join('users_detail ud','ll.udid = ud.id')
+            ->where(['ll.firm'=>$user['firm'],'ll.status'=>2])
+            ->page($page,$number)
+            ->order('ll.id desc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'status'=>2])->count();
+        return $data;
+    }
+
+    public function priorListsAction($user,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists'] = Db::name('live_list')
+            ->field('ll.id as llid,ll.name,ll.section,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.enrol,ud.nickname,ud.avatar,ifnull(e.status, 2) as booked')->alias('ll')
+            ->join('users_detail ud','ll.udid = ud.id')
+            ->join('enroll e','ll.id = e.follow AND e.udid = '.$user['id'],'LEFT')
+            ->where(['ll.firm'=>$user['firm'],'ll.status'=>1])
+            ->page($page,$number)
+            ->order('ll.id desc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'status'=>1])->count();
+        return $data;
+    }
+
+    public function backListsAction($user,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists'] = Db::name('live_list')
+            ->field('ll.id as llid,ll.name,ll.section,left(ll.play_time,10) as play_time,left(ll.play,5) as play,ll.viewing,ud.nickname,ud.avatar')->alias('ll')
+            ->join('users_detail ud','ll.udid = ud.id')
+            ->where(['ll.firm'=>$user['firm'],'ll.status'=>9])
+            ->page($page,$number)
+            ->order('ll.id desc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'status'=>9])->count();
+        return $data;
+    }
+
+    public function excellentAction($firm,$number=PAGE_NUMBER)
+    {
+        $data['top'] = Db::name('ranking')
+            ->field('sum(r.total) as total,sum(r.correct) as correct,ud.nickname,ud.section,ud.avatar')->alias('r')
+            ->join('users_detail ud','r.udid = ud.id')
+            ->where(['r.firm'=>$firm])
+            ->group('r.udid')
+            ->page(1,$number)
+            ->order('correct desc , total desc')
+            ->select();
+        return $data;
+    }
+
+    public function enrollAction($llid,$user)
+    {
+        $enroll = Db::name('enroll');
+        $where['udid'] = $user['id'];
+        $where['firm'] = $user['firm'];
+        $where['follow'] = $llid;
+        $enrollDb = $enroll->where($where)->find();
+        $status = 0;
+        if($enrollDb){
+            $status = $enrollDb['status'];
+        }
+        switch ($status){
+            case 1:
+                $msg['message'] = '您已取消关注';
+                $msg['status'] = '2';
+                $enroll->where($where)->setField('status', 2);
+                $liveList = Db::name('live_list');
+                $liveList->where('id',$llid)->setDec('enrol');
+                break;
+            case 2:
+                $msg['message'] = '关注成功';
+                $msg['status'] = '1';
+                $enroll->where($where)->setField('status', 1);
+                $liveList = Db::name('live_list');
+                $liveList->where('id',$llid)->setInc('enrol');
+                break;
+            default:
+                $msg['message'] = '关注成功';
+                $msg['status'] = '1';
+                $where['status'] = 1;
+                $enroll->insert($where);
+                $liveList = Db::name('live_list');
+                $liveList->where('id',$llid)->setInc('enrol');
+                break;
+        }
+        $liveListDb = $liveList->where('id',$llid)->find();
+        $msg['llid'] = $llid;
+        $msg['number'] = $liveListDb['enrol'];
+        return $msg;
+    }
+
+    /**
+     * 图片上传
+     */
+    public function uploadAction($file)
+    {
+        $root = IMG_LIVESTAR.VERSION_LIVESTAR.'/Default/';
+        $pathName = $this->pathName();
+        $path = $root.$pathName['path'];
+        $this->checkPath($path);
+        $type = pathinfo($file["name"]);
+        $info = move_uploaded_file($file["tmp_name"],$path.$pathName['name'].'.'.$type['extension']);
+        if($info){
+            $data['path'] = $pathName['path'];
+            $data['file'] = $pathName['name'].'.'.$type['extension'];
+        }else{
+            $data['code'] = 400;
+            $data['error'] = '上传错误';
+        }
+        return $data;
+    }
+
+    public function pathName()
+    {
+        $data['path'] = date('Y/m/');
+        $data['name'] = dechex(microtime (true)*10000);
+        return $data;
+    }
+
+    public function moveImg($path,$file,$type)
+    {
+        $root = IMG_LIVESTAR.VERSION_LIVESTAR;
+        $original = $root.'/Default/'.$path.$file;
+        switch ($type){
+            case 1:
+                $address = $root.'/User/'.$path;
+                $filePath = HTTP_WEB.VERSION_LIVESTAR.'/User/'.$path.$file;
+                break;
+            case 2:
+                $address = $root.'/Society/'.$path;
+                $filePath = HTTP_WEB.VERSION_LIVESTAR.'/Society/'.$path.$file;
+                break;
+            case 3:
+                $address = $root.'/Live/'.$path;
+                $filePath = HTTP_WEB.VERSION_LIVESTAR.'/Live/'.$path.$file;
+                break;
+            default:
+                $address = $root.'/Default/'.$path;
+                $filePath = HTTP_WEB.VERSION_LIVESTAR.'/Default/'.$path.$file;
+                break;
+        }
+        $this->checkPath($address);
+        $new = $address.$file;
+        rename($original, $new);
+        return $filePath;
+    }
+
+    public function deleteImg($pathFile)
+    {
+        $root = IMG_LIVESTAR.$pathFile;
+        @unlink($root);
+    }
+
+    protected function checkPath($path)
+    {
+        if (is_dir($path)) {
+            return true;
+        }
+        if (mkdir($path, 0755, true)) {
+            return true;
+        } else {
+            $error = "目录 {$path} 创建失败！";
+            return false;
+        }
+    }
+
+    public function signInAction($data,$ip)
+    {
+        $database =  Db::name('users_detail')
+            ->field('id,phone,avatar,nickname,firm,sex,type,section,duties')
+            ->where('phone',$data['phone'])
+            ->find();
+        if(!$database){
+            $nickname = '新用户'.mb_substr($data['phone'],7,4);
+            $user['phone'] = $data['phone'];
+            $user['nickname'] = $nickname;
+            $user['firm'] = $data['firm'];
+            $user['sex'] = 0;
+            $user['status'] = 1;
+            $user['type'] = 0;
+            $user['createip'] = $ip;
+            $user['lastip'] = $ip;
+            $udid = Db::name('users_detail')->insertGetId($user);
+
+            $database['id'] = $udid;
+            $database['phone'] = $user['phone'];
+            $database['avatar'] ='';
+            $database['nickname'] =$nickname;
+            $database['firm'] = $data['firm'];
+            $database['sex'] = 0;
+            $database['type'] = 0;
+            $database['section'] = '未填写';
+            $database['duties'] = '未填写';
+        }else{
+            Db::name('users_detail')->where(['phone'=>$data['phone'],'status'=>1])->update(['lastip'=>$ip]);
+        }
+        return $database;
+    }
+
+
+    public function shareAction($firm)
+    {
+        $data = Db::name('firm')
+            ->field('title,content,image')
+            ->where(['code'=>$firm])
+            ->find();
+        return $data;
+    }
+
+    public function editAction($data,$udid,$path,$file)
+    {
+        if($path && $file){
+            $avatar = Db::name('users_detail')->field('avatar')->where('id',$udid)->find();
+            $imgUrl = parse_url($avatar['avatar']);
+            $hostUrl = parse_url(HTTP_WEB);
+            if(!empty($imgUrl['host']) && !empty($hostUrl['host']) && ($imgUrl['host'] == $hostUrl['host'])){
+                $this->deleteImg($imgUrl['path']);
+            }
+            $data['avatar'] = $this->moveImg($path,$file,1);
+        }
+        Db::name('users_detail')->where('id',$udid)->update($data);
+        $msg['data'] =  Db::name('users_detail')
+            ->field('phone,avatar,nickname,firm,sex,type,section,duties')
+            ->where('id',$udid)
+            ->find();
+        $msg['message'] = '资料修改成功';
+        return $msg;
+    }
+
+    public function recordAction($udid,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists'] = Db::name('order')
+            ->field('o.number,FORMAT(o.money /100,2) as money,o.lasttime,o.type,o.status,c.name')->alias('o')
+            ->join('config c','c.id = o.cid')
+            ->where('udid',$udid)
+            ->page($page,$number)
+            ->order('o.id desc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('order')->where('udid',$udid)->count();
+        return $data;
+    }
+}
