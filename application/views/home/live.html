@@ -1,0 +1,163 @@
+<?php include COMMON_PATH.'/header.html' ?>
+<link rel="stylesheet" href="/home/assets/js/swiper/swiper.min.css">
+<div class="main-content">
+    <!--直播-->
+    <div class="home-live-content clearfix">
+        <div class="live-left-content ">
+            <div class="top">
+                <span class="btn-view-mini">培训时间</span>
+                <p class="train-time"><?=$play['date']?>  <?=$play['start_time']?>-<?=$play['end_time']?></p>
+            </div>
+            <div class="train-brief-wrap">
+                <div class="train-brief-sm-wrap">
+                    <h3>课程简介</h3>
+                    <p class=""><?=$play['introduction']?></p>
+                </div>
+            </div>
+            <?php if(!empty($play['annex'])):?>
+
+            <div class="slide-wrap swiper-container swiper-container-horizontal">
+                <!-- Add Pagination -->
+                <div class="top">
+                    <span class="title">课件</span>
+                    <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
+                </div>
+                <i class="icon-plus am-icon-search-plus"></i>
+                <div class="swiper-wrapper">
+                    <?php $annex = explode(',',$play['annex']);?>
+
+                    <?php foreach($annex as $v):?>
+                    <div class="swiper-slide swiper-slide-active" style="">
+                        <img class="avatar" src="<?=$v?>">
+                    </div>
+                    <?php endforeach;?>
+                </div>
+                <!-- Add Arrows -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+
+            </div>
+
+            <?php endif;?>
+            <div class="code-wrap clearfix">
+                <img class="code fl" src="" alt="">
+                <div class="fr">
+                    <p class="justify">扫一扫用手机观看</p>
+                    <a href=""><span class="am-icon-apple">&nbsp;&nbsp;</span>App Store下载</a>
+                    <a href=""><span class="am-icon-android">&nbsp;&nbsp;</span>Android下载</a>
+                </div>
+            </div>
+        </div>
+        <div class="live-mid-content ">
+            <div class="top">
+                <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)" alt="<?=$play['section']?>"><div class="info">
+                    <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
+                    <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>在线</b><i><?=$play['click']?></i></span></p>
+                </div>
+            </div>
+            <div id="video-train">
+                <?=$play['status']?><br>
+                <?=$video['url'][0]?><br>
+                <?=$video['url'][1]?><br>
+                <?=$video['url'][2]?>
+            </div>
+        </div>
+        <div class="live-right-content">
+            <div class="top">
+                <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
+            </div>
+            <div class="comment-out-wrap">
+                <div class="comment-wrap">
+                    <ul class="comment-list-wrap clearfix">
+                        <li class="clearfix">
+                            <img class="avatar" src="" onerror = "iService.imgNoFind(this)" alt="">
+                            <div class="comment-info fr">
+                                <span class="nickname">圆圆圆圆：</span>
+                                <p class="comment justify">培训是一种有组织的知识传递、技能传递、标准传递、信息传递、信念传递、管理训诫行为。</p>
+                            </div>
+                        </li>
+                        <li class="clearfix">
+                            <img class="avatar" src="" onerror = "iService.imgNoFind(this)" alt="">
+                            <div class="comment-info fr">
+                                <span class="nickname">圆圆圆圆：</span>
+                                <p class="comment justify">培训是一种有组织的知识传递、技能传递、标准传递、信息传递、信念传递、管理训诫行为。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="comment-tool-wrap">
+                    <input placeholder="和大家一起讨论吧" class="comment-input" type="text" />
+                    <i class="fr" id="btn-send">发送</i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php include COMMON_PATH.'/footer.html' ?>
+<script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
+<script type="text/javascript">
+    var avChatRoomId = "<?=$video['channel']?>";//群组ID
+    function getLogInfo (){
+        //调用后台接口得到用户im信息以及视频状态
+        var loginInfo = {
+            'sdkAppID': "<?=$video['sdkAppID']?>", //用户所属应用id,必填
+            'appIDAt3rd': "<?=$video['sdkAppID']?>", //用户所属应用id，必填
+            'accountType': "<?=$video['accountType']?>", //用户所属应用帐号类型，必填
+            'identifier': "<?=$video['udid']?>", //当前用户ID,必须是否字符串类型，选填
+            'identifierNick': "<?=$video['nickname']?>", //当前用户昵称，选填
+            'userSig': "<?=$video['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
+            'headurl': "<?=$video['avatar']?>", //当前用户默认头像，选填
+        };
+        return loginInfo;
+    }
+
+</script>
+<script>
+    navActive(0);
+    $(function(){
+        var my_swiper = new Swiper('.swiper-container', {
+            nextButton: '.swiper-button-next',
+            prevButton: '.swiper-button-prev',
+            pagination: '.swiper-pagination',
+            autoplay:'1500',
+            loop:true,
+            paginationType: 'fraction'
+        });
+        layui.use(['element','layer', 'laypage', 'laydate'], function(){
+            var layer = layui.layer //获得layer模块
+                    ,laypage = layui.laypage //获得laypage模块
+                    ,laydate = layui.laydate //获得laydate模块
+                    ,element = layui.element;
+            $('.icon-plus').on('click',function(){
+                my_swiper.stopAutoplay();
+                layer.open({
+                    area: ['1000px', '700px'],
+                    type: 1,
+                    title: false,
+                    resize: false,
+                    shadeClose:false,
+                    content: '<div class="swiper-pic-wrap">'+$('.swiper-slide-active').html()+'</div>',
+                    success: function(layero, index){
+
+                    },
+                    cancel: function(index, layero){
+                        my_swiper.startAutoplay();
+
+                    }
+                });
+            });
+            $('.am-icon-weixin').on('click',function(){
+                layer.open({
+                    area: ['300px', '300px'],
+                    type: 1,
+                    title: false,
+                    resize: false,
+                    shadeClose:false,
+                    content: '<div class="code-share-wx-wrap"><img alt="分享二维码" src="../../public/home/assets/img/logo.png" /><p><?=HTTP_LIVESTAR?>Share/live?llid=<?=$play["llid"]?></p></div>'
+                });
+            })
+
+        });
+    });
+</script>
+</html>

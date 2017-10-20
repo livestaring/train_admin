@@ -104,7 +104,7 @@
         <ul class="live-list-wrap clearfix">
             <?php foreach($live as $v):?>
             <li class="fl">
-                <a href="">
+                <a href="<?=HTTP_LIVESTAR?>Home/live?llid=<?=$v['llid']?>">
                     <div class="pic-wrap">
                         <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
                         <p class="bot-description">
@@ -159,7 +159,7 @@
         <ul class="live-list-wrap clearfix">
             <?php foreach($back as $v):?>
             <li class="fl">
-                <a href="">
+                <a href="<?=HTTP_LIVESTAR?>Home/back?llid=<?=$v['llid']?>">
                     <div class="pic-wrap">
                         <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
                         <p class="bot-description">

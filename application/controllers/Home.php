@@ -14,13 +14,13 @@ class HomeController extends Controller
             $this->redirect(HTTP_LIVESTAR);
             exit;
         }
-        $this->course = new CourseModel();
+        $this->model = new ModelModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
     public function indexAction()
     {
-        $play = $this->course->liveAction($this->authentication['data']);
+        $play = $this->model->liveAction($this->authentication['data']);
         if($play){
             $video['sdkAppID'] = 1400043256;
             $video['accountType'] = 17845;
@@ -29,21 +29,58 @@ class HomeController extends Controller
             $video['avatar'] = $this->authentication['data']['avatar'];
             $videos = new Videos();
             $video['url'] = $videos->getPlayUrl($play['channel']);
-            $message = new Messages();
-            $video['tim'] = $message->usrsig($video['udid']);
+            $video['tim'] = $this->authentication['tim'];
             $video['channel'] = $play['channel'];
             $this->getView()->assign("video", $video);
         }
-        $prior = $this->course->priorListsAction($this->authentication['data'],1,4);
-        $live = $this->course->liveListsAction($this->authentication['data'],1,4);
-        $back = $this->course->backListsAction($this->authentication['data'],1,4);
-        $excellent = $this->course->excellentAction($this->authentication['data']['firm']);
+        $prior = $this->model->priorListsAction($this->authentication['data'],1,4);
+        $live = $this->model->liveListsAction($this->authentication['data'],1,4);
+        $back = $this->model->backListsAction($this->authentication['data'],1,4);
+        $excellent = $this->model->excellentAction($this->authentication['data']['firm']);
         $this->getView()->assign("play", $play);
         $this->getView()->assign("prior", $prior['lists']);
         $this->getView()->assign("live", $live['lists']);
         $this->getView()->assign("back", $back['lists']);
         $this->getView()->assign("excellent", $excellent['top']);
         $this->getView()->assign("title", '首页');
+    }
+
+    public function liveAction()
+    {
+        $llid=$this->getRequest()->get("llid");
+        $play = $this->model->playAction($this->authentication['data'],$llid);
+        if($play){
+            $videos = new Videos();
+            $video['url'] = $videos->getPlayUrl($play['channel']);
+            $video['sdkAppID'] = 1400043256;
+            $video['accountType'] = 17845;
+            $video['nickname'] = $this->authentication['data']['nickname'];
+            $video['udid'] = $this->authentication['data']['id'];
+            $video['avatar'] = $this->authentication['data']['avatar'];
+            $video['tim'] = $this->authentication['tim'];
+            $video['channel'] = $play['channel'];
+            $this->getView()->assign("video", $video);
+        }
+        $this->getView()->assign("play", $play);
+    }
+
+    public function backAction()
+    {
+        $llid=$this->getRequest()->get("llid");
+        $play = $this->model->backAction($this->authentication['data'],$llid);
+        if($play){
+            $videos = new Videos();
+            $video['url'] = $videos->getVideoInfo($play['video']);
+            $video['sdkAppID'] = 1400043256;
+            $video['accountType'] = 17845;
+            $video['nickname'] = $this->authentication['data']['nickname'];
+            $video['udid'] = $this->authentication['data']['id'];
+            $video['avatar'] = $this->authentication['data']['avatar'];
+            $video['tim'] = $this->authentication['tim'];
+            $video['channel'] = $play['channel'];
+            $this->getView()->assign("video", $video);
+        }
+        $this->getView()->assign("play", $play);
     }
 
     public function enrollAction()
