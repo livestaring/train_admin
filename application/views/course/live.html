@@ -5,29 +5,33 @@
         <h1><span>正在直播</span></h1>
         <hr>
         <ul class="live-list-wrap clearfix">
+            <?php foreach($live['lists'] as $v):?>
             <li class="fl">
                 <a href="">
                     <div class="pic-wrap">
-                        <img src="../../public/home/assets/img/live-bg.jpg" alt="">
+                        <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
                         <p class="bot-description">
-                            <span class="fl">20:30-21:30</span>
-                            <span class="fr">9999人</span>
+                            <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
+                            <span class="fr"><?=$v['click']?>人</span>
                         </p>
                         <div class="opacity-wrap">
                             <i class="icon-play"></i>
                         </div>
                     </div>
                     <div class="font-wrap">
-                        <p>人事培训</p>
-                        <p>讲师：王小丫</p>
+                        <p><?=$v['name']?></p>
+                        <p>讲师：<?=$v['nickname']?></p>
                     </div>
                 </a>
             </li>
+            <?php endforeach;?>
         </ul>
         <div id="live-page-wrap"></div>
     </div>
 </div>
-
+<?=$live['count']?>
+<br>
+<?=PAGE_NUMBER?>
 <?php include COMMON_PATH.'/footer.html' ?>
 <script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
 <script>

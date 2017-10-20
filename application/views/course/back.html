@@ -6,32 +6,41 @@
         <h1><span>往期培训</span></h1>
         <hr>
         <ul class="live-list-wrap clearfix">
+
+            <?php foreach($back['lists'] as $v):?>
             <li class="fl">
                 <a href="">
                     <div class="pic-wrap">
-                        <img src="../../public/home/assets/img/live-bg.jpg" alt="">
+                        <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
                         <p class="bot-description">
-                            <span class="fl">时长：01:25:50</span>
-                            <span class="fr">2017/10/10</span>
+                            <span class="fl">时长：<?=$v['play']?></span>
+                            <span class="fr"><?=$v['play_time']?></span>
                         </p>
                         <div class="opacity-wrap">
                             <i class="icon-play"></i>
                         </div>
+                        <div class="font-wrap">
+                            <p><?=$v['name']?></p>
+                            <p>讲师：<?=$v['nickname']?></p>
+                        </div>
                     </div>
                     <div class="font-wrap">
-                        <p>人事培训</p>
+                        <p><?=$v['name']?></p>
                         <p>
-                            讲师：王小丫
-                            <span class="fr thumbs-num"><i class="am-icon-thumbs-up"></i>&nbsp;1w+</span>
+                            讲师：<?=$v['nickname']?>
+                            <span class="fr thumbs-num"><i class="am-icon-user"></i>&nbsp;<?=$v['viewing']?></span>
                         </p>
                     </div>
                 </a>
             </li>
+            <?php endforeach;?>
         </ul>
         <div id="live-page-wrap"></div>
     </div>
 </div>
-
+<?=$back['count']?>
+<br>
+<?=PAGE_NUMBER?>
 <?php include COMMON_PATH.'/footer.html' ?>
 <script>
     navActive(1);

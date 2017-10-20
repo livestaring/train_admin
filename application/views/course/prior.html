@@ -7,28 +7,37 @@
         <h1><span>精彩预告</span></h1>
         <hr>
         <ul class="live-list-wrap advance-list-wrap clearfix">
+            <?php foreach($prior['lists'] as $v):?>
             <li class="fl">
                 <div class="pic-wrap">
-                    <img src="../../public/home/assets/img/live-bg.jpg" alt="">
+                    <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
                     <p class="bot-description">
-                        <span class="fl">2017/10/10</span>
-                        <span class="fr">20:30-21:30</span>
+                        <span class="fl"><?=$v['date']?></span>
+                        <span class="fr"><?=$v['start_time']?>-<?=$v['end_time']?></span>
                     </p>
-                    <span class="btn-sure"></span>
+                    <?php if($v['booked'] == 2):?>
+                    <span class="btn-cancel" data-llid="<?=$v['llid']?>" data-status="<?=$v['booked']?>"></span>
+                    <?php else:?>
+                    <span class="btn-sure" data-llid="<?=$v['llid']?>" data-status="<?=$v['booked']?>"></span>
+                    <?php endif;?>
                 </div>
                 <div class="font-wrap">
-                    <p>人事培训</p>
+                    <p><?=$v['name']?></p>
                     <p>
-                        讲师：王小丫
-                        <span class="fr user-num"><i class="am-icon-user"></i>&nbsp;666</span>
+                        讲师：<?=$v['nickname']?>
+                        <span class="fr user-num"><i class="am-icon-user"></i>&nbsp;<?=$v['enrol']?></span>
                     </p>
                 </div>
             </li>
+            <?php endforeach;?>
         </ul>
         <div id="live-page-wrap"></div>
     </div>
 </div>
-
+Coures/enroll<br>
+<?=$prior['count']?>
+<br>
+<?=PAGE_NUMBER?>
 <?php include COMMON_PATH.'/footer.html' ?>
 <script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
 <script>
