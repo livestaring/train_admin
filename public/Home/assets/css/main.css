@@ -41,9 +41,14 @@ html,body{
 }
 body{
     background: #fcfcfe;
+    padding-top: 70px;
 }
 .header{
     background: #040404;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 3;
 }
 #nav-bar{
     width: 1280px;
