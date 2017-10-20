@@ -15,12 +15,6 @@ switch(ENV) {
         define('HTTP_WEB', 'http://192.168.1.111:8092/');
         define('VERSION_LIVESTAR', 'v002');
         break;
-    case 'WYY':
-        ini_set('display_errors', 'on');
-        define('HTTP_LIVESTAR',  'http://192.168.1.222:8040/');
-        define('HTTP_WEB', 'http://192.168.1.111:8092/');
-        define('VERSION_LIVESTAR', 'v002');
-        break;
     case 'PRODUCT':
         $logPath = APP_PATH.'/runtime/php/'.CUR_YEAR;
         if (!is_dir($logPath)) {
@@ -52,7 +46,7 @@ define('PAGE_NUMBER',  24);
 define('LOG_FILE', $logFile);
 
 function yofErrorHandler($errno, $errstr, $errfile, $errline, $sql = ''){
-    if(ENV == 'PRODUCT'){
+    if(ENV != 'DEV'){
         $str = date('Y-m-d').'===============================LOG==============================='.date('H:i:s').PHP_EOL;
         error_log($str,  3,LOG_FILE);
         error_log($errstr.PHP_EOL,  3,LOG_FILE);
