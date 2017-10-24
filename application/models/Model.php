@@ -82,16 +82,68 @@ class ModelModel
         return $data;
     }
 
-    public function excellentAction($firm,$number=PAGE_NUMBER)
+    public function excellentAction($firm,$page,$number=PAGE_NUMBER)
     {
         $data['top'] = Db::name('ranking')
             ->field('sum(r.total) as total,sum(r.correct) as correct,ud.nickname,ud.section,ud.avatar')->alias('r')
             ->join('users_detail ud','r.udid = ud.id')
             ->where(['r.firm'=>$firm])
             ->group('r.udid')
-            ->page(1,$number)
+            ->page($page,$number)
+            ->order('correct desc , correct/total desc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('ranking')->where(['firm'=>$firm])->count();
+        return $data;
+    }
+
+    public function myRankingAction($data)
+    {
+        $Ranking = Db::name('ranking')
+            ->field('sum(r.total) as total,sum(r.correct) as correct,count(r.llid) as number,ud.nickname,ud.section,ud.avatar')->alias('r')
+            ->join('users_detail ud','r.udid = ud.id')
+            ->where(['r.firm'=>$data['firm'],'r.udid'=>$data['id']])
+            ->group('r.udid')
+            ->order('correct desc , total desc')
+            ->find();
+        $Ranking['ranking'] = $this->rankingAction($data['firm'],$data['id']);
+        $Ranking['record'] = Db::name('ranking')
+            ->field('ll.name')->alias('r')
+            ->join('live_list ll','r.llid = ll.id')
+            ->where(['r.firm'=>$data['firm'],'r.udid'=>$data['id']])
+            ->group('r.llid')
             ->order('correct desc , total desc')
             ->select();
+        return $Ranking;
+    }
+
+    public function rankingAction($firm,$udid)
+    {
+        $redis = Yaf_Registry::get('redis');
+        $jsRanking = json_decode($redis->get('Ranking-'.$firm),true);
+        if(empty($jsRanking)){
+            $lists = Db::name('ranking')
+                ->field('sum(r.total) as total,sum(r.correct) as correct,count(r.llid) as number,r.udid,ud.nickname,ud.section,ud.avatar')->alias('r')
+                ->join('users_detail ud','r.udid = ud.id')
+                ->where(['r.firm'=>$firm])
+                ->group('r.udid')
+                ->order('correct desc , correct/total desc')
+                ->select();
+            $redis->set('Ranking-'.$firm, json_encode($lists));
+        }else{
+            $lists = json_decode($redis->get('Ranking-'.$firm),true);
+        }
+        foreach ($lists as $k=>$v) {
+            if($v['udid'] == $udid){
+                $data['ranking'] = $k+1;
+                break;
+            }
+        }
+        if(empty($data['ranking'])){
+            $data['ranking'] = '暂无排名';
+        }
+
+        $data['count'] = Db::name('question')->where(['firm'=>$firm])->count();
         return $data;
     }
 
@@ -241,6 +293,8 @@ class ModelModel
         }else{
             Db::name('users_detail')->where(['phone'=>$data['phone'],'status'=>1])->update(['lastip'=>$ip]);
         }
+
+        $database['ranking'] = $this->rankingAction($database['firm'],$database['id']);
         return $database;
     }
 
