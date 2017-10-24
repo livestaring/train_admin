@@ -18,8 +18,11 @@ class RankingController extends Controller
 
     public function indexAction()
     {
-        $excellent = $this->model->excellentAction($this->authentication['data']['firm'],1);
+        $page=$this->getRequest()->get("page");
+        $excellent = $this->model->excellentAction($this->authentication['data']['firm'],$page);
+        $myRanking = $this->model->myRankingAction($this->authentication['data']);
         $this->getView()->assign("excellent", $excellent['top']);
+        $this->getView()->assign("myRanking", $myRanking);
         $this->getView()->assign("title", '学员');
     }
 
