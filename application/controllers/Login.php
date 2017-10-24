@@ -24,8 +24,6 @@ class LoginController extends Controller
 
     public function indexAction()
     {
-        $this->session->token = 'CTwAZQI/CGYAOVJnAGlUP1dgWmsCYQ==';
-//        var_dump($this->session);
     }
 
     public function signInAction()
