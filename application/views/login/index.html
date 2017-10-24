@@ -70,7 +70,7 @@
 <body>
 <div style="text-align: center; padding-top: 30px;">
     <img id="logo" src="img/logo2.png" alt="logo" />
-    <form id="login-wrap" action="">
+    <form id="login-wrap" action="<?=HTTP_LIVESTAR?>Login/signIn">
         <h1>登录</h1>
         <div class="item">
             <span>输入企业编码</span>
@@ -85,6 +85,7 @@
             <input type="text" />
         </div>
         <a class="btn-getCode fr" href="javascript:void(0)">点击获取验证码</a>
+        <?=HTTP_LIVESTAR?>Login/code
         <a class="btn-getCode disable" href="javascript:void(0)">60s后重新获取</a>
         <div id="sub-login">登录</div>
     </form>
