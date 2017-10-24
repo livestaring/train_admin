@@ -35,7 +35,6 @@ class Controller extends Yaf_Controller_Abstract
     public function returnApi($data = [], $code = 100, $content = [])
     {
         unset($content['s']);
-        $content['token'] = '你是不是傻？';
         $result = [
             'data' => $data,
             'code' => $code,
