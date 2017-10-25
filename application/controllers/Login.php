@@ -7,6 +7,7 @@
  */
 
 Yaf_Loader::import(CONTROLLERS_PATH.'Controller.php');
+Yaf_Loader::import(EXTEND_PATH.'/qmessage/Messages.php');
 
 class LoginController extends Controller
 {
@@ -24,6 +25,7 @@ class LoginController extends Controller
 
     public function indexAction()
     {
+
     }
 
 
@@ -87,7 +89,6 @@ class LoginController extends Controller
                 $code = 200;
                 $ip = $this->ip(1,true);
                 $data['data'] = $this->model->signInAction($content,$ip);
-                $data['share'] =  $this->model->shareAction($data['data']['firm']);
                 if(!empty($data['data'])){
                     $message = new Messages();
                     $message->account_import([(string)$data['data']['id'],$data['data']['nickname'],$data['data']['avatar']]);
@@ -97,7 +98,6 @@ class LoginController extends Controller
                     $data['udid'] = $data['data']['id'];
                     unset($data['data']['id']);
                 }
-
             }elseif($vCode != $content['code']){
                 $code = 400;
                 $data['message'] = '验证码错误';
