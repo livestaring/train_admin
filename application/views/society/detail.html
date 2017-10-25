@@ -1,0 +1,82 @@
+<?php include COMMON_PATH.'/header.html' ?>
+<!--论坛发帖详情-->
+<div class="se-wrap fd-wrap clearfix">
+    <div class="nav-title-fixd clearfix">
+        <span class="fl">文章列表/人事培训考试</span>
+        <a class="fr btn-forum-send" href="">发帖</a>
+    </div>
+    <div class="forum-detail-wrap">
+        <div class="author-info-title">
+            <img class="author-avatar" src="../../public/home/assets/img/logo.png" alt="">
+            <div class="layui-inline">
+                <b class="">王小丫/人事部</b>
+                <span class="forum-date">发布日期：2017/10/20  21:30</span>
+            </div>
+        </div>
+        <div class="forum-content">
+            <h1 class="title">人事培训考试</h1>
+
+            <img src="../../public/home/assets/img/logo.png" alt="">
+            <img src="../../public/home/assets/img/logo.png" alt="">
+
+            <p class="forum-content-font">
+                体验就是：一定会特别瞩目。我在大三的时候去日本交换留学，坐标是不知名非主流小县城。照理说这么偏远的定位，化妆率应该已经算较低的了。但化妆依然还是很普及，在商业街上不时还能捕捉到貌美如花的小仙女出门在外，遇到日本这种不化妆就很失礼，不化妆宛如男性，不化妆简直粗鲁的国情。周围的中国女留学生趁这个机会从无到有从有到精地一步步升级着。
+                当然我留学时宣扬国威的例子不止在向日本人说明中国人对美的追求上。有机会再叙述。因为我现在要扣一下题常在河边走哪有不湿鞋。我终于还是失手了。有次打工因为睡过头而直接素颜奔赴战场。到店里以后直接成了日常无聊上午的中心话题。就连身为直男大叔的店长都来赶紧关怀一下看了我的脸，他终于相信我真的不是故意迟到，且已经用生命赶过来了。毕竟不化妆就来是真的已经。。
+            </p>
+        </div>
+        <div class="forum-action-wrap">
+            <span class="comment-wrap"><i class="am-icon-commenting-o"></i>&nbsp;&nbsp;99999</span>
+        </div>
+        <div class="comment-tool-wrap">
+            <input placeholder="输入评论" class="comment-input" type="text" />
+            <!--[if IE]>
+            <span class="placeholder">输入评论</span>
+            <![endif]-->
+            <i class="fr" id="btn-send">发送</i>
+        </div>
+        <div class="forum-comment-wrap">
+            <p class="title">全部评论：23条</p>
+            <ul class="comment-list-wrap">
+                <li>
+                    <div class="comment-info clearfix">
+                        <img class="avatar" src="../../public/home/assets/img/logo.png" alt="">
+                        <span>王小丫</span>
+                        <i class="fr">2017/10/20 21:20</i>
+                    </div>
+                    <p class="comment-font">
+                        我倒觉得这个是盲目崇拜，如果在日本，你能脱口而出流利的英语，日本人绝对把你当神一样供着~我倒觉得这个是盲目崇拜，如果在日本，你能脱
+                        口而出流利的英语，日本人绝对把你当神一样供着
+                    </p>
+                </li>
+                <li>
+                    <div class="comment-info clearfix">
+                        <img class="avatar" src="../../public/home/assets/img/logo.png" alt="">
+                        <span>王小丫</span>
+                        <i class="fr">2017/10/20 21:20</i>
+                    </div>
+                    <p class="comment-font">
+                        我倒觉得这个是盲目崇拜，如果在日本，你能脱口而出流利的英语，日本人绝对把你当神一样供着~我倒觉得这个是盲目崇拜，如果在日本，你能脱
+                        口而出流利的英语，日本人绝对把你当神一样供着
+                    </p>
+                </li>
+            </ul>
+            <a class="btn-down" href="javascript:void(0);">展开所有评论 <i class="layui-icon">&#xe61a;</i> </a>
+            <a class="btn-up" href="javascript:void(0);">收起所有评论 <i class="layui-icon">&#xe619;</i> </a>
+        </div>
+    </div>
+</div>
+
+
+<?php include COMMON_PATH.'/footer.html' ?>
+<script>
+    navActive(3);
+    $('.btn-down').on('click',function(){
+        $('.btn-down').hide();
+        $('.btn-up').css('display','block');
+    });
+    $('.btn-up').on('click',function(){
+        $('.btn-down').show();
+        $('.btn-up').hide();
+    });
+</script>
+</html>

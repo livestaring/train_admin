@@ -70,29 +70,87 @@
 <body>
 <div style="text-align: center; padding-top: 30px;">
     <img id="logo" src="img/logo2.png" alt="logo" />
-    <form id="login-wrap" action="<?=HTTP_LIVESTAR?>Login/signIn">
+    <form id="login-wrap" action="">
         <h1>登录</h1>
         <div class="item">
-            <span>输入企业编码</span>
-            <input type="text">
-        </div>
-        <div class="item">
             <span>输入手机号</span>
-            <input type="text">
+            <input name="phone" type="text">
         </div>
         <div class="item">
             <span>输入验证码</span>
-            <input type="text" />
+            <input name="verify-code" type="text" />
+        </div>
+        <div class="item">
+            <span>输入企业编码</span>
+            <input name="comp-code" type="text">
         </div>
         <a class="btn-getCode fr" href="javascript:void(0)">点击获取验证码</a>
-        <?=HTTP_LIVESTAR?>Login/code
-        <a class="btn-getCode disable" href="javascript:void(0)">60s后重新获取</a>
         <div id="sub-login">登录</div>
     </form>
 </div>
 <script type="text/javascript" src="/home/assets/js/jquery.min.js"></script>
 <script type="text/javascript" src="/home/assets/js/layui-master/src/layui.js"></script>
+<script type="text/javascript" src="/home/assets/js/jrrpc.js"></script>
 <script type="text/javascript" src="/home/assets/js/header.js"></script>
+
+<script>
+    layui.use(['layer'], function() {
+        var layer = layui.layer; //获得layer模块
+        //获取验证码,
+        var url1 = '<?=HTTP_LIVESTAR?>Login/code';
+        var btnGetCode = $('.btn-getCode');
+        btnGetCode.on('click',function(){
+            if(btnGetCode.hasClass('disable')){
+                return false;
+            }
+            var param = {
+                phone:$('input[name=phone]').val()
+            };
+            $.post(url1, param, function(data) {
+                data = $.parseJSON(data);
+                if(data.code!=200){
+                    layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                }else {
+                    btnGetCode.addClass('disable');
+                    var time_wait = 60;
+                    function countDown(){
+                        if(time_wait==0){
+                            btnGetCode.removeClass('disable');
+                            btnGetCode.html('点击获取验证码');
+                            return false;
+                        }
+                        btnGetCode.html((time_wait--)+'s后重新获取');
+                        setTimeout(function(){
+                            countDown();
+                        },1000);
+                    }
+                    countDown();
+                }
+            });
+        });
+
+        //登录
+        var url2 = '<?=HTTP_LIVESTAR?>Login/signIn';
+        $('#sub-login').on('click', function(){
+            var param = {
+                firm:$('input[name=comp-code]').val(),
+                phone:$('input[name=phone]').val(),
+                code:$('input[name=verify-code]').val()
+            };
+            $.post(url2, param,function(data) {
+                data = $.parseJSON(data);
+                console.log(data);
+                if(data.code!=200){
+                    layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                }else {
+                    window.location.href = '';
+                }
+            });
+        });
+    });
+
+
+</script>
 </body>
 </html>
 

@@ -35,6 +35,18 @@
     border: 1px solid #1dddac;
     font-size: 12px;
 }
+
+/* 安卓手机端amaze-ui-Icon不能正确显示的处理办法：*/
+[class*='am-icon-']:before {
+    display: inline-block;
+    font: normal normal normal 14px/1 FontAwesome;
+    font-size: inherit;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
 html,body{
     font-size: 14px;
     min-height: 0;
@@ -48,7 +60,7 @@ body{
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 3;
+    z-index: 5;
     width: 100%;
 }
 #nav-bar{
@@ -442,7 +454,6 @@ body{
     width: 100%;
     height: 52px;
     line-height: 52px;
-    padding: 0 0 0 16px;
     border-radius: 3px;
     overflow: hidden;
     background: #f6f6f6;
@@ -465,6 +476,8 @@ body{
     cursor: pointer;
     color: #1dddac;
     font-weight: 800;
+    position: relative;
+    z-index: 3;
 }
 .live-right-content .comment-list-wrap{
     height: 646px;
@@ -767,8 +780,8 @@ ul.good-list-wrap li span.que-num i{
     overflow: auto;
 }
 .se-wrap .left-box div.title,.se-wrap .right-box div.title{
-    height: 34px;
-    line-height: 34px;
+    height: 50px;
+    line-height: 50px;
     color: #aaaaaa;
 
 }
@@ -813,7 +826,8 @@ ul.good-list-wrap li span.que-num i{
 }
 .se-wrap .left-box .user-result-wrap li span.justify{
     display: inline-block;
-    width: 60px;
+    width: 70px;
+    font-size: 16px;
 }
 .se-wrap .left-box .user-result-wrap li b{
     color: #505050;
@@ -846,6 +860,8 @@ form.staff-select input{
     vertical-align: top!important;
     background: none;
     padding: 0 4px 0 20px;
+    background: rgba(255,255,255,0);
+
 }
 /*优秀学员结束*/
 
@@ -1029,18 +1045,13 @@ ul.pr-record-list li b{
     color: #505050;
     margin-left: 26px;
 }
-
 /*正在直播*/
 .cl-wrap{
     width: 1280px;
     padding:  0 auto;
 }
-
-
-
 .home-bot-wrap.cl-live-wrap .left-box{
     width: 100%;
-
     /*margin: 0 atuo;*/
 }
 .home-bot-wrap.cl-live-wrap .live-list-wrap li{
@@ -1053,6 +1064,314 @@ ul.pr-record-list li b{
     text-align: center;
     margin-top: 20px;
 }
+/*我的论坛*/
+.fl-wrap .btn-forum-send{
+    color: #1dddac;
+    font-size: 20px;
+    margin: 0 20px 0 60px;
+    font-weight: 800;
+}
+.forum-title{
+    height: 44px;
+    line-height: 38px;
+}
+.forum-title b.title{
+    font-size: 18px;
+    color: #505050;
+    font-weight: 800;
+}
+.forum-title span.author-info{
+    margin-right: 120px;
+    font-size: 12px;
+    color: #aaa;
+}
+.forum-list-wrap{
+    background: #fff;
+    padding: 10px 20px;
+    min-height: 768px;
+}
+.forum-list-wrap li{
+    border-bottom: 1px dashed #e7e7e7;
+    padding: 18px 0;
+}
+.forum-list-wrap .forum-pic-cover{
+    width: 180px;
+    height: 108px;
+    border: 1px solid #f0f0f0;
+}
+.forum-list-wrap .forum-font-cover{
+    width: 516px;
+    margin-left: 16px;
+}
+
+.forum-list-wrap .forum-font-cover p{
+    line-height: 24px;
+    color: #505050;
+    margin-top: 10px;
+    height: 76px;
+}
+.forum-list-wrap .forum-font-cover a.btn-font-all{
+    color: #414c8e;
+}
+.forum-list-wrap .forum-font-cover a.btn-font-all i{
+    color: #414c8e;
+    font-size: 12px;
+}
+
+.forum-list-wrap .forum-font-cover a.btn-font-all:hover{
+    color: #505050;
+}
+
+.forum-list-wrap .forum-font-cover a.btn-font-all:hover i{
+    color: #505050;
+}
+.forum-list-wrap .forum-font-cover .bot{
+    color: #ccc;
+    height: 20px;
+    line-height: 20px;
+}
+.forum-list-wrap .forum-font-cover .bot i{
+    color: #ff8787;
+}
+/*帖子详情*/
+.fd-wrap{
+}
+.fd-wrap .nav-title-fixd{
+    height: 50px;
+    line-height: 50px;
+    color: #aaa;
+
+}
+.fd-wrap .btn-forum-send{
+    color: #1dddac;
+    font-size: 20px;
+    margin: 0 20px 0 60px;
+    font-weight: 800;
+}
+.forum-detail-wrap{
+    padding: 20px 180px 50px;
+    border: 1px solid #ededef;
+    box-shadow: 0 2px 4px rgba(0,0,0,.12);
+    background: #fff;
+}
+.author-info-title{
+    color: #505050;
+}
+.author-info-title img.author-avatar{
+    width: 46px;
+    height: 46px;
+    border: 1px solid #f0f0f0;
+    border-radius: 4px;
+    margin-right: 8px;
+}
+.author-info-title span,.author-info-title b{
+    display: block;
+
+}
+.author-info-title span{
+    margin-top: 6px;
+}
+.author-info-title span.forum-date{
+    font-size: 12px;
+    color: #aaa;
+}
+.forum-content h1.title{
+    text-align: center;
+    color: #505050;
+    font-size: 24px;
+    font-weight: 800;
+    height: 38px;
+    line-height: 38px;
+}
+.forum-content img{
+    width: 100%;
+    margin-top: 16px;
+    border: 1px solid #f0f0f0;
+}
+.forum-content p.forum-content-font{
+    line-height: 24px;
+    color: #505050;
+    margin-top: 10px;
+}
+.forum-detail-wrap .comment-tool-wrap{
+    position: relative;
+}
+.forum-action-wrap{
+    height: 36px;
+    line-height: 36px;
+}
+
+.forum-action-wrap i{
+    color: #ff8787;
+}
+.comment-tool-wrap{
+    position: relative;
+}
+.comment-tool-wrap input{
+    height: 100%;
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: none;
+    z-index: 2;
+    width: 100%;
+    padding: 0 70px 0 16px;
+    background: rgba(255,255,255,0);
+}
+.comment-tool-wrap span.placeholder{
+    position: absolute;
+    left: 16px;
+    top: 0;
+    z-index: 1;
+    color: #757575;
+}
+.forum-comment-wrap{
+    border: 1px solid #eee;
+    border-radius: 3px;
+    margin-top: 20px;
+}
+.forum-comment-wrap p.title{
+    border-bottom: 1px solid #eee;
+    height: 50px;
+    line-height: 50px;
+    padding-left: 10px;
+    color: #505050;
+}
+.forum-comment-wrap .comment-list-wrap li{
+    padding: 8px 20px 8px 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+    color: #505050;
+}
+.forum-comment-wrap .comment-list-wrap .comment-info{
+    height: 24px;
+    line-height: 24px;
+}
+.forum-comment-wrap .comment-list-wrap li .avatar{
+    width: 24px;
+    height: 24px;
+    border: 1px solid #f0f0f0;
+    padding: 2px;
+}
+.forum-comment-wrap .comment-list-wrap li i.fr{
+    color: #aaa;
+}
+.forum-comment-wrap .comment-list-wrap li p.comment-font{
+    line-height: 20px;
+    margin: 8px 0;
+}
+
+.forum-comment-wrap .btn-down,.forum-comment-wrap .btn-up{
+    display: block;
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+    color: #aaa;
+}
+.forum-comment-wrap .btn-up {
+    display: none;
+}
+.forum-comment-wrap .btn-down i,.forum-comment-wrap .btn-up i{
+    font-size: 14px;
+
+}
+
+.fs-send-wrap .pic-upload-wrap .pic-wrap{
+    width: 100px;
+    height: 100px;
+    border: 1px solid #f0f0f0;
+    position: relative;
+    margin-right: 10px;
+}
+
+.fs-send-wrap .pic-upload-wrap .pic-wrap img{
+    width: 100%;
+}
+
+.fs-send-wrap .pic-upload-wrap .pic-wrap  i{
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 24px;
+    color: rgba(0,0,0,0.4);
+    cursor: pointer;
+
+}
+
+.fs-send-wrap .pic-upload-wrap .pic-wrap.btn-upload{
+    border: 1px dashed #c1c1c1;
+}
+.fs-send-wrap .pic-upload-wrap .pic-wrap.btn-upload i{
+    color: #8a8a8a;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    margin-left: -16px;
+    font-size: 42px;
+    line-height: 100px;
+}
+.fs-send-wrap{
+    background: #fff;
+    padding: 20px;
+    min-height: 768px;
+
+    border: 1px solid #ededef;
+    box-shadow: 0 2px 4px rgba(0,0,0,.12);
+
+}
+.fs-send-wrap .pic-upload-wrap .pic-wrap.btn-upload input{
+    top: 0;
+    left: 0;
+    filter: alpha(opacity=0);
+    -moz-opacity: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+#forum-text-title{
+
+}
+
+#forum-text-title input{
+    width: 100%;
+    height: 40px;
+    font-size: 16px;
+    color: #505050;
+    background: none;
+    padding: 0 10px;
+    font-weight: bold;
+
+}
+#forum-text-content textarea{
+    width: 714px;
+    height: 138px;
+    border: 1px dashed #eee;
+    padding: 10px;
+    color: #101010;
+    line-height: 20px;
+}
+
+#fs-send-tool input{
+    background: none;
+    font-size: 18px;
+    margin: 10px;
+}
+
+
+
+#fs-send-tool input[type=submit]{
+    color: #1dddac;
+}
+
+#fs-send-tool input[type=reset]{
+    color: #aaa;
+}
+
 
 
 
