@@ -49,7 +49,7 @@ class Bootstrap extends Yaf_Bootstrap_Abstract{
             $port  = $config['redis_port'];
             $redis = new Redis();
             $redis->connect($host, $port);
-            $redis->select(3);
+            $redis->select(2);
             Yaf_Registry::set('redis', $redis);
         }
     }
