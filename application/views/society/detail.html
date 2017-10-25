@@ -2,31 +2,34 @@
 <!--论坛发帖详情-->
 <div class="se-wrap fd-wrap clearfix">
     <div class="nav-title-fixd clearfix">
-        <span class="fl">文章列表/人事培训考试</span>
-        <a class="fr btn-forum-send" href="">发帖</a>
+        <span class="fl">文章列表/<?=$detailed['society']['title']?></span>
+        <a class="fr btn-forum-send" href="<?=HTTP_LIVESTAR?>society/send">发帖</a>
     </div>
     <div class="forum-detail-wrap">
         <div class="author-info-title">
-            <img class="author-avatar" src="../../public/home/assets/img/logo.png" alt="">
+            <img class="author-avatar" src="<?=$detailed['society']['avatar']?>" alt="<?=$detailed['society']['nickname']?>">
             <div class="layui-inline">
-                <b class="">王小丫/人事部</b>
-                <span class="forum-date">发布日期：2017/10/20  21:30</span>
+                <b class=""><?=$detailed['society']['nickname']?>/<?=$detailed['society']['section']?></b>
+                <span class="forum-date">发布日期：<?=$detailed['society']['createtime']?></span>
             </div>
         </div>
         <div class="forum-content">
-            <h1 class="title">人事培训考试</h1>
+            <h1 class="title"><?=$detailed['society']['title']?></h1>
 
-            <img src="../../public/home/assets/img/logo.png" alt="">
-            <img src="../../public/home/assets/img/logo.png" alt="">
-
-            <p class="forum-content-font">
-                体验就是：一定会特别瞩目。我在大三的时候去日本交换留学，坐标是不知名非主流小县城。照理说这么偏远的定位，化妆率应该已经算较低的了。但化妆依然还是很普及，在商业街上不时还能捕捉到貌美如花的小仙女出门在外，遇到日本这种不化妆就很失礼，不化妆宛如男性，不化妆简直粗鲁的国情。周围的中国女留学生趁这个机会从无到有从有到精地一步步升级着。
-                当然我留学时宣扬国威的例子不止在向日本人说明中国人对美的追求上。有机会再叙述。因为我现在要扣一下题常在河边走哪有不湿鞋。我终于还是失手了。有次打工因为睡过头而直接素颜奔赴战场。到店里以后直接成了日常无聊上午的中心话题。就连身为直男大叔的店长都来赶紧关怀一下看了我的脸，他终于相信我真的不是故意迟到，且已经用生命赶过来了。毕竟不化妆就来是真的已经。。
-            </p>
+            <?php $images = explode(',',$detailed['society']['images']);?>
+            <?php if(!empty($images[0])):?>
+                <?php foreach($images as $v):?>
+                    <img src="<?=$v?>" alt="">
+                <?php endforeach;?>
+            <?php endif;?>
+            <p class="forum-content-font"><?=$detailed['society']['content']?></p>
         </div>
         <div class="forum-action-wrap">
-            <span class="comment-wrap"><i class="am-icon-commenting-o"></i>&nbsp;&nbsp;99999</span>
+            <span class="comment-wrap"><i class="am-icon-commenting-o"></i>&nbsp;&nbsp;<?=$detailed['society']['comment']?></span>
         </div>
+        <?=HTTP_LIVESTAR?>society/commentPost
+        <br>
+        <?=$detailed['society']['sid']?>
         <div class="comment-tool-wrap">
             <input placeholder="输入评论" class="comment-input" type="text" />
             <!--[if IE]>
@@ -35,31 +38,26 @@
             <i class="fr" id="btn-send">发送</i>
         </div>
         <div class="forum-comment-wrap">
-            <p class="title">全部评论：23条</p>
+            <p class="title">全部评论：<?=$detailed['count']?>条</p>
             <ul class="comment-list-wrap">
+                <?php foreach($detailed['comment'] as $v):?>
                 <li>
                     <div class="comment-info clearfix">
-                        <img class="avatar" src="../../public/home/assets/img/logo.png" alt="">
-                        <span>王小丫</span>
-                        <i class="fr">2017/10/20 21:20</i>
+                        <img class="avatar" src="<?=$v['avatar']?>" alt="">
+                        <span><?=$v['nickname']?></span>
+                        <i class="fr"><?=$v['createtime']?></i>
                     </div>
-                    <p class="comment-font">
-                        我倒觉得这个是盲目崇拜，如果在日本，你能脱口而出流利的英语，日本人绝对把你当神一样供着~我倒觉得这个是盲目崇拜，如果在日本，你能脱
-                        口而出流利的英语，日本人绝对把你当神一样供着
-                    </p>
+                    <p class="comment-font"><?=$v['content']?></p>
                 </li>
-                <li>
-                    <div class="comment-info clearfix">
-                        <img class="avatar" src="../../public/home/assets/img/logo.png" alt="">
-                        <span>王小丫</span>
-                        <i class="fr">2017/10/20 21:20</i>
-                    </div>
-                    <p class="comment-font">
-                        我倒觉得这个是盲目崇拜，如果在日本，你能脱口而出流利的英语，日本人绝对把你当神一样供着~我倒觉得这个是盲目崇拜，如果在日本，你能脱
-                        口而出流利的英语，日本人绝对把你当神一样供着
-                    </p>
-                </li>
+                <?php endforeach;?>
             </ul>
+
+            <?=HTTP_LIVESTAR?>society/comment
+            <br>
+            <?=$detailed['society']['sid']?>
+            <br>
+            <?=$detailed['page']?>
+
             <a class="btn-down" href="javascript:void(0);">展开所有评论 <i class="layui-icon">&#xe61a;</i> </a>
             <a class="btn-up" href="javascript:void(0);">收起所有评论 <i class="layui-icon">&#xe619;</i> </a>
         </div>

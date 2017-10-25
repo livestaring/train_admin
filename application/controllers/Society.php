@@ -12,22 +12,95 @@ class SocietyController extends Controller
             $this->redirect(HTTP_LIVESTAR);
             exit;
         }
+        $this->model = new ModelModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
     public function indexAction()
     {
+        $page=$this->getRequest()->get("page");
+        $societyLists = $this->model->societyListsAction($this->authentication['data']['firm'],$page);
+        $this->getView()->assign("societyLists", $societyLists);
         $this->getView()->assign("title", '论坛');
     }
 
     public function detailAction()
     {
+        $sid=$this->getRequest()->get("sid");
+        $detailed = $this->model->detailedAction($this->authentication['data']['firm'],$sid);
+        $this->getView()->assign("detailed", $detailed);
         $this->getView()->assign("title", '详细');
     }
 
+    public function commentAction()
+    {
+        if($this->getRequest()->isPost()){
+            $content = $_POST;
+            $validate = new Validate([
+                'sid' => 'require|number|egt:1|exist:society,id',
+                'page' => 'require|number|egt:1',
+            ]);
+            $validate->message([
+                'sid.require' => '帖子ID不能为空',
+                'sid.number' => '帖子ID类型错误',
+                'sid.egt' => '帖子ID不在范围内',
+                'sid.exist' => '帖子不存在',
+                'page.require' => '页码不能为空',
+                'page.number' => '页码类型错误',
+                'page.egt' => '起始页过小',
+            ]);
+            if ($validate->check($content)) {
+                $code = 200;
+                $data = $this->model->commentListsAction($this->authentication['data']['firm'],$content);
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $_REQUEST;
+        }
+        $this->returnApi($data,$code,$content);
+    }
+
+    public function commentPostAction()
+    {
+        if($this->getRequest()->isPost()){
+            $content = $_POST;
+            $content['content'] = $this->filterEmoji($content['content']);
+            $validate = new Validate([
+                'sid' => 'require|number|egt:1',
+                'content' => 'require|min:2|max:512',
+            ]);
+            $validate->message([
+                'sid.require' => '帖子ID不能为空',
+                'sid.number' => '帖子ID只能是数字',
+                'sid.egt' => '帖子ID不在范围内',
+                'content.require' => '内容不能为空',
+                'content.min' => '内容不能小于2个字符',
+                'content.max' => '内容不能大于512个字符',
+            ]);
+            if ($validate->check($content)) {
+                $data = $this->model->commentPostAction($this->authentication['data'],$content);
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $_REQUEST;
+        }
+        $this->returnApi($data,$code,$content);
+    }
     public function sendAction()
     {
         $this->getView()->assign("title", '发布');
     }
 
+    public function postsAction()
+    {
+        $this->getView()->assign("title", '我的');
+    }
 }
