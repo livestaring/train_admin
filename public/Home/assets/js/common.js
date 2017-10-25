@@ -254,7 +254,13 @@ var iService = function(){
     }
 
     function placehoder(that){
-        $(that).off('focus,blur');
+        if($(that).val()){
+            $(that).siblings('span').hide();
+        }else {
+            $(that).siblings('span').show();
+        }
+
+            $(that).off('focus,blur');
         $(that).on('focus',function(){
             $(this).siblings('span').hide();
         }).on('blur',function(){

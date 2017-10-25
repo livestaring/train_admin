@@ -29,9 +29,8 @@
             </div>
             <?php endforeach;?>
         </div>
-        <?=$record['count']?>
-        <br>
-        <?=PAGE_NUMBER?>
+
+        <div data-page-total="<?=$record['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
     </div>
 </div>
 

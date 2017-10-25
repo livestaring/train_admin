@@ -26,10 +26,7 @@
             </li>
             <?php endforeach;?>
         </ul>
-        <div id="live-page-wrap"></div>
-        <?=$live['count']?>
-        <br>
-        <?=PAGE_NUMBER?>
+        <div data-page-total="<?=$live['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
     </div>
 </div>
 <?php include COMMON_PATH.'/footer.html' ?>

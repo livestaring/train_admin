@@ -15,7 +15,7 @@
                         <span class="fl"><?=$v['date']?></span>
                         <span class="fr"><?=$v['start_time']?>-<?=$v['end_time']?></span>
                     </p>
-                    <?php if($v['booked'] == 2):?>
+                    <?php if($v['booked'] == 1):?>
                     <span class="btn-cancel" data-llid="<?=$v['llid']?>" data-status="<?=$v['booked']?>"></span>
                     <?php else:?>
                     <span class="btn-sure" data-llid="<?=$v['llid']?>" data-status="<?=$v['booked']?>"></span>
@@ -25,31 +25,18 @@
                     <p><?=$v['name']?></p>
                     <p>
                         讲师：<?=$v['nickname']?>
-                        <span class="fr user-num"><i class="am-icon-user"></i>&nbsp;<?=$v['enrol']?></span>
+                        <a href="javascript:void(0);" class="fr user-num"><i class="am-icon-user"></i>&nbsp;<b class="focus-num"><?=$v['enrol']?></b></a>
                     </p>
                 </div>
             </li>
             <?php endforeach;?>
         </ul>
-        <div id="live-page-wrap"></div>
-        <?=HTTP_LIVESTAR?>Coures/enroll<br>
-        <?=$prior['count']?>
-        <br>
-        <?=PAGE_NUMBER?>
+        <div data-page-total="<?=$prior['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
     </div>
 </div>
 <?php include COMMON_PATH.'/footer.html' ?>
 <script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
 <script>
     navActive(1);
-    $(function(){
-        var swiper = new Swiper('.swiper-container', {
-            nextButton: '.swiper-button-next',
-            prevButton: '.swiper-button-prev',
-            pagination: '.swiper-pagination',
-            paginationType: 'fraction'
-        });
-    });
-
 </script>
 </html>

@@ -87,8 +87,8 @@
                     </ul>
                 </div>
                 <div class="comment-tool-wrap">
-                    <input placeholder="和大家一起讨论吧" class="comment-input" type="text" />
-                    <i class="fr" id="btn-send">发送</i>
+                    <input id="send_msg_text" placeholder="和大家一起讨论吧" class="comment-input" type="text" />
+                    <i class="fr" id="btn-send" onclick="onSendMsg(1)">发送</i>
                 </div>
             </div>
         </div>
@@ -205,21 +205,27 @@
 </div>
 <?php include COMMON_PATH.'/footer.html' ?>
 <script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
+<script type="text/javascript" src="/home/assets/sdk/TcPlayer-2.2.0.js"></script>
+<script type="text/javascript" src="/home/assets/js/libs/qrcode.min.js"></script>
+<script type="text/javascript" src="/home/assets/sdk/webim.js?v=1"></script>
+<script type="text/javascript" src="/home/assets/sdk/json2.js"></script>
+<script type="text/javascript" src="/home/assets/js/im_base.js"></script>
+<script type="text/javascript" src="/home/assets/js/im_group_notice.js"></script>
 <script type="text/javascript">
     var avChatRoomId = "<?=$video['channel']?>";//群组ID
-    function getLogInfo (){
-        //调用后台接口得到用户im信息以及视频状态
-        var loginInfo = {
-            'sdkAppID': "<?=$video['sdkAppID']?>", //用户所属应用id,必填
-            'appIDAt3rd': "<?=$video['sdkAppID']?>", //用户所属应用id，必填
-            'accountType': "<?=$video['accountType']?>", //用户所属应用帐号类型，必填
-            'identifier': "<?=$video['udid']?>", //当前用户ID,必须是否字符串类型，选填
-            'identifierNick': "<?=$video['nickname']?>", //当前用户昵称，选填
-            'userSig': "<?=$video['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
-            'headurl': "<?=$video['avatar']?>", //当前用户默认头像，选填
-        };
-        return loginInfo;
-    }
+//    function getLogInfo (){}     return loginInfo;
+
+    //调用后台接口得到用户im信息以及视频状态
+    var loginInfo = {
+        'sdkAppID': "<?=$video['sdkAppID']?>", //用户所属应用id,必填
+        'appIDAt3rd': "<?=$video['sdkAppID']?>", //用户所属应用id，必填
+        'accountType': "<?=$video['accountType']?>", //用户所属应用帐号类型，必填
+        'identifier': "<?=$video['udid']?>", //当前用户ID,必须是否字符串类型，选填
+        'identifierNick': "<?=$video['nickname']?>", //当前用户昵称，选填
+        'userSig': "<?=$video['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
+        'headurl': "<?=$video['avatar']?>", //当前用户默认头像，选填
+    };
+
 
 </script>
 <script>

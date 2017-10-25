@@ -15,13 +15,15 @@ $(function(){
         $(this).removeClass('active');
     });
 
-    $('.advance-list-wrap .pic-wrap').on('click','.btn-sure,.btn-cancel',function(){
+    //确定取消预订
+    $('.advance-list-wrap .pic-wrap').off('click').on('click','.btn-sure,.btn-cancel',function(){
         if($(this).hasClass('btn-sure')){
             $(this).addClass('btn-cancel').removeClass('btn-sure')
         }else {
             $(this).addClass('btn-sure').removeClass('btn-cancel')
         }
-        var llid = '房间号';
+        var llid = $(this).attr('data-llid');
+        var li_this = $(this).parents('li');
         var param = {
             url:'Home/enroll',
             data:{
@@ -29,8 +31,9 @@ $(function(){
             }
         };
         function successFun(data){
-            console.log(data);
-
+            if(data.code=200){
+                li_this.find('.focus-num').html(data.data.number)
+            }
         }
         $.JsonRpc(param,successFun);
     });
@@ -76,11 +79,13 @@ $(function(){
         });
         iService.placehoder($('input[type=text]'));
 
+        var count = $('#live-page-wrap').attr('data-page-total');
+        var limit = $('#live-page-wrap').attr('data-page-per');
         laypage.render({
             elem: 'live-page-wrap'
-            ,count: 1000   //数据总数，从服务端得到
+            ,count: count   //数据总数，从服务端得到
             ,pages:2
-            ,limit: 36
+            ,limit: limit
             ,groups: 6
             ,theme :'#1dddac'
             ,layout: ['prev','page','next','skip']
@@ -101,7 +106,44 @@ $(function(){
             $('.opacity-wrap').stop().fadeOut();
         });
 
+        function modifyInfo(){
+            var param = {
+                url:'user/sitePost',
+                data:{
+                    nickname:$('input[name=nickname]').val(),
+                    section:$('input[name=section]').val(),
+                    duties:$('input[name=duties]').val(),
+                    sex:$('input[name=sex]:checked').val()
+                }
+            };
+            function successFun(data){
+                console.log(data);
+                if(data.code!=200){
+                    layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                }else {
+                    layer.closeAll();
+                    layer.msg('个人信息修改成功',{anim:0,time:1500});
+                    //返回内容如下
+                    $('b.nickname').attr('data-nickname','').val();
+                    $('b.section').attr('data-section','').val();
+                    $('b.duties').attr('data-duties','').val();
+                    $('b.sex').attr('data-sex','').val();
+                }
+            }
+            $.JsonRpc(param,successFun);
+        }
+
         $('.pt-info-edit').off('click').on('click',function(){
+
+            var sex_input =
+                            '<input type="radio" name="sex" value="1" title="男" checked>'+
+                            '<input type="radio" name="sex" value="2" title="女" >';
+            if($('.sex').attr('data-sex')!=1){
+                sex_input=
+                    '<input type="radio" name="sex" value="1" title="男">'+
+                    '<input type="radio" name="sex" value="2" title="女" checked>';
+            }
+
             layer.open({
                 type: 1,
                 title: false,
@@ -113,33 +155,32 @@ $(function(){
                 '<b>姓名：</b>'+
                 '<div class="item">'+
                 '<span class="placeholder">输入姓名</span>'+
-                '<input type="text">'+
+                '<input name="nickname" value="'+$('.nickname').attr('data-nickname')+'" type="text">'+
                 '</div>'+
                 '</div>'+
                 '<div class="item-wrap">'+
                 '<b>部门：</b>'+
                 '<div class="item">'+
                 '<span class="placeholder">输入部门</span>'+
-                '<input type="text">'+
+                '<input name="section" value="'+$('.section').attr('data-section')+'" type="text">'+
                 '</div>'+
                 '</div>'+
                 '<div class="item-wrap">'+
                 '<b>职务：</b>'+
                 '<div class="item">'+
                 '<span class="placeholder">输入职务</span>'+
-                '<input type="text">'+
+                '<input name="duties" value="'+$('.duties').attr('data-duties')+'" type="text">'+
                 '</div>'+
                 '</div>'+
                 '<div class="item-wrap">'+
                 '<b>性别：</b>'+
                 '<div class="item layui-input-block" style="border: none;">'+
-                '<input type="radio" name="sex" value="男" title="男">'+
-                '<input type="radio" name="sex" value="女" title="女" checked>'+
+                sex_input+
                 '</div>'+
                 '</div>'+
                 '<div class="item-wrap" style="text-align: center;">'+
                 '<div style="display: inline-block">'+
-                '<button class="layui-btn layui-btn-normal" style="margin-right: 10px;">保存</button>'+
+                '<span class="layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">保存</span>'+
                 '<span class="layui-btn layui-btn-primary" onclick="layer.closeAll()">取消</span>'+
                 '</div>'+
                 '</div>'+
@@ -148,9 +189,13 @@ $(function(){
                     iService.placehoder($('.form-wrap input'));
                     form.render(); //更新全部
                     form.render('select'); //刷新select选择框渲染
+                    $('.btn-modify').off('click').on('click',function(){
+                        modifyInfo();
+                    })
                 }
             });
         });
+
 
 
         $('.user-result-wrap .avatar-wrap').off('click').on('click',function(){
