@@ -115,18 +115,9 @@ class LoginController extends Controller
 
     public function signOutAction()
     {
-        if($this->getRequest()->isPost()){
-            $content = $_POST;
-            $code = 200;
-            $data['message'] = '成功退出登录';
-            $redis = Yaf_Registry::get('redis');
-            $redis->del('User-'.$this->authentication['data']['phone']);
-            $this->session->del('token');
-        }else{
-            $code = 500;
-            $data['message'] = '请求错误';
-            $content = $_REQUEST;
-        }
-        $this->returnApi($data,$code,$content);
+        $redis = Yaf_Registry::get('redis');
+        $redis->del('User-'.$this->authentication['data']['phone']);
+        $this->session->del('token');
+        $this->redirect(HTTP_LIVESTAR);
     }
 }
