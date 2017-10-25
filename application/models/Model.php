@@ -123,10 +123,9 @@ class ModelModel
         $jsRanking = json_decode($redis->get('Ranking-'.$firm),true);
         if(empty($jsRanking)){
             $lists = Db::name('ranking')
-                ->field('sum(r.total) as total,sum(r.correct) as correct,count(r.llid) as number,r.udid,ud.nickname,ud.section,ud.avatar')->alias('r')
-                ->join('users_detail ud','r.udid = ud.id')
-                ->where(['r.firm'=>$firm])
-                ->group('r.udid')
+                ->field('sum(r.total) as total,sum(r.correct) as correct,count(r.llid) as number,r.udid')
+                ->where(['firm'=>$firm])
+                ->group('udid')
                 ->order('correct desc , correct/total desc')
                 ->select();
             $redis->set('Ranking-'.$firm, json_encode($lists));
@@ -339,6 +338,20 @@ class ModelModel
             ->select();
         $data['page'] = $page;
         $data['count'] = Db::name('order')->where('udid',$udid)->count();
+        return $data;
+    }
+
+    public function bookedAction($data,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists'] = Db::name('enroll')
+            ->field('ll.id as llid,ll.name,ll.section,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.enrol,ud.nickname,ud.avatar,ifnull(e.status, 2) as booked')->alias('e')
+            ->join('users_detail ud','ud.id = e.udid')
+            ->join('live_list ll','ll.id = e.follow')
+            ->where(['ll.status'=>1,'e.firm'=>$data['firm'],'e.udid'=>$data['id']])
+            ->page($page,$number)
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('enroll')->where('udid',$data['id'])->count();
         return $data;
     }
 }
