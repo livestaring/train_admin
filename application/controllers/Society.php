@@ -20,4 +20,14 @@ class SocietyController extends Controller
         $this->getView()->assign("title", '论坛');
     }
 
+    public function detailAction()
+    {
+        $this->getView()->assign("title", '详细');
+    }
+
+    public function sendAction()
+    {
+        $this->getView()->assign("title", '发布');
+    }
+
 }
