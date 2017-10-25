@@ -57,7 +57,8 @@ class CourseController extends Controller
                 'llid.exist' => '课程不存在',
             ]);
             if ($validate->check($content)) {
-                $data = $this->model->enrollAction($content['llid'],$this->authentication['data']);
+                $user = $this->authentication['data'];
+                $data = $this->model->enrollAction($content['llid'],$user);
                 $code = 200;
             }else{
                 $code = 400;
