@@ -9,23 +9,23 @@
         </div>
         <ul class="user-info-wrap">
             <li class="clearfix">
-                <span class="justify">排名</span>：<b>2</b>
+                <span class="justify">排名</span>：<b><?=$myRanking['ranking']['ranking']?></b>
             </li>
             <li class="clearfix">
-                <span class="justify">正确题目</span>：<b>34</b>
+                <span class="justify">正确题目</span>：<b><?=$myRanking['correct']?></b>
             </li>
             <li class="clearfix">
-                <span class="justify">总答题数</span>：<b>45</b>
+                <span class="justify">总答题数</span>：<b><?=$myRanking['total']?></b>
             </li>
             <li class="clearfix">
-                <span class="justify">考试次数</span>：<b>3次</b>
+                <span class="justify">考试次数</span>：<b><?=$myRanking['number']?>次</b>
             </li>
             <li class="clearfix last">
                 <span class="justify">考试记录</span>：
                 <ol>
-                    <li>1、人事培训考试</li>
-                    <li>2、财务培训考试</li>
-                    <li>3、礼仪培训考试</li>
+                    <?php foreach($myRanking['record'] as $k=>$v):?>
+                    <li><?=$k+1 .'、'.$v['name']?></li>
+                    <?php endforeach;?>
                 </ol>
             </li>
         </ul>

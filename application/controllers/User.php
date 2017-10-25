@@ -17,26 +17,95 @@ class UserController extends Controller
             $this->redirect(HTTP_LIVESTAR);
             exit;
         }
+        $this->model = new ModelModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
     public function siteAction()
     {
+        $this->getView()->assign("title", '个人设置');
+    }
 
+    public function sitePostAction()
+    {
+        if($this->getRequest()->isPost()){
+            $content = $_POST;
+            $validate = new Validate([
+                'token' => 'require',
+                'nickname' => 'chsDash|min:1|max:16',
+                'section' => 'chsAlphaNum|min:1|max:16',
+                'duties' => 'chsAlphaNum|min:1|max:16',
+                'sex' => 'number|between:0,3',
+            ]);
+            $validate->message([
+                'token.require' => 'token不能为空',
+                'nickname.chsDash' => '昵称只能是汉字、字母、数字和下划线_及破折号-',
+                'nickname.min' => '昵称不能小于2个字符',
+                'nickname.max' => '昵称不能大于16个字符',
+                'section.chsAlphaNum' => '部门只能是汉字、字母和数字',
+                'section.min' => '部门不能小于2个字符',
+                'section.max' => '部门不能大于16个字符',
+                'duties.chsAlphaNum' => '职务只能是汉字、字母和数字',
+                'duties.min' => '职务不能小于2个字符',
+                'duties.max' => '职务不能大于16个字符',
+                'sex.number' => '性别错误',
+                'sex.min' => '性别不在范围内',
+            ]);
+            if ($validate->check($content)) {
+                    $code = 200;
+                    $data = [];
+                    if(!empty($content['nickname'])){
+                        $data['nickname'] = $content['nickname'];
+                    }
+                    if(!empty($content['section'])){
+                        $data['section'] = $content['section'];
+                    }
+                    if(!empty($content['duties'])){
+                        $data['duties'] = $content['duties'];
+                    }
+                    if(!empty($content['sex'])){
+                        $data['sex'] = $content['sex'];
+                    }
+                    if(!empty($content['path']) && !empty($content['file'])){
+                        $path = $content['path'];
+                        $file = $content['file'];
+                    }else{
+                        $path = 0;
+                        $file = 0;
+                    }
+                    $data = $this->model->editAction($data,$this->authentication['data']['id'],$path,$file);
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $_REQUEST;
+        }
+        $this->returnApi($data,$code,$content);
     }
 
     public function resultAction()
     {
-
+        $myRanking = $this->model->myRankingAction($this->authentication['data']);
+        $this->getView()->assign("myRanking", $myRanking);
+        $this->getView()->assign("title", '我的成绩');
     }
 
     public function bookedAction()
     {
-
+        $page=$this->getRequest()->get("page");
+        $booked = $this->model->bookedAction($this->authentication['data'],$page);
+        $this->getView()->assign("booked", $booked);
+        $this->getView()->assign("title", '报名记录');
     }
 
     public function recordAction()
     {
-
+        $page=$this->getRequest()->get("page");
+        $record = $this->model->recordAction($this->authentication['data']['id'],$page);
+        $this->getView()->assign("record", $record);
+        $this->getView()->assign("title", '充值记录');
     }
 }

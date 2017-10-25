@@ -7,20 +7,21 @@
     <div class="fl right-box">
         <div class="title">
             <b>个人设置</b>
+            <?=HTTP_LIVESTAR?>user/sitePost
             <span class="fr pt-info-edit"><i class="am-icon-edit"></i>编辑</span>
         </div>
         <ul class="user-info-wrap">
             <li class="clearfix">
-                <span class="justify">姓名</span>：<b>王小丫</b>
+                <span class="justify">姓名</span>：<b><?=$user['nickname']?></b>
             </li>
             <li class="clearfix">
-                <span class="justify">部门</span>：<b>人事部</b>
+                <span class="justify">部门</span>：<b><?=$user['section']?></b>
             </li>
             <li class="clearfix">
-                <span class="justify">职务</span>：<b>主管</b>
+                <span class="justify">职务</span>：<b><?=$user['duties']?></b>
             </li>
             <li class="clearfix">
-                <span class="justify">性别</span>：<b>女</b>
+                <span class="justify">性别</span>：<b><?php if(!$user['sex']):?>未选择<?php elseif($user['sex'] == 1):?>男<?php elseif($user['sex'] == 2):?>女<?php elseif($user['sex'] == 3):?>保密<?php endif;?></b>
             </li>
         </ul>
     </div>
