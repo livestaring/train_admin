@@ -12,10 +12,10 @@
             <li class="last">
                 <i class="am-icon-file-text"></i><span class="justify" style="font-size: 16px;">我的文章</span>：<b>3</b>
                 <ol>
-                    <li><a href="<?=HTTP_LIVESTAR?>society/detail?sid=1">1、人事培训考试</a></li>
-                    <li><a href="<?=HTTP_LIVESTAR?>society/detail?sid=1">1、人事培训考试</a></li>
-                    <li><a href="<?=HTTP_LIVESTAR?>society/detail?sid=1">1、人事培训考试</a></li>
-                    <li><a href="<?=HTTP_LIVESTAR?>society/detail?sid=1">1、人事培训考试</a></li>
+                    <li><a href="/society/detail?sid=1">1、人事培训考试</a></li>
+                    <li><a href="/society/detail?sid=1">1、人事培训考试</a></li>
+                    <li><a href="/society/detail?sid=1">1、人事培训考试</a></li>
+                    <li><a href="/society/detail?sid=1">1、人事培训考试</a></li>
                 </ol>
             </li>
         </ul>
@@ -23,7 +23,7 @@
     <div class="fr right-box">
         <div class="title">
             <b class="fl">论坛</b>
-            <a class="fr btn-forum-send" href="<?=HTTP_LIVESTAR?>society/send">发帖</a>
+            <a class="fr btn-forum-send" href="/society/send">发帖</a>
             <a class="fr" href="javascript:void(0)">按发布日期排序 <i></i></a>
         </div>
         <ul class="forum-list-wrap">
@@ -43,7 +43,7 @@
                     <div class="fl forum-font-cover">
                         <p>
                             <span><?=$v['content']?></span>
-                            <a class="btn-font-all" href="<?=HTTP_LIVESTAR?>society/detail?sid=<?=$v['sid']?>">&nbsp;阅读原文&nbsp;<i class="layui-icon">&#xe61a;</i></a>
+                            <a class="btn-font-all" href="/society/detail?sid=<?=$v['sid']?>">&nbsp;阅读原文&nbsp;<i class="layui-icon">&#xe61a;</i></a>
                         </p>
                         <div class="bot">
                             <span class="comment-wrap"><i class="am-icon-commenting-o"></i>&nbsp;&nbsp;<?=$v['comment']?></span>

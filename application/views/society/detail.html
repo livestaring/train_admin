@@ -3,7 +3,7 @@
 <div class="se-wrap fd-wrap clearfix">
     <div class="nav-title-fixd clearfix">
         <span class="fl">文章列表/<?=$detailed['society']['title']?></span>
-        <a class="fr btn-forum-send" href="<?=HTTP_LIVESTAR?>society/send">发帖</a>
+        <a class="fr btn-forum-send" href="/society/send">发帖</a>
     </div>
     <div class="forum-detail-wrap">
         <div class="author-info-title">
@@ -27,7 +27,7 @@
         <div class="forum-action-wrap">
             <span class="comment-wrap"><i class="am-icon-commenting-o"></i>&nbsp;&nbsp;<?=$detailed['society']['comment']?></span>
         </div>
-        <?=HTTP_LIVESTAR?>society/commentPost
+        /society/commentPost
         <br>
         <?=$detailed['society']['sid']?>
         <div class="comment-tool-wrap">
@@ -52,7 +52,7 @@
                 <?php endforeach;?>
             </ul>
 
-            <?=HTTP_LIVESTAR?>society/comment
+            /society/comment
             <br>
             <?=$detailed['society']['sid']?>
             <br>
