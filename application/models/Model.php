@@ -120,17 +120,15 @@ class ModelModel
     public function rankingAction($firm,$udid)
     {
         $redis = Yaf_Registry::get('redis');
-        $jsRanking = json_decode($redis->get('Ranking-'.$firm),true);
-        if(empty($jsRanking)){
+        $lists = json_decode($redis->get('Ranking-'.$firm),true);
+        if(empty($lists)){
             $lists = Db::name('ranking')
-                ->field('sum(r.total) as total,sum(r.correct) as correct,count(r.llid) as number,r.udid')
+                ->field('sum(total) as total,sum(correct) as correct,count(llid) as number,udid')
                 ->where(['firm'=>$firm])
                 ->group('udid')
                 ->order('correct desc , correct/total desc')
                 ->select();
             $redis->set('Ranking-'.$firm, json_encode($lists));
-        }else{
-            $lists = json_decode($redis->get('Ranking-'.$firm),true);
         }
         foreach ($lists as $k=>$v) {
             if($v['udid'] == $udid){
@@ -143,7 +141,7 @@ class ModelModel
         }
 
         $data['count'] = Db::name('question')->where(['firm'=>$firm])->count();
-        return $data;
+        return $lists;
     }
 
     public function enrollAction($llid,$user)
@@ -268,7 +266,7 @@ class ModelModel
             ->field('id,phone,avatar,nickname,firm,sex,type,section,duties')
             ->where('phone',$data['phone'])
             ->find();
-        if(!$database){
+        if(empty($database)){
             $nickname = '新用户'.mb_substr($data['phone'],7,4);
             $user['phone'] = $data['phone'];
             $user['nickname'] = $nickname;
@@ -292,19 +290,8 @@ class ModelModel
         }else{
             Db::name('users_detail')->where(['phone'=>$data['phone'],'status'=>1])->update(['lastip'=>$ip]);
         }
-
-        $database['ranking'] = $this->rankingAction($database['firm'],$database['id']);
+        $this->rankingAction($database['firm'],$database['id']);
         return $database;
-    }
-
-
-    public function shareAction($firm)
-    {
-        $data = Db::name('firm')
-            ->field('title,content,image')
-            ->where(['code'=>$firm])
-            ->find();
-        return $data;
     }
 
     public function editAction($data,$udid,$path,$file)
