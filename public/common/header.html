@@ -14,17 +14,17 @@
     <div id="nav-bar" class="clearfix">
         <img id="logo" class="fl" src="/home/assets/img/logo.png" alt="">
         <ul class="layui-nav" lay-filter="">
-            <li class="layui-nav-item"><a href="<?=HTTP_LIVESTAR?>Home/index">首&nbsp;&nbsp;页</a></li>
+            <li class="layui-nav-item"><a href="<?=HTTP_LIVESTAR?>home/index">首&nbsp;&nbsp;页</a></li>
             <li class="layui-nav-item ">
                 <a href="javascript:void(0);">课程培训</a>
                 <dl class="layui-nav-child"> <!-- 二级菜单 -->
-                    <dd><a href="<?=HTTP_LIVESTAR?>Course/live">正在直播</a></dd>
-                    <dd><a href="<?=HTTP_LIVESTAR?>Course/prior">精彩预告</a></dd>
-                    <dd><a href="<?=HTTP_LIVESTAR?>Course/back">往期培训</a></dd>
+                    <dd><a href="<?=HTTP_LIVESTAR?>course/live">正在直播</a></dd>
+                    <dd><a href="<?=HTTP_LIVESTAR?>course/prior">精彩预告</a></dd>
+                    <dd><a href="<?=HTTP_LIVESTAR?>course/back">往期培训</a></dd>
                 </dl>
             </li>
-            <li class="layui-nav-item"><a href="<?=HTTP_LIVESTAR?>Ranking/index">优秀学员</a></li>
-            <li class="layui-nav-item"><a href="<?=HTTP_LIVESTAR?>Society/index">论坛发帖</a></li>
+            <li class="layui-nav-item"><a href="<?=HTTP_LIVESTAR?>ranking/index">优秀学员</a></li>
+            <li class="layui-nav-item"><a href="<?=HTTP_LIVESTAR?>society/index">论坛发帖</a></li>
             <li class="layui-nav-item fr" id="nav-user">
                 <a  href="javascript:void(0);"><img id="user-avatar" src="<?=$user['avatar']?>" alt="<?=$user['nickname']?>"></a>
                 <div class="layui-nav-child user-info-wrap"> <!-- 二级菜单 -->
@@ -39,7 +39,7 @@
                         <li><a href="<?=HTTP_LIVESTAR?>user/site"><i class="am-icon-cog"></i>个人设置</a></li>
                         <li><a href="<?=HTTP_LIVESTAR?>user/result"><i class="am-icon-calendar"></i>我的成绩</a></li>
                         <li><a href="<?=HTTP_LIVESTAR?>user/booked"><i class="layui-icon">&#xe658;</i>报名记录</a></li>
-                        <li><a href=""><i class="am-icon-file-text-o"></i>我的发帖</a></li>
+                        <li><a href="<?=HTTP_LIVESTAR?>society/posts"><i class="am-icon-file-text-o"></i>我的发帖</a></li>
                     </ul>
                     <div class="bot clearfix">
                         <a class="fl" href="<?=HTTP_LIVESTAR?>login/signOut">安全退出</a>
