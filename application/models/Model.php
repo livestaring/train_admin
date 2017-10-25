@@ -141,7 +141,7 @@ class ModelModel
         }
 
         $data['count'] = Db::name('question')->where(['firm'=>$firm])->count();
-        return $lists;
+        return $data;
     }
 
     public function enrollAction($llid,$user)
@@ -290,7 +290,7 @@ class ModelModel
         }else{
             Db::name('users_detail')->where(['phone'=>$data['phone'],'status'=>1])->update(['lastip'=>$ip]);
         }
-        $this->rankingAction($database['firm'],$database['id']);
+        $database['ranking'] = $this->rankingAction($database['firm'],$database['id']);
         return $database;
     }
 
