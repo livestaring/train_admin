@@ -26,7 +26,6 @@ switch(ENV) {
         ini_set('error_log', $logFile);
 
         define('HTTP_WEB', 'http://train.img.livestaring.com/');
-        define('HTTP_LIVESTAR',  'http://train.livestaring.com/');
         define('VERSION_LIVESTAR', 'v002');
         break;
 }

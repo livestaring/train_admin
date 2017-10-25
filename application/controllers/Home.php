@@ -13,7 +13,7 @@ class HomeController extends Controller
         $this->authentication = $this->authentication();
         if(!$this->authentication)
         {
-            $this->redirect(HTTP_LIVESTAR);
+            $this->redirect('/');
             exit;
         }
         $this->model = new ModelModel();

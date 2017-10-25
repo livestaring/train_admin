@@ -16,7 +16,7 @@ class LoginController extends Controller
         $this->authentication = $this->authentication();
         if($this->authentication)
         {
-            $this->redirect(HTTP_LIVESTAR.'Home/index');
+            $this->redirect('/Home/index');
             exit;
         }
         $this->model = new ModelModel();
@@ -89,6 +89,7 @@ class LoginController extends Controller
                 $code = 200;
                 $ip = $this->ip(1,true);
                 $data['data'] = $this->model->signInAction($content,$ip);
+                $data['ranking'] = $this->model->rankingAction($data['data']['firm'],$database['id']);
                 if(!empty($data['data'])){
                     $message = new Messages();
                     $message->account_import([(string)$data['data']['id'],$data['data']['nickname'],$data['data']['avatar']]);
@@ -118,6 +119,6 @@ class LoginController extends Controller
         $redis = Yaf_Registry::get('redis');
         $redis->del('User-'.$this->authentication['data']['phone']);
         $this->session->del('token');
-        $this->redirect(HTTP_LIVESTAR);
+        $this->redirect('/');
     }
 }
