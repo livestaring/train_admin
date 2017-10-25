@@ -99,7 +99,7 @@ class HomeController extends Controller
                 'llid.exist' => '课程不存在',
             ]);
             if ($validate->check($content)) {
-                $data = $this->course->enrollAction($content['llid'],$this->authentication['data']);
+                $data = $this->model->enrollAction($content['llid'],$this->authentication['data']);
                 $code = 200;
             }else{
                 $code = 400;
