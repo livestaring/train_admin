@@ -10,40 +10,6 @@ Yaf_Loader::import(CONTROLLERS_PATH.'Controller.php');
 class AboutController extends Controller
 {
     /**
-     * 验证码下发
-     */
-    public function codeAction()
-    {
-        if($this->getRequest()->isPost()){
-            $content = $_POST;
-            $validate = new Validate([
-                'phone' => 'require|number|length:11',
-            ]);
-            $validate->message([
-                'phone.require' => '手机号不能为空',
-                'phone.number' => '手机号只能是数字',
-                'phone.length' => '手机号长度错误',
-            ]);
-            if ($validate->check($content)) {
-                if($this->verifyCode($content['phone'])){
-                    $code = 200;
-                    $data['message'] = '验证码已下发,请注意查收';
-                }else{
-                    $code = 400;
-                    $data['message'] = '验证码下发失败,请稍后重试';
-                }
-            }else{
-                $code = 400;
-                $data['message'] = $validate->getError();
-            }
-        }else{
-            $code = 500;
-            $data['message'] = '请求错误';
-            $content = $this->getRequest()->getParams();
-        }
-        $this->returnApi($data,$code,$content);
-    }
-    /**
      * 图片上传
      */
     public function uploadAction()
