@@ -31,14 +31,12 @@ class UserController extends Controller
         if($this->getRequest()->isPost()){
             $content = $_POST;
             $validate = new Validate([
-                'token' => 'require',
                 'nickname' => 'chsDash|min:1|max:16',
                 'section' => 'chsAlphaNum|min:1|max:16',
                 'duties' => 'chsAlphaNum|min:1|max:16',
                 'sex' => 'number|between:0,3',
             ]);
             $validate->message([
-                'token.require' => 'token不能为空',
                 'nickname.chsDash' => '昵称只能是汉字、字母、数字和下划线_及破折号-',
                 'nickname.min' => '昵称不能小于2个字符',
                 'nickname.max' => '昵称不能大于16个字符',
