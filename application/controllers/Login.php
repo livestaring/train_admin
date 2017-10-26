@@ -14,18 +14,17 @@ class LoginController extends Controller
     public function init()
     {
         $this->authentication = $this->authentication();
-        if($this->authentication)
-        {
-            $this->redirect('/Home/index');
-            exit;
-        }
         $this->model = new ModelModel();
         $this->session = Yaf_Session::getInstance();
     }
 
     public function indexAction()
     {
-
+        if($this->authentication)
+        {
+            $this->redirect('/Home/index');
+            exit;
+        }
     }
 
 
@@ -89,7 +88,6 @@ class LoginController extends Controller
                 $code = 200;
                 $ip = $this->ip(1,true);
                 $data['data'] = $this->model->signInAction($content,$ip);
-                $data['ranking'] = $this->model->rankingAction($data['data']['firm'],$database['id']);
                 if(!empty($data['data'])){
                     $message = new Messages();
                     $message->account_import([(string)$data['data']['id'],$data['data']['nickname'],$data['data']['avatar']]);
@@ -117,8 +115,10 @@ class LoginController extends Controller
     public function signOutAction()
     {
         $redis = Yaf_Registry::get('redis');
-        $redis->del('User-'.$this->authentication['data']['phone']);
-        $this->session->del('token');
+        $out = $redis->del('User-'.$this->authentication['data']['phone']);
+        if($out){
+            $this->session->del('token');
+        }
         $this->redirect('/');
     }
 }
