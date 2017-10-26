@@ -72,6 +72,11 @@ class UserController extends Controller
                         $file = 0;
                     }
                     $data = $this->model->editAction($data,$this->authentication['data']['id'],$path,$file);
+                    $redis = Yaf_Registry::get('redis');
+                    $jsToken = json_decode($redis->get('User-'.$this->authentication['data']['phone']),true);
+                    unset($jsToken['data']);
+                    $jsToken['data'] = $data['data'];
+                    $redis->set('User-'.$this->authentication['data']['phone'], json_encode($jsToken),15*24*60*60);
             }else{
                 $code = 400;
                 $data['message'] = $validate->getError();

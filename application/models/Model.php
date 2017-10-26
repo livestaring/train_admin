@@ -303,9 +303,10 @@ class ModelModel
         }
         Db::name('users_detail')->where('id',$udid)->update($data);
         $msg['data'] =  Db::name('users_detail')
-            ->field('phone,avatar,nickname,firm,sex,type,section,duties')
+            ->field('id,phone,avatar,nickname,firm,sex,type,section,duties')
             ->where('id',$udid)
             ->find();
+        $msg['data']['ranking'] = $this->rankingAction($msg['data']['firm'],$udid);
         $msg['message'] = '资料修改成功';
         return $msg;
     }
