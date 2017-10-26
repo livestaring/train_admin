@@ -68,7 +68,7 @@ class Db
             // 解析连接参数 支持数组和字符串
             $options = self::parseConfig($config);
             // 记录初始化信息
-            Log::record('[ DB ] INIT Mysql', 'info');
+            Log::record('[ DB ] INIT Mysql'.date('H:i:s'), 'info');
             if (true === $name) {
                 $name = md5(serialize($config));
             }

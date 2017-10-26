@@ -331,7 +331,7 @@ class ModelModel
             ->field('ll.id as llid,ll.name,ll.section,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.enrol,ud.nickname,ud.avatar,ifnull(e.status, 2) as booked')->alias('e')
             ->join('users_detail ud','ud.id = e.udid')
             ->join('live_list ll','ll.id = e.follow')
-            ->where(['ll.status'=>1,'e.firm'=>$data['firm'],'e.udid'=>$data['id']])
+            ->where(['e.status'=>1,'e.firm'=>$data['firm'],'e.udid'=>$data['id']])
             ->page($page,$number)
             ->select();
         $data['page'] = $page;
