@@ -25,40 +25,130 @@
         </div>
         <form class="fs-send-wrap" action="">
             <div class="pic-upload-wrap clearfix">
-                <div class="fl pic-wrap">
-                    <img src="../../public/home/assets/img/logo.png" alt="">
-                    <i class="layui-icon">&#x1007;</i>
-                </div>
-                <div class="fl pic-wrap">
-                    <img src="../../public/home/assets/img/logo.png" alt="">
-                    <i class="layui-icon">&#x1007;</i>
-                </div>
                 <div class="fl pic-wrap btn-upload">
                     <i class="layui-icon">&#xe660;</i>
                     <input id="uploadBtn" type="file" accept="image/jpg,image/jpeg,image/png" name=img />
                 </div>
-                /about/upload
             </div>
             <div class="input-wrap" id="forum-text-title">
-                <input type="text" placeholder="请输入标题" />
+                <input type="text" name="title" placeholder="请输入标题" />
             </div>
 
             <div class="textarea-wrap" id="forum-text-content">
                 <textarea name="" placeholder="编辑内容"></textarea>
             </div>
             <div id="fs-send-tool">
-                /society/sendPost
-                <input type="submit" value="发布" />
-                <input type="reset" value="放弃" />
+                <span class="submit">发布</span>
+                <span class="reset">放弃</span>
             </div>
         </form>
     </div>
 </div>
 
 <?php include COMMON_PATH.'/footer.html' ?>
-<script type="text/javascript" src="/home/assets/js/autosize.js"></script>
+<script type="text/javascript" src="/js/asset/autosize.js"></script>
 <script>
     navActive(3);
-    $('#forum-text-content textarea').autosize();
+    $(function(){
+        $('#forum-text-content textarea').autosize();
+    });
+
+layui.use(['element','layer','form', 'laypage', 'laydate'], function() {
+
+    var url_pic = '<?=HTTP_WEB?>';
+
+    $('.pic-upload-wrap').on('click', '.icon-close', function () {
+        $(this).parents('.pic-wrap').remove();
+    });
+
+    $('#uploadBtn').on('change', function () {
+        var file_form = new FormData($('.fs-send-wrap')[0]);//提交表单所有数据
+        $.ajax({
+            type: "post",
+            url: "/about/upload",
+            data: file_form,
+            processData: false,
+            contentType: false,
+            async: true,
+            datatype: "JSON",
+            success: function (obj) {
+                var data = $.parseJSON(obj);
+                if (data.code = !200) {
+                    layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
+                } else {
+                    $('div.btn-upload').before(
+                            '<div class="fl pic-wrap" data-file="' + data.data.file + '"  data-path="' + data.data.path + '">' +
+                            '<img src="' + url_pic + data.data.path + data.data.file + '" alt="">' +
+                            '<i class="layui-icon icon-close">ဇ</i>' +
+                            '</div>'
+                    )
+                }
+                $('.fs-send-wrap')[0].reset();
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                console.log(XMLHttpRequest.readyState);
+            }
+        });
+    });
+
+
+
+    $('#fs-send-tool .submit').on('click',function(){
+
+        var title = $('input[name=title]').val(),
+            content = $('#forum-text-content textarea').val(),
+            path = '',
+            file = '';
+
+        if($('.pic-wrap').not('.btn-upload')){
+            $.each($('.pic-wrap').not('.btn-upload'),function(){
+                path += $(this).attr('data-path')+',';
+                file += $(this).attr('data-file')+',';
+            });
+        }
+        path = path.slice(0,path.length-1);
+        file = file.slice(0,file.length-1);
+        var param = {
+            url: 'society/sendPost',
+            data:{
+                title: title,
+                content: content,
+                path: path,
+                file: file
+            }
+        };
+        $.JsonRpc(param,successFun);
+        function successFun(data){
+            console.log(data);
+            if (data.code !=200) {
+                layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
+            } else {
+                layer.msg(data.data.message,{anim:0,time:1500,end:function(){
+                    window.location.href = '/society/index';
+                }});
+            }
+        }
+    });
+
+    $('#fs-send-tool .reset').on('click',function(){
+        layer.confirm('确定将清除所有内容', {icon: 3, title:'提示'}, function(){
+            layer.closeAll();
+            $('.pic-wrap').not('.btn-upload').remove();
+            $('.fs-send-wrap')[0].reset();
+        }, function(){
+//            取消
+        })
+    });
+
+});
+
+
 </script>
 </html>
+
+
+
+
+
+
+

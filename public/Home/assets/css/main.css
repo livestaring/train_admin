@@ -1368,19 +1368,20 @@ ul.pr-record-list li b{
     line-height: 20px;
 }
 
-#fs-send-tool input{
-    background: none;
+#fs-send-tool span{
+    display: inline-block;
     font-size: 18px;
     margin: 10px;
+    cursor: pointer;
 }
 
 
 
-#fs-send-tool input[type=submit]{
+#fs-send-tool span.submit{
     color: #1dddac;
 }
 
-#fs-send-tool input[type=reset]{
+#fs-send-tool span.reset{
     color: #aaa;
 }
 
