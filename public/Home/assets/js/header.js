@@ -126,11 +126,20 @@ $(function(){
                 }else {
                     layer.closeAll();
                     layer.msg('个人信息修改成功',{anim:0,time:1500});
+                    data = data.data;
                     //返回内容如下
-                    $('b.nickname').attr('data-nickname','').val();
-                    $('b.section').attr('data-section','').val();
-                    $('b.duties').attr('data-duties','').val();
-                    $('b.sex').attr('data-sex','').val();
+                    $('b.nickname').html(data.data.nickname);
+                    $('b.section').html(data.data.section);
+                    $('b.duties').html(data.data.duties);
+
+                    $('b.nickname').attr('data-nickname',data.data.nickname);
+                    $('b.section').attr('data-section',data.data.section);
+                    $('b.duties').attr('data-duties',data.data.duties);
+                    var sex_text = '暂无';
+                    if(data.data.sex){
+                        data.data.sex==1?sex_text='男':(data.data.sex==2?sex_text='女':sex_text='保密');
+                    }
+                    $('b.sex').attr('data-sex','').html(sex_text);
                 }
             }
             $.JsonRpc(param,successFun);
@@ -139,12 +148,27 @@ $(function(){
         $('.pt-info-edit').off('click').on('click',function(){
 
             var sex_input =
-                            '<input type="radio" name="sex" value="1" title="男" checked>'+
-                            '<input type="radio" name="sex" value="2" title="女" >';
-            if($('.sex').attr('data-sex')!=1){
-                sex_input=
+                            '<input type="radio" name="sex" value="1" title="男">'+
+                            '<input type="radio" name="sex" value="2" title="女">'+
+                            '<input type="radio" name="sex" value="3" title="保密">';
+
+            var sex_val = $('.sex').attr('data-sex');
+
+            if(sex_val==1){
+                sex_input =
+                    '<input type="radio" name="sex" value="1" title="男" checked>'+
+                    '<input type="radio" name="sex" value="2" title="女" >'+
+                    '<input type="radio" name="sex" value="3" title="保密">';
+            }else if(sex_val==2){
+                sex_input =
                     '<input type="radio" name="sex" value="1" title="男">'+
-                    '<input type="radio" name="sex" value="2" title="女" checked>';
+                    '<input type="radio" name="sex" value="2" title="女" checked>'+
+                    '<input type="radio" name="sex" value="3" title="保密">';
+            }else if(sex_val==3){
+                sex_input =
+                    '<input type="radio" name="sex" value="1" title="男">'+
+                    '<input type="radio" name="sex" value="2" title="女" >'+
+                    '<input type="radio" name="sex" value="3" title="保密" checked>';
             }
 
             layer.open({
