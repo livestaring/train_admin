@@ -37,7 +37,7 @@ jQuery.extend({
     JsonRpc: function(param, successFunc, async) {
         $.ajax({
             type: "post",
-            url: localStorage.baseurl+param.url,
+            url: '/'+param.url,
             datatype: "JSON",
             data: param.data,
             async: async != false,

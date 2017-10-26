@@ -199,7 +199,9 @@ body{
 }
 .code-share-wx-wrap img{
     width: 200px;
-    border: 1px solid #f0f0f0;
+    border: 1px solid #777;
+    margin: 0 auto;
+    padding: 2px;
 }
 .code-share-wx-wrap p{
     line-height: 24px;
@@ -418,6 +420,8 @@ body{
     width: 100%;
     height: 710px;
     background: #ddd;
+    /*border: 1px solid #ddd;*/
+    overflow: hidden;
 }
 .live-right-content{
     width: 360px;

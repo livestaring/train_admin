@@ -1,5 +1,14 @@
 <?php include COMMON_PATH.'/header.html' ?>
 <link rel="stylesheet" href="/home/assets/js/swiper/swiper.min.css">
+
+<style>
+    video,embed{
+        object-fit: cover;
+    }
+    .vcp-player{
+        overflow: hidden;
+    }
+</style>
 <div class="main-content">
     <!--回放-->
     <div class="home-live-content clearfix">
@@ -51,67 +60,25 @@
         <div class="live-mid-content ">
             <div class="top">
                 <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)" alt="<?=$play['section']?>"><div class="info">
-                    <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
-                    <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>在线</b><i><?=$play['click']?></i></span></p>
-                </div>
+                <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
+                <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>在线</b><i><?=$play['click']?></i></span></p>
             </div>
-            <div id="video-train">
-                <?=$play['status']?><br>
-                <?=$video['url']["transcodeList"][0]['url']?><br>
-                <?=$video['url']["transcodeList"][1]['url']?><br>
-                <?=$video['url']["transcodeList"][2]['url']?><br>
             </div>
+            <div id="video-train"></div>
         </div>
         <div class="live-right-content">
             <div class="top">
                 <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
-            </div>
-            <div class="comment-out-wrap">
-                <div class="comment-wrap">
-                    <ul class="comment-list-wrap clearfix">
-                        <li class="clearfix">
-                            <img class="avatar" src="" onerror = "iService.imgNoFind(this)" alt="">
-                            <div class="comment-info fr">
-                                <span class="nickname">圆圆圆圆：</span>
-                                <p class="comment justify">培训是一种有组织的知识传递、技能传递、标准传递、信息传递、信念传递、管理训诫行为。</p>
-                            </div>
-                        </li>
-                        <li class="clearfix">
-                            <img class="avatar" src="" onerror = "iService.imgNoFind(this)" alt="">
-                            <div class="comment-info fr">
-                                <span class="nickname">圆圆圆圆：</span>
-                                <p class="comment justify">培训是一种有组织的知识传递、技能传递、标准传递、信息传递、信念传递、管理训诫行为。</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                <div class="comment-tool-wrap">
-                    <input placeholder="和大家一起讨论吧" class="comment-input" type="text" />
-                    <i class="fr" id="btn-send">发送</i>
-                </div>
             </div>
         </div>
     </div>
 </div>
 <?php include COMMON_PATH.'/footer.html' ?>
 <script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
-<script type="text/javascript">
-    var avChatRoomId = "<?=$video['channel']?>";//群组ID
-    function getLogInfo (){
-        //调用后台接口得到用户im信息以及视频状态
-        var loginInfo = {
-            'sdkAppID': "<?=$video['sdkAppID']?>", //用户所属应用id,必填
-            'appIDAt3rd': "<?=$video['sdkAppID']?>", //用户所属应用id，必填
-            'accountType': "<?=$video['accountType']?>", //用户所属应用帐号类型，必填
-            'identifier': "<?=$video['udid']?>", //当前用户ID,必须是否字符串类型，选填
-            'identifierNick': "<?=$video['nickname']?>", //当前用户昵称，选填
-            'userSig': "<?=$video['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
-            'headurl': "<?=$video['avatar']?>", //当前用户默认头像，选填
-        };
-        return loginInfo;
-    }
+<script type="text/javascript" src="/home/assets/sdk/TcPlayer-2.2.0.js"></script>
+<script type="text/javascript" src="/home/assets/js/libs/qrcode.min.js"></script>
 
-</script>
+
 <script>
     navActive(0);
     $(function(){
@@ -128,6 +95,23 @@
                     ,laypage = layui.laypage //获得laypage模块
                     ,laydate = layui.laydate //获得laydate模块
                     ,element = layui.element;
+
+
+            /* function generateQRCode(rendermethod, picwidth, picheight, url) {
+             $("#qrcode").qrcode({
+             render: rendermethod, // 渲染方式有table方式（IE兼容）和canvas方式
+             width: picwidth, //宽度
+             height:picheight, //高度
+             text: url, //内容
+             typeNumber:-1,//计算模式
+             correctLevel:2,//二维码纠错级别
+             background:"#ffffff",//背景颜色
+             foreground:"#000000"  //二维码颜色
+
+             });
+             }*/
+
+
             $('.icon-plus').on('click',function(){
                 my_swiper.stopAutoplay();
                 layer.open({
@@ -153,11 +137,98 @@
                     title: false,
                     resize: false,
                     shadeClose:false,
-                    content: '<div class="code-share-wx-wrap"><img alt="分享二维码" src="../../public/home/assets/img/logo.png" /><p><?=$_SERVER["HTTP_HOST"]?>/Share/live?llid=<?=$play["llid"]?></p></div>'
+                    content: '<div class="code-share-wx-wrap"><div id="qrcode"  /><p>微信扫一扫分享到手机</p></div>',
+                    success: function(){
+                        var qrcode = new QRCode(document.getElementById("qrcode"), {
+                            width : 120,
+                            height : 120
+                        });
+                        qrcode.makeCode('http://'+'<?=$_SERVER["HTTP_HOST"]?>/Share/live?llid=<?=$play["llid"]?>');
+                    }
                 });
-            })
+            });
+
+            //回放 9代表回放  2代表直播   <?=$play['status']?>
+
+            var play_url = "<?=$video['url']['transcodeList'][0]['url']?>",
+                    flv_mp4 = "<?=$video['url']['transcodeList'][1]['url']?>";
+
+            var refer_width = 400;
+            var refer_height = 710;
+            var refer_pos = 9/16,live_width=400,live_height=710;
+
+           /* if(refer_width/refer_height>refer_pos){
+             live_width = refer_width;
+             live_height = refer_width*16/9;
+             }else {
+             live_width = refer_height*9/16;
+             live_height = refer_height;
+             }*/
+
+            var player =  new TcPlayer('video-train', {
+                rtmp: "",
+                "m3u8": play_url,
+//                "flv":  flv_mp4, //增加了一个flv的播放地址，用于PC平台的播放
+                "autoplay" : false,      //iOS下safari浏览器是不开放这个能力的
+                "flash": true,
+                "coverpic" : {"style": "cover", "src": "../../public/home/assets/img/logo.png"},
+                "width" :  live_width,//视频的显示宽度，请尽量使用视频分辨率宽度
+                "height" : live_height, //视频的显示高度，请尽量使用视频分辨率高度
+                "controls":"",
+                "live": false,
+                wording: {
+                    2032: '请求视频失败，请检查网络',
+                    2048: '请求m3u8文件失败，可能是网络错误或者跨域问题'
+                },
+                listener: function (msg) {
+                    console.log(msg.type);
+                    var play_btn = $(".play-btn");
+                    function showPlayBtn (){
+                        if(player.playing()){
+                            play_btn.hide();
+                        }else {
+                            play_btn.show();
+                            play_btn.on("click",function(){
+                                player.play();
+                                showPlayBtn();
+                            });
+                        }
+                    }
+                    showPlayBtn();
+                }
+            });
+
+
+
 
         });
     });
 </script>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

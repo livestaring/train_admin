@@ -79,6 +79,8 @@ $(function(){
         });
         iService.placehoder($('input[type=text]'));
 
+
+        //所有分页
         var count = $('#live-page-wrap').attr('data-page-total');
         var limit = $('#live-page-wrap').attr('data-page-per');
         laypage.render({
@@ -106,6 +108,7 @@ $(function(){
             $('.opacity-wrap').stop().fadeOut();
         });
 
+        //修改个人资料
         function modifyInfo(){
             var param = {
                 url:'user/sitePost',
@@ -196,8 +199,7 @@ $(function(){
             });
         });
 
-
-
+        //修改头像
         $('.user-result-wrap .avatar-wrap').off('click').on('click',function(){
             layer.open({
                 type: 1,
@@ -222,10 +224,108 @@ $(function(){
             });
         });
 
+        //提交评论
+        $('.fd-wrap #btn-send').off('click').on('click',function(){
+
+            var sid = $(this).attr('data-sid'),
+                avatar_src = $(this).attr('data-avatar'),
+                nickname = $(this).attr('data-nickname'),
+                content = $(this).siblings('.comment-input').val();
+
+            $(this).siblings('.comment-input').val('');
+            var param = {
+                url:'society/commentPost',
+                data:{
+                    sid :sid,
+                    content :content
+                }
+            };
+            function successFun(data){
+                console.log(data);
+                data.code=200;
+                if(data.code!=200){
+                    layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
+                }else {
+                    $('b.comment-num').html(parseInt($('#comment-num').html())+1);  //后台返回的条数或者 +1
+                    $(
+                    '<li>'+
+                    '<div class="comment-info clearfix">'+
+                        '<img class="avatar" src="'+avatar_src+'" alt="">'+
+                    '<span>'+nickname+'</span>&nbsp;'+
+                    '<i class="fr">'+iService.CurentTime()+'</i>'+
+                    '</div>'+
+                    '<p class="comment-font">'+content+'</p>'+
+                    '</li>'
+                    ).prependTo('.comment-list-wrap');
+                    layer.msg('评论成功',{anim:0,time:1500});
+                    //返回内容如下
+                }
+            }
+            $.JsonRpc(param,successFun);
+        });
+
+        //子评论
+        laypage.render({
+            elem: 'comments-page-wrap'
+            ,count: $('b.comment-num').eq(1).html()   //数据总数，从服务端得到
+            ,pages:2
+            ,limit: 24  //每页的个数
+            ,groups: 6
+            ,theme :'#1dddac'
+            ,layout: ['prev','page','next','skip']
+            ,curr:function(){
+                var page = location.search.match(/page=(\d+)/);
+                return page ? page[1] : 1;
+            }()
+            ,jump: function(obj, first){
+                console.log(obj);
+                if(!first){
+                    var param = {
+                        url:'society/comment',
+                        data:{
+                            sid : 7,
+                            page: obj.curr
+                        }
+                    };
+                    $.JsonRpc(param,successFun);
+                    function successFun(data){
+                        console.log(data);
+                        if(data.code!=200){
+                            layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
+                        }else {
+                        }
+                    }
+                }
+            }
+        });
+
+
+
+
 
 
     });
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
