@@ -246,12 +246,12 @@ $(function(){
                 if(data.code!=200){
                     layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
                 }else {
-                    $('b.comment-num').html(parseInt($('#comment-num').html())+1);  //后台返回的条数或者 +1
+                    $('b.comment-num').html(parseInt($('b.comment-num').html())+1);  //后台返回的条数或者 +1
                     $(
                     '<li>'+
                     '<div class="comment-info clearfix">'+
-                        '<img class="avatar" src="'+avatar_src+'" alt="">'+
-                    '<span>'+nickname+'</span>&nbsp;'+
+                        '<img class="avatar" src="'+avatar_src+'" alt="">&nbsp;'+
+                    '<span>'+nickname+'</span>'+
                     '<i class="fr">'+iService.CurentTime()+'</i>'+
                     '</div>'+
                     '<p class="comment-font">'+content+'</p>'+
@@ -283,24 +283,37 @@ $(function(){
                     var param = {
                         url:'society/comment',
                         data:{
-                            sid : 7,
+                            sid : iService.getQueryString('sid'),
                             page: obj.curr
                         }
                     };
+                    $('.comment-list-wrap').html('<img style="display: block;margin: 40px auto;" src="/home/assets/js/layui-master/src/css/modules/layer/default/loading-1.gif"/>');
                     $.JsonRpc(param,successFun);
                     function successFun(data){
                         console.log(data);
                         if(data.code!=200){
                             layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
+                            $('.comment-list-wrap').html('');
                         }else {
+                            var data_lsit = data.data.lists,data_html='';
+                            $.each(data_lsit,function(i){
+                                data_html += '<li>'+
+                                             '<div class="comment-info clearfix">'+
+                                             '<img class="avatar" src="'+data_lsit[i].avatar+'" alt="">&nbsp;'+
+                                             '<span>'+data_lsit[i].nickname+'</span>'+
+                                             '<i class="fr">'+data_lsit[i].createtime+'</i>'+
+                                             '</div>'+
+                                             '<p class="comment-font">'+data_lsit[i].content+'</p>'+
+                                             '</li>'
+                            });
+                            setTimeout(function(){
+                                $('.comment-list-wrap').html(data_html);
+                            },1000);
                         }
                     }
                 }
             }
         });
-
-
-
 
 
 

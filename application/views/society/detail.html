@@ -25,45 +25,35 @@
             <p class="forum-content-font"><?=$detailed['society']['content']?></p>
         </div>
         <div class="forum-action-wrap">
-            <span class="comment-wrap"><i class="am-icon-commenting-o"></i>&nbsp;&nbsp;<?=$detailed['society']['comment']?></span>
+            <span class="comment-wrap"><i class="am-icon-commenting-o"></i>&nbsp;&nbsp; <b class="comment-num"><?=$detailed['society']['comment']?></b></span>
         </div>
-        /society/commentPost
-        <br>
-        <?=$detailed['society']['sid']?>
         <div class="comment-tool-wrap">
             <input placeholder="输入评论" class="comment-input" type="text" />
             <!--[if IE]>
             <span class="placeholder">输入评论</span>
             <![endif]-->
-            <i class="fr" id="btn-send">发送</i>
+            <i class="fr" data-sid="<?=$detailed['society']['sid']?>"  data-nickname="<?=$user['nickname']?>" data-avatar="<?=$user['avatar']?>" id="btn-send">发送</i>
         </div>
         <div class="forum-comment-wrap">
-            <p class="title">全部评论：<?=$detailed['count']?>条</p>
+            <p class="title">全部评论：<b class="comment-num"><?=$detailed['count']?></b>条</p>
             <ul class="comment-list-wrap">
                 <?php foreach($detailed['comment'] as $v):?>
                 <li>
                     <div class="comment-info clearfix">
-                        <img class="avatar" src="<?=$v['avatar']?>" alt="">
-                        <span><?=$v['nickname']?></span>
+                        <img class="avatar" src="<?=$v['avatar']?>" alt="" />&nbsp;<span><?=$v['nickname']?></span>
                         <i class="fr"><?=$v['createtime']?></i>
                     </div>
                     <p class="comment-font"><?=$v['content']?></p>
                 </li>
                 <?php endforeach;?>
             </ul>
-
-            /society/comment
-            <br>
-            <?=$detailed['society']['sid']?>
-            <br>
-            <?=$detailed['page']?>
-
-            <a class="btn-down" href="javascript:void(0);">展开所有评论 <i class="layui-icon">&#xe61a;</i> </a>
-            <a class="btn-up" href="javascript:void(0);">收起所有评论 <i class="layui-icon">&#xe619;</i> </a>
+            <!--<a class="btn-down" href="javascript:void(0);">展开所有评论 <i class="layui-icon">&#xe61a;</i> </a>-->
+            <!--<a class="btn-up" href="javascript:void(0);">收起所有评论 <i class="layui-icon">&#xe619;</i> </a>-->
         </div>
+
+        <div id="comments-page-wrap" style="text-align: center; margin-top: 10px;"></div>
     </div>
 </div>
-
 
 <?php include COMMON_PATH.'/footer.html' ?>
 <script>
@@ -76,5 +66,9 @@
         $('.btn-down').show();
         $('.btn-up').hide();
     });
+
+
+
+
 </script>
 </html>
