@@ -10,12 +10,11 @@
                 <p><span class="am-icon-venus"></span>&nbsp;<?=$user['nickname']?>&nbsp;<?=$user['section']?></p>
             </li>
             <li class="last">
-                <i class="am-icon-file-text"></i><span class="justify" style="font-size: 16px;">我的文章</span>：<b>3</b>
+                <i class="am-icon-file-text"></i><span class="justify" style="font-size: 16px;">我的文章</span>：<b><?=$myPosts['count']?></b>
                 <ol>
-                    <li><a href="/society/detail?sid=1">1、人事培训考试</a></li>
-                    <li><a href="/society/detail?sid=1">1、人事培训考试</a></li>
-                    <li><a href="/society/detail?sid=1">1、人事培训考试</a></li>
-                    <li><a href="/society/detail?sid=1">1、人事培训考试</a></li>
+                    <?php foreach($myPosts['lists'] as$k=>$v):?>
+                    <li><a class="btn-font-all" href="/society/detail?sid=<?=$v['sid']?>"><?=$k+1?>、<?=$v['title']?></a></li>
+                    <?php endforeach;?>
                 </ol>
             </li>
         </ul>

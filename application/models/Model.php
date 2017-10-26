@@ -401,4 +401,56 @@ class ModelModel
         $msg['message'] = '评论发布成功';
         return $msg;
     }
+
+    public function postsAction($user,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists'] = Db::name('society')
+            ->field('s.id as sid,s.title,left(s.content,96) as content,s.images,s.comment,s.createtime,ud.nickname,ud.avatar')->alias('s')
+            ->join('users_detail ud','s.udid = ud.id')
+            ->where(['s.firm'=>$user['firm'],'s.udid'=>$user['id'],'s.status'=>1])
+            ->page($page,$number)
+            ->order('s.id desc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('society')->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>1])->count();
+        return $data;
+    }
+
+    public function myPostsAction($user)
+    {
+        $data['lists'] = Db::name('society')
+            ->field('id as sid,title')
+            ->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>1])
+            ->order('id desc')
+            ->select();
+        $data['count'] = Db::name('society')->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>1])->count();
+        return $data;
+    }
+
+    public function sendPostAction($user,$content)
+    {
+        $data['udid'] = $user['id'];
+        $data['firm'] = $user['firm'];
+        $data['title'] = $content['title'];
+        $data['content'] = $content['content'];
+        $data['status'] = 1;
+        $path = $content['path'];
+        $file = $content['file'];
+        unset($content['path']);
+        unset($content['file']);
+        if($path && $file){
+            $path = explode(',',$path);
+            $file = explode(',',$file);
+            if(count($path) && count($file)){
+                $filePath = [];
+                foreach ($path as $k => $v){
+                    $filePath[$k] = $this->moveImg($v,$file[$k],2);
+                }
+                $data['images'] = implode(',',$filePath);
+            }
+        }
+        Db::name('society')->insert($data);
+        $msg['message'] = '帖子发布成功';
+        return $msg;
+    }
 }

@@ -5,16 +5,15 @@
         <div class="title">我的论坛</div>
         <ul class="user-result-wrap">
             <li class="first">
-                <img class="avatar" src="../../public/home/assets/img/logo.png" alt="">
-                <p><span class="am-icon-venus"></span>&nbsp;王小丫&nbsp;人事部主管</p>
-                <!--<p><span class="am-icon-mars-stroke"></span>王小丫 人事部主管</p>-->
+                <img class="avatar" src="<?=$user['avatar']?>" alt="">
+                <p><span class="am-icon-venus"></span>&nbsp;<?=$user['nickname']?>&nbsp;<?=$user['section']?></p>
             </li>
             <li class="last">
-                <i class="am-icon-file-text"></i><span class="justify" style="font-size: 16px;">我的文章</span>：<b>3</b>
+                <i class="am-icon-file-text"></i><span class="justify" style="font-size: 16px;">我的文章</span>：<b><?=$myPosts['count']?></b>
                 <ol>
-                    <li>1、人事培训考试</li>
-                    <li>2、财务培训考试</li>
-                    <li>3、礼仪培训考试</li>
+                    <?php foreach($myPosts['lists'] as$k=>$v):?>
+                    <li><a class="btn-font-all" href="/society/detail?sid=<?=$v['sid']?>"><?=$k+1?>、<?=$v['title']?></a></li>
+                    <?php endforeach;?>
                 </ol>
             </li>
         </ul>
@@ -47,6 +46,7 @@
                 <textarea name="" placeholder="编辑内容"></textarea>
             </div>
             <div id="fs-send-tool">
+                /society/sendPost
                 <input type="submit" value="发布" />
                 <input type="reset" value="放弃" />
             </div>

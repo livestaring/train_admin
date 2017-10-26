@@ -10,11 +10,11 @@
                 <p><span class="am-icon-venus"></span>&nbsp;<?=$user['nickname']?>&nbsp;<?=$user['section']?></p>
             </li>
             <li class="last">
-                <i class="am-icon-file-text"></i><span class="justify" style="font-size: 16px;">我的文章</span>：<b>3</b>
+                <i class="am-icon-file-text"></i><span class="justify" style="font-size: 16px;">我的文章</span>：<b><?=$posts['count']?></b>
                 <ol>
-                    <li>1、人事培训考试</li>
-                    <li>2、财务培训考试</li>
-                    <li>3、礼仪培训考试</li>
+                    <?php foreach($posts['lists'] as$k=>$v):?>
+                    <li><a class="btn-font-all" href="/society/detail?sid=<?=$v['sid']?>"><?=$k+1?>、<?=$v['title']?></a></li>
+                    <?php endforeach;?>
                 </ol>
             </li>
         </ul>
@@ -26,18 +26,23 @@
             <a class="fr" href="javascript:void(0)">按发布日期排序 <i></i></a>
         </div>
         <ul class="forum-list-wrap">
-            <?php foreach($societyLists['lists'] as $v):?>
+            <?php foreach($posts['lists'] as $v):?>
             <li class="item">
                 <div class="forum-title">
                     <b class="title"><?=$v['title']?></b>
                     <span class="author-info fr"><?=$v['createtime']?> 作者：<?=$v['nickname']?></span>
                 </div>
                 <div class="forum-content clearfix">
-                    <img class="fl forum-pic-cover" src="../../public/home/assets/img/logo.png" alt="">
+                    <?php $images = explode(',',$v['images']);?>
+                    <?php if(!empty($images[0])):?>
+                    <img class="fl forum-pic-cover" src="<?=$images[0]?>" alt="<?=$v['title']?>">
+                    <?php else:?>
+                    <img class="fl forum-pic-cover" src="/home/assets/img/logo.png" alt="<?=$v['title']?>">
+                    <?php endif;?>
                     <div class="fl forum-font-cover">
                         <p>
                             <span><?=$v['content']?></span>
-                            <a class="btn-font-all" href="/society/detail?llid=<?=$v['sid']?>">&nbsp;阅读原文&nbsp;<i class="layui-icon">&#xe61a;</i></a>
+                            <a class="btn-font-all" href="/society/detail?sid=<?=$v['sid']?>">&nbsp;阅读原文&nbsp;<i class="layui-icon">&#xe61a;</i></a>
                         </p>
                         <div class="bot">
                             <span class="comment-wrap"><i class="am-icon-commenting-o"></i>&nbsp;&nbsp;<?=$v['comment']?></span>
@@ -48,7 +53,7 @@
             <?php endforeach;?>
         </ul>
         <div id="live-page-wrap"></div>
-        <?=$societyLists['count']?>
+        <?=$posts['count']?>
         <br>
         <?=PAGE_NUMBER?>
     </div>

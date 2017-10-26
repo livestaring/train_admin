@@ -4,6 +4,7 @@ Yaf_Loader::import(CONTROLLERS_PATH.'Controller.php');
 
 class SocietyController extends Controller
 {
+
     public function init()
     {
         $this->authentication = $this->authentication();
@@ -19,7 +20,9 @@ class SocietyController extends Controller
     public function indexAction()
     {
         $page=$this->getRequest()->get("page");
+        $myPosts = $this->model->myPostsAction($this->authentication['data']);
         $societyLists = $this->model->societyListsAction($this->authentication['data']['firm'],$page);
+        $this->getView()->assign("myPosts", $myPosts);
         $this->getView()->assign("societyLists", $societyLists);
         $this->getView()->assign("title", '论坛');
     }
@@ -82,6 +85,7 @@ class SocietyController extends Controller
                 'content.max' => '内容不能大于512个字符',
             ]);
             if ($validate->check($content)) {
+                $code = 200;
                 $data = $this->model->commentPostAction($this->authentication['data'],$content);
             }else{
                 $code = 400;
@@ -94,13 +98,53 @@ class SocietyController extends Controller
         }
         $this->returnApi($data,$code,$content);
     }
+
     public function sendAction()
     {
+        $myPosts = $this->model->myPostsAction($this->authentication['data']);
+        $this->getView()->assign("myPosts", $myPosts);
         $this->getView()->assign("title", '发布');
+    }
+
+    public function sendPostAction()
+    {
+        if($this->getRequest()->isPost()){
+            $content = $_POST;
+            $content['title'] = $this->filterEmoji($content['title']);
+            $content['content'] = $this->filterEmoji($content['content']);
+            $validate = new Validate([
+                'title' => 'require|chsAlphaNum|min:2|max:32',
+                'content' => 'require|min:2|max:512',
+            ]);
+            $validate->message([
+                'title.require' => '标题不能为空',
+                'title.chsAlphaNum' => '标题只能是汉字、字母和数字',
+                'title.min' => '标题不能小于2个字符',
+                'title.max' => '标题不能大于32个字符',
+                'content.require' => '内容不能为空',
+                'content.min' => '内容不能小于2个字符',
+                'content.max' => '内容不能大于512个字符',
+            ]);
+            if ($validate->check($content)) {
+                $code = 200;
+                $data = $this->model->sendPostAction($this->authentication['data'],$content);
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $_REQUEST;
+        }
+        $this->returnApi($data,$code,$content);
     }
 
     public function postsAction()
     {
+        $page=$this->getRequest()->get("page");
+        $posts = $this->model->postsAction($this->authentication['data'],$page);
+        $this->getView()->assign("posts", $posts);
         $this->getView()->assign("title", '我的');
     }
 }
