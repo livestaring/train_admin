@@ -9,6 +9,17 @@ Yaf_Loader::import(CONTROLLERS_PATH.'Controller.php');
 
 class AboutController extends Controller
 {
+    public function init()
+    {
+        $this->authentication = $this->authentication();
+        if(!$this->authentication)
+        {
+            $this->redirect('/');
+            exit;
+        }
+        $this->model = new ModelModel();
+    }
+
     /**
      * 图片上传
      */
@@ -16,18 +27,11 @@ class AboutController extends Controller
     {
         if($this->getRequest()->isPost()){
             $content = $_POST;
-            $validate = new Validate([
-                'token' => 'require',
-            ]);
-            $validate->message([
-                'token.require' => 'token不能为空',
-            ]);
             $file = $_FILES['img'];
             $type =pathinfo($file["name"]);
             if($file['size'] > 2097152){
                 $code = 400;
                 $data['message'] = '图片尺寸不可超过2M';
-
             }elseif($type['extension'] !=  'png' && $type['extension'] !=  'jpg' && $type['extension'] !=  'jpeg'){
                 $code = 400;
                 $data['message'] = '只能上传PNG和JPG格式的图片';
@@ -36,23 +40,13 @@ class AboutController extends Controller
                 $code = 400;
                 $data['message'] = '图片上传失败、请联系管理员';
 
-            }elseif($validate->check($content)) {
-                $user = $this->authentication($content['token']);
-                if($user){
-                    $About = new AboutModel();
-                    $data = $About->uploadAction($file);
-                    if(!empty($data['code'])){
-                        $code = 400;
-                    }else{
-                        $code = 200;
-                    }
-                }else{
-                    $code = 300;
-                    $data['message'] = '登录超时、请重新登录';
-                }
             }else{
-                $code = 400;
-                $data['message'] = $validate->getError();
+                $data = $this->model->uploadAction($file);
+                if(!empty($data['code'])){
+                    $code = 400;
+                }else{
+                    $code = 200;
+                }
             }
         }else{
             $code = 500;

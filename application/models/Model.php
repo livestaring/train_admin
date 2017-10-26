@@ -226,10 +226,6 @@ class ModelModel
                 $address = $root.'/Society/'.$path;
                 $filePath = HTTP_WEB.VERSION_LIVESTAR.'/Society/'.$path.$file;
                 break;
-            case 3:
-                $address = $root.'/Live/'.$path;
-                $filePath = HTTP_WEB.VERSION_LIVESTAR.'/Live/'.$path.$file;
-                break;
             default:
                 $address = $root.'/Default/'.$path;
                 $filePath = HTTP_WEB.VERSION_LIVESTAR.'/Default/'.$path.$file;
