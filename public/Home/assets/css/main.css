@@ -74,9 +74,12 @@ body{
 #nav-bar #user-avatar{
     width: 40px;
     height: 40px;
+    line-height: 32px;
     padding: 2px;
     border-radius: 50%;
     border: 1px solid #b4b4b4;
+    overflow: hidden;
+    text-align: center;
 }
 /*user-nav-child-start*/
 #nav-bar .user-info-wrap{
@@ -1118,6 +1121,7 @@ ul.pr-record-list li b{
     color: #505050;
     margin-top: 10px;
     height: 76px;
+    word-break: break-all;
 }
 .forum-list-wrap .forum-font-cover a.btn-font-all{
     color: #414c8e;
@@ -1201,6 +1205,7 @@ ul.pr-record-list li b{
     line-height: 24px;
     color: #505050;
     margin-top: 10px;
+    word-break: break-all;
 }
 .forum-detail-wrap .comment-tool-wrap{
     position: relative;

@@ -236,7 +236,7 @@ $(function(){
                 '<a href="javascript:void(0);" id="upload_btn_wrap">上传图片<input id="upload_btn" type="file" accept="image/jpg,image/jpeg,image/png" name=img></a>'+
                 '<div class="item-wrap" style="text-align: center;">'+
                 '<div style="display: inline-block">'+
-                '<button class="layui-btn layui-btn-normal" style="margin-right: 10px;">保存</button>'+
+                '<span class="layui-btn layui-btn-normal btn-save" style="margin-right: 10px;">保存</span>'+
                 '<span class="layui-btn layui-btn-primary" onclick="layer.closeAll()">取消</span>'+
                 '</div>'+
                 '</div>'+
@@ -244,6 +244,55 @@ $(function(){
                 success: function(layero, index){
                     form.render(); //更新全部
                     form.render('select'); //刷新select选择框渲染
+
+                    $('#upload_btn').off('change').on('change',function(){
+                        var file_form = new FormData($('#user-pic-form')[0]); //提交表单所有数据
+                        $.ajax({
+                            type: "post",
+                            url: "/about/upload",
+                            data: file_form,
+                            processData: false,
+                            contentType: false,
+                            async: true,
+                            datatype: "JSON",
+                            success: function (obj) {
+                                var data = $.parseJSON(obj);
+                                console.log(data);
+                                if (data.code = !200) {
+                                    layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
+                                } else {
+                                    $('#user-pic-form .avatar').attr({'src':url_pic+'data.data.path'+'data.data.file','data-path':data.data.path,'data-file':data.data.file})
+                                }
+                                $('#user-pic-form')[0].reset();
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                console.log(XMLHttpRequest.readyState);
+                            }
+                        });
+                    });
+
+                    $('#user-pic-form .btn-save').on('click',function(){
+                        var param = {
+                            url:'user/sitePost',
+                            data:{
+                                path:$('#user-pic-form .avatar').attr('data-path'),
+                                file:$('#user-pic-form .avatar').attr('data-file')
+                            }
+                        };
+                        function successFun(data){
+                            console.log(data);
+                            data = data.data;
+                            if(data.code!=200){
+                                layer.msg(data.message, {icon: 2,anim: 6,time:2*1000});
+                            }else {
+                                layer.closeAll();
+                                layer.msg(data.message,{anim:0,time:1500});
+                                $('.user-result-wrap .avatar-wrap .avatar').attr('src',data.data.avatar);
+                            }
+                        }
+                        $.JsonRpc(param,successFun);
+
+                    });
                 }
             });
         });
@@ -265,8 +314,6 @@ $(function(){
                 }
             };
             function successFun(data){
-                console.log(data);
-                data.code=200;
                 if(data.code!=200){
                     layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
                 }else {
@@ -302,7 +349,6 @@ $(function(){
                 return page ? page[1] : 1;
             }()
             ,jump: function(obj, first){
-                console.log(obj);
                 if(!first){
                     var param = {
                         url:'society/comment',
@@ -338,8 +384,6 @@ $(function(){
                 }
             }
         });
-
-
 
     });
 });

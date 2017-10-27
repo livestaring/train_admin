@@ -136,7 +136,7 @@
                         <span class="fl"><?=$v['date']?></span>
                         <span class="fr"><?=$v['start_time']?>-<?=$v['end_time']?></span>
                     </p>
-                    <?php if($v['booked'] == 2):?>
+                    <?php if($v['booked'] == 1):?>
                     <span class="btn-cancel" data-llid="<?=$v['llid']?>" data-status="<?=$v['booked']?>"></span>
                     <?php else:?>
                     <span class="btn-sure" data-llid="<?=$v['llid']?>" data-status="<?=$v['booked']?>"></span>
@@ -146,7 +146,7 @@
                     <p><?=$v['name']?></p>
                     <p>
                         讲师：<?=$v['nickname']?>
-                        <span class="fr user-num"><i class="am-icon-user"></i>&nbsp;<?=$v['enrol']?></span>
+                        <span class="fr user-num"><i class="am-icon-user"></i>&nbsp;<b class="focus-num"><?=$v['enrol']?></b></span>
                     </p>
                 </div>
             </li>
