@@ -7,58 +7,27 @@
     <meta name="wap-font-scale" content="no">
     <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <title>论坛发帖</title>
-    <link rel="stylesheet" href="../css/reset.css">
-    <link rel="stylesheet" href="../css/mui.min.css">
-    <link rel="stylesheet" href="../css/dropload.css">
-    <script src="../js/asset/flexible_css.debug.js"></script>
-    <script src="../js/asset/flexible.debug.js"></script>
-    <link rel="stylesheet" href="../css/main_train.css">
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/mui.min.css">
+    <link rel="stylesheet" href="/css/dropload.css">
+    <script src="/js/asset/flexible_css.debug.js"></script>
+    <script src="/js/asset/flexible.debug.js"></script>
+    <link rel="stylesheet" href="/css/main_train.css">
 </head>
 <body id="test" style="height: auto;">
 <div id="back-btn-wrap">
-    <a class="back-btn" href="javascript:history.go(-1)"></a>论坛发帖<a href="forumSend" class="btn-edit mui-icon mui-icon-compose"></a>
+    <a class="back-btn" href="javascript:history.go(-1)"></a>论坛发帖<a href="/mobile/forum/send" class="btn-edit mui-icon mui-icon-compose"></a>
 </div>
 
-<!--下拉刷新容器
-<div id="refreshContainer" class="mui-content mui-scroll-wrapper">
-    <div class="mui-scroll" id="forumListWrap" class="content-main">
-        &lt;!&ndash;数据列表&ndash;&gt;
-        <ul class="mui-table-view mui-table-view-chevron" id="gr-forum-list">
-
-        </ul>
-    </div>
-</div>-->
 <div class="content-main" id="forumListWrap">
     <ul id="gr-forum-list" data-page="">
-        <!--<li class="item clearfix">
-            <a href="forumDetail.html?">
-                <div class="avatar-wrap fl">
-                    <img class="avatar" src="../img/icon-1.png" alt="">
-                </div>
-                <div class="list-right-wrap">
-                    <h3 class="clearfix">
-                        文章名称文章名称文章名称文章名称文章名称
-                        &lt;!&ndash;<button class="btn4 fr">联系我</button>&ndash;&gt;
-                    </h3>
-                    <p class="tips-wrap clearfix">
-                        <span>王小丫</span>
-                        <b>2017-9-22</b>
-                        &lt;!&ndash;<b>1小时</b>
-                        <i>考试</i>
-                        <span class="fr">培训500人</span>&ndash;&gt;
-                        <i class="fr mui-icon mui-icon-chatbubble comment-num">1w+</i>
-
-                    </p>
-                </div>
-            </a>
-        </li>-->
     </ul>
 </div>
-<script src="../js/asset/jquery.min.js"></script>
-<script src="../js/asset/dropload.js"></script>
-<script src="../js/asset/common.js"></script>
-<script src="../js/asset/mui.min.js"></script>
-<script src="../js/asset/jrrpc.js"></script>
+<script src="/js/asset/jquery.min.js"></script>
+<script src="/js/asset/dropload.js"></script>
+<script src="/js/asset/common.js"></script>
+<script src="/js/asset/mui.min.js"></script>
+<script src="/js/asset/jrrpc.js"></script>
 
 <script>
     $(function() {
@@ -104,7 +73,7 @@
                     $.each(data,function(i){
                         $(
                             '<li class="item clearfix">'+
-                            '<a href="forumDetail?sid='+data[i].sid+'">'+
+                            '<a href="/mobile/forum/detail?sid='+data[i].sid+'">'+
                             '<div class="avatar-wrap fl">'+
                             '<img class="avatar" src="'+data[i].avatar+'" alt="">'+
                             '</div>'+
