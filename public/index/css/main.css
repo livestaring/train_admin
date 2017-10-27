@@ -672,12 +672,16 @@ i.icon-play{
     float: right;
     width: 380px;
 }
+.home-bot-wrap .right-box .scroll-common-wrap{
+    max-height: 610px;
+
+}
 .home-bot-wrap .right-box ul.good-list-wrap{
     background: #fff;
     padding: 10px 20px;
     color: #aaa;
-    max-height: 610px;
-    overflow: auto;
+    /*max-height: 610px;*/
+    /*overflow: auto;*/
 }
 ul.good-list-wrap li{
     border-bottom: 1px dashed #e6e6e6;

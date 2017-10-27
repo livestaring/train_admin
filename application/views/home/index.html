@@ -13,7 +13,7 @@
                 <p class="train-time"><?=$play['date']?>  <?=$play['start_time']?>-<?=$play['end_time']?></p>
             </div>
             <div class="train-brief-wrap">
-                <div class="train-brief-sm-wrap">
+                <div class="train-brief-sm-wrap scroll-common-wrap">
                     <h3>课程简介</h3>
                     <p class=""><?=$play['introduction']?></p>
                 </div>
@@ -56,13 +56,10 @@
             <div class="top">
                 <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)" alt="<?=$play['section']?>"><div class="info">
                     <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
-                    <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>在线</b><i><?=$play['click']?></i></span></p>
+                    <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>在线</b><i class="fans-num"><?=$play['click']?></i></span></p>
                 </div>
             </div>
             <div id="video-train">
-                <?=$video['url'][0]?><br>
-                <?=$video['url'][1]?><br>
-                <?=$video['url'][2]?>
             </div>
         </div>
         <div class="live-right-content">
@@ -70,22 +67,9 @@
                 <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
             </div>
             <div class="comment-out-wrap">
-                <div class="comment-wrap">
+                <div class="comment-wrap scroll-common-wrap">
                     <ul class="comment-list-wrap clearfix">
-                        <li class="clearfix">
-                            <img class="avatar" src="" onerror = "iService.imgNoFind(this)" alt="">
-                            <div class="comment-info fr">
-                                <span class="nickname">圆圆圆圆：</span>
-                                <p class="comment justify">培训是一种有组织的知识传递、技能传递、标准传递、信息传递、信念传递、管理训诫行为。</p>
-                            </div>
-                        </li>
-                        <li class="clearfix">
-                            <img class="avatar" src="" onerror = "iService.imgNoFind(this)" alt="">
-                            <div class="comment-info fr">
-                                <span class="nickname">圆圆圆圆：</span>
-                                <p class="comment justify">培训是一种有组织的知识传递、技能传递、标准传递、信息传递、信念传递、管理训诫行为。</p>
-                            </div>
-                        </li>
+
                     </ul>
                 </div>
                 <div class="comment-tool-wrap">
@@ -188,17 +172,20 @@
     <div class="right-box">
         <h1><span>优秀学员</span><b class="fr">2017年度总榜</b></h1>
         <hr>
-        <ul class="good-list-wrap">
-            <?php foreach($excellent as $k=>$v):?>
-            <li class="clearfix">
-                <i class="rank-num"><?=$k+1?></i><img class="avatar" src="<?=$v['avatar']?>" alt="<?=$v['section']?>"><div class="user-info">
-                <p><?=$v['nickname']?></p>
-                <p><?=$v['section']?></p>
-            </div>
-                <span class="fr que-num"><i><?=$v['correct']?></i>题</span>
-            </li>
-            <?php endforeach;?>
-        </ul>
+        <div class="scroll-common-wrap">
+            <ul class="good-list-wrap">
+                <?php foreach($excellent as $k=>$v):?>
+                <li class="clearfix">
+                    <i class="rank-num"><?=$k+1?></i><img class="avatar" src="<?=$v['avatar']?>" alt="<?=$v['section']?>"><div class="user-info">
+                    <p><?=$v['nickname']?></p>
+                    <p><?=$v['section']?></p>
+                </div>
+                    <span class="fr que-num"><i><?=$v['correct']?></i>题</span>
+                </li>
+                <?php endforeach;?>
+            </ul>
+        </div>
+
     </div>
 </div>
 <?php include COMMON_PATH.'/index/footer.html' ?>
@@ -296,7 +283,14 @@
                     title: false,
                     resize: false,
                     shadeClose:false,
-                    content: '<div class="code-share-wx-wrap"><img alt="分享二维码" src="/../public/index/img/logo.png" /><p><?=$_SERVER["HTTP_HOST"]?>/Share/Share/live?llid=<?=$play["llid"]?></p></div>'
+                    content: '<div class="code-share-wx-wrap"><div id="qrcode"  /><p>微信扫一扫分享到手机</p></div>',
+                    success: function(){
+                        var qrcode = new QRCode(document.getElementById("qrcode"), {
+                            width : 120,
+                            height : 120
+                        });
+                        qrcode.makeCode('http://'+'<?=$_SERVER["HTTP_HOST"]?>/Share/live?llid=<?=$play["llid"]?>');
+                    }
                 });
             });
 
@@ -322,7 +316,7 @@
                 "flv":  flv_mp4, //增加了一个flv的播放地址，用于PC平台的播放
                 "autoplay" : false,      //iOS下safari浏览器是不开放这个能力的
                 "flash": true,
-                "coverpic" : {"style": "cover", "src": "/index/img/logo.png"},
+                "coverpic" : {"style": "cover", "src": "/index/img/cover.png"},
                 "width" :  live_width,//视频的显示宽度，请尽量使用视频分辨率宽度
                 "height" : live_height, //视频的显示高度，请尽量使用视频分辨率高度
                 "controls":"no",
