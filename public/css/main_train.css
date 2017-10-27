@@ -206,7 +206,7 @@ button:enabled:active {
   z-index: 1;
   -webkit-box-sizing: content-box;
           box-sizing: content-box;
-  background: url("../img/top-bg.png") no-repeat center;
+  background: url("/img/top-bg.png") no-repeat center;
   background-size: cover;
 }
 
@@ -232,7 +232,7 @@ button:enabled:active {
   height: 44px;
   line-height: 44px;
   left: 0;
-  /*background: url("../img/icon-back.png") center center no-repeat;*/
+  /*background: url("/img/icon-back.png") center center no-repeat;*/
 }
 
 #back-btn-wrap .back-btn:before {
@@ -918,7 +918,7 @@ p.option-text {
 #gr-forum-list li i.comment-num:before {
   content: '';
   display: inline-block;
-  background: url("../img/icon-msg.png") no-repeat;
+  background: url("/img/icon-msg.png") no-repeat;
   background-size: cover;
   vertical-align: middle;
 }
@@ -1775,7 +1775,7 @@ p.sm-tips {
   display: inline-block;
   text-align: center;
   position: relative;
-  background: url("../img/icon-upload.png") no-repeat;
+  background: url("/img/icon-upload.png") no-repeat;
   background-size: cover;
   width: calc((10rem - 68px)/4);
   height: calc((10rem - 68px)/4);
@@ -2030,7 +2030,7 @@ p.sm-tips {
 #fmDetail .top i.comment-num:before {
   content: '';
   display: inline-block;
-  background: url("../img/icon-msg.png") no-repeat;
+  background: url("/img/icon-msg.png") no-repeat;
   background-size: cover;
   vertical-align: middle;
 }

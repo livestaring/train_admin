@@ -1,5 +1,5 @@
 
-var selSessHeadUrl = "../img/logo.png"; //默认群组头像
+var selSessHeadUrl = "/img/logo.png"; //默认群组头像
 
 
 /*
