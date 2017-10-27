@@ -26,10 +26,10 @@
             <li class="layui-nav-item"><a href="/ranking/index">优秀学员</a></li>
             <li class="layui-nav-item"><a href="/society/index">论坛发帖</a></li>
             <li class="layui-nav-item fr" id="nav-user">
-                <a  href="javascript:void(0);"><img id="user-avatar" src="<?=$user['avatar']?>" alt="<?=$user['nickname']?>"></a>
+                <a  href="javascript:void(0);"><img id="user-avatar" src="../../index.php" alt="<?=$user['nickname']?>"></a>
                 <div class="layui-nav-child user-info-wrap"> <!-- 二级菜单 -->
                     <div class="top">
-                        <img src="<?=$user['avatar']?>" alt="">
+                        <img src="../../index.php" alt="">
                         <div class="user-info">
                             <p><b class="user-name"><?=$user['nickname']?></b>&nbsp;<?=$user['section']?></p>
                             <p>成绩：<?=$user['ranking']['count']?>题&nbsp;&nbsp;第<?=$user['ranking']['ranking']?>名</p>
