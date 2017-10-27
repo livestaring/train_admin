@@ -225,6 +225,8 @@ $(function(){
 
         //修改头像
         $('.user-result-wrap .avatar-wrap').off('click').on('click',function(){
+
+            var img_src = $('.user-result-wrap .avatar-wrap .avatar').attr('src');
             layer.open({
                 type: 1,
                 title: false,
@@ -232,7 +234,7 @@ $(function(){
                 shadeClose:false,
                 content: '<form id="user-pic-form" class="form-wrap layui-form" action="">'+
                 '<h1>修改头像</h1>'+
-                '<img class="avatar" src="../../public/home/assets/img/logo.png"/><br />'+
+                '<img class="avatar" src="'+img_src+'"/><br />'+
                 '<a href="javascript:void(0);" id="upload_btn_wrap">上传图片<input id="upload_btn" type="file" accept="image/jpg,image/jpeg,image/png" name=img></a>'+
                 '<div class="item-wrap" style="text-align: center;">'+
                 '<div style="display: inline-block">'+
@@ -261,7 +263,7 @@ $(function(){
                                 if (data.code = !200) {
                                     layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
                                 } else {
-                                    $('#user-pic-form .avatar').attr({'src':url_pic+'data.data.path'+'data.data.file','data-path':data.data.path,'data-file':data.data.file})
+                                    $('#user-pic-form .avatar').attr({'src':url_pic+data.data.path+data.data.file,'data-path':data.data.path,'data-file':data.data.file})
                                 }
                                 $('#user-pic-form')[0].reset();
                             },
@@ -281,10 +283,11 @@ $(function(){
                         };
                         function successFun(data){
                             console.log(data);
-                            data = data.data;
                             if(data.code!=200){
+                                data = data.data;
                                 layer.msg(data.message, {icon: 2,anim: 6,time:2*1000});
                             }else {
+                                data = data.data;
                                 layer.closeAll();
                                 layer.msg(data.message,{anim:0,time:1500});
                                 $('.user-result-wrap .avatar-wrap .avatar').attr('src',data.data.avatar);
@@ -296,6 +299,7 @@ $(function(){
                 }
             });
         });
+
 
         //提交评论
         $('.fd-wrap #btn-send').off('click').on('click',function(){
@@ -384,6 +388,7 @@ $(function(){
                 }
             }
         });
+    //    test
 
     });
 });
