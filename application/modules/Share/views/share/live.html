@@ -10,9 +10,9 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="-1">
     <title>LiveTraining<?=$title?></title>
-    <script src="/js/asset/sdk/TcPlayer-2.2.0.js"></script>
+    <script src="/share/js/sdk/TcPlayer-2.2.0.js"></script>
     <script type="text/javascript" src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
-    <link rel="stylesheet" href="/css/mui.min.css">
+    <link rel="stylesheet" href="/share/css/mui.min.css">
     <style>
         *{
             margin: 0;
@@ -116,7 +116,7 @@
             margin: -40px 0 0 -40px;
             cursor: pointer;
             background-position: -1px -81px;
-            background-image: url("/img/sprite_icon.png");
+            background-image: url("/share/img/sprite_icon.png");
             background-repeat: no-repeat;
             z-index: 1000;
             display: none;
@@ -188,62 +188,6 @@
             color: #fff;
             margin-right: 4px;
         }
-        /*粉丝等级图标引入*/
-        /*用户等级图标*/
-        .user_leval_mark{
-            display: inline-block;
-            width: 22px;
-            height: 22px;
-        }
-        .user_leval_1{
-            background: url(/img/leval1.png) no-repeat;
-            background-size: cover;
-        }
-        .user_leval_2{
-            background: url(/img/leval1.png) no-repeat;
-            background-size: cover;
-        }
-        .user_leval_3{
-            background: url(/img/leval1.png) no-repeat;
-            background-size: cover;
-        }
-        .user_leval_4{
-            background: url(/img/leval1.png) no-repeat;
-            background-size: cover;
-        }
-        .user_leval_5{
-            background: url(/img/leval1.png) no-repeat;
-            background-size: cover;
-        }
-
-        /*swiper样式*/
-        .swiper-container {
-            width: 100%;
-            height: 130px;
-            margin: 10px auto;
-        }
-        .swiper-slide {
-            text-align: center;
-            font-size: 18px;
-            background: #fff;
-            width: 130px;
-            /* Center slide text vertically */
-            display: -webkit-box;
-            display: -ms-flexbox;
-            display: -webkit-flex;
-            display: flex;
-            -webkit-box-pack: center;
-            -ms-flex-pack: center;
-            -webkit-justify-content: center;
-            justify-content: center;
-            -webkit-box-align: center;
-            -ms-flex-align: center;
-            -webkit-align-items: center;
-            align-items: center;
-        }
-        .playback-container{
-            position: relative;
-        }
         .playback-wrap .item{
             display: block;
             width: 130px;
@@ -291,7 +235,7 @@
             display: inline-block;
             width: 44px;
             height: 44px;
-            background: url(/img/icon_chat.png) no-repeat;
+            background: url(/share/img/icon_chat.png) no-repeat;
             background-size: cover;
 
         }
@@ -459,7 +403,7 @@
         </h3>
         <section class="top">
             <div class="top-left-wrap">
-                <img class="host-avatar" src='/img/avatar.png'>
+                <img class="host-avatar" src='/share/img/avatar.png'>
                 <article class="info">
                     <span class="host-name"><?=$info['nickname']?></span>
                     <span class="fans-num"><?=$info['click']?></span>在线
@@ -493,7 +437,7 @@
         </h3>
         <section class="top">
             <div class="top-left-wrap">
-                <img class="host-avatar" src='/img/avatar.png' />
+                <img class="host-avatar" src='/share/img/avatar.png' />
                 <article class="info">
                     <span class="host-name"><?=$info['nickname']?></span>
                     <span class="fans-num"><?=$info['viewing']?></span>观看
@@ -506,7 +450,7 @@
 
     <!--直播结束页面展示-->
     <div class="playback-tips-wrap" style=" display: none;">
-        <img class="avatar" src="/img/avatar.png" />
+        <img class="avatar" src="/share/img/avatar.png" />
         <p class="teach"><?=$info['name']?>:<?=$info['nickname']?></p>
         <h3>直播已结束</h3>
         <div class="back-info-wrap">
@@ -526,12 +470,12 @@
 
 </div>
 
-<script src="/js/asset/jquery.min.js"></script>
-<script src="/js/asset/common.js"></script>
-<script src="/js/asset/mui.min.js"></script>
-<script src="/js/asset/sdk/webim.js"></script>
-<script src="/js/asset/sdk/json2.js"></script>
-<script src="/js/asset/jrrpc.js"></script>
+<script src="/share/js/jquery.min.js"></script>
+<script src="/share/js/common.js"></script>
+<script src="/share/js/mui.min.js"></script>
+<script src="/share/js/sdk/webim.js"></script>
+<script src="/share/js/sdk/json2.js"></script>
+<script src="/share/js/jrrpc.js"></script>
 
 <script type="text/javascript">
 
@@ -551,7 +495,7 @@
     }
 
 </script>
-<script src="/js/asset/im_visit.js"></script>
+<script src="/share/js/im_visit.js"></script>
 <script>
     $(function(){
         mui.init();
