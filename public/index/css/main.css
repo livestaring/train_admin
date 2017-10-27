@@ -392,12 +392,12 @@ body{
 .slide-wrap .swiper-button-next{
     width: 36px;
     height: 36px;
-    background: url("../img/pc-sprite.png") 36px 36px;
+    background: url("/index/img/pc-sprite.png") 36px 36px;
 }
 .slide-wrap .swiper-button-prev{
     width: 36px;
     height: 36px;
-    background: url("../img/pc-sprite.png") 0 36px;
+    background: url("/index/img/pc-sprite.png") 0 36px;
 }
 .live-left-content .code-wrap{
     background: #f6f6f6;
@@ -590,7 +590,7 @@ i.icon-play{
     display: inline-block;
     width: 36px;
     height: 36px;
-    background: url("../img/pc-sprite.png");
+    background: url("/index/img/pc-sprite.png");
 
 }
 

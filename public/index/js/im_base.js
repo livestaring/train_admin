@@ -1,5 +1,5 @@
 
-var selSessHeadUrl = "../img/logo.png"; //默认群组头像
+var selSessHeadUrl = "/index/img/logo.png"; //默认群组头像
 
 
 /*
@@ -354,7 +354,7 @@ function showMsg(msg) {
 
             var tpl1 =
                 '<li class="clearfix">'+
-                    '<img class="avatar fl" src="/home/assets/img/logo.png" onerror="iService.imgNoFind(this)" alt="">'+
+                    '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)" alt="">'+
                     '<div class="comment-info fl">'+
                     '<span class="nickname">'+msg_test.nickName+'：</span>'+
                 '<p class="comment justify">'+msg_test.msg+'</p>'+
@@ -368,7 +368,7 @@ function showMsg(msg) {
             fansInNum.html(parseInt(fansInNum.html())+1);
             var tpl2=
                 '<li class="clearfix">'+
-                '<img class="avatar fl" src="/home/assets/img/logo.png" onerror="iService.imgNoFind(this)" alt="">'+
+                '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)" alt="">'+
                 '<div class="comment-info fl">'+
                 '<span class="nickname">'+msg_test.nickName+'：</span>'+
                 '<p class="comment justify">'+msg_test.msg+'</p>'+
@@ -382,7 +382,7 @@ function showMsg(msg) {
             fansInNum.html(parseInt(fansInNum.html())-1);
             var tpl3=
                 '<li class="clearfix">'+
-                '<img class="avatar fl" src="/home/assets/img/logo.png" onerror="iService.imgNoFind(this)" alt="">'+
+                '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)" alt="">'+
                 '<div class="comment-info fl">'+
                 '<span class="nickname">'+msg_test.nickName+'：</span>'+
                 '<p class="comment justify">'+msg_test.msg+'</p>'+
