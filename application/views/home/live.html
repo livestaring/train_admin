@@ -10,8 +10,8 @@
                 <span class="btn-view-mini">培训时间</span>
                 <p class="train-time"><?=$play['date']?>  <?=$play['start_time']?>-<?=$play['end_time']?></p>
             </div>
-            <div class="train-brief-wrap">
-                <div class="train-brief-sm-wrap">
+            <div class="train-brief-wrap ">
+                <div class="train-brief-sm-wrap scroll-common-wrap">
                     <h3>课程简介</h3>
                     <p class=""><?=$play['introduction']?></p>
                 </div>
@@ -42,7 +42,7 @@
 
             <?php endif;?>
             <div class="code-wrap clearfix">
-                <img class="code fl" src="" alt="">
+                <img class="code fl" src="/index/img/code-down.png" alt="">
                 <div class="fr">
                     <p class="justify">扫一扫用手机观看</p>
                     <a href="javascript:void(0);"><span class="am-icon-apple">&nbsp;&nbsp;</span>App Store下载</a>
@@ -54,14 +54,11 @@
             <div class="top">
                 <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)" alt="<?=$play['section']?>"><div class="info">
                     <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
-                    <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>在线</b><i><?=$play['click']?></i></span></p>
+                    <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>在线</b><i class="fans-num"><?=$play['click']?></i></span></p>
                 </div>
             </div>
             <div id="video-train">
-                <?=$play['status']?><br>
-                <?=$video['url'][0]?><br>
-                <?=$video['url'][1]?><br>
-                <?=$video['url'][2]?>
+
             </div>
         </div>
         <div class="live-right-content">
@@ -69,79 +66,75 @@
                 <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
             </div>
             <div class="comment-out-wrap">
-                <div class="comment-wrap">
+                <div class="comment-wrap scroll-common-wrap">
                     <ul class="comment-list-wrap clearfix">
-                        <li class="clearfix">
-                            <img class="avatar" src="" onerror = "iService.imgNoFind(this)" alt="">
-                            <div class="comment-info fr">
-                                <span class="nickname">圆圆圆圆：</span>
-                                <p class="comment justify">培训是一种有组织的知识传递、技能传递、标准传递、信息传递、信念传递、管理训诫行为。</p>
-                            </div>
-                        </li>
-                        <li class="clearfix">
-                            <img class="avatar" src="" onerror = "iService.imgNoFind(this)" alt="">
-                            <div class="comment-info fr">
-                                <span class="nickname">圆圆圆圆：</span>
-                                <p class="comment justify">培训是一种有组织的知识传递、技能传递、标准传递、信息传递、信念传递、管理训诫行为。</p>
-                            </div>
-                        </li>
+
                     </ul>
                 </div>
                 <div class="comment-tool-wrap">
-                    <input placeholder="和大家一起讨论吧" class="comment-input" type="text" />
-                    <i class="fr" id="btn-send">发送</i>
+                    <input placeholder="和大家一起讨论吧" id="send_msg_text" class="comment-input" type="text" />
+                    <i class="fr" id="btn-send" onclick="onSendMsg(1);">发送</i>
                 </div>
             </div>
         </div>
     </div>
 </div>
 <?php include COMMON_PATH.'/index/footer.html' ?>
-<script type="text/javascript" src="/index/js/swiper/swiper.min.js"></script>
 <script src="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.js"></script>
 <script type="text/javascript" src="/index/js/swiper/swiper.min.js"></script>
+
 <script type="text/javascript" src="/index/sdk/TcPlayer-2.2.0.js"></script>
 <script type="text/javascript" src="/index/js/libs/qrcode.min.js"></script>
 
 <script type="text/javascript">
     var avChatRoomId = "<?=$video['channel']?>";//群组ID
-    function getLogInfo (){
-        //调用后台接口得到用户im信息以及视频状态
-        var loginInfo = {
-            'sdkAppID': "<?=$video['sdkAppID']?>", //用户所属应用id,必填
-            'appIDAt3rd': "<?=$video['sdkAppID']?>", //用户所属应用id，必填
-            'accountType': "<?=$video['accountType']?>", //用户所属应用帐号类型，必填
-            'identifier': "<?=$video['udid']?>", //当前用户ID,必须是否字符串类型，选填
-            'identifierNick': "<?=$video['nickname']?>", //当前用户昵称，选填
-            'userSig': "<?=$video['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
-            'headurl': "<?=$video['avatar']?>", //当前用户默认头像，选填
-        };
-        return loginInfo;
-    }
+    //    function getLogInfo (){}     return loginInfo;
 
+    //调用后台接口得到用户im信息以及视频状态
+    var loginInfo = {
+        'sdkAppID': "<?=$video['sdkAppID']?>", //用户所属应用id,必填
+        'appIDAt3rd': "<?=$video['sdkAppID']?>", //用户所属应用id，必填
+        'accountType': "<?=$video['accountType']?>", //用户所属应用帐号类型，必填
+        'identifier': "<?=$video['udid']?>", //当前用户ID,必须是否字符串类型，选填
+        'identifierNick': "<?=$video['nickname']?>", //当前用户昵称，选填
+        'userSig': "<?=$video['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
+        'headurl': "<?=$video['avatar']?>", //当前用户默认头像，选填
+    };
 </script>
+<script type="text/javascript" src="/index/sdk/webim.js?v=1"></script>
+<script type="text/javascript" src="/index/sdk/json2.js"></script>
+<script type="text/javascript" src="/index/js/im_group_notice.js"></script>
+<script type="text/javascript" src="/index/js/im_base.js"></script>
+
 <script>
     navActive(0);
-    $(function(){
-        var scroll_Init = function(){
-            var content=$(".scroll-common-wrap"),autoScrollTimer=500,autoScrollTimerAdjust;
-            content.mCustomScrollbar({
-                scrollButtons:{enable:false},
-                callbacks:{
-                    whileScrolling:function(){
+
+    var scroll_Init = function(){
+        var content=$(".scroll-common-wrap"),autoScrollTimer=500,autoScrollTimerAdjust;
+        content.mCustomScrollbar({
+            scrollButtons:{enable:false},
+            callbacks:{
+                whileScrolling:function(){
 //                    autoScrollTimerAdjust=autoScrollTimer*this.mcs.topPct/100;
-                    },
-                    onScroll:function(){
-                    }
+                },
+                onScroll:function(){
                 }
-            });
-        };
-        scroll_Init();
+            }
+        });
+    };
+    scroll_Init();
 
-        /*var scrollAuto = function(now_wrap){
-         $(now_wrap).mCustomScrollbar("scrollTo","bottom",{scrollInertia:500,scrollEasing:"easeInOutSmooth"});
-         };
-         scrollAuto();*/
+    var scrollAuto = function(now_wrap){
+        $(now_wrap).mCustomScrollbar("scrollTo","bottom",{scrollInertia:500,scrollEasing:"easeInOutSmooth"});
+    };
 
+    $(function(){
+        $(".comment-input").keydown(function(e) {
+            if (e.keyCode == 13) {
+                onSendMsg(1);
+            }
+        });
+//         scrollAuto();
         var my_swiper = new Swiper('.swiper-container', {
             nextButton: '.swiper-button-next',
             prevButton: '.swiper-button-prev',

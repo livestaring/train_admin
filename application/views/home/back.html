@@ -1,5 +1,6 @@
 <?php include COMMON_PATH.'/index/header.html' ?>
 <link rel="stylesheet" href="/index/js/swiper/swiper.min.css">
+<link href="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.css" rel="stylesheet" type="text/css"/>
 
 <style>
     video,embed{
@@ -18,7 +19,7 @@
                 <p class="train-time"><?=$play['date']?>  <?=$play['start_time']?>-<?=$play['end_time']?></p>
             </div>
             <div class="train-brief-wrap">
-                <div class="train-brief-sm-wrap">
+                <div class="train-brief-sm-wrap scroll-common-wrap">
                     <h3>课程简介</h3>
                     <p class=""><?=$play['introduction']?></p>
                 </div>
@@ -49,7 +50,7 @@
 
             <?php endif;?>
             <div class="code-wrap clearfix">
-                <img class="code fl" src="" alt="">
+                <img class="code fl" src="/index/img/code-down.png" alt="">
                 <div class="fr">
                     <p class="justify">扫一扫用手机观看</p>
                     <a href="javascript:void(0);"><span class="am-icon-apple">&nbsp;&nbsp;</span>App Store下载</a>
@@ -74,13 +75,29 @@
     </div>
 </div>
 <?php include COMMON_PATH.'/index/footer.html' ?>
+<script src="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.js"></script>
 <script type="text/javascript" src="/index/js/swiper/swiper.min.js"></script>
 <script type="text/javascript" src="/index/sdk/TcPlayer-2.2.0.js"></script>
 <script type="text/javascript" src="/index/js/libs/qrcode.min.js"></script>
 
-
 <script>
-    navActive(0);
+    navActive(1);
+
+    var scroll_Init = function(){
+        var content=$(".scroll-common-wrap"),autoScrollTimer=500,autoScrollTimerAdjust;
+        content.mCustomScrollbar({
+            scrollButtons:{enable:false},
+            callbacks:{
+                whileScrolling:function(){
+//                    autoScrollTimerAdjust=autoScrollTimer*this.mcs.topPct/100;
+                },
+                onScroll:function(){
+                }
+            }
+        });
+    };
+    scroll_Init();
+
     $(function(){
         var my_swiper = new Swiper('.swiper-container', {
             nextButton: '.swiper-button-next',

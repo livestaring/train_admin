@@ -65,7 +65,9 @@
 .mCSB_scrollTools{
     opacity: 1!important;
 }
-
+.mCSB_inside > .mCSB_container{
+    margin-right: 10px!important;
+}
 
 html,body{
     font-size: 14px;
@@ -474,6 +476,7 @@ body{
     position: relative;
 }
 .comment-wrap{
+    height: 646px;
     /*overflow: auto;*/
 }
 .comment-tool-wrap{
@@ -511,8 +514,8 @@ body{
     z-index: 3;
 }
 .live-right-content .comment-list-wrap{
-    height: 646px;
-    overflow: auto;
+    /*height: 646px;
+    overflow: auto;*/
 
 }
 .live-right-content .comment-list-wrap li{

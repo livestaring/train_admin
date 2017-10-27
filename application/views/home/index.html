@@ -1,5 +1,7 @@
 <?php include COMMON_PATH.'/index/header.html' ?>
 <link rel="stylesheet" href="/index/js/swiper/swiper.min.css">
+<link href="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.css" rel="stylesheet" type="text/css"/>
+
 <!--直播部分-->
 <?php if(!empty($play)):?>
 <div class="main-content">
@@ -200,16 +202,15 @@
     </div>
 </div>
 <?php include COMMON_PATH.'/index/footer.html' ?>
+<script src="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.js"></script>
 <script type="text/javascript" src="/index/js/swiper/swiper.min.js"></script>
+
 <script type="text/javascript" src="/index/sdk/TcPlayer-2.2.0.js"></script>
 <script type="text/javascript" src="/index/js/libs/qrcode.min.js"></script>
-<script type="text/javascript" src="/index/sdk/webim.js?v=1"></script>
-<script type="text/javascript" src="/index/sdk/json2.js"></script>
-<script type="text/javascript" src="/index/js/im_base.js"></script>
-<script type="text/javascript" src="/index/js/im_group_notice.js"></script>
+
 <script type="text/javascript">
     var avChatRoomId = "<?=$video['channel']?>";//群组ID
-//    function getLogInfo (){}     return loginInfo;
+    //    function getLogInfo (){}     return loginInfo;
 
     //调用后台接口得到用户im信息以及视频状态
     var loginInfo = {
@@ -221,12 +222,42 @@
         'userSig': "<?=$video['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
         'headurl': "<?=$video['avatar']?>", //当前用户默认头像，选填
     };
-
-
 </script>
+<script type="text/javascript" src="/index/sdk/webim.js?v=1"></script>
+<script type="text/javascript" src="/index/sdk/json2.js"></script>
+<script type="text/javascript" src="/index/js/im_group_notice.js"></script>
+<script type="text/javascript" src="/index/js/im_base.js"></script>
+
 <script>
     navActive(0);
+
+    var scroll_Init = function(){
+        var content=$(".scroll-common-wrap"),autoScrollTimer=500,autoScrollTimerAdjust;
+        content.mCustomScrollbar({
+            scrollButtons:{enable:false},
+            callbacks:{
+                whileScrolling:function(){
+//                    autoScrollTimerAdjust=autoScrollTimer*this.mcs.topPct/100;
+                },
+                onScroll:function(){
+                }
+            }
+        });
+    };
+    scroll_Init();
+
+    var scrollAuto = function(now_wrap){
+        $(now_wrap).mCustomScrollbar("scrollTo","bottom",{scrollInertia:500,scrollEasing:"easeInOutSmooth"});
+    };
+
+
     $(function(){
+        $(".comment-input").keydown(function(e) {
+            if (e.keyCode == 13) {
+                onSendMsg(1);
+            }
+        });
+
         var my_swiper = new Swiper('.swiper-container', {
             nextButton: '.swiper-button-next',
             prevButton: '.swiper-button-prev',
@@ -267,7 +298,57 @@
                     shadeClose:false,
                     content: '<div class="code-share-wx-wrap"><img alt="分享二维码" src="/../public/index/img/logo.png" /><p><?=$_SERVER["HTTP_HOST"]?>/Share/Share/live?llid=<?=$play["llid"]?></p></div>'
                 });
-            })
+            });
+
+            //回放 9代表回放  2代表直播   <?=$play['status']?>
+
+            var play_url = "<?=$video['url'][2]?>",
+                    flv_mp4 = "<?=$video['url'][1]?>";
+            var refer_width = 400;
+            var refer_height = 710;
+            var refer_pos = 9/16,live_width=400,live_height=710;
+
+            /* if(refer_width/refer_height>refer_pos){
+             live_width = refer_width;
+             live_height = refer_width*16/9;
+             }else {
+             live_width = refer_height*9/16;
+             live_height = refer_height;
+             }*/
+
+            var player =  new TcPlayer('video-train', {
+                rtmp: "",
+                "m3u8": play_url,
+                "flv":  flv_mp4, //增加了一个flv的播放地址，用于PC平台的播放
+                "autoplay" : false,      //iOS下safari浏览器是不开放这个能力的
+                "flash": true,
+                "coverpic" : {"style": "cover", "src": "/index/img/logo.png"},
+                "width" :  live_width,//视频的显示宽度，请尽量使用视频分辨率宽度
+                "height" : live_height, //视频的显示高度，请尽量使用视频分辨率高度
+                "controls":"no",
+                "live": false,
+                wording: {
+                    2032: '请求视频失败，请检查网络',
+                    2048: '请求m3u8文件失败，可能是网络错误或者跨域问题'
+                },
+                listener: function (msg) {
+                    console.log(msg.type);
+//                    var play_btn = $(".play-btn");
+                    function showPlayBtn (){
+                        if(player.playing()){
+                            play_btn.hide();
+                        }else {
+                            play_btn.show();
+                            play_btn.on("click",function(){
+                                player.play();
+                                showPlayBtn();
+                            });
+                        }
+                    }
+//                    showPlayBtn();
+                }
+            });
+
 
         });
     });

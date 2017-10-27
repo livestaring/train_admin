@@ -362,7 +362,7 @@ function showMsg(msg) {
                 '</li>';
             $(tpl1).appendTo(ul);
             //$(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
-            //scrollAuto($(".comments-wrap"));
+            scrollAuto($(".comments-wrap"));
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE:   //2粉丝进入房间
             fansInNum.html(parseInt(fansInNum.html())+1);
@@ -375,7 +375,7 @@ function showMsg(msg) {
                 '</div>'+
                 '</li>';
             $(tpl2).appendTo(ul);
-            //scrollAuto($(".comments-wrap"));
+            scrollAuto($(".comments-wrap"));
             //$(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_EXITLIVE:    //3粉丝离开房间
@@ -389,6 +389,7 @@ function showMsg(msg) {
                 '</div>'+
                 '</li>';
             $(tpl3).appendTo(ul);
+            scrollAuto($(".comments-wrap"));
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_Like: //4
 
