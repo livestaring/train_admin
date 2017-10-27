@@ -143,7 +143,7 @@
                             width : 120,
                             height : 120
                         });
-                        qrcode.makeCode('http://'+'<?=$_SERVER["HTTP_HOST"]?>/Share/live?llid=<?=$play["llid"]?>');
+                        qrcode.makeCode('http://'+'<?=$_SERVER["HTTP_HOST"]?>/Share/Share/live?llid=<?=$play["llid"]?>');
                     }
                 });
             });
@@ -171,7 +171,7 @@
 //                "flv":  flv_mp4, //增加了一个flv的播放地址，用于PC平台的播放
                 "autoplay" : false,      //iOS下safari浏览器是不开放这个能力的
                 "flash": true,
-                "coverpic" : {"style": "cover", "src": "../../public/home/assets/img/logo.png"},
+                "coverpic" : {"style": "cover", "src": "/../public/home/assets/img/logo.png"},
                 "width" :  live_width,//视频的显示宽度，请尽量使用视频分辨率宽度
                 "height" : live_height, //视频的显示高度，请尽量使用视频分辨率高度
                 "controls":"",
