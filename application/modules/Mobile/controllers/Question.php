@@ -12,26 +12,22 @@ class QuestionController extends Controller
 {
     public function answerAction()
     {
-
+        $this->getView()->assign("title", '试卷预览');
     }
-    public function goodStudentAction()
+    public function editAction()
     {
-
+        $this->getView()->assign("title", '试卷编辑');
     }
-    public function paperEditAction()
+    public function excellentAction()
     {
-
+        $this->getView()->assign("title", '优秀学员');
     }
-    public function rankStudentAction()
+    public function rankingAction()
     {
-
+        $this->getView()->assign("title", '成绩排名');
     }
     public function resultAction()
     {
-
-    }
-    public function sendAction()
-    {
-
+        $this->getView()->assign("title", '成绩卡');
     }
 }
