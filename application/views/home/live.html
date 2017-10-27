@@ -1,5 +1,5 @@
 <?php include COMMON_PATH.'/header.html' ?>
-<link rel="stylesheet" href="/home/assets/js/swiper/swiper.min.css">
+<link rel="stylesheet" href="/index/js/swiper/swiper.min.css">
 <div class="main-content">
     <!--直播-->
     <div class="home-live-content clearfix">
@@ -94,7 +94,7 @@
     </div>
 </div>
 <?php include COMMON_PATH.'/footer.html' ?>
-<script type="text/javascript" src="/home/assets/js/swiper/swiper.min.js"></script>
+<script type="text/javascript" src="/index/js/swiper/swiper.min.js"></script>
 <script type="text/javascript">
     var avChatRoomId = "<?=$video['channel']?>";//群组ID
     function getLogInfo (){
@@ -153,7 +153,7 @@
                     title: false,
                     resize: false,
                     shadeClose:false,
-                    content: '<div class="code-share-wx-wrap"><img alt="分享二维码" src="/home/assets/img/logo.png" /><p><?=$_SERVER["HTTP_HOST"]?>/Share/Share/live?llid=<?=$play["llid"]?></p></div>'
+                    content: '<div class="code-share-wx-wrap"><img alt="分享二维码" src="/index/img/logo.png" /><p><?=$_SERVER["HTTP_HOST"]?>/Share/Share/live?llid=<?=$play["llid"]?></p></div>'
                 });
             })
 

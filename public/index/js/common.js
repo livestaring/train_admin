@@ -290,7 +290,7 @@ var iService = function(){
     }
 
     function imgNoFind(that){
-        that.setAttribute('src','/home/assets/img/logo.png');
+        that.setAttribute('src','/index/img/logo.png');
     }
 
     function placehoder(that){

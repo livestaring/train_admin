@@ -361,7 +361,7 @@ $(function(){
                             page: obj.curr
                         }
                     };
-                    $('.comment-list-wrap').html('<img style="display: block;margin: 40px auto;" src="/home/assets/js/layui-master/src/css/modules/layer/default/loading-1.gif"/>');
+                    $('.comment-list-wrap').html('<img style="display: block;margin: 40px auto;" src="/index/js/layui-master/src/css/modules/layer/default/loading-1.gif"/>');
                     $.JsonRpc(param,successFun);
                     function successFun(data){
                         console.log(data);
