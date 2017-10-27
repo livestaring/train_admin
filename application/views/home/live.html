@@ -1,5 +1,7 @@
 <?php include COMMON_PATH.'/index/header.html' ?>
 <link rel="stylesheet" href="/index/js/swiper/swiper.min.css">
+<link href="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.css" rel="stylesheet" type="text/css"/>
+
 <div class="main-content">
     <!--直播-->
     <div class="home-live-content clearfix">
@@ -43,8 +45,8 @@
                 <img class="code fl" src="" alt="">
                 <div class="fr">
                     <p class="justify">扫一扫用手机观看</p>
-                    <a href=""><span class="am-icon-apple">&nbsp;&nbsp;</span>App Store下载</a>
-                    <a href=""><span class="am-icon-android">&nbsp;&nbsp;</span>Android下载</a>
+                    <a href="javascript:void(0);"><span class="am-icon-apple">&nbsp;&nbsp;</span>App Store下载</a>
+                    <a href="javascript:void(0);"><span class="am-icon-android">&nbsp;&nbsp;</span>Android下载</a>
                 </div>
             </div>
         </div>
@@ -95,6 +97,11 @@
 </div>
 <?php include COMMON_PATH.'/index/footer.html' ?>
 <script type="text/javascript" src="/index/js/swiper/swiper.min.js"></script>
+<script src="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.js"></script>
+<script type="text/javascript" src="/index/js/swiper/swiper.min.js"></script>
+<script type="text/javascript" src="/index/sdk/TcPlayer-2.2.0.js"></script>
+<script type="text/javascript" src="/index/js/libs/qrcode.min.js"></script>
+
 <script type="text/javascript">
     var avChatRoomId = "<?=$video['channel']?>";//群组ID
     function getLogInfo (){
@@ -115,6 +122,26 @@
 <script>
     navActive(0);
     $(function(){
+        var scroll_Init = function(){
+            var content=$(".scroll-common-wrap"),autoScrollTimer=500,autoScrollTimerAdjust;
+            content.mCustomScrollbar({
+                scrollButtons:{enable:false},
+                callbacks:{
+                    whileScrolling:function(){
+//                    autoScrollTimerAdjust=autoScrollTimer*this.mcs.topPct/100;
+                    },
+                    onScroll:function(){
+                    }
+                }
+            });
+        };
+        scroll_Init();
+
+        /*var scrollAuto = function(now_wrap){
+         $(now_wrap).mCustomScrollbar("scrollTo","bottom",{scrollInertia:500,scrollEasing:"easeInOutSmooth"});
+         };
+         scrollAuto();*/
+
         var my_swiper = new Swiper('.swiper-container', {
             nextButton: '.swiper-button-next',
             prevButton: '.swiper-button-prev',
@@ -153,9 +180,65 @@
                     title: false,
                     resize: false,
                     shadeClose:false,
-                    content: '<div class="code-share-wx-wrap"><img alt="分享二维码" src="/index/img/logo.png" /><p><?=$_SERVER["HTTP_HOST"]?>/Share/Share/live?llid=<?=$play["llid"]?></p></div>'
+                    content: '<div class="code-share-wx-wrap"><div id="qrcode"  /><p>微信扫一扫分享到手机</p></div>',
+                    success: function(){
+                        var qrcode = new QRCode(document.getElementById("qrcode"), {
+                            width : 120,
+                            height : 120
+                        });
+                        qrcode.makeCode('http://'+'<?=$_SERVER["HTTP_HOST"]?>/Share/live?llid=<?=$play["llid"]?>');
+                    }
                 });
-            })
+            });
+
+            //回放 9代表回放  2代表直播   <?=$play['status']?>
+
+            var play_url = "<?=$video['url'][2]?>",
+                    flv_mp4 = "<?=$video['url'][1]?>";
+            var refer_width = 400;
+            var refer_height = 710;
+            var refer_pos = 9/16,live_width=400,live_height=710;
+
+            /* if(refer_width/refer_height>refer_pos){
+             live_width = refer_width;
+             live_height = refer_width*16/9;
+             }else {
+             live_width = refer_height*9/16;
+             live_height = refer_height;
+             }*/
+
+            var player =  new TcPlayer('video-train', {
+                rtmp: "",
+                "m3u8": play_url,
+                "flv":  flv_mp4, //增加了一个flv的播放地址，用于PC平台的播放
+                "autoplay" : false,      //iOS下safari浏览器是不开放这个能力的
+                "flash": true,
+                "coverpic" : {"style": "cover", "src": "../../public/home/assets/img/logo.png"},
+                "width" :  live_width,//视频的显示宽度，请尽量使用视频分辨率宽度
+                "height" : live_height, //视频的显示高度，请尽量使用视频分辨率高度
+                "controls":"no",
+                "live": false,
+                wording: {
+                    2032: '请求视频失败，请检查网络',
+                    2048: '请求m3u8文件失败，可能是网络错误或者跨域问题'
+                },
+                listener: function (msg) {
+                    console.log(msg.type);
+//                    var play_btn = $(".play-btn");
+                    function showPlayBtn (){
+                        if(player.playing()){
+                            play_btn.hide();
+                        }else {
+                            play_btn.show();
+                            play_btn.on("click",function(){
+                                player.play();
+                                showPlayBtn();
+                            });
+                        }
+                    }
+//                    showPlayBtn();
+                }
+            });
 
         });
     });

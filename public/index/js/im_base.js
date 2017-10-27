@@ -1,5 +1,5 @@
 
-var selSessHeadUrl = "/img/logo.png"; //默认群组头像
+var selSessHeadUrl = "../img/logo.png"; //默认群组头像
 
 
 /*
@@ -10,19 +10,20 @@ var selType = webim.SESSION_TYPE.GROUP;
 var selToID = avChatRoomId;//当前选中聊天id（当聊天类型为私聊时，该值为好友帐号，否则为群号）
 var selSess = null;//当前聊天会话
 */
+var selType = webim.SESSION_TYPE.GROUP;
+var selToID = avChatRoomId;//当前选中聊天id（当聊天类型为私聊时，该值为好友帐号，否则为群号）
+var selSess = null;//当前聊天会话
+
 
 //发送消息的时候转成json字符串
 var get_msg_string = function(msg,msg_type){
     var msg_json = {
-        level: localStorage.level,
-        userId:localStorage.udid,
-        headPic:localStorage.u_avatar,
+        headPic:useravatar,
         msg:msg,
-        nickName:localStorage.u_nickname,
+        nickName:username,
         userAction:msg_type
     };
     msg_json = JSON.stringify(msg_json);
-    //return msg_json.replace(new RegExp(/"/g),'&quot;');
     return msg_json;
 };
 
@@ -109,7 +110,7 @@ function handlderMsg(msg) {
 }
 
 //sdk登录
-function sdkLogin() {
+/*function sdkLogin() {
     //web sdk 登录
     webim.login(loginInfo, listeners, options,
         function (identifierNick) {
@@ -123,8 +124,84 @@ function sdkLogin() {
             console.log(err.ErrorInfo);
         }
     );//
-}
+}*/
 
+//sdk登录
+function sdkLogin() {
+    //监听连接状态回调变化事件
+    var onConnNotify = function (resp) {
+        switch (resp.ErrorCode) {
+            case webim.CONNECTION_STATUS.ON:
+                //webim.Log.warn('连接状态正常...');
+                break;
+            case webim.CONNECTION_STATUS.OFF:
+                webim.Log.warn('连接已断开，无法收到新消息，请检查下你的网络是否正常');
+                break;
+            default:
+                webim.Log.error('未知连接状态,status=' + resp.ErrorCode);
+                break;
+        }
+    };
+
+    //位于js/demo_base.js中
+    //IE9(含)以下浏览器用到的jsonp回调函数
+    function jsonpCallback(rspData) {
+        //设置jsonp返回的
+        webim.setJsonpLastRspData(rspData);
+    }
+    var onGroupSystemNotifys = {
+        //"1": onApplyJoinGroupRequestNotify, //申请加群请求（只有管理员会收到,暂不支持）
+        //"2": onApplyJoinGroupAcceptNotify, //申请加群被同意（只有申请人能够收到,暂不支持）
+        //"3": onApplyJoinGroupRefuseNotify, //申请加群被拒绝（只有申请人能够收到,暂不支持）
+        //"4": onKickedGroupNotify, //被管理员踢出群(只有被踢者接收到,暂不支持)
+        "5": onDestoryGroupNotify, //群被解散(全员接收)
+        //"6": onCreateGroupNotify, //创建群(创建者接收,暂不支持)
+        //"7": onInvitedJoinGroupNotify, //邀请加群(被邀请者接收,暂不支持)
+        //"8": onQuitGroupNotify, //主动退群(主动退出者接收,暂不支持)
+        //"9": onSetedGroupAdminNotify, //设置管理员(被设置者接收,暂不支持)
+        //"10": onCanceledGroupAdminNotify, //取消管理员(被取消者接收,暂不支持)
+        "11": onRevokeGroupNotify, //群已被回收(全员接收)
+        "255": onCustomGroupNotify//用户自定义通知(默认全员接收)
+    };
+
+    //监听事件
+    var listeners = {
+        "onConnNotify": "", //选填
+        "jsonpCallback": "", //IE9(含)以下浏览器用到的jsonp回调函数,移动端可不填，pc端必填
+        "onBigGroupMsgNotify": onBigGroupMsgNotify, //监听新消息(大群)事件，必填
+        "onMsgNotify": onMsgNotify, //监听新消息(私聊(包括普通消息和全员推送消息)，普通群(非直播聊天室)消息)事件，必填
+        "onGroupSystemNotifys": onGroupSystemNotifys, //监听（多终端同步）群系统消息事件，必填
+        "onGroupInfoChangeNotify": ""//监听群资料变化事件，选填
+    };
+
+    var isAccessFormalEnv = true;//是否访问正式环境
+
+    if (webim.Tool.getQueryString("isAccessFormalEnv") == "false") {
+        isAccessFormalEnv = false;//访问测试环境
+    }
+
+    var isLogOn = false;//是否在浏览器控制台打印sdk日志
+
+    //其他对象，选填
+    var options = {
+        'isAccessFormalEnv': isAccessFormalEnv,//是否访问正式环境，默认访问正式，选填
+        'isLogOn': isLogOn//是否开启控制台打印日志,默认开启，选填
+    };
+    //web sdk 登录
+    webim.login(loginInfo, listeners, options,
+        function (identifierNick) {
+            //identifierNick为登录用户昵称(没有设置时，为帐号)，无登录态时为空
+            webim.Log.info('webim登录成功');
+            applyJoinBigGroup(avChatRoomId);//加入大群
+//                        hideDiscussForm();//隐藏评论表单
+//                        initEmotionUL();//初始化表情
+        },
+        function (err) {
+            console.log(err.ErrorInfo);
+        }
+    );
+}
+sdkLogin();
 //进入大群
 function applyJoinBigGroup(groupId) {
     var options = {
@@ -203,7 +280,7 @@ function showMsg(msg) {
     if (!fromAccountNick) {
         fromAccountNick = '未知用户';
     }
-    ul = document.getElementById("video_sms_list");
+    ul = document.getElementsByClassName("comment-list-wrap")[0];
     var maxDisplayMsgCount = 40;
     //var opacityStep=(1.0/4).toFixed(2);
     var opacityStep = 0.2;
@@ -276,39 +353,39 @@ function showMsg(msg) {
         case webim.GROUP_MSG_SUB_TYPE.MSG_Text:    //1 文本消息
 
             var tpl1 =
-                '<li>'+
-                '<div class="inline-bg">'+
-                '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
-                '<span class="fans-name">'+msg_test.nickName+'</span>'+
-                '<span class="comments_text">'+msg_test.msg+'</span>'+
+                '<li class="clearfix">'+
+                    '<img class="avatar fl" src="/home/assets/img/logo.png" onerror="iService.imgNoFind(this)" alt="">'+
+                    '<div class="comment-info fl">'+
+                    '<span class="nickname">'+msg_test.nickName+'：</span>'+
+                '<p class="comment justify">'+msg_test.msg+'</p>'+
                 '</div>'+
                 '</li>';
             $(tpl1).appendTo(ul);
             //$(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
-            scrollAuto($(".comments-wrap"));
+            //scrollAuto($(".comments-wrap"));
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE:   //2粉丝进入房间
             fansInNum.html(parseInt(fansInNum.html())+1);
             var tpl2=
-                '<li>'+
-                '<div class="inline-bg-no">'+
-                '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
-                '<span class="fans-name">'+msg_test.nickName+'</span>'+
-                '<span class="comments_text">'+msg_test.msg+'</span>'+
+                '<li class="clearfix">'+
+                '<img class="avatar fl" src="/home/assets/img/logo.png" onerror="iService.imgNoFind(this)" alt="">'+
+                '<div class="comment-info fl">'+
+                '<span class="nickname">'+msg_test.nickName+'：</span>'+
+                '<p class="comment justify">'+msg_test.msg+'</p>'+
                 '</div>'+
                 '</li>';
             $(tpl2).appendTo(ul);
-            scrollAuto($(".comments-wrap"));
+            //scrollAuto($(".comments-wrap"));
             //$(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_EXITLIVE:    //3粉丝离开房间
             fansInNum.html(parseInt(fansInNum.html())-1);
             var tpl3=
-                '<li>'+
-                '<div class="inline-bg-no">'+
-                '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
-                '<span class="fans-name">'+msg_test.nickName+'</span>'+
-                '<span class="comments_text">'+msg_test.msg+'</span>'+
+                '<li class="clearfix">'+
+                '<img class="avatar fl" src="/home/assets/img/logo.png" onerror="iService.imgNoFind(this)" alt="">'+
+                '<div class="comment-info fl">'+
+                '<span class="nickname">'+msg_test.nickName+'：</span>'+
+                '<p class="comment justify">'+msg_test.msg+'</p>'+
                 '</div>'+
                 '</li>';
             $(tpl3).appendTo(ul);
@@ -326,7 +403,7 @@ function showMsg(msg) {
             showtGiftMessage();
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_GIFT:  //8
-            var gift_msg= msg_test.msg.split(",");
+            /*var gift_msg= msg_test.msg.split(",");
             var tpl6 =
                 '<li>'+
                 '<span class="user_leval_mark user_leval_1"></span>'+
@@ -335,9 +412,9 @@ function showMsg(msg) {
                 //'<span class="icon_mul"></span>'+
                 '<span class="gift-flower gift-flower'+(parseInt(gift_msg[1])+1)+'"></span>'+
                 '</li>';
-            $(tpl6).appendTo(".live-gift-wrap");
+            $(tpl6).appendTo(ul);*/
 
-            scrollAuto($(".gift-message-wrap"));
+            ////scrollAuto($(".gift-message-wrap"));
 
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:  //9
@@ -951,9 +1028,7 @@ window.onbeforeunload = function(event){
     quitBigGroup();
 };
 
-//登出
 function logout() {
-    //登出
     webim.logout(
         function (resp) {
             webim.Log.info('登出成功');

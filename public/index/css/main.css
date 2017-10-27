@@ -46,6 +46,26 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
+/*覆盖scrollbar*/
+.mCSB_scrollTools .mCSB_dragger:hover .mCSB_dragger_bar{
+    background: #b5b5b5!important;
+    width: 8px!important;
+}
+.mCSB_scrollTools .mCSB_dragger .mCSB_dragger_bar{
+    background: #b5b5b5!important;
+    width: 8px!important;
+}
+.mCSB_scrollTools .mCSB_draggerRail{
+    display: none!important;
+}
+.mCSB_scrollTools .mCSB_dragger:active .mCSB_dragger_bar, .mCSB_scrollTools .mCSB_dragger.mCSB_dragger_onDrag .mCSB_dragger_bar{
+    background: #b5b5b5!important;
+    width: 8px!important;
+}
+.mCSB_scrollTools{
+    opacity: 1!important;
+}
+
 
 html,body{
     font-size: 14px;
@@ -191,6 +211,7 @@ body{
     background: #4d555d;
     color: #fff;
     text-align: left;
+    cursor: default;
 }
 .code-wrap .fr a:nth-of-type(1){
     margin-bottom: 8px;
@@ -371,12 +392,12 @@ body{
 .slide-wrap .swiper-button-next{
     width: 36px;
     height: 36px;
-    background: url("/img/pc-sprite.png") 36px 36px;
+    background: url("../img/pc-sprite.png") 36px 36px;
 }
 .slide-wrap .swiper-button-prev{
     width: 36px;
     height: 36px;
-    background: url("/img/pc-sprite.png") 0 36px;
+    background: url("../img/pc-sprite.png") 0 36px;
 }
 .live-left-content .code-wrap{
     background: #f6f6f6;
@@ -453,7 +474,7 @@ body{
     position: relative;
 }
 .comment-wrap{
-    overflow: auto;
+    /*overflow: auto;*/
 }
 .comment-tool-wrap{
     position: absolute;
@@ -510,7 +531,7 @@ body{
     padding: 8px 6px;
     background: #f5f5f5;
     border-radius: 4px;
-    margin-right: 4px;
+    margin-left: 10px;
 }
 .live-right-content .comment-list-wrap li .comment-info .comment{
     display: inline;
@@ -569,7 +590,7 @@ i.icon-play{
     display: inline-block;
     width: 36px;
     height: 36px;
-    background: url("/img/pc-sprite.png");
+    background: url("../img/pc-sprite.png");
 
 }
 
