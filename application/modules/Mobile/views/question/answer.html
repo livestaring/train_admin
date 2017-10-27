@@ -113,6 +113,10 @@
                         getQuestion(2);
                     }
                     showQuestion(page);
+                    if(nowpage==btn_next.attr('total-page')){
+                        $("#btn-next").css('visibility','hidden');
+                        $(".btn-submit-wrap").show();
+                    }
                 }
             });
         }
