@@ -19,6 +19,7 @@ class UserController extends Controller
         }
         $this->model = new ModelModel();
         $this->getView()->assign("user", $this->authentication['data']);
+        $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
     }
 
     public function siteAction()

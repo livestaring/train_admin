@@ -55,7 +55,7 @@
 
 layui.use(['element','layer','form', 'laypage', 'laydate'], function() {
 
-    var url_pic = '<?=HTTP_WEB?>';
+    var url_pic = '<?=$imgPath?>';
 
     $('.pic-upload-wrap').on('click', '.icon-close', function () {
         $(this).parents('.pic-wrap').remove();

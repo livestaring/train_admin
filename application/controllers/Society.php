@@ -102,6 +102,7 @@ class SocietyController extends Controller
     public function sendAction()
     {
         $myPosts = $this->model->myPostsAction($this->authentication['data']);
+        $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("myPosts", $myPosts);
         $this->getView()->assign("title", '发布');
     }
