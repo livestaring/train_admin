@@ -60,11 +60,11 @@ function yofErrorHandler($errno, $errstr, $errfile, $errline, $sql = ''){
         die(json_encode($result));
          */
     }else{
-        $error = '<link href="/css/bootstrap.min.css" rel="stylesheet">
-            <link href="/css/bootstrap-responsive.min.css" rel="stylesheet">
-            <link href="/css/docs.css" rel="stylesheet">
-            <script src="/js/jquery-1.7.min.js"></script>';
-        $error .= '<link href="/css/prettify.css" rel="stylesheet">';
+        $error = '<link href="/debug/css/bootstrap.min.css" rel="stylesheet">
+            <link href="/debug/css/bootstrap-responsive.min.css" rel="stylesheet">
+            <link href="/debug/css/docs.css" rel="stylesheet">
+            <script src="/debug/js/jquery-1.7.min.js"></script>';
+        $error .= '<link href="/debug/css/prettify.css" rel="stylesheet">';
         $error .= "<script> 
                   $(function(){
                     $('#errorTab a').click(function(e){
