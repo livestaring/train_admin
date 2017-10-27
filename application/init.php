@@ -34,7 +34,6 @@ define('IMG_LIVESTAR', APP_PATH.'/../trainimg_livestar/');
 define('LIB_PATH',     APP_PATH.'/application/library');
 define('START_TIME', microtime(true));
 define('START_MEM', memory_get_usage());
-define('MODELS_PATH',  APP_PATH.'/application/models/');
 define('CONTROLLERS_PATH',  APP_PATH.'/application/controllers/');
 define('EXTEND_PATH',  APP_PATH.'/application/extend/');
 define('COMMON_PATH',  APP_PATH.'/public/common/');
