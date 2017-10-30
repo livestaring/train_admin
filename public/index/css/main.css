@@ -1419,19 +1419,31 @@ ul.pr-record-list li b{
 }
 
 
+/*观看视频输入验证码*/
+#live-pw-wrap{
+    width: 360px;
+    padding: 0 20px 20px;
+    min-height: 300px;
+}
+#live-pw-wrap h1 {
+    font-size: 24px;
+    color: #1dddac;
+    height: 50px;
+    line-height: 50px;
+    border-bottom: 1px solid #1dddac;
+    text-align: center;
+    margin-bottom: 30px;
+}
+#live-pw-wrap div.item{
+    width: 260px;
+    margin: 50px auto;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
+#live-pw-wrap div.item input[type=password]{
+    width: 100%;
+    height: 100%;
+    background: none;
+}
 
 
 
