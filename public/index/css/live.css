@@ -1,0 +1,42 @@
+video,embed{
+    object-fit: cover;
+}
+.vcp-player{
+    overflow: hidden;
+}
+
+/*视频直播css修改*/
+#video-train{
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #d4d4d4;
+}
+.vcp-player{
+    position: absolute!important;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+}
+
+.vcp-slider .vcp-slider-track{
+    background-color: #28d2b5!important;
+}
+
+.vcp-slider .vcp-slider-thumb{
+    background-color: #28d2b5!important;
+
+}
+
+/*.vcp-playtoggle{
+    width: 36px!important;
+    height: 36px!important;
+    background-image: url(/index/img/pc-sprite.png)!important;
+    background-position: 0 0!important;
+}
+.vcp-playing .vcp-playtoggle{
+    background-image: url(/index/img/pc-sprite.png)!important;
+    background-position: 42px 0!important;
+}
+*/
