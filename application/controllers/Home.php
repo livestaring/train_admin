@@ -112,4 +112,43 @@ class HomeController extends Controller
         }
         $this->returnApi($data,$code,$content);
     }
+
+    public function passwordAction()
+    {
+        if($this->getRequest()->isPost()){
+            $content = $_POST;
+            $validate = new Validate([
+                'llid' => 'require|number|egt:1|exist:live_list,id',
+                'password' => 'require|number|length:6|between:100000,999999',
+            ]);
+            $validate->message([
+                'llid.require' => '课程不能为空',
+                'llid.number' => '课程类型错误',
+                'llid.egt' => '课程错误',
+                'llid.exist' => '课程不存在',
+                'password.require' => '密码不能为空',
+                'password.number' => '密码错误',
+                'password.length' => '密码错误',
+                'password.between' => '密码错误',
+            ]);
+            if ($validate->check($content)) {
+                $data = $this->model->passwordAction($content,$this->authentication['data']);
+                if(!$data){
+                    $code = 400;
+                    $data['message'] = '密码错误';
+                }else{
+                    $code = 200;
+                    $data['message'] = '验证通过';
+                }
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $_REQUEST;
+        }
+        $this->returnApi($data,$code,$content);
+    }
 }

@@ -42,7 +42,7 @@ class ModelModel
     public function liveListsAction($user,$page,$number=PAGE_NUMBER)
     {
         $data['lists'] = Db::name('live_list')
-            ->field('ll.id as llid,ll.name,ll.section,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.click,ud.nickname,ud.avatar')->alias('ll')
+            ->field('ll.id as llid,ll.name,ll.section,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,if(ll.password,1,0) as password,ll.click,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.firm'=>$user['firm'],'ll.status'=>2])
             ->page($page,$number)
@@ -71,7 +71,7 @@ class ModelModel
     public function backListsAction($user,$page,$number=PAGE_NUMBER)
     {
         $data['lists'] = Db::name('live_list')
-            ->field('ll.id as llid,ll.name,ll.section,left(ll.play_time,10) as play_time,left(ll.play,5) as play,ll.viewing,ud.nickname,ud.avatar')->alias('ll')
+            ->field('ll.id as llid,ll.name,ll.section,left(ll.play_time,10) as play_time,left(ll.play,5) as play,if(ll.password,1,0) as password,ll.viewing,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.firm'=>$user['firm'],'ll.status'=>9])
             ->page($page,$number)
@@ -79,6 +79,14 @@ class ModelModel
             ->select();
         $data['page'] = $page;
         $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'status'=>9])->count();
+        return $data;
+    }
+
+    public function passwordAction($content,$user)
+    {
+        $data = Db::name('live_list')
+            ->where(['id'=>$content['llid'],'password'=>$content['password'],'firm'=>$user['firm'],'status'=>['in','2,9']])
+            ->find();
         return $data;
     }
 
