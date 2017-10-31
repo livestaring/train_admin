@@ -31,7 +31,7 @@ $(function(){
             }
         };
         function successFun(data){
-            if(data.code=200){
+            if(data.code==200){
                 li_this.find('.focus-num').html(data.data.number)
             }
         }
@@ -431,7 +431,7 @@ $(function(){
                             };
                             function successFun(data){
                                 console.log(data);
-                                if(data.code=200){
+                                if(data.code==200){
                                     window.location.href = live_href;
                                 }else {
                                     layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
