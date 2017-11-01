@@ -28,6 +28,15 @@ class ModelModel
             ->find();
         return $data;
     }
+    public function addWatchAction($llid,$firm,$status)
+    {
+        if($status == 2){
+            Db::name('live_list')->where(['id'=>$llid,'firm'=>$firm,'status'=>2])->inc('click')->setInc('viewing');
+        }
+        if($status == 9){
+            Db::name('live_list')->where(['id'=>$llid,'firm'=>$firm,'status'=>9])->setInc('viewing');
+        }
+    }
     public function liveAction($user)
     {
         $data = Db::name('live_list')

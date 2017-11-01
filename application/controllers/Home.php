@@ -61,6 +61,7 @@ class HomeController extends Controller
             $video['avatar'] = $this->authentication['data']['avatar'];
             $video['tim'] = $this->authentication['tim'];
             $video['channel'] = $play['channel'];
+            $this->model->addWatchAction($llid,$this->authentication['data']['firm'],2);
             $this->getView()->assign("video", $video);
         }
         $this->getView()->assign("play", $play);
@@ -80,6 +81,7 @@ class HomeController extends Controller
             $video['avatar'] = $this->authentication['data']['avatar'];
             $video['tim'] = $this->authentication['tim'];
             $video['channel'] = $play['channel'];
+            $this->model->addWatchAction($llid,$this->authentication['data']['firm'],9);
             $this->getView()->assign("video", $video);
         }
         $this->getView()->assign("play", $play);
