@@ -15,6 +15,66 @@ $(function(){
         $(this).removeClass('active');
     });
 
+
+    //输入密码观看直播或回放
+    $('.live-list-wrap li').off('click').on('click',function(){
+        if($(this).parents('ul').hasClass('advance-list-wrap')){
+            return false;
+        }
+        var pw = $(this).attr('data-pw'),
+            llid = $(this).attr('data-llid'),
+            live_href = $(this).attr('data-href');
+        if(pw=='0'){
+            window.location.href = live_href;
+        }else {
+
+            layer.open({
+                type: 1,
+                title: false,
+                resize: false,
+                shadeClose:false,
+                close:false,
+                content: '<form id="live-pw-wrap" class="form-wrap" action="">'+
+                '<h1>视频密码</h1>'+
+                '<div class="item">'+
+                '<!--[if IE]>'+
+                '<span class="placeholder">请输入视频验证码</span>'+
+                '<![endif]-->'+
+                '<input name="pw-input" placeholder="请输入视频密码" type="password" />'+
+                '</div>'+
+                '<div class="item-wrap" style="text-align: center;">'+
+                '<div style="display: inline-block">'+
+                '<span class="layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">确定</span>'+
+                '<span class="layui-btn layui-btn-primary" onclick="layer.closeAll()">取消</span>'+
+                '</div>'+
+                '</div>'+
+                '</form>',
+                success: function(layero, index){
+                    iService.placehoder($('#live-pw-wrap input'));
+                    $('#live-pw-wrap .btn-modify').on('click',function(){
+                        var param = {
+                            url:'home/password',
+                            data:{
+                                llid: llid,
+                                password: $('input[name=pw-input]').val()
+                            }
+                        };
+                        function successFun(data){
+                            console.log(data);
+                            if(data.code==200){
+                                window.location.href = live_href;
+                            }else {
+                                layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                            }
+                        }
+                        $.JsonRpc(param,successFun);
+                    });
+                }
+            });
+        }
+    });
+
+
     //确定取消预订
     $('.advance-list-wrap .pic-wrap').off('click').on('click','.btn-sure,.btn-cancel',function(){
         if($(this).hasClass('btn-sure')){
@@ -387,62 +447,7 @@ $(function(){
             }
         });
 
-        //输入密码观看直播或回放
 
-
-        $('.live-list-wrap li').off('click').on('click',function(){
-            var pw = $(this).attr('data-pw'),
-                llid = $(this).attr('data-llid'),
-                live_href = $(this).attr('data-href');
-            if(!pw){
-                window.location.href = live_href;
-            }else {
-
-                layer.open({
-                    type: 1,
-                    title: false,
-                    resize: false,
-                    shadeClose:false,
-                    close:false,
-                    content: '<form id="live-pw-wrap" class="form-wrap" action="">'+
-                    '<h1>视频密码</h1>'+
-                    '<div class="item">'+
-                    '<!--[if IE]>'+
-                    '<span class="placeholder">请输入视频验证码</span>'+
-                    '<![endif]-->'+
-                    '<input name="pw-input" placeholder="请输入视频密码" type="password" />'+
-                    '</div>'+
-                    '<div class="item-wrap" style="text-align: center;">'+
-                    '<div style="display: inline-block">'+
-                    '<span class="layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">确定</span>'+
-                    '<span class="layui-btn layui-btn-primary" onclick="layer.closeAll()">取消</span>'+
-                    '</div>'+
-                    '</div>'+
-                    '</form>',
-                    success: function(layero, index){
-                        iService.placehoder($('#live-pw-wrap input'));
-                        $('#live-pw-wrap .btn-modify').on('click',function(){
-                            var param = {
-                                url:'home/password',
-                                data:{
-                                    llid: llid,
-                                    password: $('input[name=pw-input]').val()
-                                }
-                            };
-                            function successFun(data){
-                                console.log(data);
-                                if(data.code==200){
-                                    window.location.href = live_href;
-                                }else {
-                                    layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
-                                }
-                            }
-                            $.JsonRpc(param,successFun);
-                        });
-                    }
-                });
-            }
-        });
     });
 });
 
