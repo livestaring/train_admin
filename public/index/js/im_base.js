@@ -244,8 +244,8 @@ function applyJoinBigGroup(groupId) {
                 }, function (err) {
                     webim.Log.error("发消息失败:" + err.ErrorInfo);
                     if(err.ErrorCode==10010){
-                        alert("主播已经离开房间,无法发送消息");
-                        window.close();
+                        //alert("主播已经离开房间,无法发送消息");
+                        //window.close();
                     }
                     console.log("发消息失败:" + err.ErrorInfo);
                 });
@@ -256,11 +256,11 @@ function applyJoinBigGroup(groupId) {
         },
         function (err) {
             if(err.ErrorCode==10010){
-                alert("主播已经离开房间");
-                window.close();
+                /*alert("主播已经离开房间");
+                window.close();*/
             }else if(err.ErrorCode==10015){
-                alert("房间不存在");
-                window.close();
+                /*alert("房间不存在");
+                window.close();*/
             }
             console.log(err.ErrorInfo);
         }
@@ -414,12 +414,20 @@ function showMsg(msg) {
                 '<span class="gift-flower gift-flower'+(parseInt(gift_msg[1])+1)+'"></span>'+
                 '</li>';
             $(tpl6).appendTo(ul);*/
-
             ////scrollAuto($(".gift-message-wrap"));
-
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:  //9
-            window.close();
+
+            /*if(!iService.getQueryString('llid')){
+            //    首页直播
+                setTimeout(function(){
+                    $('.home-live-content').hide();
+                },1000);
+            }else {
+            //    直播列表单个直播
+                window.location.href = '/course/live'
+            }*/
+
             break;
         /*case webim.GROUP_MSG_SUB_TYPE.COMMON://群普通消息
             var message = $.parseJSON(String(convertMsgtoHtml(msg)));
@@ -1042,6 +1050,5 @@ function logout() {
                 indexUrl = indexUrl.substring(0, pos);
             }
             window.location.href = indexUrl;
-        }
-    );
+        });
 }

@@ -108,8 +108,20 @@ function showGroupSystemMsg(type, typeCh, group_id, group_name, msg_content, msg
     webim.Log.warn(sysMsgStr);
     if(type==5){
         //群被解散
-        alert("主播已经离开房间");
-        window.close();
+
+        /*if(!iService.getQueryString('llid')){
+            //首页直播;
+            setTimeout(function(){
+                $('.home-live-content').hide();
+            },2000);
+        }else {
+            //直播列表单个直播;
+            setTimeout(function(){
+                window.location.href = '/course/live';
+            },2000);
+        }*/
     }
+
     console.log(sysMsgStr);
+
 }
