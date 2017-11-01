@@ -39,7 +39,7 @@
                 <div class="swiper-button-prev"></div>
 
             </div>
-
+            <?=$play['image']?>
             <?php endif;?>
             <div class="code-wrap clearfix">
                 <img class="code fl" src="/index/img/code-down.png" alt="">
@@ -54,7 +54,7 @@
             <div class="top">
                 <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)" alt="<?=$play['section']?>"><div class="info">
                 <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
-                <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>在线</b><i><?=$play['click']?></i></span></p>
+                <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>累计</b><i><?=$play['viewing']?></i></span></p>
             </div>
             </div>
             <div id="video-train">
@@ -69,7 +69,6 @@
         </div>
     </div>
 </div>
-<?=json_encode($video['url']['transcodeList'])?>
 <?php include COMMON_PATH.'/index/footer.html' ?>
 <script src="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.js"></script>
 <script type="text/javascript" src="/index/js/swiper/swiper.min.js"></script>
