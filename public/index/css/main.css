@@ -479,6 +479,11 @@ body{
     height: 646px;
     /*overflow: auto;*/
 }
+
+.comment-out-wrap .comment-tool-wrap{
+    position: absolute;
+}
+
 .comment-tool-wrap{
     position: absolute;
     bottom: 0;
@@ -1417,7 +1422,6 @@ ul.pr-record-list li b{
 #fs-send-tool span.reset{
     color: #aaa;
 }
-
 
 /*观看视频输入验证码*/
 #live-pw-wrap{

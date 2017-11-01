@@ -10,6 +10,7 @@ video,embed{
     position: relative;
     overflow: hidden;
     border: 1px solid #d4d4d4;
+    background: #000;
 }
 .vcp-player{
     position: absolute!important;
@@ -19,24 +20,96 @@ video,embed{
     -webkit-transform: translateX(-50%);
     -o-transform: translateX(-50%);
 }
-
 .vcp-slider .vcp-slider-track{
     background-color: #28d2b5!important;
 }
-
 .vcp-slider .vcp-slider-thumb{
     background-color: #28d2b5!important;
 
 }
 
-/*.vcp-playtoggle{
-    width: 36px!important;
-    height: 36px!important;
-    background-image: url(/index/img/pc-sprite.png)!important;
-    background-position: 0 0!important;
+.vcp-playtoggle{
+    background-image: url(/index/img/icon-play.png)!important;
+    background-position: center center;
 }
 .vcp-playing .vcp-playtoggle{
-    background-image: url(/index/img/pc-sprite.png)!important;
-    background-position: 42px 0!important;
+    background-image: url(/index/img/icon-pause.png)!important;
+    background-position: center center;
 }
-*/
+
+/*隐藏错误信息提示*/
+.vcp-error-tips{
+    display: none!important;
+}
+/*隐藏放大按钮*/
+.vcp-fullscreen-toggle{
+    background-image: url('/index/img/icon-expand.png')!important;
+    background-repeat: no-repeat;
+}
+.vcp-fullscreen .vcp-fullscreen-toggle{
+    background-image: url('/index/img/icon-compress.png')!important;
+    background-repeat: no-repeat;
+}
+.tips-wrap{
+    width: 296px;
+    height: 64px;
+    line-height: 64px;
+    text-align: center;
+    background: rgba(234, 234, 234, 0.4);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 5px;
+    color: #fff;
+    font-size: 14px;
+    z-index: 1;
+    display: none;
+}
+/*播放时间*/
+.vcp-timelabel{
+    height: 4em!important;
+    line-height: 4em!important;
+    font-size: 12px!important;
+    letter-spacing: 1px;
+
+}
+
+
+
+/*#video-train .am-icon-expand{
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 48px;
+    height: 48px;
+    text-align: center;
+    line-height: 48px;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 1;
+}*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
