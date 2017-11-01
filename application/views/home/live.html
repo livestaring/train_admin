@@ -59,7 +59,7 @@
                 </div>
             </div>
             <div id="video-train">
-
+                <div class="tips-wrap"></div>
             </div>
         </div>
         <div class="live-right-content">
@@ -185,11 +185,15 @@
                 });
             });
 
-            //回放 9代表回放  2代表直播   <?=$play['status']?>
+            //回放 9代表回放  2代表直播   <?=$play['status']?>;
             var play_url = "<?=$video['url'][2]?>",
                 flv_mp4 = "<?=$video['url'][1]?>",
                 live_height = 710,
                 live_width = 404;
+            if(!play_url){
+                $('.tips-wrap').html('直播已经结束').show();
+                return false;
+            }
             var player =  new TcPlayer('video-train', {
                 rtmp: "",
                 "m3u8": play_url,
@@ -206,7 +210,24 @@
                     2048: '请求m3u8文件失败，可能是网络错误或者跨域问题'
                 },
                 listener: function (msg) {
-                    console.log(msg.type);
+                    console.log(msg);
+                    if(msg.type=='ended'){
+                        $('.vcp-poster,.vcp-bigplay').hide();
+                        $('.tips-wrap').html('直播已结束,2s后跳转到直播列表').show();
+                        var time_total = 2;
+                        function count_down(time_total){
+                            var time_rest = time_total - 1;
+                            if(time_rest<=0){
+                                window.location.href = '/course/live';
+                            }else {
+                                setTimeout(function(){
+                                    $('.tips-wrap').html('直播已结束,'+time_rest+'s后跳转到直播列表');
+                                    count_down(time_rest);
+                                },1000);
+                            }
+                        }
+                        count_down(time_total);
+                    }
 //                    var play_btn = $(".play-btn");
                     function showPlayBtn (){
                         if(player.playing()){

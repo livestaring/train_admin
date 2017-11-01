@@ -61,6 +61,7 @@
                 </div>
             </div>
             <div id="video-train">
+                <div class="tips-wrap"></div>
             </div>
         </div>
         <div class="live-right-content">
@@ -90,8 +91,8 @@
         <hr>
         <ul class="live-list-wrap clearfix">
             <?php foreach($live as $v):?>
-            <li class="fl" data-pw="<?=$v['password']?>">
-                <a href="/Home/live?llid=<?=$v['llid']?>">
+            <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/live?llid=<?=$v['llid']?>">
+                <a href="javascript:void(0);">
                     <div class="pic-wrap">
                         <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
                         <p class="bot-description">
@@ -145,8 +146,8 @@
         <hr>
         <ul class="live-list-wrap clearfix">
             <?php foreach($back as $v):?>
-            <li class="fl" data-pw="<?=$v['password']?>">
-                <a href="/Home/back?llid=<?=$v['llid']?>">
+            <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/back?llid=<?=$v['llid']?>">
+            <a href="javascript:void(0);">
                     <div class="pic-wrap">
                         <img src="<?=$v['avatar']?>" alt="<?=$v['section']?>">
                         <p class="bot-description">
@@ -294,12 +295,20 @@
                     }
                 });
             });
-
-            //回放 9代表回放  2代表直播   <?=$play['status']?>
+            //回放 9代表回放  2代表直播   <?=$play['status']?>;
             var play_url = "<?=$video['url'][2]?>",
                     flv_mp4 = "<?=$video['url'][1]?>",
                     live_height = 710,
                     live_width = 404;
+            if(!play_url){
+                $('.vcp-poster,.vcp-bigplay').hide();
+                $('.tips-wrap').html('直播已结束').show();
+                setTimeout(function(){
+                    $('.home-live-content').fadeOut();
+                },1500);
+
+                return false;
+            }
             var player =  new TcPlayer('video-train', {
                 rtmp: "",
                 "m3u8": play_url,
@@ -316,7 +325,14 @@
                     2048: '请求m3u8文件失败，可能是网络错误或者跨域问题'
                 },
                 listener: function (msg) {
-                    console.log(msg.type);
+                    console.log(msg);
+                    if(msg.type=='ended'){
+                        $('.vcp-poster,.vcp-bigplay').hide();
+                        $('.tips-wrap').html('直播已结束').show();
+                        setTimeout(function(){
+                            $('.home-live-content').fadeOut();
+                        },1500);
+                    }
 //                    var play_btn = $(".play-btn");
                     function showPlayBtn (){
                         if(player.playing()){
