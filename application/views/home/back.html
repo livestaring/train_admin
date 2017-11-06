@@ -58,8 +58,7 @@
             </div>
             </div>
             <div id="video-train">
-                <i class="am-icon-expand"></i>
-
+                <!--<i class="am-icon-expand"></i>-->
             </div>
         </div>
         <div class="live-right-content">
@@ -123,7 +122,6 @@
              });
              }*/
 
-
             $('.icon-plus').on('click',function(){
                 my_swiper.stopAutoplay();
                 layer.open({
@@ -167,13 +165,14 @@
                 flv_mp4 = "<?=$video['url']['transcodeList'][1]['url']?>",
                 live_height = 710,
                 live_width = live_height*video_width/video_height;
+
             var player =  new TcPlayer('video-train', {
                 rtmp: "",
                 "m3u8": play_url,
                 "flv":  flv_mp4, //增加了一个flv的播放地址，用于PC平台的播放
-                "autoplay" : false,      //iOS下safari浏览器是不开放这个能力的
-                "flash": true,
-                "coverpic" : {"style": "cover", "src": "/index/img/cover.png"},
+                "autoplay" : true,      //iOS下safari浏览器是不开放这个能力的
+                "flash": false,
+                "coverpic" : {"style": "cover", "src": "<?=$play['image']?>"},
                 "width" :  live_width,//视频的显示宽度，请尽量使用视频分辨率宽度
                 "height" : live_height, //视频的显示高度，请尽量使用视频分辨率高度
                 "controls":"",
