@@ -206,7 +206,7 @@ button:enabled:active {
   z-index: 1;
   -webkit-box-sizing: content-box;
           box-sizing: content-box;
-  background: url("/mobile/img/top-bg.png") no-repeat center;
+  background: url("../img/top-bg.png") no-repeat center;
   background-size: cover;
 }
 
@@ -232,6 +232,7 @@ button:enabled:active {
   height: 44px;
   line-height: 44px;
   left: 0;
+  /*background: url("../img/icon-back.png") center center no-repeat;*/
 }
 
 #back-btn-wrap .back-btn:before {
@@ -917,7 +918,7 @@ p.option-text {
 #gr-forum-list li i.comment-num:before {
   content: '';
   display: inline-block;
-  background: url("/mobile/img/icon-msg.png") no-repeat;
+  background: url("../img/icon-msg.png") no-repeat;
   background-size: cover;
   vertical-align: middle;
 }
@@ -1774,7 +1775,7 @@ p.sm-tips {
   display: inline-block;
   text-align: center;
   position: relative;
-  background: url("/mobile/img/icon-upload.png") no-repeat;
+  background: url("../img/icon-upload.png") no-repeat;
   background-size: cover;
   width: calc((10rem - 68px)/4);
   height: calc((10rem - 68px)/4);
@@ -2029,7 +2030,7 @@ p.sm-tips {
 #fmDetail .top i.comment-num:before {
   content: '';
   display: inline-block;
-  background: url("/mobile/img/icon-msg.png") no-repeat;
+  background: url("../img/icon-msg.png") no-repeat;
   background-size: cover;
   vertical-align: middle;
 }
@@ -2152,4 +2153,59 @@ p.sm-tips {
 p.content-sub {
   clear: both;
   margin-top: 10px;
+}
+
+/*编辑试卷*/
+
+.edit-btn-wrap {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 10px;
+  text-align: center;
+}
+
+.edit-btn-wrap #btn-prev,
+.edit-btn-wrap #btn-next {
+  width: 46%;
+  border: 1px solid #28d2b5;
+  border-radius: 6px;
+  color: #28d2b5;
+  /*transition: all 2s;*/
+}
+
+[data-dpr="1"] .edit-btn-wrap #btn-prev,
+[data-dpr="1"] .edit-btn-wrap #btn-next {
+  height: 44px;
+  line-height: 44px;
+  font-size: 16px;
+}
+
+[data-dpr="2"] .edit-btn-wrap #btn-prev,
+[data-dpr="2"] .edit-btn-wrap #btn-next {
+  height: 88px;
+  line-height: 88px;
+  font-size: 32px;
+}
+
+[data-dpr="3"] .edit-btn-wrap #btn-prev,
+[data-dpr="3"] .edit-btn-wrap #btn-next {
+  height: 132px;
+  line-height: 132px;
+  font-size: 48px;
+}
+
+.edit-btn-wrap #btn-prev:enabled:active,
+.edit-btn-wrap #btn-next:enabled:active {
+  background-color: #34a995;
+  border: 0.013333rem solid #34a995;
+  color: #fff;
+}
+
+.edit-btn-wrap.first #btn-prev {
+  display: none;
+}
+
+.edit-btn-wrap.first #btn-next {
+  float: none;
 }
