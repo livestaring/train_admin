@@ -132,7 +132,8 @@
             $.JsonRpc(req,function(result){
                 console.log(result);
                 mui.alert(result.data.message,' ',function(){
-                    window.location.reload();
+                    location.href = 'societyLists';
+//                    window.location.reload();
                 });
             });
         });
@@ -156,7 +157,7 @@
             $.ajax({
                 type: "post",
 //                url: "http://192.168.1.111:8090/v002/About/upload",
-                url: "http://train.api.livestaring.com/v002/About/upload",
+                url: "http://train.api.livestaring.com/v003/About/upload",
                 data: file_form,
                 processData:false,
                 contentType:false,

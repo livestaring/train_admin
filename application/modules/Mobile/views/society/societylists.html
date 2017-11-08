@@ -16,7 +16,7 @@
 </head>
 <body id="test" style="height: auto;">
 <div id="back-btn-wrap">
-    <a class="back-btn" href="javascript:history.go(-1)"></a>论坛发帖<a href="/mobile/society/add" class="btn-edit mui-icon mui-icon-compose"></a>
+    <a class="back-btn" href="javascript:void(0)"></a>论坛发帖<a href="/mobile/society/add" class="btn-edit mui-icon mui-icon-compose"></a>
 </div>
 
 <div class="content-main" id="forumListWrap">
@@ -30,6 +30,15 @@
 <script src="/mobile/js/jrrpc.js"></script>
 
 <script>
+
+    function backSociety(){
+        location.href = 'home?token='+iService.getAppParam().token;
+    }
+
+    $('.back-btn').on('click',function(){
+        backSociety();
+    });
+
     $(function() {
         mui.init(
            /*     {
@@ -50,6 +59,7 @@
         var token = iService.getAppParam();
         var page = 1;
         var forumListWrap = $('#forumListWrap');
+
         function getNowPage(page,me){
             var param = {
                 postData:'Society/societyLists',
