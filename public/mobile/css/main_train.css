@@ -534,6 +534,18 @@ p.num-wrap {
   margin-bottom: 150px;
 }
 
+[data-dpr="1"] .choose-wrap.rv-wrap {
+  margin-bottom: 20px;
+}
+
+[data-dpr="2"] .choose-wrap.rv-wrap {
+  margin-bottom: 40px;
+}
+
+[data-dpr="3"] .choose-wrap.rv-wrap {
+  margin-bottom: 60px;
+}
+
 [data-dpr="1"] .choose-wrap .questions-item {
   padding: 10px 0;
 }
@@ -586,6 +598,23 @@ p.num-wrap {
 
 .choose-wrap div.active {
   border: 1px solid #28d2b5;
+}
+
+.choose-wrap div.myActive {
+  border: 1px solid #ff1414;
+}
+
+.choose-wrap .option-item.myActive span {
+  background: #ff1414;
+  color: #fff;
+}
+
+.rv-tips-wrap {
+  padding-left: 10px;
+}
+
+.option-item.myActive p.option-text {
+  border-left: 0.013333rem solid #fff;
 }
 
 .choose-wrap .option-item {
@@ -787,6 +816,13 @@ p.option-text {
   height: 120px;
   line-height: 120px;
   font-size: 48px;
+}
+
+.re-show-wrap div.item b a {
+  display: inline-block;
+  height: 100%;
+  width: 100%;
+  color: #fff;
 }
 
 .re-show-wrap div.item b.mistake {
