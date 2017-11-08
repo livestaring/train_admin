@@ -40,8 +40,13 @@
     $(function(){
         mui.init();
 
-
-
+        function exitEdit(e){
+            if(iService.getUserAgent().isiOS){
+                FinishPaper();
+            }else {
+                h5button.FinishPaper();
+            }
+        }
 
         var appParam = iService.getAppParam();
         var param = {
@@ -58,11 +63,10 @@
             $.each(data,function(i){
                 if(data[i].q_option==data[i].y_option){
                     correct_num +=1;
-                    $('<div class="item"><b>'+(parseInt(i)+1)+'</b></div>').appendTo(".re-show-wrap");
+                    $('<div class="item"><b><a href="review?llid='+appParam.llid+'&token='+appParam.token+'&eq='+(parseInt(i)+1)+'&meq='+data[i].q_option+'&ceq='+data[i].y_option+'">'+(parseInt(i)+1)+'</a></b></div>').appendTo(".re-show-wrap");
                 }else {
-                    $('<div class="item"><b class="mistake">'+(parseInt(i)+1)+'</b></div>').appendTo(".re-show-wrap");
+                    $('<div class="item"><b class="mistake"><a href="review?llid='+appParam.llid+'&token='+appParam.token+'&eq='+(parseInt(i)+1)+'&meq='+data[i].q_option+'&ceq='+data[i].y_option+'">'+(parseInt(i)+1)+'</a></b></div>').appendTo(".re-show-wrap");
                 }
-
             });
             $('.correct_num').html(correct_num);
             $('.total-num').html('/'+question_num+'题');
@@ -70,19 +74,11 @@
         });
 
         $(".back-btn").on('click',function(){
-            if(iService.getUserAgent().isiOS){
-                FinishPaper();
-            }else {
-                h5button.FinishPaper();
-            }
+            exitEdit();
         });
 
         $('.btn3').on('click',function(){
-            if(iService.getUserAgent().isiOS){
-                FinishPaper();
-            }else {
-                h5button.FinishPaper();
-            }
+            exitEdit();
         });
     });
 </script>

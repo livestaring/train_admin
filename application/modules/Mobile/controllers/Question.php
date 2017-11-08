@@ -30,4 +30,8 @@ class QuestionController extends Controller
     {
         $this->getView()->assign("title", '成绩卡');
     }
+    public function reviewAction()
+    {
+        $this->getView()->assign("title", '考题回顾');
+    }
 }
