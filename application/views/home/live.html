@@ -27,7 +27,7 @@
                 </div>
                 <i class="icon-plus am-icon-search-plus"></i>
                 <div class="swiper-wrapper">
-                    <?php $annex = explode(',',$play['annex']);?>
+                    <?php $annex = json_decode($play['annex'],true);?>
 
                     <?php foreach($annex as $v):?>
                     <div class="swiper-slide swiper-slide-active" style="">
