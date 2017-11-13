@@ -533,7 +533,7 @@ body{
     border: 1px solid #f5f5f5;
     vertical-align: top;
 }
-.live-right-content .comment-list-wrap li .comment-info{
+.comment-list-wrap li .comment-info{
     display: inline-block;
     width: 290px;
     padding: 8px 6px;
