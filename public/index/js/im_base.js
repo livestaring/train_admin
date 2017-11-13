@@ -354,10 +354,10 @@ function showMsg(msg) {
 
             var tpl1 =
                 '<li class="clearfix">'+
-                    '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)" alt="">'+
+                    '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)">'+
                     '<div class="comment-info fl">'+
                     '<span class="nickname">'+msg_test.nickName+'：</span>'+
-                '<p class="comment justify">'+msg_test.msg+'</p>'+
+                '<p class="comment">'+msg_test.msg+'</p>'+
                 '</div>'+
                 '</li>';
             $(tpl1).appendTo(ul);
@@ -368,10 +368,10 @@ function showMsg(msg) {
             fansInNum.html(parseInt(fansInNum.html())+1);
             var tpl2=
                 '<li class="clearfix">'+
-                '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)" alt="">'+
+                '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)">'+
                 '<div class="comment-info fl">'+
                 '<span class="nickname">'+msg_test.nickName+'：</span>'+
-                '<p class="comment justify">'+msg_test.msg+'</p>'+
+                '<p class="comment">'+msg_test.msg+'</p>'+
                 '</div>'+
                 '</li>';
             $(tpl2).appendTo(ul);
@@ -382,10 +382,10 @@ function showMsg(msg) {
             fansInNum.html(parseInt(fansInNum.html())-1);
             var tpl3=
                 '<li class="clearfix">'+
-                '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)" alt="">'+
+                '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)">'+
                 '<div class="comment-info fl">'+
                 '<span class="nickname">'+msg_test.nickName+'：</span>'+
-                '<p class="comment justify">'+msg_test.msg+'</p>'+
+                '<p class="comment">'+msg_test.msg+'</p>'+
                 '</div>'+
                 '</li>';
             $(tpl3).appendTo(ul);
@@ -404,59 +404,13 @@ function showMsg(msg) {
             showtGiftMessage();
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_GIFT:  //8
-            /*var gift_msg= msg_test.msg.split(",");
-            var tpl6 =
-                '<li>'+
-                '<span class="user_leval_mark user_leval_1"></span>'+
-                '<span class="fans-name">'+msg_test.nickName+'</span>'+
-                '<span class="gift-content">送了鲜花</span>'+
-                //'<span class="icon_mul"></span>'+
-                '<span class="gift-flower gift-flower'+(parseInt(gift_msg[1])+1)+'"></span>'+
-                '</li>';
-            $(tpl6).appendTo(ul);*/
-            ////scrollAuto($(".gift-message-wrap"));
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:  //9
-
-            /*if(!iService.getQueryString('llid')){
-            //    首页直播
-                setTimeout(function(){
-                    $('.home-live-content').hide();
-                },1000);
-            }else {
-            //    直播列表单个直播
-                window.location.href = '/course/live'
-            }*/
-
             break;
-        /*case webim.GROUP_MSG_SUB_TYPE.COMMON://群普通消息
-            var message = $.parseJSON(String(convertMsgtoHtml(msg)));
-            var nickName = message.nickName,
-            msg = message.msg,
-            userId = message.userId,
-            headPic= message.headPic,
-            userAction =  message.userAction;
-            contentSpan.innerHTML = nickName+": "+msg;
-            break;
-        case webim.GROUP_MSG_SUB_TYPE.REDPACKET://群红包消息
-            contentSpan.innerHTML = "[群红包消息]" + convertMsgtoHtml(msg);
-            break;
-        case webim.GROUP_MSG_SUB_TYPE.LOVEMSG://群点赞消息
-            //业务自己可以增加逻辑，比如展示点赞动画效果
-            contentSpan.innerHTML = "[群点赞消息]" + convertMsgtoHtml(msg);
-            //展示点赞动画
-            showLoveMsgAnimation();
-            break;*/
         case webim.GROUP_MSG_SUB_TYPE.TIP://群提示消息
             contentSpan.innerHTML = "[群提示消息]" + convertMsgtoHtml(msg);
             break;
     }
-/*    textDiv.appendChild(nickNameSpan);
-    textDiv.appendChild(contentSpan);
-
-    paneDiv.appendChild(textDiv);
-    li.appendChild(paneDiv);
-    ul.appendChild(li);*/
 }
 
 //把消息转换成Html
