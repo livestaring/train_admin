@@ -2,6 +2,21 @@
 <link rel="stylesheet" href="/index/js/swiper/swiper.min.css">
 <link href="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.css" rel="stylesheet" type="text/css"/>
 <link href="/index/css/live.css" rel="stylesheet" type="text/css"/>
+<?php $annex = json_decode($play['annex'],true);?>
+<?php if(!empty($annex)):?>
+<style type="text/css">
+    .vcp-player video {
+        transform: rotate(90deg);
+    }
+    .vcp-poster-pic.cover{
+        -ms-transform: translate(-50%, -50%) rotate(90deg);
+        -webkit-transform: translate(-50%, -50%) rotate(90deg);
+        transform: translate(-50%, -50%) rotate(90deg);
+    }
+</style>
+<?php endif;?>
+
+
 <div class="main-content">
     <!--回放-->
     <div class="home-live-content clearfix">
@@ -16,8 +31,7 @@
                     <p class=""><?=$play['introduction']?></p>
                 </div>
             </div>
-            <?php if(!empty($play['annex'])):?>
-
+            <?php if(!empty($annex)):?>
             <div class="slide-wrap swiper-container swiper-container-horizontal">
                 <!-- Add Pagination -->
                 <div class="top">
@@ -26,7 +40,6 @@
                 </div>
                 <i class="icon-plus am-icon-search-plus"></i>
                 <div class="swiper-wrapper">
-                    <?php $annex = json_decode($play['annex'],true);?>
 
                     <?php foreach($annex as $v):?>
                     <div class="swiper-slide swiper-slide-active" style="">
@@ -39,7 +52,6 @@
                 <div class="swiper-button-prev"></div>
 
             </div>
-            <?=$play['image']?>
             <?php endif;?>
             <div class="code-wrap clearfix">
                 <img class="code fl" src="/index/img/code-down.png" alt="">
@@ -50,22 +62,55 @@
                 </div>
             </div>
         </div>
-        <div class="live-mid-content ">
-            <div class="top">
-                <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)" alt="<?=$play['section']?>"><div class="info">
-                <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
-                <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>累计</b><i><?=$play['viewing']?></i></span></p>
+        <?php if(!empty($annex)):?>
+            <div style="float: right">
+                <div class="live-mid-content " style="margin: 0 18px 0 0;">
+                    <div class="top">
+                        <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)" alt="<?=$play['section']?>">
+                        <div class="info">
+                            <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
+                            <p>
+                                <?php if(!empty($play['volume'])):?>
+                                <span class="icon-view-2">考试</span>
+                                <?php endif;?>
+                                <span class="icon-view-3">
+                                    <b>累计</b><i><?=$play['viewing']?></i>
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="live-right-content">
+                    <div class="top">
+                        <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
+                    </div>
+                </div>
+                <div id="video-train" style="width: 712px;height: 400px;"></div>
             </div>
+        <?php else:?>
+            <div class="live-mid-content ">
+                <div class="top">
+                    <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)" alt="<?=$play['section']?>">
+                    <div class="info">
+                        <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
+                        <p>
+                            <?php if(!empty($play['volume'])):?>
+                            <span class="icon-view-2">考试</span>
+                            <?php endif;?>
+                            <span class="icon-view-3">
+                                    <b>累计</b><i><?=$play['viewing']?></i>
+                                </span>
+                        </p>
+                    </div>
+                </div>
+                <div id="video-train"></div>
             </div>
-            <div id="video-train">
-                <!--<i class="am-icon-expand"></i>-->
+            <div class="live-right-content">
+                <div class="top">
+                    <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
+                </div>
             </div>
-        </div>
-        <div class="live-right-content">
-            <div class="top">
-                <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
-            </div>
-        </div>
+        <?php endif;?>
     </div>
 </div>
 <?php include COMMON_PATH.'/index/footer.html' ?>
@@ -163,8 +208,13 @@
                 video_width = "<?=$video['url']['transcodeList'][0]['width']?>",
                 play_url = "<?=$video['url']['transcodeList'][0]['url']?>",
                 flv_mp4 = "<?=$video['url']['transcodeList'][1]['url']?>",
-                live_height = 710,
-                live_width = live_height*video_width/video_height;
+                <?php if(!empty($annex)):?>
+                    live_width = 712,
+                    live_height = live_height*video_width/video_height;
+                <?php else:?>
+                    live_height = 712,
+                    live_width = live_height*video_width/video_height;
+                <?php endif;?>
 
             var player =  new TcPlayer('video-train', {
                 rtmp: "",
