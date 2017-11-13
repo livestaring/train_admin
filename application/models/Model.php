@@ -11,7 +11,7 @@ class ModelModel
     public function playAction($user,$llid)
     {
         $data = Db::name('live_list')
-            ->field('ll.id as llid,ll.name,ll.section,ll.volume,ll.annex,ll.channel,ll.status,ll.video,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.click,ll.introduction,ud.nickname,ud.avatar')->alias('ll')
+            ->field('ll.id as llid,ll.name,ll.volume,ll.annex,ll.channel,ll.status,ll.video,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.click,ll.introduction,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.id'=>$llid,'ll.firm'=>$user['firm'],'ll.status'=>2])
             ->order('ll.id desc')
@@ -21,7 +21,7 @@ class ModelModel
     public function backAction($user,$llid)
     {
         $data = Db::name('live_list')
-            ->field('ll.id as llid,ll.name,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.section,ll.volume,ll.introduction,ll.status,ll.channel,ll.viewing,ll.annex,ll.image,ll.video,ud.nickname,ud.avatar')->alias('ll')
+            ->field('ll.id as llid,ll.name,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.volume,ll.introduction,ll.status,ll.channel,ll.viewing,ll.annex,ll.image,ll.video,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.id'=>$llid,'ll.firm'=>$user['firm'],'ll.status'=>9])
             ->order('ll.id desc')
@@ -40,7 +40,7 @@ class ModelModel
     public function liveAction($user)
     {
         $data = Db::name('live_list')
-            ->field('ll.id as llid,ll.name,ll.section,ll.volume,ll.annex,ll.channel,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.click,ll.introduction,ud.nickname,ud.avatar')->alias('ll')
+            ->field('ll.id as llid,ll.name,ll.volume,ll.annex,ll.channel,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.click,ll.introduction,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.firm'=>$user['firm'],'ll.status'=>2])
             ->order('ll.id desc')
@@ -51,7 +51,7 @@ class ModelModel
     public function liveListsAction($user,$page,$number=PAGE_NUMBER)
     {
         $data['lists'] = Db::name('live_list')
-            ->field('ll.id as llid,ll.name,ll.section,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,if(ll.password,1,0) as password,ll.click,ud.nickname,ud.avatar')->alias('ll')
+            ->field('ll.id as llid,ll.name,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,if(ll.password,1,0) as password,ll.click,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.firm'=>$user['firm'],'ll.status'=>2])
             ->page($page,$number)
@@ -65,7 +65,7 @@ class ModelModel
     public function priorListsAction($user,$page,$number=PAGE_NUMBER)
     {
         $data['lists'] = Db::name('live_list')
-            ->field('ll.id as llid,ll.name,ll.section,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.enrol,ud.nickname,ud.avatar,ifnull(e.status, 2) as booked')->alias('ll')
+            ->field('ll.id as llid,ll.name,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.enrol,ud.nickname,ud.avatar,ifnull(e.status, 2) as booked')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->join('enroll e','ll.id = e.follow AND e.udid = '.$user['id'],'LEFT')
             ->where(['ll.firm'=>$user['firm'],'ll.status'=>1])
@@ -80,7 +80,7 @@ class ModelModel
     public function backListsAction($user,$page,$number=PAGE_NUMBER)
     {
         $data['lists'] = Db::name('live_list')
-            ->field('ll.id as llid,ll.name,ll.section,left(ll.play_time,10) as play_time,left(ll.play,5) as play,if(ll.password,1,0) as password,ll.viewing,ud.nickname,ud.avatar')->alias('ll')
+            ->field('ll.id as llid,ll.name,left(ll.play_time,10) as play_time,left(ll.play,5) as play,if(ll.password,1,0) as password,ll.viewing,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.firm'=>$user['firm'],'ll.status'=>9])
             ->page($page,$number)
@@ -345,7 +345,7 @@ class ModelModel
     public function bookedAction($data,$page,$number=PAGE_NUMBER)
     {
         $data['lists'] = Db::name('enroll')
-            ->field('ll.id as llid,ll.name,ll.section,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.enrol,ud.nickname,ud.avatar,ifnull(e.status, 2) as booked')->alias('e')
+            ->field('ll.id as llid,ll.name,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.enrol,ud.nickname,ud.avatar,ifnull(e.status, 2) as booked')->alias('e')
             ->join('live_list ll','ll.id = e.follow')
             ->join('users_detail ud','ud.id = ll.udid')
             ->where(['e.status'=>1,'e.firm'=>$data['firm'],'e.udid'=>$data['id']])
