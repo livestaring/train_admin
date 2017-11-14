@@ -1,166 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta content="yes" name="apple-mobile-web-app-capable">
-    <meta content="yes" name="apple-touch-fullscreen">
-    <meta content="telephone=no,email=no" name="format-detection">
-    <meta name="wap-font-scale" content="no">
-    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <title><?=$title?></title>
-    <link rel="stylesheet" href="/mobile/css/reset.css">
-    <link rel="stylesheet" href="/mobile/css/mui.min.css">
-    <script src="/mobile/js/flexible_css.debug.js"></script>
-    <script src="/mobile/js/flexible.debug.js"></script>
-    <link rel="stylesheet" href="/mobile/css/main_train.css">
-</head>
-<body>
-<div id="back-btn-wrap">
-    <a class="back-btn" href="javascript:history.go(-1)"></a>考题回顾
-</div>
+<?php include COMMON_PATH.'/index/header.html' ?>
+<!--考试回顾-->
+<div class="home-bot-wrap question-wrap clearfix">
+    <div class="title clearfix">
+        <span class="fl">人事培训（共3题） 考试时间：2017/11/13 13:55 </span>
+        <span class="fr">正确：<i class="yes">2</i>&nbsp;&nbsp;错误：<i class="no">1</i>&nbsp;&nbsp;排名：10（共20人）</span>
+    </div>
+    <div class="as-wrap rv-wrap">
+        <ul class="question-list-wrap">
+            <li>
+                <div class="questions-item clearfix">
+                    <div ><span class="num-now-wrap fl">1、</span></div><p class="question">题目题目题目题目题目题目?(单选) <span class="user-selected">A <i>正确</i></span></p>
+                </div>
+                <div class="option-item activeA  clearfix" data-eq="1" data-option="A" style="">
+                    <span class="layui-icon right">&#xe605;</span><p class="option-text">选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A</p>
+                </div>
+                <div class="option-item clearfix" data-eq="2" data-option="B">
+                    <span class="option-serial">B、</span><p class="option-text">选项B</p>
+                </div>
+                <div class="option-item clearfix" data-eq="3" data-option="C">
+                    <span class="option-serial">C、</span><p class="option-text">选项C</p>
+                </div>
+            </li>
+            <li>
+                <div class="questions-item clearfix">
+                    <div ><span class="num-now-wrap fl">2、</span></div><p class="question">题目题目题目题目题目题目?(单选) <span class="user-selected wrong">B <i>错误</i></span></p>
+                </div>
+                <div class="option-item activeA  clearfix" data-eq="1" data-option="A" style="">
+                    <span class="layui-icon right">&#xe605;</span><p class="option-text">选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A</p>
+                </div>
+                <div class="option-item activeW clearfix" data-eq="2" data-option="B">
+                    <span class="layui-icon wrong">&#x1006;</span><p class="option-text">选项B</p>
+                </div>
+                <div class="option-item clearfix" data-eq="3" data-option="C">
+                    <span class="option-serial">C、</span><p class="option-text">选项C</p>
+                </div>
+            </li>
+        </ul>
 
-<div v-cloak class="content-main">
-    <!--<div class="answer-num-wrap">
-        <i class="questions-total fr"></i>
-        <i class="questions-cur fr"></i>
-    </div>-->
-    <section class="questions-wrap choose-wrap rv-wrap">
-        <div class="questions-item clearfix">
-            <div ><span class="num-now-wrap fl">1、</span></div><p class="question"></p>
-        </div>
-        <div class="option-item clearfix" style="">
-            <span>A</span><p class="option-text"></p>
-        </div>
-        <div class="option-item clearfix">
-            <span>B</span><p class="option-text"></p>
-        </div>
-        <div class="option-item clearfix">
-            <span>C</span><p class="option-text"></p>
-        </div>
-    </section>
-    <section class="rv-tips-wrap">
-        <p class="rv-tips rv-co"></p>
-        <p class="rv-tips rv-my"></p>
-        <p class="rv-tips rv-re"></p>
-    </section>
-    <!--<button id="btn-next" class="btn1" now-page = '1'>下一题</button>
-    <button id="btn-exit" class="btn1">退出答题</button>
-    <div class="btn-submit-wrap displayNone">
-        <button id="btn-submit" class="btn2">提交</button>
-    </div>-->
+    </div>
 
 </div>
-<script src="/mobile/js/jquery.min.js"></script>
-<script src="/mobile/js/common.js"></script>
-<script src="/mobile/js/mui.min.js"></script>
-<script src="/mobile/js/jrrpc.js"></script>
+
+
+
+
+<?php include COMMON_PATH.'/index/footer.html' ?>
+
+<script src="https://cdn.jsdelivr.net/vue/latest/vue.js"></script>
 
 <script>
-    $(function(){
-        mui.init();
-        var appParam = iService.getAppParam();
+    navActive(1);
 
-        var question_arr = [],
-                answers = [],//答案数组
-                btn_next = $('#btn-next'),
-                nowpage = $(btn_next).attr('now-page'),
-                questions_cur = $('.questions-cur'),
-                questions_wrap = $('.questions-wrap'),
-                questions_total = $('.questions-total'),
-                option_item = $('.option-item'),
-                btn_submit = $('#btn-submit');
-
-        var questionEq = iService.getQueryString('eq'),
-            correctEq = iService.getQueryString('ceq'),
-            myEq = iService.getQueryString('meq');
-
-        function getQuestion(page){
-            var param = {
-                postData:'Question/lists',
-                data: {
-                    page:1
-                }
-            };
-            $.extend(param.data,appParam);
-            $.JsonRpc(param,function(result){
-                console.log(result.data.lists[0]);
-
-                var data = result.data.lists[0];
-
-                questions_wrap.html(
-                        '<div class="questions-item clearfix">'+
-                        '<div><span class="num-now-wrap fl">'+page+'、</span></div><p class="question">'+data.topic+'？</p>'+
-                        '</div>'+
-                        '<div class="option-item clearfix" style="">'+
-                        '<span>A</span><p class="option-text">'+data.option_a+'</p>'+
-                        '</div>'+
-                        '<div class="option-item clearfix">'+
-                        '<span>B</span><p class="option-text">'+data.option_b+'</p>'+
-                        '</div>'+
-                        '<div class="option-item clearfix">'+
-                        '<span>C</span><p class="option-text">'+data.option_c+'</p>'+
-                        '</div>'
-                );
-
-                var optionItemSpan = $('.option-item span');
-                $.each(optionItemSpan,function(e){
-                    console.log(e);
-                    var parentH = $(this).parent('.option-item').height();
-                    $(this).css({'height':parentH,'line-height':parentH+'px'});
-                });
-
-                var optionItem= $('.option-item');
-                optionItem.eq(correctEq-1).addClass('active');
-                optionItem.eq(correctEq-1).find('span').addClass('active');
-
-                var rvCo = $('.rv-co'),
-                        rvMy = $('.rv-my'),
-                        rvRe = $('.rv-re');
-
-                if(correctEq!=myEq){
-                    optionItem.eq(myEq-1).addClass('myActive');
-                    rvRe.html('你答错了');
-                }else {
-                    rvRe.html('你答对了');
-                }
-
-                correctEq = parseInt(correctEq);
-                myEq = parseInt(myEq);
-                switch (correctEq){
-                    case 1:
-                        rvCo.html('正确答案为A');
-                        break;
-                    case 2:
-                        rvCo.html('正确答案为B');
-                        break;
-                    case 3:
-                        rvCo.html('正确答案为C');
-                        break;
-                }
-
-                switch (myEq){
-                    case 1:
-                        rvMy.html('你选择的选项为A');
-                        break;
-                    case 2:
-                        rvMy.html('你选择的选项为B');
-                        break;
-                    case 3:
-                        rvMy.html('你选择的选项为C');
-                        break;
-                }
-
-
-
-            });
-        }
-
-        getQuestion(questionEq);
-
-
-    })
 </script>
-</body>
 </html>
+
+
+
+
+
+
+
 
 
 
