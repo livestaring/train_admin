@@ -483,4 +483,43 @@ class ModelModel
         $msg['message'] = '帖子发布成功';
         return $msg;
     }
+
+    public function answerAction($llid,$user)
+    {
+        $data = Db::name('question')
+            ->field('id as qid,topic,option_a,option_b,option_c')
+            ->where(['firm'=>$user['firm'],'llid'=>$llid,'status'=>1])
+            ->order('id desc')
+            ->select();
+        return $data;
+    }
+
+    public function answerPostAction($content,$user)
+    {
+        $result = json_decode($content['result'],true);
+        $correct=0;
+        foreach ($result as $k=>$v){
+            $question = Db::name('question')->field('id ,option')->where(['id'=>$v['qid']])->find();
+            $data[$k]['qid'] = $question['id'];
+            $data[$k]['udid'] = $user['id'];
+            $data[$k]['firm'] = $user['firm'];
+            $data[$k]['llid'] = $content['llid'];
+            $data[$k]['q_option'] = $question['option'];
+            $data[$k]['y_option'] = $v['option'];
+            if($question['option'] == $v['option']){
+                $correct++;
+            }
+        }
+        if(!empty($data)){
+            Db::name('answer')->insertAll($data);
+            $ranking['udid'] = $user['id'];
+            $ranking['firm'] = $user['firm'];
+            $ranking['llid'] = $content['llid'];
+            $ranking['total'] = count($result);
+            $ranking['correct'] = $correct;
+            Db::name('ranking')->insert($ranking);
+        }
+        $msg['message'] = '试卷提交成功';
+        return $msg;
+    }
 }

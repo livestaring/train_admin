@@ -6,34 +6,22 @@
     </div>
     <div class="as-wrap">
         <ul class="question-list-wrap">
-            <li>
-                <div class="questions-item clearfix">
-                    <div ><span class="num-now-wrap fl">1、</span></div><p class="question">题目题目题目题目题目题目?(单选) <span class="user-selected"></span></p>
-                </div>
-                <div class="option-item  clearfix" data-eq="1" data-option="A" style="">
-                    <span>A、</span><p class="option-text">选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A</p>
-                </div>
-                <div class="option-item clearfix" data-eq="2" data-option="B">
-                    <span>B、</span><p class="option-text">选项B</p>
-                </div>
-                <div class="option-item clearfix" data-eq="3" data-option="C">
-                    <span>C、</span><p class="option-text">选项C</p>
-                </div>
-            </li>
-            <li>
-                <div class="questions-item clearfix">
-                    <div ><span class="num-now-wrap fl">1、</span></div><p class="question">题目题目题目题目题目题目?(单选) <span class="user-selected"></span></p>
-                </div>
-                <div class="option-item  clearfix" data-eq="1" data-option="A" style="">
-                    <span>A、</span><p class="option-text">选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A</p>
-                </div>
-                <div class="option-item clearfix" data-eq="2" data-option="B">
-                    <span>B、</span><p class="option-text">选项B</p>
-                </div>
-                <div class="option-item clearfix" data-eq="3" data-option="C">
-                    <span>C、</span><p class="option-text">选项C</p>
-                </div>
-            </li>
+            <?php foreach($answer as $k=>$v):?>
+                <li data-qid="<?=$v['qid']?>">
+                    <div class="questions-item clearfix">
+                        <div ><span class="num-now-wrap fl"><?=$k+1?>、</span></div><p class="question"><?=$v['topic']?><span class="user-selected"></span></p>
+                    </div>
+                    <div class="option-item  clearfix" data-eq="1" data-option="A" style="">
+                        <span>A、</span><p class="option-text"><?=$v['option_a']?></p>
+                    </div>
+                    <div class="option-item clearfix" data-eq="2" data-option="B">
+                        <span>B、</span><p class="option-text"><?=$v['option_b']?></p>
+                    </div>
+                    <div class="option-item clearfix" data-eq="3" data-option="C">
+                        <span>C、</span><p class="option-text"><?=$v['option_c']?></p>
+                    </div>
+                </li>
+            <?php endforeach;?>
         </ul>
 
     </div>

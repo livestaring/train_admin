@@ -24,7 +24,10 @@ class QuestionController extends Controller
 
     public function answerAction()
     {
+        $llid=$this->getRequest()->get("llid");
+        $answer = $this->model->answerAction($llid,$this->authentication['data']);
         $this->getView()->assign("title", '考试');
+        $this->getView()->assign("answer", $answer);
     }
 
     public function reviewAction()
@@ -39,6 +42,31 @@ class QuestionController extends Controller
 
     public function answerPostAction()
     {
-        $this->getView()->assign("title", '考试提交');
+        if($this->getRequest()->isPost()){
+            $content = $this->getRequest()->getPost();
+            $validate = new Validate([
+                'llid' => 'require|number|egt:1|exist:live_list,id',
+                'result' => 'require',
+            ]);
+            $validate->message([
+                'llid.require' => '课程不能为空',
+                'llid.number' => '课程类型错误',
+                'llid.egt' => '课程错误',
+                'llid.exist' => '课程不存在',
+                'result.require' => '答题结果不能为空',
+            ]);
+            if ($validate->check($content)) {
+                    $data = $this->model->answerPostAction($content,$this->authentication['data']);
+                    $code = 200;
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $this->getRequest()->getRequest();
+        }
+        $this->returnApi($data,$code,$content);
     }
 }
