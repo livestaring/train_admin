@@ -1,0 +1,33 @@
+<?php include COMMON_PATH.'/index/header.html' ?>
+<!--考试答题-->
+<div class="question-wrap clearfix">
+
+    <ul class="question-list-wrap">
+        <li>
+            <div class="questions-item clearfix">
+                <div ><span class="num-now-wrap fl">1、</span></div><p class="question"></p>
+            </div>
+            <div class="option-item clearfix" style="">
+                <span>A</span><p class="option-text"></p>
+            </div>
+            <div class="option-item clearfix">
+                <span>B</span><p class="option-text"></p>
+            </div>
+            <div class="option-item clearfix">
+                <span>C</span><p class="option-text"></p>
+            </div>
+        </li>
+    </ul>
+
+
+
+    <div data-page-total="<?=$back['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
+
+
+
+</div>
+<?php include COMMON_PATH.'/index/footer.html' ?>
+<script>
+    navActive(1);
+</script>
+</html>
