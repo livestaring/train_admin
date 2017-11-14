@@ -1449,6 +1449,154 @@ ul.pr-record-list li b{
     background: none;
 }
 
+/*考题*/
+.question-wrap{
+    font-size: 14px;
+}
+.question-wrap .title{
+    height: 50px;
+    line-height: 50px;
+    color: #aaa;
+
+}
+.as-wrap{
+    width: 1180px;
+    padding: 0 30px;
+    margin: 0 auto;
+    border: 1px solid #ededef;
+    box-shadow: 0 2px 4px rgba(0,0,0,.12);
+    background: #fff;
+}
+.question-list-wrap{
+}
+
+.question-list-wrap .questions-item{
+    min-height: 50px;
+    padding: 10px 0;
+    line-height: 1.5;
+    color: #505050;
+}
+
+.question-list-wrap p.question,.question-list-wrap p.option-text{
+    display: inline;
+    word-break: break-all;
+    letter-spacing: 1px;
+}
+
+.question-list-wrap .option-item{
+    min-height: 40px;
+    padding: 8px 8px;
+    line-height: 22px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.question-list-wrap .option-item.active{
+    background: #d2f8ee;
+    color: #1dddac;
+}
+
+.question-list-wrap .option-item.activeA{
+    background: #d2f8ee;
+    color: #1dddac;
+}
+
+.question-list-wrap p.question .user-selected{
+    display: inline-block;
+    font-size: 18px;
+    color: #1dddac;
+    vertical-align: middle;
+    line-height: 0;
+    letter-spacing: 0;
+}
+.question-list-wrap p.question .user-selected i{
+    font-size: 14px;
+}
+.question-list-wrap p.question .user-selected.wrong{
+    color: #dd1d1d;
+}
+
+
+.title .yes{
+    color: #1dddac;
+}
+.title .no{
+    color: #dd1d1d;
+}
+.rv-wrap .question-list-wrap .option-item{
+    cursor: default;
+}
+
+.rv-wrap .option-item span.right{
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 26px;
+    text-align: center;
+    background: #1dddac;
+    border-radius: 50%;
+    color: #d2f8ee;
+    margin-right: 10px;
+
+}
+.rv-wrap .option-item span.wrong{
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 26px;
+    text-align: center;
+    background: #ff0000;
+    border-radius: 50%;
+    color: #f8d2d2;
+    margin-right: 10px;
+}
+span.option-serial{
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    text-align: center;
+    padding-left: 3px;
+
+
+}
+
+.question-list-wrap .option-item.activeW{
+    background: #f8d2d2;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
