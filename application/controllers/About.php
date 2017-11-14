@@ -26,7 +26,7 @@ class AboutController extends Controller
     public function uploadAction()
     {
         if($this->getRequest()->isPost()){
-            $content = $_POST;
+            $content = $this->getRequest()->getPost();
             $file = $_FILES['img'];
             $type =pathinfo($file["name"]);
             if($file['size'] > 2097152){
@@ -51,7 +51,7 @@ class AboutController extends Controller
         }else{
             $code = 500;
             $data['message'] = '请求错误';
-            $content = $_REQUEST;
+            $content = $this->getRequest()->getRequest();
         }
         $this->returnApi($data,$code,$content);
     }

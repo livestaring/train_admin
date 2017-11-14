@@ -38,7 +38,7 @@ class SocietyController extends Controller
     public function commentAction()
     {
         if($this->getRequest()->isPost()){
-            $content = $_POST;
+            $content = $this->getRequest()->getPost();
             $validate = new Validate([
                 'sid' => 'require|number|egt:1|exist:society,id',
                 'page' => 'require|number|egt:1',
@@ -62,7 +62,7 @@ class SocietyController extends Controller
         }else{
             $code = 500;
             $data['message'] = '请求错误';
-            $content = $_REQUEST;
+            $content = $this->getRequest()->getRequest();
         }
         $this->returnApi($data,$code,$content);
     }
@@ -70,7 +70,7 @@ class SocietyController extends Controller
     public function commentPostAction()
     {
         if($this->getRequest()->isPost()){
-            $content = $_POST;
+            $content = $this->getRequest()->getPost();
             $content['content'] = $this->filterEmoji($content['content']);
             $validate = new Validate([
                 'sid' => 'require|number|egt:1',
@@ -94,7 +94,7 @@ class SocietyController extends Controller
         }else{
             $code = 500;
             $data['message'] = '请求错误';
-            $content = $_REQUEST;
+            $content = $this->getRequest()->getRequest();
         }
         $this->returnApi($data,$code,$content);
     }
@@ -110,7 +110,7 @@ class SocietyController extends Controller
     public function sendPostAction()
     {
         if($this->getRequest()->isPost()){
-            $content = $_POST;
+            $content = $this->getRequest()->getPost();
             $content['title'] = $this->filterEmoji($content['title']);
             $content['content'] = $this->filterEmoji($content['content']);
             $validate = new Validate([
@@ -136,7 +136,7 @@ class SocietyController extends Controller
         }else{
             $code = 500;
             $data['message'] = '请求错误';
-            $content = $_REQUEST;
+            $content = $this->getRequest()->getRequest();
         }
         $this->returnApi($data,$code,$content);
     }

@@ -31,7 +31,7 @@ class LoginController extends Controller
     public function codeAction()
     {
         if($this->getRequest()->isPost()){
-            $content = $_POST;
+            $content = $this->getRequest()->getPost();
             $validate = new Validate([
                 'phone' => 'require|number|length:11',
             ]);
@@ -55,7 +55,7 @@ class LoginController extends Controller
         }else{
             $code = 500;
             $data['message'] = '请求错误';
-            $content = $_REQUEST;
+            $content = $this->getRequest()->getRequest();
         }
         $this->returnApi($data,$code,$content);
     }
@@ -63,7 +63,7 @@ class LoginController extends Controller
     public function signInAction()
     {
         if($this->getRequest()->isPost()){
-            $content = $_POST;
+            $content = $this->getRequest()->getPost();
             $validate = new Validate([
                 'phone' => 'require|number|length:11',
                 'code' => 'require|number|length:4',
@@ -107,7 +107,7 @@ class LoginController extends Controller
         }else{
             $code = 500;
             $data['message'] = '请求错误';
-            $content = $_REQUEST;
+            $content = $this->getRequest()->getRequest();
         }
         $this->returnApi($data,$code,$content);
     }

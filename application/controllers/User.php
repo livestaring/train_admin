@@ -30,7 +30,7 @@ class UserController extends Controller
     public function sitePostAction()
     {
         if($this->getRequest()->isPost()){
-            $content = $_POST;
+            $content = $this->getRequest()->getPost();
             $validate = new Validate([
                 'nickname' => 'chsDash|min:1|max:16',
                 'section' => 'chsAlphaNum|min:1|max:16',
@@ -85,7 +85,7 @@ class UserController extends Controller
         }else{
             $code = 500;
             $data['message'] = '请求错误';
-            $content = $_REQUEST;
+            $content = $this->getRequest()->getRequest();
         }
         $this->returnApi($data,$code,$content);
     }

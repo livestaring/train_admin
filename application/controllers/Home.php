@@ -90,7 +90,7 @@ class HomeController extends Controller
     public function enrollAction()
     {
         if($this->getRequest()->isPost()){
-            $content = $_POST;
+            $content = $this->getRequest()->getPost();
             $validate = new Validate([
                 'llid' => 'require|number|egt:1|exist:live_list,id',
             ]);
@@ -110,7 +110,7 @@ class HomeController extends Controller
         }else{
             $code = 500;
             $data['message'] = '请求错误';
-            $content = $_REQUEST;
+            $content = $this->getRequest()->getRequest();
         }
         $this->returnApi($data,$code,$content);
     }
@@ -118,7 +118,7 @@ class HomeController extends Controller
     public function passwordAction()
     {
         if($this->getRequest()->isPost()){
-            $content = $_POST;
+            $content = $this->getRequest()->getPost();
             $validate = new Validate([
                 'llid' => 'require|number|egt:1|exist:live_list,id',
                 'password' => 'require|number|length:6|between:100000,999999',
@@ -149,7 +149,7 @@ class HomeController extends Controller
         }else{
             $code = 500;
             $data['message'] = '请求错误';
-            $content = $_REQUEST;
+            $content = $this->getRequest()->getRequest();
         }
         $this->returnApi($data,$code,$content);
     }
