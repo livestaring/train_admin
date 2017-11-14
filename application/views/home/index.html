@@ -109,7 +109,7 @@
                         <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
                         <p>
                             <?php if(!empty($play['volume'])):?>
-                            <span class="icon-view-2">考试</span>
+                            <a href="/question/answer?llid=<?=$play['llid']?>"><span class="icon-view-2">考试</span></a>
                             <?php endif;?>
                             <span class="icon-view-3">
                                 <b>在线</b><i class="fans-num"><?=$play['click']?></i>
@@ -143,7 +143,15 @@
             <div class="top">
                 <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)"><div class="info">
                 <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
-                <p><?php if(!empty($play['volume'])):?><span class="icon-view-2">考试</span><?php endif;?><span class="icon-view-3"><b>在线</b><i class="fans-num"><?=$play['click']?></i></span></p>
+                <p>
+                    <?php if(!empty($play['volume'])):?>
+                    <a href="/question/answer?llid=<?=$play['llid']?>"><span class="icon-view-2">考试</span></a>
+                    <?php endif;?>
+                    <span class="icon-view-3">
+                        <b>在线</b>
+                        <i class="fans-num"><?=$play['click']?></i>
+                    </span>
+                </p>
             </div>
             </div>
             <div id="video-train">
