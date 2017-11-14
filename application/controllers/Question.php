@@ -36,4 +36,9 @@ class QuestionController extends Controller
     {
         $this->getView()->assign("title", '评价');
     }
+
+    public function answerPostAction()
+    {
+        $this->getView()->assign("title", '考试提交');
+    }
 }
