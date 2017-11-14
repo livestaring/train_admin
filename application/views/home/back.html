@@ -73,6 +73,7 @@
                                 <?php if(!empty($play['volume'])):?>
                                 <a href="/question/answer?llid=<?=$play['llid']?>"><span class="icon-view-2">考试</span></a>
                                 <?php endif;?>
+                                <b>好评率<?=$play['rate']?>%</b>
                                 <span class="icon-view-3">
                                     <b>累计</b><i><?=$play['viewing']?></i>
                                 </span>
@@ -97,9 +98,10 @@
                             <?php if(!empty($play['volume'])):?>
                             <a href="/question/answer?llid=<?=$play['llid']?>"><span class="icon-view-2">考试</span></a>
                             <?php endif;?>
+                            <b>好评率<?=$play['rate']?>%</b>
                             <span class="icon-view-3">
-                                    <b>累计</b><i><?=$play['viewing']?></i>
-                                </span>
+                                <b>累计</b><i><?=$play['viewing']?></i>
+                            </span>
                         </p>
                     </div>
                 </div>

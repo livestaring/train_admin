@@ -26,6 +26,7 @@ class ModelModel
             ->where(['ll.id'=>$llid,'ll.firm'=>$user['firm'],'ll.status'=>9])
             ->order('ll.id desc')
             ->find();
+        $data['rate'] = $this->rateAction($user['firm'],$llid);
         return $data;
     }
     public function addWatchAction($llid,$firm,$status)
@@ -46,6 +47,21 @@ class ModelModel
             ->order('ll.id desc')
             ->find();
         return $data;
+    }
+
+    public function rateAction($firm,$llid)
+    {
+        $rate = Db::name('score')
+            ->field('ifnull(FORMAT(sum(score)/count(udid),0), 100) as score')
+            ->where(['firm'=>$firm,'llid'=>$llid,'status'=>1])
+            ->group('llid')
+            ->select();
+        if(empty($rate)){
+            $rate = 100;
+        }else{
+            $rate = $rate[0]['score'];
+        }
+        return $rate;
     }
 
     public function liveListsAction($user,$page,$number=PAGE_NUMBER)
