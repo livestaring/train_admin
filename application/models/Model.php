@@ -558,7 +558,6 @@ class ModelModel
                 break;
             }
         }
-
         $data['name'] = $name['name'];
         $data['number'] =$number['number'];
         return $data;
