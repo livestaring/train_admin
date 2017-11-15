@@ -30,14 +30,9 @@ class QuestionController extends Controller
         $this->getView()->assign("answer", $answer);
     }
 
-    public function reviewAction()
+    public function resultsAction()
     {
-        $this->getView()->assign("title", '回顾');
-    }
-
-    public function evaluateAction()
-    {
-        $this->getView()->assign("title", '评价');
+        $this->getView()->assign("title", '结果');
     }
 
     public function answerPostAction()
