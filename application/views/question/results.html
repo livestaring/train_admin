@@ -13,34 +13,95 @@
     </div>
     <div class="as-wrap rv-wrap">
         <ul class="question-list-wrap">
+            <?php foreach($results['answer'] as $k=>$v):?>
             <li>
                 <div class="questions-item clearfix">
-                    <div ><span class="num-now-wrap fl">1、</span></div><p class="question">题目题目题目题目题目题目?(单选) <span class="user-selected">A <i>正确</i></span></p>
+                    <div >
+                        <span class="num-now-wrap fl">
+                            <?=$k+1?>、
+                        </span>
+                    </div>
+                    <p class="question"><?=$v['topic']?>
+                        <?php if($v['q_option'] == 1):?>
+                            <?php if($v['y_option'] == 1):?>
+                                <span class="user-selected">A <i>正确</i></span>
+                            <?php else:?>
+                                <span class="user-selected wrong">A <i>错误</i></span>
+                            <?php endif;?>
+                        <?php elseif($v['q_option'] == 2):?>
+                            <?php if($v['y_option'] == 2):?>
+                                <span class="user-selected">B <i>正确</i></span>
+                            <?php else:?>
+                                <span class="user-selected wrong">B <i>错误</i></span>
+                            <?php endif;?>
+                        <?php elseif($v['q_option'] == 3):?>
+                            <?php if($v['y_option'] == 3):?>
+                                <span class="user-selected">C <i>正确</i></span>
+                            <?php else:?>
+                                <span class="user-selected wrong">C <i>错误</i></span>
+                            <?php endif;?>
+                        <?php endif;?>
+                    </p>
                 </div>
-                <div class="option-item activeA  clearfix" data-eq="1" data-option="A" style="">
-                    <span class="layui-icon right">&#xe605;</span><p class="option-text">选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A</p>
-                </div>
-                <div class="option-item clearfix" data-eq="2" data-option="B">
-                    <span class="option-serial">B、</span><p class="option-text">选项B</p>
-                </div>
-                <div class="option-item clearfix" data-eq="3" data-option="C">
-                    <span class="option-serial">C、</span><p class="option-text">选项C</p>
-                </div>
+
+                <?php if($v['y_option'] == 1):?>
+                    <div class="option-item activeA  clearfix" data-eq="1" data-option="A">
+                        <span class="layui-icon right">&#xe605;</span>
+                        <p class="option-text"><?=$v['option_a']?></p>
+                    </div>
+                <?php else:?>
+                    <?php if($v['q_option'] == 1):?>
+                        <div class="option-item activeW  clearfix" data-eq="1" data-option="A">
+                            <span class="layui-icon wrong">&#x1006;</span>
+                            <p class="option-text"><?=$v['option_a']?></p>
+                        </div>
+                    <?php else:?>
+                        <div class="option-item clearfix" data-eq="1" data-option="A">
+                            <span class="option-serial">A、</span>
+                            <p class="option-text"><?=$v['option_a']?></p>
+                        </div>
+                    <?php endif;?>
+                <?php endif;?>
+
+                <?php if($v['y_option'] == 2):?>
+                    <div class="option-item activeA  clearfix" data-eq="2" data-option="B">
+                        <span class="layui-icon right">&#xe605;</span>
+                        <p class="option-text"><?=$v['option_b']?></p>
+                    </div>
+                <?php else:?>
+                    <?php if($v['q_option'] == 2):?>
+                        <div class="option-item activeW  clearfix" data-eq="2" data-option="B">
+                            <span class="layui-icon wrong">&#x1006;</span>
+                            <p class="option-text"><?=$v['option_b']?></p>
+                        </div>
+                    <?php else:?>
+                        <div class="option-item clearfix" data-eq="2" data-option="B">
+                            <span class="option-serial">B、</span>
+                            <p class="option-text"><?=$v['option_b']?></p>
+                        </div>
+                    <?php endif;?>
+                <?php endif;?>
+
+                <?php if($v['y_option'] == 3):?>
+                    <div class="option-item activeA  clearfix" data-eq="3" data-option="C">
+                        <span class="layui-icon right">&#xe605;</span>
+                        <p class="option-text"><?=$v['option_c']?></p>
+                    </div>
+                <?php else:?>
+                    <?php if($v['q_option'] == 3):?>
+                        <div class="option-item activeW  clearfix" data-eq="3" data-option="C">
+                            <span class="layui-icon wrong">&#x1006;</span>
+                            <p class="option-text"><?=$v['option_c']?></p>
+                        </div>
+                    <?php else:?>
+                        <div class="option-item clearfix" data-eq="3" data-option="C">
+                            <span class="option-serial">C、</span>
+                            <p class="option-text"><?=$v['option_c']?></p>
+                        </div>
+                    <?php endif;?>
+                <?php endif;?>
             </li>
-            <li>
-                <div class="questions-item clearfix">
-                    <div ><span class="num-now-wrap fl">2、</span></div><p class="question">题目题目题目题目题目题目?(单选) <span class="user-selected wrong">B <i>错误</i></span></p>
-                </div>
-                <div class="option-item activeA  clearfix" data-eq="1" data-option="A" style="">
-                    <span class="layui-icon right">&#xe605;</span><p class="option-text">选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A选项A</p>
-                </div>
-                <div class="option-item activeW clearfix" data-eq="2" data-option="B">
-                    <span class="layui-icon wrong">&#x1006;</span><p class="option-text">选项B</p>
-                </div>
-                <div class="option-item clearfix" data-eq="3" data-option="C">
-                    <span class="option-serial">C、</span><p class="option-text">选项C</p>
-                </div>
-            </li>
+            <?php endforeach;?>
         </ul>
 
     </div>
