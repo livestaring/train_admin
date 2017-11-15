@@ -525,12 +525,17 @@ class ModelModel
 
     public function resultsAction($llid,$user)
     {
-        $answer = Db::name('answer')
-            ->field('q.topic,q.option_a,q.option_b,q.option_c,a.q_option,a.y_option')->alias('a')
+        $data['answer'] = Db::name('answer')
+            ->field('q.topic,q.option_a,q.option_b,q.option_c,a.q_option,a.y_option,a.createtime')->alias('a')
             ->join('question q','q.id = a.qid')
             ->where(['a.udid'=>$user['id'],'a.firm'=>$user['firm'],'a.llid'=>$llid])
             ->select();
-        return $answer;
+//        $data['info'] = Db::name('answer')
+//            ->field('count(udid) as udid')
+//            ->where(['udid'=>$user['id'],'firm'=>$user['firm'],'llid'=>$llid])
+//            ->group('udid')
+//            ->find();
+        return $data;
     }
 
     public function scoreAction($content,$user,$number=PAGE_NUMBER)
