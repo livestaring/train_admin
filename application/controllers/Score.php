@@ -54,6 +54,7 @@ class ScoreController extends Controller
             ]);
             if ($validate->check($content)) {
                 $data = $this->model->addAction($content,$this->authentication['data']);
+                $code = 200;
             }else{
                 $code = 400;
                 $data['message'] = $validate->getError();
