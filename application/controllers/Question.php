@@ -25,7 +25,8 @@ class QuestionController extends Controller
     public function answerAction()
     {
         $llid=$this->getRequest()->get("llid");
-        if($this->model->resultsAction($llid,$this->authentication['data']))
+        $results = $this->model->resultsAction($llid,$this->authentication['data']);
+        if($results['lists'])
         {
             $this->redirect('/question/results?llid='.$llid);
             exit;
