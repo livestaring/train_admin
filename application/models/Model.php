@@ -523,6 +523,16 @@ class ModelModel
         return $msg;
     }
 
+    public function resultsAction($llid,$user)
+    {
+        $answer = Db::name('answer')
+            ->field('q.topic,q.option_a,q.option_b,q.option_c,a.q_option,a.y_option')->alias('a')
+            ->join('question q','q.id = a.qid')
+            ->where(['a.udid'=>$user['id'],'a.firm'=>$user['firm'],'a.llid'=>$llid])
+            ->select();
+        return $answer;
+    }
+
     public function scoreAction($content,$user,$number=PAGE_NUMBER)
     {
         $data['myScore'] = Db::name('score')
