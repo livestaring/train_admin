@@ -1,5 +1,11 @@
 <?php include COMMON_PATH.'/index/header.html' ?>
 <!--考试回顾-->
+
+<style>
+    [v-cloak]{
+        display: none;
+    }
+</style>
 <div class="home-bot-wrap question-wrap clearfix">
     <div class="title clearfix">
         <span class="fl">人事培训（共3题） 考试时间：2017/11/13 13:55 </span>
@@ -41,8 +47,9 @@
 
 </div>
 
-
-
+<div id="app" style="display: none;">
+    <p v-cloak>{{info.data.message}}</p>
+</div>
 
 <?php include COMMON_PATH.'/index/footer.html' ?>
 
@@ -51,6 +58,51 @@
 <script>
     navActive(1);
 
+    $(function(){
+
+        var demo = new Vue({
+            el: '#app',
+            data: {
+                info: {}
+            },
+            mounted: function() {
+                this.getCustomers();
+            },
+            methods: {
+                getCustomers: function() {
+                    // 定义vm变量，让它指向this,this是当前的Vue实例
+                    var
+                        vm = this,
+                        callback = function(result) {
+                            // 由于函数的作用域，这里不能用this
+//                            vm.$set( info, result );
+                            vm.info = result;
+                        };
+
+                    var param = {
+                        url: 'http://192.168.1.111:8030/v003/Question/results',
+                        data:{
+                            llid: 5,
+                            token: 'CTwJbAA9DWNUbQM2D2ZSOQA3BjcCYQ=='
+                        }
+                    };
+                    $.ajax({
+                        type: "post",
+                        url: param.url,
+                        datatype: "JSON",
+                        data: param.data,
+                        success: function (obj) {
+                            var result = $.parseJSON(obj);
+                            console.log(result);
+                            callback(result);
+                        }
+                    });
+
+                }
+            }
+        });
+
+    });
 </script>
 </html>
 

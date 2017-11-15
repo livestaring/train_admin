@@ -23,31 +23,84 @@
                 </li>
             <?php endforeach;?>
         </ul>
-
+        <span id="question-submit">提交</span>
     </div>
-
 </div>
 <?php include COMMON_PATH.'/index/footer.html' ?>
 <script>
     navActive(1);
 
     $(function(){
-        var $li_item = $('.question-list-wrap li .option-item');
+        layui.use(['element','layer','form', 'laypage', 'laydate'], function(){
+            var layer = layui.layer //获得layer模块
+                    ,laypage = layui.laypage //获得laypage模块
+                    ,laydate = layui.laydate //获得laydate模块
+                    ,form = layui.form //获得laydate模块
+                    ,element = layui.element;
 
-        $li_item.hover(function(){
-            $(this).addClass('active').siblings('.option-item').not('.activeA').removeClass('active');
-        },function(){
-            $(this).removeClass('active')
+            var $li_item = $('.question-list-wrap li .option-item');
+
+            $li_item.hover(function(){
+                $(this).addClass('active').siblings('.option-item').not('.activeA').removeClass('active');
+            },function(){
+                $(this).removeClass('active')
+            });
+
+            $li_item.on('click',function(){
+                $(this).addClass('activeA').siblings('.option-item').removeClass('activeA');
+
+                $(this).siblings('.questions-item').find('.user-selected').html($(this).attr('data-option'))
+            });
+
+            $('#question-submit').on('click',function(){
+                var ques_li = $('.question-list-wrap li');
+                var llid = iService.getQueryString('llid');
+                var result = [];
+                $.each(ques_li,function(e){
+                    if(!$(this).find('.activeA').length){
+//                        layer.msg('第'+(e+1)+'题未答', {icon: 2,anim: 6,time:2*1000});
+                        layer.open({
+                            type: 1,
+//                          title: false, //不显示标题栏
+                            content: '<div style="padding: 20px 100px;">第'+(e+1)+'题未答</div>'  //这里content是一个普通的String
+                            ,id: 'layerTips' //防止重复弹出
+                            ,btn: '确定'
+                            ,btnAlign: 'c' //按钮居中
+                            ,shade: 0 //不显示遮罩
+                            ,yes: function(){
+                                layer.closeAll();
+                            }
+
+                        });
+                        return false;
+                    }else {
+                        result.push({'qid':$(this).attr('data-qid'),'option':$(this).find('.activeA').attr('data-eq')});
+                        if(e==ques_li.length-1){
+                            //提交题目00
+                            console.log(1);
+                            var param = {
+                                url:'question/answerPost',
+                                data:{
+                                    llid: llid,
+                                    result: JSON.stringify(result)
+                                }
+                            };
+                            $.JsonRpc(param,function(data){
+                                console.log(data);
+                                if(data.code!=200){
+                                    layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                                }else {
+                                    layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
+                                    setTimeout(function(){
+                                        location.href = 'review?llid='+llid;
+                                    },2000);
+                                }
+                            });
+                        }
+                    }
+                });
+            });
         });
-
-        $li_item.on('click',function(){
-            $(this).addClass('activeA').siblings('.option-item').removeClass('activeA');
-
-            $(this).siblings('.questions-item').find('.user-selected').html($(this).attr('data-option'))
-        });
-
-
-
     })
 </script>
 </html>

@@ -1566,7 +1566,18 @@ span.option-serial{
     background: #f8d2d2;
 }
 
-
+#question-submit{
+    display: inline-block;
+    background: #1dddac;
+    color: #fff;
+    width: 120px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    cursor: pointer;
+}
 
 
 
