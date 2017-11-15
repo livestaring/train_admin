@@ -25,6 +25,11 @@ class QuestionController extends Controller
     public function answerAction()
     {
         $llid=$this->getRequest()->get("llid");
+        if($this->model->resultsAction($llid,$this->authentication['data']))
+        {
+            $this->redirect('/question/results?llid='.$llid);
+            exit;
+        }
         $answer = $this->model->answerAction($llid,$this->authentication['data']);
         $this->getView()->assign("title", '考试');
         $this->getView()->assign("answer", $answer);
@@ -32,7 +37,10 @@ class QuestionController extends Controller
 
     public function resultsAction()
     {
+        $llid=$this->getRequest()->get("llid");
+        $results = $this->model->resultsAction($llid,$this->authentication['data']);
         $this->getView()->assign("title", '结果');
+        $this->getView()->assign("results", $results);
     }
 
     public function answerPostAction()
