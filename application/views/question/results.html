@@ -8,12 +8,13 @@
 </style>
 <div class="home-bot-wrap question-wrap clearfix">
     <div class="title clearfix">
-        <span class="fl">人事培训（共3题） 考试时间：2017/11/13 13:55 </span>
-        <span class="fr">正确：<i class="yes">2</i>&nbsp;&nbsp;错误：<i class="no">1</i>&nbsp;&nbsp;排名：10（共20人）</span>
+        <?=$results['info']?>
+        <span class="fl"><?=$results['name']?>（共<?=count($results['lists'])?>题） 考试时间：<?=$results['createtime']?> </span>
+        <span class="fr">正确：<i class="yes"><?=$results['correct']?></i>&nbsp;&nbsp;错误：<i class="no"><?=$results['total'] - $results['correct']?></i>&nbsp;&nbsp;排名：<?=$results['ranking']?>（共<?=$results['number']?>人）</span>
     </div>
     <div class="as-wrap rv-wrap">
         <ul class="question-list-wrap">
-            <?php foreach($results['answer'] as $k=>$v):?>
+            <?php foreach($results['lists'] as $k=>$v):?>
             <li>
                 <div class="questions-item clearfix">
                     <div >
@@ -103,9 +104,7 @@
             </li>
             <?php endforeach;?>
         </ul>
-
     </div>
-
 </div>
 
 <div id="app" style="display: none;">

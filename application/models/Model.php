@@ -486,11 +486,16 @@ class ModelModel
 
     public function answerAction($llid,$user)
     {
-        $data = Db::name('question')
+        $data['lists'] = Db::name('question')
             ->field('id as qid,topic,option_a,option_b,option_c')
             ->where(['firm'=>$user['firm'],'llid'=>$llid,'status'=>1])
             ->order('id desc')
             ->select();
+        $name = Db::name('live_list')
+            ->field('name')
+            ->where(['id'=>$llid])
+            ->find();
+        $data['name'] = $name['name'];
         return $data;
     }
 
@@ -525,16 +530,37 @@ class ModelModel
 
     public function resultsAction($llid,$user)
     {
-        $data['answer'] = Db::name('answer')
-            ->field('q.topic,q.option_a,q.option_b,q.option_c,a.q_option,a.y_option,a.createtime')->alias('a')
+        $data['lists'] = Db::name('answer')
+            ->field('q.topic,q.option_a,q.option_b,q.option_c,a.q_option,a.y_option')->alias('a')
             ->join('question q','q.id = a.qid')
             ->where(['a.udid'=>$user['id'],'a.firm'=>$user['firm'],'a.llid'=>$llid])
             ->select();
-//        $data['info'] = Db::name('answer')
-//            ->field('count(udid) as udid')
-//            ->where(['udid'=>$user['id'],'firm'=>$user['firm'],'llid'=>$llid])
-//            ->group('udid')
-//            ->find();
+        $name = Db::name('live_list')
+            ->field('name')
+            ->where(['id'=>$llid])
+            ->find();
+        $number = Db::name('ranking')
+            ->field('count(llid) as number')
+            ->where(['firm'=>$user['firm'],'llid'=>$llid])
+            ->find();
+        $info = Db::name('ranking')
+            ->field('total,correct,udid,createtime')
+            ->where(['llid'=>$llid])
+            ->group('udid')
+            ->order('correct desc , correct/total desc')
+            ->select();
+        foreach ($info as $k=>$v) {
+            if($v['udid'] == $user['id']){
+                $data['ranking'] = $k+1;
+                $data['total'] =$v['total'];
+                $data['correct'] =$v['correct'];
+                $data['createtime'] =$v['createtime'];
+                break;
+            }
+        }
+
+        $data['name'] = $name['name'];
+        $data['number'] =$number['number'];
         return $data;
     }
 

@@ -2,11 +2,11 @@
 <!--考试答题-->
 <div class="home-bot-wrap question-wrap clearfix">
     <div class="title clearfix">
-        <span class="fl">人事培训（共<?=count($answer)?>题）</span>
+        <span class="fl"><?=$answer['name']?>（共<?=count($answer['lists'])?>题）</span>
     </div>
     <div class="as-wrap">
         <ul class="question-list-wrap">
-            <?php foreach($answer as $k=>$v):?>
+            <?php foreach($answer['lists'] as $k=>$v):?>
                 <li data-qid="<?=$v['qid']?>">
                     <div class="questions-item clearfix">
                         <div ><span class="num-now-wrap fl"><?=$k+1?>、</span></div><p class="question"><?=$v['topic']?><span class="user-selected"></span></p>
