@@ -1579,6 +1579,112 @@ span.option-serial{
     cursor: pointer;
 }
 
+/*评价*/
+.sr-wrap .left-box .user-result-wrap>li i{
+    font-size: 20px;
+    color: #1dddac;
+}
+.sr-wrap .left-box .user-result-wrap>li i.am-icon-file-text-o{
+    font-size: 18px;
+}
+
+.sr-wrap .left-box .user-result-wrap>li p{
+    line-height: 2;
+}
+
+.sr-wrap .left-box .user-result-wrap>li:not(:first-child){
+    border: none;
+}
+.sr-wrap .sr-right-box{
+    border: 1px solid #ededef;
+    box-shadow: 0 2px 4px rgba(0,0,0,.12);
+    background: #fff;
+    padding: 20px;
+    min-height: 768px;
+}
+.sr-wrap .score-wrap .score-icon-wrap span{
+    display: inline-block;
+    color: #cecece;
+    height: 30px;
+    /*line-height: 30px;*/
+    /*vertical-align: middle;*/
+    margin: 0 26px 0 10px;
+    cursor: pointer;
+}
+.sr-wrap .score-wrap .score-icon-wrap span i{
+    font-size: 30px;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+.sr-wrap .score-wrap .score-icon-wrap span.first.active{
+    color: #6d6d6d;
+}
+.sr-wrap .score-wrap .score-icon-wrap span.second.active{
+    color: #ff9d00;
+}
+.sr-wrap .score-wrap .score-icon-wrap span.third.active{
+    color: #ff5543;
+}
+.sr-wrap .textarea-wrap textarea{
+    width: 800px;
+    height: 138px;
+    border: 1px dashed #eee;
+    padding: 10px;
+    color: #101010;
+    line-height: 20px;
+    overflow: hidden;
+    word-wrap: break-word;
+    resize: none;
+    margin-top: 24px;
+}
+.sr-wrap .textarea-wrap p{
+    width: 800px;
+    height: 138px;
+    border: 1px dashed #eee;
+    padding: 10px;
+    color: #101010;
+    line-height: 20px;
+    word-wrap: break-word;
+    margin-top: 24px;
+}
+
+.sr-wrap .score-submit,.sr-wrap .score-delete{
+    font-size: 18px;
+    color: #1dddac;
+    margin: 30px 20px 44px 0;
+}
+ul.sr-list-wrap{
+    border-top: 1px solid #eee;
+}
+ul.sr-list-wrap li{
+    min-height: 100px;
+    padding: 28px 0 14px;
+    border-bottom: 1px solid #eee;
+    color: #aaa;
+}
+ul.sr-list-wrap li .avatar{
+    width: 44px;
+    height: 44px;
+    padding: 3px;
+    border: 1px solid #eee;
+    border-radius: 50%;
+    vertical-align: top;
+    margin-right: 16px;
+
+}
+ul.sr-list-wrap li .info{
+    display: inline-block;
+}
+ul.sr-list-wrap li p{
+    max-width: 700px;
+    word-break: break-all;
+    line-height: 1.5;
+}
+
+span.date{
+    margin-right: 20px;
+}
+
 
 
 
