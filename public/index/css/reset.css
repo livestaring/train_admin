@@ -180,6 +180,17 @@ not supported by any browser */
     height: 20px;
     line-height: 18px;
 }
+.icon-view-4{
+    border: 1px solid #f5be3f;
+    margin-right: 10px;
+}
+.icon-view-4 b{
+    background: #f5be3f;
+}
+.icon-view-4 i{
+    color: #f5be3f;
+}
+
 .justify{
     text-align: justify;
     text-align-last: justify;

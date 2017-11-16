@@ -1659,7 +1659,6 @@ span.option-serial{
     word-wrap: break-word;
     margin-top: 24px;
 }
-
 .sr-wrap .score-submit,.sr-wrap .score-delete{
     font-size: 18px;
     color: #1dddac;
@@ -1691,25 +1690,41 @@ ul.sr-list-wrap li p{
     word-break: break-all;
     line-height: 1.5;
 }
-
 span.date{
     margin-right: 20px;
 }
-
 /*培训发布（预播）*/
+.pr-add-wrap{
+    width: 1280px;
+    padding: 20px 50px 20px;
+    margin: 0 auto;
+}
+.pr-add-wrap .pr-top-wrap{
+    padding: 10px 0;
+    color: #aaa;
+}
+.pr-add-wrap .pr-top-wrap>div{
+    display: inline-block;
+}
+.pr-add-wrap .pr-top-wrap .left-title{
+    width: 260px;
+
+}
 
 
-
-
-
-
-
-
-
-
-
-
-
+form.pr-main-content .left-box{
+    width: 220px;
+    height: 768px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.12);
+    border: 1px solid #ededef;
+}
+form.pr-main-content>div{
+    display: inline-block;
+}
+form.pr-main-content .right-box{
+    box-shadow: 0 2px 4px rgba(0,0,0,.12);
+    border: 1px solid #ededef;
+}
 
 
 
