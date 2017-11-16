@@ -13,6 +13,7 @@ switch(ENV) {
         ini_set('display_errors', 'on');
         define('HTTP_WEB', 'http://192.168.1.111:8032/');
         define('VERSION_LIVESTAR', 'v003');
+        define('PAGE_NUMBER',  6);
         break;
     case 'PRODUCT':
         $logPath = APP_PATH.'/runtime/php/'.CUR_YEAR;
@@ -26,6 +27,7 @@ switch(ENV) {
 
         define('HTTP_WEB', 'http://train.img.livestaring.com/');
         define('VERSION_LIVESTAR', 'v003');
+        define('PAGE_NUMBER',  24);
         break;
 }
 
@@ -37,7 +39,6 @@ define('START_MEM', memory_get_usage());
 define('CONTROLLERS_PATH',  APP_PATH.'/application/controllers/');
 define('EXTEND_PATH',  APP_PATH.'/application/extend/');
 define('COMMON_PATH',  APP_PATH.'/public/common/');
-define('PAGE_NUMBER',  24);
 
 // PHP log file
 define('LOG_FILE', $logFile);
