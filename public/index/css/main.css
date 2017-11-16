@@ -533,7 +533,16 @@ body{
     border: 1px solid #f5f5f5;
     vertical-align: top;
 }
-.comment-list-wrap li .comment-info{
+/*.live-right-content  .comment-list-wrap li .comment-info{
+    display: inline-block;
+    width: 290px;
+    padding: 8px 6px;
+    background: #f5f5f5;
+    border-radius: 4px;
+    margin-left: 10px;
+}*/
+
+.comment-out-wrap .comment-list-wrap li .comment-info{
     display: inline-block;
     width: 290px;
     padding: 8px 6px;
@@ -541,6 +550,9 @@ body{
     border-radius: 4px;
     margin-left: 10px;
 }
+
+
+
 .live-right-content .comment-list-wrap li .comment-info .comment{
     display: inline;
     color: #505050;
@@ -1670,7 +1682,6 @@ ul.sr-list-wrap li .avatar{
     border-radius: 50%;
     vertical-align: top;
     margin-right: 16px;
-
 }
 ul.sr-list-wrap li .info{
     display: inline-block;
@@ -1684,6 +1695,24 @@ ul.sr-list-wrap li p{
 span.date{
     margin-right: 20px;
 }
+
+/*培训发布（预播）*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
