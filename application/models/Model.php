@@ -141,7 +141,7 @@ class ModelModel
             ->find();
         $Ranking['ranking'] = $this->rankingAction($data['firm'],$data['id']);
         $Ranking['record'] = Db::name('ranking')
-            ->field('ll.name')->alias('r')
+            ->field('ll.id,ll.name')->alias('r')
             ->join('live_list ll','r.llid = ll.id')
             ->where(['r.firm'=>$data['firm'],'r.udid'=>$data['id']])
             ->group('r.llid')
