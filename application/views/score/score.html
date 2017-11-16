@@ -6,27 +6,25 @@
         <div class="title">课程评价</div>
         <ul class="user-result-wrap">
             <li class="first">
-                <img class="avatar" src="" alt="">
-                <p><span class="am-icon-venus"></span>&nbsp;测试账号2&nbsp;人事部主管</p>
+                <img class="avatar" src="<?=$play['avatar']?>">
+                <p><span class="am-icon-venus"></span><?=$play['nickname']?></p>
             </li>
 
             <li class="last">
-                <i class="am-icon-file-text-o"></i><span class="" style="font-size: 16px;">人事培训考试</span>
+                <i class="am-icon-file-text-o"></i><span class="" style="font-size: 16px;"><?=$play['name']?></span>
             </li>
             <li class="last">
-                <i class="layui-icon">&#xe60e;</i><span class="" style="font-size: 16px;">2017/11/13</span>
+                <i class="layui-icon">&#xe60e;</i><span class="" style="font-size: 16px;"><?=$play['date']?></span>
             </li>
             <li class="last">
-                <i class="am-icon-pencil"></i><span class="" style="font-size: 16px;">156条评论</span>
+                <i class="am-icon-pencil"></i><span class="" style="font-size: 16px;"><?=$score['count']?>条评论</span>
             </li>
             <li class="last">
-                <i class="layui-icon">&#xe6c6;</i><span class="" style="font-size: 16px;">95%好评</span>
+                <i class="layui-icon">&#xe6c6;</i><span class="" style="font-size: 16px;"><?=$play['rate']?>%好评</span>
             </li>
             <li class="last">
                 <i class="layui-icon">&#xe705;</i><span class="" style="font-size: 16px;">课程简介：</span>
-                <p>
-                    考勤方式：管理人员、经营人员、工勤人员采用面部信息考勤，教师采用教师日志考勤。  （1）全体员工都必须执行学校公发的考勤制度；  （2）如果各二级学院在目前情况下认为应该给予教师面部考勤，由执行院长行文签字确定，人事处配合执行。
-                </p>
+                <p><?=$play['introduction']?></p>
             </li>
 
         </ul>
@@ -35,8 +33,8 @@
         <div class="title">
             <a class="fr btn-forum-send" href="/society/send">全部评价</a>
         </div>
-
         <div class="sr-right-box">
+            <?php if(empty($score['myScore'])):?>
             <div class="score-wrap score-no-wrap clearfix">
                 <div class="score-icon-wrap">
                     <span class="first"><i class="iconfont icon-manyiduyiban"></i>一般</span>
@@ -46,58 +44,40 @@
                 <div class="textarea-wrap" id="score-text-content">
                     <textarea name="" placeholder="评一评"></textarea>
                 </div>
+                score/addScore
+                llid
+                score
+                comment
                 <span class="score-submit fr">提交</span>
             </div>
-
+            <?php else:?>
             <div class="score-wrap clearfix">
                 <div class="score-icon-wrap">
-                    <span class="first"><i class="iconfont icon-manyiduyiban"></i>一般</span>
-                    <span class="second"><i class="iconfont icon-manyidu1"></i>不错</span>
-                    <span class="third active"><i class="iconfont icon-manyidutiaocha"></i>很好</span>
+                    <span class="first <?php if($score['myScore']['score'] <= 60):?>active<?php endif;?>"><i class="iconfont icon-manyiduyiban"></i>一般</span>
+                    <span class="second <?php if($score['myScore']['score'] > 60 && $score['myScore']['score'] <= 80):?>active<?php endif;?>"><i class="iconfont icon-manyidu1"></i>不错</span>
+                    <span class="third <?php if($score['myScore']['score'] > 80):?>active<?php endif;?>"><i class="iconfont icon-manyidutiaocha"></i>很好</span>
                 </div>
                 <div class="textarea-wrap" id="score-text-content">
-                    <p>测试文字测试文字测试文字测试文字</p>
+                    <p><?=$score['myScore']['comment']?></p>
                 </div>
+                score/delScore
+                llid
                 <span class="score-delete fr">删除</span>
             </div>
-
+            <?php endif;?>
             <ul class="sr-list-wrap">
-                <li class="clearfix">
-                    <img class="avatar" src="/index/img/logo.png" alt=""><div class="info">
-                        <p>姓名姓名姓名</p>
-                        <p>内容内容内容内容内容内容内容内容内容内容内容内容</p>
-                    </div>
-                    <span class="fr date">2017/12/12</span>
-                </li>
-                <li class="clearfix">
-                    <img class="avatar" src="/index/img/logo.png" alt=""><div class="info">
-                    <p>姓名姓名姓名</p>
-                    <p>内容内容内容内容内容内容内容内容内容内容内容内容</p>
-                </div>
-                    <span class="fr date">2017/12/12</span>
-                </li>
-                <li class="clearfix">
-                    <img class="avatar" src="/index/img/logo.png" alt=""><div class="info">
-                    <p>姓名姓名姓名</p>
-                    <p>内容内容内容内容内容内容内容内容内容内容内容内容</p>
-                </div>
-                    <span class="fr date">2017/12/12</span>
-                </li>
-                <li class="clearfix">
-                    <img class="avatar" src="/index/img/logo.png" alt=""><div class="info">
-                    <p>姓名姓名姓名</p>
-                    <p>内容内容内容内容内容内容内容内容内容内容内容内容</p>
-                </div>
-                    <span class="fr date">2017/12/12</span>
-                </li>
+                <?php foreach($score['lists'] as $k=>$v):?>
 
+                <li class="clearfix">
+                    <img class="avatar" src="<?=$v['avatar']?>" alt=""><div class="info">
+                    <p><?=$v['nickname']?> - <?=$v['section']?> (<?=$v['score']?>分)</p>
+                    <p><?=$v['comment']?></p>
+                </div>
+                    <span class="fr date"><?=$v['createtime']?></span>
+                </li>
+                <?php endforeach;?>
             </ul>
-
-
             <div id="live-page-wrap" data-page-total="1" data-page-per="24"><div class="layui-box layui-laypage layui-laypage-molv" id="layui-laypage-3"><a href="javascript:;" class="layui-laypage-prev layui-disabled" data-page="0">上一页</a><span class="layui-laypage-curr"><em class="layui-laypage-em" style="background-color:#1dddac;"></em><em>1</em></span><a href="javascript:;" class="layui-laypage-next layui-disabled" data-page="2">下一页</a><span class="layui-laypage-skip">到第<input type="text" min="1" value="1" class="layui-input">页<button type="button" class="layui-laypage-btn">确定</button></span></div></div>
-
-
-
         </div>
     </div>
 </div>

@@ -566,14 +566,12 @@ class ModelModel
     public function scoreAction($content,$user,$number=PAGE_NUMBER)
     {
         $data['myScore'] = Db::name('score')
-            ->field('score,comment,createtime')
+            ->field('score,comment')
             ->where(['udid'=>$user['id'],'firm'=>$user['firm'],'llid'=>$content['llid'],'status'=>1])
             ->page($content['page'],$number)
             ->find();
         if(empty($data['myScore'])){
-            $data['myScore']['score']='';
-            $data['myScore']['comment']='';
-            $data['myScore']['createtime']='';
+            $data['myScore'] =[];
         }
         $rate = Db::name('score')
             ->field('FORMAT(sum(score)/count(udid),0) as score')
@@ -597,7 +595,7 @@ class ModelModel
         return $data;
     }
 
-    public function addAction($content,$user)
+    public function addScoreAction($content,$user)
     {
         $data['udid'] = $user['id'];
         $data['firm'] = $user['firm'];
@@ -615,7 +613,7 @@ class ModelModel
         return $msg;
     }
 
-    public function delAction($content,$user)
+    public function delScoreAction($content,$user)
     {
         $data['udid'] = $user['id'];
         $data['firm'] = $user['firm'];

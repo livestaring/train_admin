@@ -27,11 +27,13 @@ class ScoreController extends Controller
         $content['llid']=$this->getRequest()->get("llid");
         $content['page']=$this->getRequest()->get("page");
         $score = $this->model->scoreAction($content,$this->authentication['data']);
+        $play = $this->model->backAction($this->authentication['data'],$content['llid']);
         $this->getView()->assign("title", '评价');
         $this->getView()->assign("score", $score);
+        $this->getView()->assign("play", $play);
     }
 
-    public function addAction()
+    public function addScoreAction()
     {
         if($this->getRequest()->isPost()){
             $content = $this->getRequest()->getPost();
@@ -53,7 +55,7 @@ class ScoreController extends Controller
                 'comment.max' => '评价内容不能超过128个字符',
             ]);
             if ($validate->check($content)) {
-                $data = $this->model->addAction($content,$this->authentication['data']);
+                $data = $this->model->addScoreAction($content,$this->authentication['data']);
                 $code = 200;
             }else{
                 $code = 400;
@@ -67,7 +69,7 @@ class ScoreController extends Controller
         $this->returnApi($data,$code,$content);
     }
 
-    public function delAction()
+    public function delScoreAction()
     {
         if($this->getRequest()->isPost()){
             $content = $this->getRequest()->getPost();
@@ -81,7 +83,7 @@ class ScoreController extends Controller
                 'llid.exist' => '课程不存在',
             ]);
             if ($validate->check($content)) {
-                $data = $this->model->delAction($content,$this->authentication['data']);
+                $data = $this->model->delScoreAction($content,$this->authentication['data']);
                 $code = 200;
             }else{
                 $code = 400;
