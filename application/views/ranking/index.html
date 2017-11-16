@@ -23,7 +23,7 @@
                 <i class="am-icon-file-text"></i><span class="justify">考试记录</span>：<b></b>
                 <ol>
                     <?php foreach($myRanking['record'] as $k=>$v):?>
-                        <li><?=$k+1 .'、'.$v['name']?></li>
+                    <li><a href="/question/results?llid=<?=$v['id']?>"><?=$k+1 .'、'.$v['name']?></a></li>
                     <?php endforeach;?>
                 </ol>
             </li>
