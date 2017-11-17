@@ -27,28 +27,151 @@ class PriorController extends Controller
         $this->getView()->assign("title", '预播');
     }
 
-    public function addAction()
+    public function addPriorAction()
     {
         $this->getView()->assign("title", '添加');
     }
 
-    public function addPostAction()
+    public function addPriorPostAction()
     {
-        $this->getView()->assign("title", '添加提交');
-    }
+        if($this->getRequest()->isPost()){
+            $content = $this->getRequest()->getPost();
+            $validate = new Validate([
+                'name' => 'require|chsSymbol|min:2|max:16',
+                'date' => 'require|date',
+                'start_time' => 'require|dateFormat:H:i:s',
+                'end_time' => 'require|dateFormat:H:i:s',
+                'password' => 'number|length:6|between:100000,999999',
+                'section' => 'require',
+                'number' => 'require|number|between:1,2048',
+                'volume' => 'require|number|between:0,1',
+                'introduction' => 'max:255',
+            ]);
+            $validate->message([
+                'name.require' => '课程名称不能为空',
+                'name.chsSymbol' => '课程名称只允许汉字、字母、数字和全角标点符号',
+                'name.min' => '课程名称不能小于2个字符',
+                'name.max' => '课程名称不能超过16个字符',
+                'date.require' => '课程日期不能为空',
+                'date.date' => '课程日期格式不正确',
+                'start_time.require' => '开始时间不能为空',
+                'start_time.dateFormat' => '开始时间格式不正确',
+                'end_time.require' => '结束时间不能为空',
+                'end_time.dateFormat' => '结束时间格式不正确',
+                'password.number' => '密码只能是数字',
+                'password.length' => '密码长度只能为6位',
+                'password.between' => '密码不在范围内',
+                'section.require' => '培训部门不能为空',
+                'number.require' => '培训人数不能为空',
+                'number.number' => '培训人数类型错误',
+                'number.between' => '培训人数不在范围内',
+                'volume.require' => '考卷类型不能为空',
+                'volume.number' => '考卷类型错误',
+                'volume.between' => '考卷类型错误不在范围内',
+                'introduction.max' => '培训内容不能超过255个字符',
+            ]);
+            if ($validate->check($content)) {
+                $data = $this->model->addPriorPostAction($content,$this->authentication['data']);
+                $code = 200;
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $this->getRequest()->getRequest();
+        }
+        $this->returnApi($data,$code,$content);    }
 
-    public function editAction()
+    public function editPriorAction()
     {
+        $llid=$this->getRequest()->get("llid");
+        $edit = $this->model->editPriorAction($llid,$this->authentication['data']);
+        $this->getView()->assign("edit", $edit);
         $this->getView()->assign("title", '修改');
     }
 
-    public function editPostAction()
+    public function editPriorPostAction()
     {
-        $this->getView()->assign("title", '修改提交');
+        if($this->getRequest()->isPost()){
+            $content = $this->getRequest()->getPost();
+            $validate = new Validate([
+                'llid' => 'require|number|egt:1|exist:live_list,id',
+                'name' => 'require|chsSymbol|min:2|max:16',
+                'date' => 'require|date',
+                'start_time' => 'require|dateFormat:H:i:s',
+                'end_time' => 'require|dateFormat:H:i:s',
+                'section' => 'require',
+                'number' => 'require|number|between:1,2048',
+                'volume' => 'require|number|between:0,1',
+                'introduction' => 'max:255',
+            ]);
+            $validate->message([
+                'llid.require' => '课程不能为空',
+                'llid.number' => '课程类型错误',
+                'llid.egt' => '课程错误',
+                'llid.exist' => '课程不存在',
+                'name.require' => '课程名称不能为空',
+                'name.chsSymbol' => '课程名称只允许汉字、字母、数字和全角标点符号',
+                'name.min' => '课程名称不能小于2个字符',
+                'name.max' => '课程名称不能超过16个字符',
+                'date.require' => '课程日期不能为空',
+                'date.date' => '课程日期格式不正确',
+                'start_time.require' => '开始时间不能为空',
+                'start_time.dateFormat' => '开始时间格式不正确',
+                'end_time.require' => '结束时间不能为空',
+                'end_time.dateFormat' => '结束时间格式不正确',
+                'section.require' => '培训对象不能为空',
+                'number.require' => '培训人数不能为空',
+                'number.number' => '培训人数类型错误',
+                'number.between' => '培训人数不在范围内',
+                'volume.require' => '考卷类型不能为空',
+                'volume.number' => '考卷类型错误',
+                'volume.between' => '考卷类型错误不在范围内',
+                'introduction.max' => '培训内容不能超过255个字符',
+            ]);
+            if ($validate->check($content)) {
+                $data = $this->model->editPriorPostAction($content,$this->authentication['data']);
+                $code = 200;
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $this->getRequest()->getRequest();
+        }
+        $this->returnApi($data,$code,$content);
     }
 
-    public function delAction()
+    public function delPriorAction()
     {
-        $this->getView()->assign("title", '删除');
+        if($this->getRequest()->isPost()){
+            $content = $this->getRequest()->getPost();
+            $validate = new Validate([
+                'llid' => 'require|number|egt:1|exist:live_list,id',
+            ]);
+            $validate->message([
+                'llid.require' => '课程不能为空',
+                'llid.number' => '课程类型错误',
+                'llid.egt' => '课程错误',
+                'llid.exist' => '课程不存在',
+            ]);
+            if ($validate->check($content)) {
+                $llid = $content['llid'];
+                $data = $this->model->delPriorAction($this->authentication['data'],$llid);
+                $code = 200;
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $this->getRequest()->getRequest();
+        }
+        $this->returnApi($data,$code,$content);
     }
 }
