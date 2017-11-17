@@ -1710,8 +1710,6 @@ span.date{
     width: 260px;
 
 }
-
-
 form.pr-main-content .left-box{
     width: 220px;
     height: 768px;
@@ -1722,37 +1720,116 @@ form.pr-main-content>div{
     display: inline-block;
 }
 form.pr-main-content .right-box{
+    background: #fff;
     box-shadow: 0 2px 4px rgba(0,0,0,.12);
     border: 1px solid #ededef;
+    width: 920px;
+    min-height: 768px;
 }
 
+.staff-member-wrap li{
+    height: 32px;
+    line-height: 32px;
+    color: #505050;
+    text-align: center;
+    margin-top: 10px;
+    cursor: pointer;
+
+}
+.staff-member-wrap li:hover{
+    background: #caf0e9;
+    color: #77c3af;
+
+}
+.staff-member-wrap li.active{
+    background: #caf0e9;
+    color: #77c3af;
+}
+
+form.pr-main-content .left-box .s-check-wrap{
+    height: 36px;
+    line-height: 36px;
+    padding-left: 20px;
+}
+
+.pr-add-wrap .right-box{
+    padding: 20px;
+}
+.pr-add-wrap .item-wrap {
+    min-height: 44px;
+    line-height: 44px;
+}
+.pr-add-wrap .item-wrap b{
+    vertical-align: top;
+    float: left;
+    width: 76px;
+}
+.pr-add-wrap .item-wrap .layui-block{
+    margin-left: 76px;
+    margin-top: 4px;
+}
+.pr-add-wrap .layui-form-radio{
+    margin: -6px 10px 0 0;
+}
+.pr-add-wrap .item-wrap div.layui-block{
+    margin-right: 20px;
+}
+
+.btn-submit{
+    display: inline-block;
+    width: 88px;
+    height: 32px;
+    line-height: 32px;
+    color: #fff;
+    background: #1dddac;
+    text-align: center;
+    margin: 30px 20px 0 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.prior-home-wrap{
+    width: 1280px;
+    padding: 20px 50px 20px;
+    margin: 0 auto;
+}
+.prior-home-wrap .title-top{
+    color: #1dddac;
+    height: 50px;
+    line-height: 50px;
+}
+.prior-home-wrap .title-top a{
+    color: #1dddac;
+
+}
+.prior-home-wrap .title-top .fl{
+    font-size: 18px;
+}
+
+.prior-home-wrap .title-top .fl i{
+    font-size: 14px;
+}
+.prior-home-wrap .prior-list-wrap{
+    border-top: 1px solid #ccc;
+}
+.prior-home-wrap .prior-list-wrap li{
+    height: 44px;
+    line-height: 44px;
+    border-bottom: 1px solid #ccc;
+}
+.prior-home-wrap .prior-list-wrap li .prior-data, .prior-home-wrap .prior-list-wrap li .prior-time{
+    font-size: 16px;
+    margin-left: 10px;
+}
+.prior-home-wrap .prior-list-wrap li .prior-name{
+    margin-left: 80px;
+}
+
+.prior-home-wrap .prior-list-wrap li .right-wrap{
+    /*width: 360px;*/
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    margin-right: 20px;
+}
 
 
 
