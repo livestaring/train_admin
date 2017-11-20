@@ -666,9 +666,6 @@ class ModelModel
             Db::name('live_list')->where('id',$llid)->setInc('enrol',$inc);
         }
         $msg['push'] = $this->smsAction($user['id'],$data['section'],$llid);
-//        $msg['llid'] = $llid;
-//        $msg['section'] = $data['section'];
-//        $msg['id'] = $user['id'];
         $msg['message'] = '课程创建成功';
         return $msg;
     }

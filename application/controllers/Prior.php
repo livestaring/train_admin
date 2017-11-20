@@ -137,6 +137,9 @@ class PriorController extends Controller
             ]);
             if ($validate->check($content)) {
                 $data = $this->model->editPriorPostAction($content,$this->authentication['data']);
+                if(!empty($data['push'])){
+                    $data['push'] = $this->bindipSend($data['push']);
+                }
                 $code = 200;
             }else{
                 $code = 400;
