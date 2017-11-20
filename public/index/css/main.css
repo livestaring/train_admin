@@ -1663,6 +1663,7 @@ span.option-serial{
     font-size: 18px;
     color: #1dddac;
     margin: 30px 20px 44px 0;
+    cursor: pointer;
 }
 ul.sr-list-wrap{
     border-top: 1px solid #eee;

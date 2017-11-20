@@ -35,17 +35,13 @@
             <?php if(empty($score['myScore'])):?>
             <div class="score-wrap score-no-wrap clearfix">
                 <div class="score-icon-wrap">
-                    <span class="first"><i class="iconfont icon-manyiduyiban"></i>一般</span>
-                    <span class="second"><i class="iconfont icon-manyidu1"></i>不错</span>
-                    <span class="third active"><i class="iconfont icon-manyidutiaocha"></i>很好</span>
+                    <span data-score="60" class="first"><i class="iconfont icon-manyiduyiban"></i>一般</span>
+                    <span data-score="80" class="second"><i class="iconfont icon-manyidu1"></i>不错</span>
+                    <span data-score="100" class="third active"><i class="iconfont icon-manyidutiaocha"></i>很好</span>
                 </div>
                 <div class="textarea-wrap" id="score-text-content">
                     <textarea name="" placeholder="评一评"></textarea>
                 </div>
-                /score/addScore
-                llid
-                score
-                comment
                 <span class="score-submit fr">提交</span>
             </div>
             <?php else:?>
@@ -80,24 +76,63 @@
     </div>
 </div>
 
-
-
-
-
 <?php include COMMON_PATH.'/index/footer.html' ?>
-
 <script src="https://cdn.jsdelivr.net/vue/latest/vue.js"></script>
 
 <script>
     navActive(1);
-
     $(function(){
+        layui.use(['element','layer','form', 'laypage', 'laydate'], function() {
+            var layer = layui.layer //获得layer模块
+                    , laypage = layui.laypage //获得laypage模块
+                    , laydate = layui.laydate //获得laydate模块
+                    , form = layui.form //获得laydate模块
+                    , element = layui.element;
 
-        $('.score-no-wrap .score-icon-wrap span').on('click',function(){
-            $(this).addClass('active').siblings('span').removeClass('active');
-        })
+            $('.score-no-wrap .score-icon-wrap span').on('click',function(){
+                $(this).addClass('active').siblings('span').removeClass('active');
+            });
 
+            $('.score-no-wrap .score-submit').on('click',function(){
+                var param = {
+                    url:'score/addScore',
+                    data:{
+                        llid: iService.getQueryString('llid'),
+                        score: $('.score-no-wrap .score-icon-wrap span.active').attr('data-score'),
+                        comment: $('.score-no-wrap textarea').val()
+                    }
 
+                };
+                $.JsonRpc(param,function(data){
+                    if(data.code==200){
+                        location.reload();
+                    }else {
+                        layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                    }
+
+                });
+
+            });
+
+            $('.score-delete').on('click',function(){
+                var param = {
+                    url:'score/delScore',
+                    data:{
+                        llid: iService.getQueryString('llid'),
+                    }
+
+                };
+                $.JsonRpc(param,function(data){
+                    console.log(data);
+                    if(data.code==200){
+                        location.reload();
+                    }else {
+                        layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                    }
+
+                });
+            });
+        });
     });
 </script>
 </html>
