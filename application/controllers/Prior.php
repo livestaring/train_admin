@@ -61,7 +61,7 @@ class PriorController extends Controller
                 'password.number' => '密码只能是数字',
                 'password.length' => '密码长度只能为6位',
                 'password.between' => '密码不在范围内',
-                'section.require' => '培训部门不能为空',
+                'section.require' => '培训人员不能为空',
                 'number.require' => '培训人数不能为空',
                 'number.number' => '培训人数类型错误',
                 'number.between' => '培训人数不在范围内',
@@ -72,6 +72,9 @@ class PriorController extends Controller
             ]);
             if ($validate->check($content)) {
                 $data = $this->model->addPriorPostAction($content,$this->authentication['data']);
+                if(!empty($data['push'])){
+                    $data['push'] = $this->bindipSend($data['push']);
+                }
                 $code = 200;
             }else{
                 $code = 400;

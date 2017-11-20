@@ -634,16 +634,18 @@ class ModelModel
         $data['status']=1;
 
         $filePath = [];
-        $path = $data['path'];
-        $file = $data['file'];
-        unset($data['path']);
-        unset($data['file']);
-        if($path && $file) {
-            $path = json_decode($path,true);
-            $file = json_decode($file,true);
-            if (count($path) && count($file)) {
-                foreach ($path as $k => $v) {
-                    $filePath[$k] = $this->moveImg($v, $file[$k], 3);
+        if(!empty($data['path']) && !empty($data['file'])){
+            $path = $data['path'];
+            $file = $data['file'];
+            unset($data['path']);
+            unset($data['file']);
+            if($path && $file) {
+                $path = json_decode($path,true);
+                $file = json_decode($file,true);
+                if (count($path) && count($file)) {
+                    foreach ($path as $k => $v) {
+                        $filePath[$k] = $this->moveImg($v, $file[$k], 3);
+                    }
                 }
             }
         }
@@ -664,7 +666,9 @@ class ModelModel
             Db::name('live_list')->where('id',$llid)->setInc('enrol',$inc);
         }
         $msg['push'] = $this->smsAction($user['id'],$data['section'],$llid);
-        $msg['llid'] = $llid;
+//        $msg['llid'] = $llid;
+//        $msg['section'] = $data['section'];
+//        $msg['id'] = $user['id'];
         $msg['message'] = '课程创建成功';
         return $msg;
     }
@@ -800,8 +804,6 @@ class ModelModel
             }
             $data['phone'] = implode(',',$phone);
             $data['content'] = $user['section'].'-'.$user['duties'].':'.$user['nickname'].'提示您注意参加培训：'.$live['name'].'('.$live['date'].')【天满星科技】';
-            $sms = new Controller();
-            $data = $sms->bindipSend($data);
         }else{
             $data = false;
         }
