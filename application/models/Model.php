@@ -634,29 +634,26 @@ class ModelModel
         $data['status']=1;
 
         $filePath = [];
-        if(!empty($data['path']) && !empty($data['file'])){
-            $path = $data['path'];
-            $file = $data['file'];
-            unset($data['path']);
-            unset($data['file']);
-            if($path && $file) {
-                $path = json_decode($path,true);
-                $file = json_decode($file,true);
-                if (count($path) && count($file)) {
-                    foreach ($path as $k => $v) {
-                        $filePath[$k] = $this->moveImg($v, $file[$k], 3);
-                    }
+        $path = $data['path'];
+        $file = $data['file'];
+        unset($data['path']);
+        unset($data['file']);
+        if($path && $file) {
+            $path = json_decode($path,true);
+            $file = json_decode($file,true);
+            if (count($path) && count($file)) {
+                foreach ($path as $k => $v) {
+                    $filePath[$k] = $this->moveImg($v, $file[$k], 3);
                 }
             }
         }
         $data['annex'] = json_encode($filePath);
-        unset($data['token']);
         $llid = Db::name('live_list')->insertGetId($data);
 
         $userId = explode(',',$data['section']);
-        if(!empty($userId)){
+        $inc = count($userId);
+        if($inc){
             $add = [];
-            $inc = count($userId);
             foreach ($userId as $k => $v){
                 $add[$k]['udid'] = $v;
                 $add[$k]['firm'] = $user['firm'];
@@ -666,7 +663,7 @@ class ModelModel
             Db::name('enroll')->insertAll($add);
             Db::name('live_list')->where('id',$llid)->setInc('enrol',$inc);
         }
-        $msg['push'] = $this->pushAction($user['id'],$data['section'],$llid);
+        $msg['push'] = $this->smsAction($user['id'],$data['section'],$llid);
         $msg['llid'] = $llid;
         $msg['message'] = '课程创建成功';
         return $msg;
@@ -693,7 +690,6 @@ class ModelModel
     {
         $llid = $data['llid'];
         unset($data['llid']);
-        unset($data['token']);
         $live = Db::name('live_list')
             ->field('section,annex')
             ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>1])
@@ -765,7 +761,7 @@ class ModelModel
             Db::name('enroll')->insertAll($add);
         }
 
-        $msg['push'] = $this->pushAction($user['id'],$data['section'],$llid);
+        $msg['push'] = $this->smsAction($user['id'],$data['section'],$llid);
         $msg['message'] = '课程修改成功';
         return $msg;
     }
@@ -783,7 +779,7 @@ class ModelModel
         return$msg;
     }
 
-    public function pushAction($udid,$users,$llid)
+    public function smsAction($udid,$users,$llid)
     {
         $live = Db::name('live_list')
             ->field('name,date')
@@ -798,28 +794,17 @@ class ModelModel
             ->where(['id'=>['in',$users]])
             ->select();
         if(!empty($users)){
-            $redis = Yaf_Registry::get('redis');
+            $phone = [];
             foreach ($users as $v){
-                $devices = json_decode($redis->get('User-'.$v['phone']),true);
-                if($devices['device']){
-                    $device[] = $devices['device'];
-                }
+                $phone[] =$v['phone'];
             }
-
-            if(!empty($device)){
-                $alert = $user['section'].'-'.$user['duties'].':'.$user['nickname'].'提示您注意参加培训：'.$live['name'].'('.$live['date'].')';
-                $client = new Client('b5186d3dd094e8a1dd6ed8be','a3d0ac6a4531c95b89dddbb3');
-                $push = $client->push()
-                    ->setPlatform('all')
-                    ->addRegistrationId($device)
-                    ->setNotificationAlert($alert)
-                    ->send();
-            }else{
-                $push = '无有效设备，不推送';
-            }
+            $data['phone'] = implode(',',$phone);
+            $data['content'] = $user['section'].'-'.$user['duties'].':'.$user['nickname'].'提示您注意参加培训：'.$live['name'].'('.$live['date'].')【天满星科技】';
+            $sms = new Controller();
+            $data = $sms->bindipSend($data);
         }else{
-            $push = '未选择用户，不推送';
+            $data = false;
         }
-        return $push;
+        return $data;
     }
 }
