@@ -1855,10 +1855,10 @@ form.pr-main-content .left-box .s-check-wrap{
     vertical-align: middle;
 }
 
-
-
-
-
+form.pr-main-content #upload_btn_wrap{
+    margin: 0;
+    color: #77c3af;
+}
 
 
 
