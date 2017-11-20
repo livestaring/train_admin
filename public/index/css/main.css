@@ -1815,10 +1815,13 @@ form.pr-main-content .left-box .s-check-wrap{
     height: 44px;
     line-height: 44px;
     border-bottom: 1px solid #ccc;
+    overflow: hidden;
 }
 .prior-home-wrap .prior-list-wrap li .prior-data, .prior-home-wrap .prior-list-wrap li .prior-time{
     font-size: 16px;
     margin-left: 10px;
+    display: inline-block;
+    width: 100px;
 }
 .prior-home-wrap .prior-list-wrap li .prior-name{
     margin-left: 80px;
@@ -1826,10 +1829,50 @@ form.pr-main-content .left-box .s-check-wrap{
 
 .prior-home-wrap .prior-list-wrap li .right-wrap{
     /*width: 360px;*/
-
-
     margin-right: 20px;
 }
+.prior-list-wrap li .num-max-wrap{
+    display: inline-block;
+    width: 160px;
+    margin-left: 90px;
+    color: #505050;
+}
+.prior-list-wrap li .iconfont{
+    color: #aaaaaa;
+
+}
+.prior-list-wrap li span.line-wrap{
+    height: 16px;
+    border-left: 2px solid #79797a;
+}
+.prior-list-wrap li .icon-binkaobei{
+    color: #231815;
+    margin-left:20px;
+    cursor: pointer;
+}
+.prior-list-wrap li span,.prior-list-wrap li .iconfont{
+    vertical-align: middle;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

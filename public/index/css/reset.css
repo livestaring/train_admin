@@ -190,7 +190,14 @@ not supported by any browser */
 .icon-view-4 i{
     color: #f5be3f;
 }
-
+.icon-view-5{
+    color: #1dddac;
+    border: 1px solid #1dddac;
+    padding: 1px 2px;
+    border-radius: 3px;
+    font-size: 10px;
+    margin-right: 14px;
+}
 .justify{
     text-align: justify;
     text-align-last: justify;
