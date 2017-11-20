@@ -1,0 +1,228 @@
+<?php include COMMON_PATH.'/index/header.html' ?>
+
+<div class="pr-add-wrap">
+    <div class="pr-top-wrap clearfix">
+        <div class="left-title">企业人员列表</div>
+        <span>培训设置</span>
+        <span class="fr">预览</span>
+
+    </div>
+    <form class="layui-form pr-main-content clearfix">
+        <div class="left-box fl">
+            <div class="s-check-wrap">
+                <input type="checkbox" name="s-checkbox" lay-filter="s-checkbox" lay-skin="primary" title="全选">
+            </div>
+            <ul class="staff-member-wrap">
+                <li data-sid="">王小丫&nbsp;&nbsp;人事主管部</li>
+                <li data-sid="">王小丫&nbsp;&nbsp;人事主管部</li>
+                <li data-sid="">王小丫&nbsp;&nbsp;人事主管部</li>
+                <li data-sid="">王小丫&nbsp;&nbsp;人事主管部</li>
+                <li data-sid="">王小丫&nbsp;&nbsp;人事主管部</li>
+                <li data-sid="">王小丫&nbsp;&nbsp;人事主管部</li>
+            </ul>
+        </div>
+        <div class="right-box fr">
+            <div class="clearfix item-wrap">
+                <b>课程名称：</b>
+                <div class="layui-block item"><input class="layui-input" type="text" placeholder="培训名称"></div>
+            </div>
+            <div class="clearfix item-wrap">
+                <b>开播日期：</b>
+                <div class="layui-inline item"><input class="layui-input" id="advance_date" placeholder="开播日期" type="text"></div>
+            </div>
+            <div class="clearfix item-wrap">
+                <b>开播时间：</b>
+                <div class="layui-inline item"><input class="layui-input" type="text" id="advance_time_start" placeholder="开始时间" /></div>&nbsp;&nbsp;至&nbsp;&nbsp;<div class="layui-inline item"><input class="layui-input" type="text" id="advance_time_end" placeholder="结束时间" /></div>
+            </div>
+            <div class="clearfix item-wrap">
+                <b>培训对象：</b>
+                <div class="layui-block item"><textarea id="staff-obj" class="layui-textarea" readonly="" placeholder="从左侧选择培训对象"></textarea></div>
+            </div>
+            <div class="clearfix item-wrap">
+                <b>培训人数：</b>
+                <div class="layui-block item"><input class="layui-input" type="text" placeholder="培训人数"></div>
+            </div>
+            <div class="clearfix item-wrap">
+                <b>房间密码：</b>
+                <div class="layui-block item"><input class="layui-input" type="password" placeholder="无需密码可不填写"></div>
+            </div>
+            <div class="clearfix item-wrap">
+                <b>课件上传：</b>
+            </div>
+            <div class="clearfix item-wrap">
+                <b>课后考卷：</b>
+                <div class="layui-block item">
+                    <input type="radio" name="paper" value="不需要" title="不需要" checked="">
+                    <input type="radio" name="paper" value="需要" title="需要">
+                </div>
+            </div>
+            <div class="clearfix item-wrap">
+                <b>课程简介：</b>
+                <div class="layui-block item"><textarea name="" id="" placeholder="课程简介" class="layui-textarea" ></textarea></div>
+            </div>
+            <span class="fr btn-submit">提交</span>
+        </div>
+    </form>
+</div>
+
+<?php include COMMON_PATH.'/index/footer.html' ?>
+
+<script>
+    navActive(4);
+    $(function(){
+        layui.use(['element','layer','form', 'laypage', 'laydate'], function(){
+            var layer = layui.layer //获得layer模块
+                    ,laypage = layui.laypage //获得laypage模块
+                    ,laydate = layui.laydate //获得laydate模块
+                    ,form = layui.form //获得laydate模块
+                    ,element = layui.element;
+
+            var staff_li = $('.staff-member-wrap li');
+
+            function checkStaff(){
+                var staffStr = '';
+                $.each(staff_li,function(e){
+                    if($(this).hasClass('active')){
+                        staffStr += $(this).html()+'；&nbsp;&nbsp;';
+                    }
+                });
+                $('#staff-obj').html(staffStr);
+            }
+            staff_li.on('click',function(){
+                $(this).toggleClass('active');
+                checkStaff();
+            });
+            form.render(); //更新全部
+
+            form.on('checkbox(s-checkbox)', function(data){
+//                console.log(data.elem); //得到checkbox原始DOM对象
+//                console.log(data.elem.checked); //是否被选中，true或者false
+//                console.log(data.value); //复选框value值，也可以通过data.elem.value得到
+//                console.log(data.othis); //得到美化后的DOM对象
+                if(data.elem.checked){
+                    staff_li.addClass('active');
+                }else {
+                    staff_li.removeClass('active');
+                }
+                checkStaff();
+            });
+
+            /*var start = {
+                min: laydate.now()
+                ,max: '2099-06-16 23:59:59'
+                ,istime:true
+                ,format: 'YYYY-MM-DD hh:mm:ss'
+                ,istoday: false
+                ,choose: function(datas){
+                }
+            };*/
+          /*  document.getElementById('advance_time_start').onclick = function(){
+             start.elem = this;
+             laydate(start);
+             };
+
+             laydate.render({
+             elem: '#advance_time_start' //指定元素
+             ,trigger: 'click' //采用click弹出
+
+             });
+             */
+
+            console.log(iService.getNowFormatDate('-'));
+
+            var insDate = laydate.render({
+                elem: '#advance_date'
+//                    ,theme: '#393D49'
+                ,min:String(iService.getNowFormatDate('-'))
+            });
+
+            var insStart = laydate.render({
+                elem: '#advance_time_start'
+//                ,theme: '#393D49'
+                ,type: 'time'
+                ,istime:true
+
+            });
+            var insEnd = laydate.render({
+                elem: '#advance_time_end'
+//                ,theme: '#393D49'
+                ,type: 'time'
+            });
+
+            /*var ins1 = laydate.render({
+                elem: '#advance_time_start'
+                ,type: 'datetime'
+                ,trigger: 'click' //采用click弹出
+                ,min:String(iService.getNowFormatDate('-'))
+
+                /!*,change: function(value, date, endDate){
+//                    ins1.hint(value); //在控件上弹出value值
+                    var ins2 = null;
+                        ins2 = laydate.render({
+                        elem: '#advance_time_end'
+                        ,min: value
+                        ,max: '2080-10-14'
+                        ,ready: function(){
+//                            ins2.hint('日期可选值设定在 <br> 2016-10-14 到 2080-10-14');
+                        }
+                    });
+                }*!/
+                ,done: function(value, date, endDate) {
+                    console.log(value); //得到日期生成的值，如：2017-08-18
+                    console.log(date); //得到日期时间对象：{year: 2017, month: 8, date: 18, hours: 0, minutes: 0, seconds: 0}
+                    var min = $.extend({},date);
+                    min.month = min.month-1;
+                    endIns.config.min = min;
+                    $(endIns.config.elem).focus().val('');
+
+                }
+
+            });
+
+
+            var endIns = laydate.render({
+                elem: '#advance_time_end'
+                ,type: 'datetime'
+                ,max: '2080-10-14'
+                ,ready: function(){
+//                            ins2.hint('日期可选值设定在 <br> 2016-10-14 到 2080-10-14');
+                }
+
+
+            })*/
+
+
+
+
+
+
+
+
+
+
+        });
+
+
+
+    })
+</script>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
