@@ -13,54 +13,58 @@
                 <input type="checkbox" name="s-checkbox" lay-filter="s-checkbox" lay-skin="primary" title="全选">
             </div>
             <ul class="staff-member-wrap">
-                <li data-sid="">王小丫&nbsp;&nbsp;人事主管部</li>
-                <li data-sid="">王小丫&nbsp;&nbsp;人事主管部</li>
-                <li data-sid="">王小丫&nbsp;&nbsp;人事主管部</li>
-                <li data-sid="">王小丫&nbsp;&nbsp;人事主管部</li>
-                <li data-sid="">王小丫&nbsp;&nbsp;人事主管部</li>
-                <li data-sid="">王小丫&nbsp;&nbsp;人事主管部</li>
+                <li data-sid="1">王小丫&nbsp;&nbsp;人事主管部</li>
+                <li data-sid="2">王小丫&nbsp;&nbsp;人事主管部</li>
+                <li data-sid="3">王小丫&nbsp;&nbsp;人事主管部</li>
+                <li data-sid="4">王小丫&nbsp;&nbsp;人事主管部</li>
+                <li data-sid="5">王小丫&nbsp;&nbsp;人事主管部</li>
+                <li data-sid="6">王小丫&nbsp;&nbsp;人事主管部</li>
             </ul>
         </div>
         <div class="right-box fr">
             <div class="clearfix item-wrap">
                 <b>课程名称：</b>
-                <div class="layui-block item"><input class="layui-input" type="text" placeholder="培训名称"></div>
+                <div class="layui-block item"><input class="layui-input" name="name" type="text" placeholder="培训名称"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>开播日期：</b>
-                <div class="layui-inline item"><input class="layui-input" id="advance_date" placeholder="开播日期" type="text"></div>
+                <div class="layui-inline item"><input class="layui-input" name="date" id="advance_date" placeholder="开播日期" type="text"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>开播时间：</b>
-                <div class="layui-inline item"><input class="layui-input" type="text" id="advance_time_start" placeholder="开始时间" /></div>&nbsp;&nbsp;至&nbsp;&nbsp;<div class="layui-inline item"><input class="layui-input" type="text" id="advance_time_end" placeholder="结束时间" /></div>
+                <div class="layui-inline item"><input class="layui-input" name="start_time" type="text" id="advance_time_start" placeholder="开始时间" /></div>&nbsp;&nbsp;至&nbsp;&nbsp;<div class="layui-inline item"><input class="layui-input" name="end_time" type="text" id="advance_time_end" placeholder="结束时间" /></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>培训对象：</b>
-                <div class="layui-block item"><textarea id="staff-obj" class="layui-textarea" readonly="" placeholder="从左侧选择培训对象"></textarea></div>
+                <div class="layui-block item"><textarea  data-section="" id="staff-obj" class="layui-textarea" readonly="" placeholder="从左侧选择培训对象"></textarea></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>培训人数：</b>
-                <div class="layui-block item"><input class="layui-input" type="text" placeholder="培训人数"></div>
+                <div class="layui-block item"><input class="layui-input" readonly name="number" type="text" placeholder="培训人数"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>房间密码：</b>
-                <div class="layui-block item"><input class="layui-input" type="password" placeholder="无需密码可不填写"></div>
+                <div class="layui-block item"><input class="layui-input" name="password" type="password" placeholder="无需密码可不填写"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>课件上传：</b>
+
+                <a href="javascript:void(0);" id="upload_btn_wrap">上传图片<input id="upload_btn" type="file" accept="image/jpg,image/jpeg,image/png" name="img"></a>
+
+
             </div>
             <div class="clearfix item-wrap">
                 <b>课后考卷：</b>
                 <div class="layui-block item">
-                    <input type="radio" name="paper" value="不需要" title="不需要" checked="">
-                    <input type="radio" name="paper" value="需要" title="需要">
+                    <input type="radio" name="volume" value="0" title="不需要" checked="">
+                    <input type="radio" name="volume" value="1" title="需要">
                 </div>
             </div>
             <div class="clearfix item-wrap">
                 <b>课程简介：</b>
-                <div class="layui-block item"><textarea name="" id="" placeholder="课程简介" class="layui-textarea" ></textarea></div>
+                <div class="layui-block item"><textarea name="introduction" id="" placeholder="课程简介" class="layui-textarea" ></textarea></div>
             </div>
-            <span class="fr btn-submit">提交</span>
+            <span lay-submit lay-filter="submit" class="fr btn-submit">提交</span>
         </div>
     </form>
 </div>
@@ -77,16 +81,56 @@
                     ,form = layui.form //获得laydate模块
                     ,element = layui.element;
 
-            var staff_li = $('.staff-member-wrap li');
 
+            /*$('.btn-submit').on('click',function(){
+                formSubmit();
+            });*/
+
+            form.on('submit(submit)', function(data){
+                console.log(data.elem);//被执行事件的元素DOM对象，一般为button对象
+                console.log(data.form); //被执行提交的form对象，一般在存在form标签时才会返回
+                console.log(data.field); //当前容器的全部表单字段，名值对形式：{name: value}
+                data.field.start_time +=':00';
+                data.field.end_time +=':00';
+                var form_field = data.field;
+                form_field.section=$('#staff-obj').attr('data-section');
+                form_field.path='';
+                form_field.file='';
+                formSubmit(form_field);
+            });
+
+            function formSubmit(form_field){
+                var param = {
+                    url:'prior/addPriorPost',
+                    data:form_field
+                };
+                $.JsonRpc(param,function(data){
+                    console.log(data);
+                    if(data.code==200){
+
+                    }else {
+                        layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                    }
+
+                });
+            }
+            var staff_li = $('.staff-member-wrap li');
             function checkStaff(){
-                var staffStr = '';
+                var staffStr = '',staff_id='';
                 $.each(staff_li,function(e){
                     if($(this).hasClass('active')){
                         staffStr += $(this).html()+'；&nbsp;&nbsp;';
+                        staff_id += $(this).attr('data-sid')+',';
                     }
                 });
-                $('#staff-obj').html(staffStr);
+                staff_id = staff_id.slice(0,staff_id.length-1);
+                var number = $('.staff-member-wrap li.active').length;
+                if(number!=0){
+                    $('input[name=number]').val(number);
+                }else {
+                    $('input[name=number]').val('');
+                }
+                $('#staff-obj').html(staffStr).attr('data-section',staff_id);
             }
             staff_li.on('click',function(){
                 $(this).toggleClass('active');
@@ -128,8 +172,6 @@
              });
              */
 
-            console.log(iService.getNowFormatDate('-'));
-
             var insDate = laydate.render({
                 elem: '#advance_date'
 //                    ,theme: '#393D49'
@@ -141,12 +183,15 @@
 //                ,theme: '#393D49'
                 ,type: 'time'
                 ,istime:true
+                ,format:'HH:mm'
 
             });
+
             var insEnd = laydate.render({
                 elem: '#advance_time_end'
 //                ,theme: '#393D49'
                 ,type: 'time'
+                ,format:'HH:mm'
             });
 
             /*var ins1 = laydate.render({
@@ -190,7 +235,6 @@
 
 
             })*/
-
 
 
 

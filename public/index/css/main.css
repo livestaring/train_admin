@@ -1735,13 +1735,13 @@ form.pr-main-content .right-box{
     text-align: center;
     margin-top: 10px;
     cursor: pointer;
+    background: #f5f5f5;
 
 }
-.staff-member-wrap li:hover{
+/*.staff-member-wrap li:hover{
     background: #caf0e9;
     color: #77c3af;
-
-}
+}*/
 .staff-member-wrap li.active{
     background: #caf0e9;
     color: #77c3af;
