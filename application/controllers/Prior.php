@@ -82,7 +82,8 @@ class PriorController extends Controller
             $data['message'] = '请求错误';
             $content = $this->getRequest()->getRequest();
         }
-        $this->returnApi($data,$code,$content);    }
+        $this->returnApi($data,$code,$content);
+    }
 
     public function editPriorAction()
     {
