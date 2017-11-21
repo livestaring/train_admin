@@ -35,11 +35,9 @@ class AboutController extends Controller
             }elseif($type['extension'] !=  'png' && $type['extension'] !=  'jpg' && $type['extension'] !=  'jpeg'){
                 $code = 400;
                 $data['message'] = '只能上传PNG和JPG格式的图片';
-
             }elseif($file['error']){
                 $code = 400;
                 $data['message'] = '图片上传失败、请联系管理员';
-
             }else{
                 $data = $this->model->uploadAction($file);
                 if(!empty($data['code'])){
