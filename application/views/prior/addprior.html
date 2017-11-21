@@ -49,8 +49,26 @@
             <div class="clearfix item-wrap">
                 <b>课件上传：</b>
                 <div class="layui-block item">
-                    <a href="javascript:void(0);" id="upload_btn_wrap"> <i class="icon iconfont icon-lianjie"></i>添加图片&nbsp;|<input id="upload_btn" type="file" accept="image/jpg,image/jpeg,image/png"></a>
-                    <span>已上传<i>0</i></span>
+                    <a href="javascript:void(0);" id="upload_btn_wrap"> <i class="icon iconfont icon-lianjie"></i>添加图片&nbsp;|<input id="upload_btn" multiple="multiple"  type="file" name="img" accept="image/jpg,image/jpeg,image/png"></a>
+                    <span style="display: inline-block; overflow: hidden;">已上传<i id="upload-num">0</i></span>
+                    <span style="display: inline-block; overflow: hidden; margin-left: 30px;">请按照数字命名图片：1.jpg，2.jpg，3.jpg...，并且图片不能超过2M</span>
+                    <ul data-path="" data-file="" class="pic-list clearfix">
+                        <!--<li>
+                            <img src="" alt="">
+                            <div class="info-card">
+                                <p>1.jpg</p>
+                                <p><span>102kb</span> <i>删除</i></p>
+                            </div>
+                        </li>
+
+                        <li>
+                            <img src="" alt="">
+                            <div class="info-card">
+                                <p>1.jpg</p>
+                                <p><span>102kb</span> <i>删除</i></p>
+                            </div>
+                        </li>-->
+                    </ul>
                 </div>
 
             </div>
@@ -86,6 +104,13 @@
                 formSubmit();
             });*/
 
+            var pic_list = $('.pic-list'),upload_num = $('#upload-num');
+            pic_list.on('click','.pic-del',function(){
+                $(this).parents('li').remove();
+                upload_num.html(upload_num.html()-1);
+            });
+
+
             form.on('submit(submit)', function(data){
                 console.log(data.elem);//被执行事件的元素DOM对象，一般为button对象
                 console.log(data.form); //被执行提交的form对象，一般在存在form标签时才会返回
@@ -94,8 +119,15 @@
                 data.field.end_time +=':00';
                 var form_field = data.field;
                 form_field.section=$('#staff-obj').attr('data-section');
-                form_field.path='';
-                form_field.file='';
+                var path='',file='';
+                if(upload_num.html!=0){
+                    $.each('.pic-list li',function(e){
+                        path += $(this).attr('data-path');
+                        file += $(this).attr('data-file');
+                    });
+                }
+                form_field.path=path.slice(0,path.length-1);
+                form_field.file=file.slice(0,file.length-1);
                 console.log(form_field);
                 formSubmit(form_field);
             });
@@ -194,7 +226,6 @@
                 ,type: 'time'
                 ,format:'HH:mm'
             });
-
             /*var ins1 = laydate.render({
                 elem: '#advance_time_start'
                 ,type: 'datetime'
@@ -239,15 +270,88 @@
 
 
 
+            function bytesToSize(bytes) {
+                if (bytes === 0) return '0 B';
+                var k = 1000, // or 1024
+                        sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'],
+                        i = Math.floor(Math.log(bytes) / Math.log(k));
 
+                return (bytes / Math.pow(k, i)).toPrecision(3) + '' + sizes[i];
+            }
 
+            //上传图片课件
+            $('#upload_btn').off('change').on('change',function(){
+                var file_arr = $("#upload_btn")[0].files;
+                var img_arr = [];
 
+                for(var i = 0, le = file_arr.length; i < le; i++){
+                    if(typeof(parseInt(file_arr[i].name.split('.')[0]))!='number'){
+                        layer.msg('图片名应为数字，请修改名字后重新上传', {icon: 2,anim: 6,time:2*1000});
+                        return false;
+                    }
+                    img_arr.push({nameIndex:i,name:file_arr[i].name.split('.')[0],size:file_arr[i].size});
+                }
 
+                function compare(propertyName) {
+                    return function(object1, object2) {
+                        var value1 = object1[propertyName];
+                        var value2 = object2[propertyName];
+                        return value1-value2;
+                    }
+                }
+                img_arr.sort(compare("name"));
+                console.log(img_arr);
+                var k = 0, img_le = img_arr.length;
+                function uploadImg(k){
+                    var file_form = new FormData();
+                    var img_name = file_arr[img_arr[k].nameIndex].name;
+                    var img_size = file_arr[img_arr[k].nameIndex].size;
+                    file_form.append('img',file_arr[img_arr[k].nameIndex]); //单独传一个图片
+                    $.ajax({
+                        type: "post",
+                        url: "/about/upload",
+                        data: file_form,
+                        processData: false,
+                        contentType: false,
+                        async: true,
+                        datatype: "JSON",
+                        success: function (obj) {
+                            var data = $.parseJSON(obj);
+                            console.log(data);
+                            if (data.code != 200) {
+                                layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                                return false;
+                            } else {
+                                file_form = null;
+                                upload_num.html(k+1);
+                                $(
+                                    '<li data-path="'+data.data.path+'" data-file="'+data.data.file+'">'+
+                                        '<img src="" alt="">'+
+                                            '<div class="info-card">'+
+                                                '<p>'+img_name+'</p>'+
+                                                '<p><span>'+bytesToSize(img_size)+'</span> <i style="cursor: pointer;" class="pic-del">删除</i></p>'+
+                                            '</div>'+
+                                    '</li>'
+                                ).appendTo(pic_list);
 
+                                if(k<img_le-1){
+                                    k += 1;
+                                    setTimeout(function(){
+                                        uploadImg(k);
+                                    },500);
+                                }
+                            }
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            console.log(XMLHttpRequest.readyState);
+                        }
+                    });
+                }
+                uploadImg(k);
+
+            });
 
         });
-
-
 
     })
 </script>

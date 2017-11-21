@@ -319,8 +319,8 @@ $(function(){
                             success: function (obj) {
                                 var data = $.parseJSON(obj);
                                 console.log(data);
-                                if (data.code = !200) {
-                                    layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
+                                if (data.code != 200) {
+                                    layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
                                 } else {
                                     $('#user-pic-form .avatar').attr({'src':url_pic+data.data.path+data.data.file,'data-path':data.data.path,'data-file':data.data.file})
                                 }

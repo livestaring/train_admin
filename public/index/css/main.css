@@ -1860,13 +1860,21 @@ form.pr-main-content #upload_btn_wrap{
     color: #77c3af;
 }
 
-
-
-
-
-
-
-
+.pic-list li{
+    width: 182px;
+    height: 46px;
+    float: left;
+    border: 1px dashed #e4f3ef;
+    line-height: 20px;
+    margin: 0 10px 10PX 0;
+}
+.pic-list li .info-card{
+    display: inline-block;
+}
+.pic-list li img{
+    width: 30px;
+    height: 30px;
+}
 
 
 
