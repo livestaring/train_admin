@@ -626,6 +626,19 @@ class ModelModel
         return $msg;
     }
 
+    public function myAction($user,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists'] = Db::name('live_list')
+            ->field('id as llid,name,date,left(start_time,5) as start_time,left(end_time,5) as end_time,volume,enrol')
+            ->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>1])
+            ->page($page,$number)
+            ->order('id desc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>1])->count();
+        return $data;
+    }
+
     public function addPriorPostAction($data,$user)
     {
         $data['udid']=$user['id'];
@@ -804,19 +817,6 @@ class ModelModel
         }else{
             $data = false;
         }
-        return $data;
-    }
-
-    public function myAction($user,$page,$number=PAGE_NUMBER)
-    {
-        $data['lists'] = Db::name('live_list')
-            ->field('id as llid,name,date,left(start_time,5) as start_time,left(end_time,5) as end_time,volume,enrol')
-            ->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>1])
-            ->page($page,$number)
-            ->order('id desc')
-            ->select();
-        $data['page'] = $page;
-        $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>1])->count();
         return $data;
     }
 }

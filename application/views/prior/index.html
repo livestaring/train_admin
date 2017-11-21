@@ -3,13 +3,13 @@
 <div class="prior-home-wrap">
     <div class="title-top clearfix">
         <span class="fl">我的发布 <i>（<?=$myAction['count']?>）</i></span>
-        <a href="" class="fr">添加发布</a>
+        <a href="/Prior/addPrior" class="fr">添加发布</a>
     </div>
     <ul class="prior-list-wrap">
         <?php foreach($myAction['lists'] as $k=>$v):?>
         <li class="clearfix">
             <div class="fl">
-                <a href="" class="icon iconfont icon-bianji"></a>
+                <a href="/Prior/editPrior" class="icon iconfont icon-bianji"></a>
                 <span class="prior-data"><?=$v['date']?></span>
                 <span class="prior-time"><?=$v['start_time']?> - <?=$v['end_time']?></span>
                 <span class="prior-name"><?=$v['name']?><?=$v['llid']?></span>
