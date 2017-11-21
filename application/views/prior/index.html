@@ -2,43 +2,31 @@
 
 <div class="prior-home-wrap">
     <div class="title-top clearfix">
-        <span class="fl">我的发布 <i>（3）</i></span>
+        <span class="fl">我的发布 <i>（<?=$myAction['count']?>）</i></span>
         <a href="" class="fr">添加发布</a>
     </div>
     <ul class="prior-list-wrap">
+        <?php foreach($myAction['lists'] as $k=>$v):?>
         <li class="clearfix">
             <div class="fl">
                 <a href="" class="icon iconfont icon-bianji"></a>
-                <span class="prior-data">2017/11/13</span>
-                <span class="prior-time">20:00-22:00</span>
-                <span class="prior-name">培训课程名称</span>
+                <span class="prior-data"><?=$v['date']?></span>
+                <span class="prior-time"><?=$v['start_time']?> - <?=$v['end_time']?></span>
+                <span class="prior-name"><?=$v['name']?><?=$v['llid']?></span>
             </div>
             <div class="fr right-wrap">
-                <span class="icon-view-5">考试</span><i class="icon iconfont icon-wendang"></i>
-                <span class="num-max-wrap"> <i class="icon iconfont icon-ren-copy-copy"></i> 20</span>
+                <?php if($v['volume']):?>
+                <span class="icon-view-5">考试</span>
+                <i class="icon iconfont icon-wendang"></i>
+                <?php endif;?>
+                <span class="num-max-wrap"> <i class="icon iconfont icon-ren-copy-copy"></i> <?=$v['enrol']?></span>
                 <span class="line-wrap"></span>
-                <i class="icon iconfont icon-binkaobei"></i>
+                <i class="icon iconfont icon-binkaobei" data-llid="<?=$v['llid']?>"></i>
             </div>
         </li>
-
-        <li class="clearfix">
-            <div class="fl">
-                <a href="" class="icon iconfont icon-bianji"></a>
-                <span class="prior-data">2017/11/13</span>
-                <span class="prior-time">20:00-22:00</span>
-                <span class="prior-name">培训课程名称</span>
-            </div>
-            <div class="fr right-wrap">
-                <span class="icon-view-5">考试</span><i class="icon iconfont icon-wendang"></i>
-                <span class="num-max-wrap"> <i class="icon iconfont icon-ren-copy-copy"></i> 20</span>
-                <span class="line-wrap"></span>
-                <i class="icon iconfont icon-binkaobei"></i>
-            </div>
-        </li>
-
-
+        <?php endforeach;?>
     </ul>
-
+    <div data-page-total="<?=$myAction['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
 </div>
 
 <?php include COMMON_PATH.'/index/footer.html' ?>
@@ -57,9 +45,8 @@
 
             var $btn_del = $('.prior-list-wrap li .icon-binkaobei');
             $btn_del.on('click', function () {
-
                 var el_li = $(this).parents('li');
-
+                var llid = $(this).attr('data-llid');
                 layer.open({
                     type: 1,
                     title: false,
@@ -74,9 +61,23 @@
                     '</div></div>',
                     success: function(layero, index){
                         $('.btn-modify').off('click').on('click',function(){
-                            //请求删除预播接口 200
-                            el_li.remove();
-                            layer.closeAll();
+                            var param = {
+                                url:'Prior/delPrior',
+                                data:{
+                                    llid:llid
+                                }
+                            };
+                            function successFun(data){
+                                if(data.code==200){
+                                    el_li.remove();
+                                    layer.closeAll();
+                                }else {
+                                    layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                                }
+                            }
+                            $.JsonRpc(param,successFun);
+
+
                         });
                     }
 

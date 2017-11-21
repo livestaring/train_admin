@@ -24,7 +24,10 @@ class PriorController extends Controller
 
     public function indexAction()
     {
-        $this->getView()->assign("title", '预播');
+        $page=$this->getRequest()->get("page");
+        $myAction = $this->model->myAction($this->authentication['data'],$page);
+        $this->getView()->assign("myAction", $myAction);
+        $this->getView()->assign("title", '培训');
     }
 
     public function addPriorAction()
