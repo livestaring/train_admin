@@ -639,6 +639,17 @@ class ModelModel
         return $data;
     }
 
+
+    public function firmUsersAction($firm)
+    {
+        $data = Db::name('users_detail')
+            ->field('id as udid,nickname,section')
+            ->where('firm',$firm)
+            ->order('id desc')
+            ->select();
+        return $data;
+    }
+
     public function addPriorPostAction($data,$user)
     {
         $data['udid']=$user['id'];

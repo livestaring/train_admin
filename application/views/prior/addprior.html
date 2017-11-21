@@ -13,12 +13,9 @@
                 <input type="checkbox" name="s-checkbox" lay-filter="s-checkbox" lay-skin="primary" title="全选">
             </div>
             <ul class="staff-member-wrap">
-                <li data-sid="1">王小丫&nbsp;&nbsp;人事主管部</li>
-                <li data-sid="2">王小丫&nbsp;&nbsp;人事主管部</li>
-                <li data-sid="3">王小丫&nbsp;&nbsp;人事主管部</li>
-                <li data-sid="4">王小丫&nbsp;&nbsp;人事主管部</li>
-                <li data-sid="5">王小丫&nbsp;&nbsp;人事主管部</li>
-                <li data-sid="6">王小丫&nbsp;&nbsp;人事主管部</li>
+                <?php foreach($users as $v):?>
+                <li data-sid="<?=$v['udid']?>"><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
+                <?php endforeach;?>
             </ul>
         </div>
         <div class="right-box fr">

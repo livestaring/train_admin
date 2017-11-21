@@ -32,6 +32,8 @@ class PriorController extends Controller
 
     public function addPriorAction()
     {
+        $users = $this->model->firmUsersAction($this->authentication['data']['firm']);
+        $this->getView()->assign("users", $users);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("title", '添加');
     }
