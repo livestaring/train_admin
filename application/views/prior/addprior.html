@@ -49,7 +49,7 @@
             <div class="clearfix item-wrap">
                 <b>课件上传：</b>
                 <div class="layui-block item">
-                    <a href="javascript:void(0);" id="upload_btn_wrap"> <i class="icon iconfont icon-lianjie"></i>添加图片&nbsp;|<input id="upload_btn" multiple="multiple"  type="file" name="img" accept="image/jpg,image/jpeg,image/png"></a>
+                    <a href="javascript:void(0);" id="upload_btn_wrap"> <i class="icon iconfont icon-lianjie"></i>添加图片&nbsp;|<input id="upload_btn" multiple="multiple"  type="file" accept="image/jpg,image/jpeg,image/png"></a>
                     <span style="display: inline-block; overflow: hidden;">已上传<i id="upload-num">0</i></span>
                     <span style="display: inline-block; overflow: hidden; margin-left: 30px;">请按照数字命名图片：1.jpg，2.jpg，3.jpg...，并且图片不能超过2M</span>
                     <ul data-path="" data-file="" class="pic-list clearfix">
@@ -121,7 +121,9 @@
                 form_field.section=$('#staff-obj').attr('data-section');
                 var path='',file='';
                 if(upload_num.html!=0){
-                    $.each('.pic-list li',function(e){
+
+                    var pic_li = $('.pic-list li');
+                    $.each(pic_li,function(e){
                         path += $(this).attr('data-path');
                         file += $(this).attr('data-file');
                     });
@@ -140,7 +142,9 @@
                 $.JsonRpc(param,function(data){
                     console.log(data);
                     if(data.code==200){
-
+                        if(data.content.volume == 1){
+                            location.href='/Mobile/Question/edit?llid='+data.data.llid+'&token='+data.data.token
+       t                 }
                     }else {
                         layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
                     }
@@ -285,7 +289,7 @@
                 var img_arr = [];
 
                 for(var i = 0, le = file_arr.length; i < le; i++){
-                    if(typeof(parseInt(file_arr[i].name.split('.')[0]))!='number'){
+                    if(!parseInt(file_arr[i].name.split('.')[0])){
                         layer.msg('图片名应为数字，请修改名字后重新上传', {icon: 2,anim: 6,time:2*1000});
                         return false;
                     }
@@ -326,7 +330,7 @@
                                 upload_num.html(k+1);
                                 $(
                                     '<li data-path="'+data.data.path+'" data-file="'+data.data.file+'">'+
-                                        '<img src="" alt="">'+
+                                        '<img src="<?=$imgPath?>'+data.data.path+data.data.file+'" alt="">'+
                                             '<div class="info-card">'+
                                                 '<p>'+img_name+'</p>'+
                                                 '<p><span>'+bytesToSize(img_size)+'</span> <i style="cursor: pointer;" class="pic-del">删除</i></p>'+

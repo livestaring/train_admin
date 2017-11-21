@@ -32,6 +32,7 @@ class PriorController extends Controller
 
     public function addPriorAction()
     {
+        $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("title", '添加');
     }
 
@@ -78,6 +79,7 @@ class PriorController extends Controller
                 if(!empty($data['push'])){
                     $data['push'] = $this->bindipSend($data['push']);
                 }
+                $data['token'] = $this->authentication['token'];
                 $code = 200;
             }else{
                 $code = 400;
