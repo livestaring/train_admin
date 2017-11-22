@@ -55,7 +55,7 @@ class PriorController extends Controller
             ]);
             $validate->message([
                 'name.require' => '课程名称不能为空',
-                'name.chsSymbol' => '课程名称只允许汉字、字母、数字和全角标点符号',
+                'name.chsSymbol' => '课程名称只允许汉字、字母、数字和中文标点符号',
                 'name.min' => '课程名称不能小于2个字符',
                 'name.max' => '课程名称不能超过16个字符',
                 'date.require' => '课程日期不能为空',
@@ -99,6 +99,9 @@ class PriorController extends Controller
     {
         $llid=$this->getRequest()->get("llid");
         $edit = $this->model->editPriorAction($llid,$this->authentication['data']);
+        $users = $this->model->firmUsersAction($this->authentication['data']['firm']);
+        $this->getView()->assign("users", $users);
+        $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("edit", $edit);
         $this->getView()->assign("title", '修改');
     }
@@ -124,7 +127,7 @@ class PriorController extends Controller
                 'llid.egt' => '课程错误',
                 'llid.exist' => '课程不存在',
                 'name.require' => '课程名称不能为空',
-                'name.chsSymbol' => '课程名称只允许汉字、字母、数字和全角标点符号',
+                'name.chsSymbol' => '课程名称只允许汉字、字母、数字和中文标点符号',
                 'name.min' => '课程名称不能小于2个字符',
                 'name.max' => '课程名称不能超过16个字符',
                 'date.require' => '课程日期不能为空',

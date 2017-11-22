@@ -4,7 +4,6 @@
     <div class="pr-top-wrap clearfix">
         <div class="left-title">企业人员列表</div>
         <span>培训设置</span>
-        <span class="fr">预览</span>
 
     </div>
     <form class="layui-form pr-main-content clearfix">
@@ -12,9 +11,9 @@
             <div class="s-check-wrap">
                 <input type="checkbox" name="s-checkbox" lay-filter="s-checkbox" lay-skin="primary" title="全选">
             </div>
-            <ul class="staff-member-wrap">
+            <ul class="staff-member-wrap" style="overflow: auto; height:730px">
                 <?php foreach($users as $v):?>
-                <li data-sid="<?=$v['udid']?>"><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
+                    <li data-sid="<?=$v['udid']?>"><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
                 <?php endforeach;?>
             </ul>
         </div>
@@ -121,8 +120,8 @@
 
                     var pic_li = $('.pic-list li');
                     $.each(pic_li,function(e){
-                        path += $(this).attr('data-path');
-                        file += $(this).attr('data-file');
+                        path += $(this).attr('data-path')+',';
+                        file += $(this).attr('data-file')+',';
                     });
                 }
                 form_field.path=path.slice(0,path.length-1);
@@ -286,7 +285,7 @@
                 var img_arr = [];
 
                 for(var i = 0, le = file_arr.length; i < le; i++){
-                    if(!parseInt(file_arr[i].name.split('.')[0])){
+                    if(isNaN(file_arr[i].name.split('.')[0])){
                         layer.msg('图片名应为数字，请修改名字后重新上传', {icon: 2,anim: 6,time:2*1000});
                         return false;
                     }

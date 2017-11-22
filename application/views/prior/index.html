@@ -9,7 +9,7 @@
         <?php foreach($myAction['lists'] as $k=>$v):?>
         <li class="clearfix">
             <div class="fl">
-                <a href="/Prior/editPrior" class="icon iconfont icon-bianji"></a>
+                <a href="/Prior/editPrior?llid=<?=$v['llid']?>" class="icon iconfont icon-bianji"></a>
                 <span class="prior-data"><?=$v['date']?></span>
                 <span class="prior-time"><?=$v['start_time']?> - <?=$v['end_time']?></span>
                 <span class="prior-name"><?=$v['name']?><?=$v['llid']?></span>
