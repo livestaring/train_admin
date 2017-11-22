@@ -3,7 +3,7 @@
 <link href="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.css" rel="stylesheet" type="text/css"/>
 <link href="/index/css/live.css" rel="stylesheet" type="text/css"/>
 <?php $annex = json_decode($play['annex'],true);?>
-<?php if(!empty($annex)):?>
+<?php if(0):?>
 <style type="text/css">
     .vcp-player video {
         transform: rotate(90deg);
@@ -31,7 +31,7 @@
                     <p class=""><?=$play['introduction']?></p>
                 </div>
             </div>
-            <?php if(!empty($annex)):?>
+            <?php if(0):?>
             <div class="slide-wrap swiper-container swiper-container-horizontal">
                 <!-- Add Pagination -->
                 <div class="top">
@@ -62,7 +62,7 @@
                 </div>
             </div>
         </div>
-        <?php if(!empty($annex)):?>
+        <?php if(0):?>
             <div style="float: right">
                 <div class="live-mid-content " style="margin: 0 18px 0 0;">
                     <div class="top">
@@ -220,7 +220,7 @@
                 video_width = "<?=$video['url']['transcodeList'][0]['width']?>",
                 play_url = "<?=$video['url']['transcodeList'][0]['url']?>",
                 flv_mp4 = "<?=$video['url']['transcodeList'][1]['url']?>",
-                <?php if(!empty($annex)):?>
+                <?php if(0):?>
                     live_width = 712,
                     live_height = live_height*video_width/video_height;
                 <?php else:?>
