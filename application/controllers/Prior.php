@@ -32,7 +32,7 @@ class PriorController extends Controller
 
     public function issueAction()
     {
-        $this->getView()->assign("title", '我的');
+        $this->getView()->assign("title", '往期');
     }
 
     public function addPriorAction()
