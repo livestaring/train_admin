@@ -1912,8 +1912,10 @@ form.pr-main-content #upload_btn_wrap{
 i.loopNone{
     visibility: hidden;
 }
+.icon-binkaobei{
+    cursor: pointer;
 
-
+}
 
 
 

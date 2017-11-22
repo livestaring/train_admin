@@ -9,21 +9,20 @@ function portalNavActive(index){
 
 $(function(){
 
-    $('.home-bot-wrap .live-list-wrap li').hover(function(){
-        $(this).addClass('active').siblings('li').removeClass('active');
+    $('.home-bot-wrap .live-list-wrap li a').hover(function(){
+        $(this).parent('li').addClass('active').siblings('li').removeClass('active');
     },function(){
-        $(this).removeClass('active');
+        $(this).parent('li').removeClass('active');
     });
 
-
     //输入密码观看直播或回放
-    $('.live-list-wrap li').off('click').on('click',function(){
+    $('.live-list-wrap li a').off('click').on('click',function(){
         if($(this).parents('ul').hasClass('advance-list-wrap')){
             return false;
         }
-        var pw = $(this).attr('data-pw'),
-            llid = $(this).attr('data-llid'),
-            live_href = $(this).attr('data-href');
+        var pw = $(this).parent('li').attr('data-pw'),
+            llid = $(this).parent('li').attr('data-llid'),
+            live_href = $(this).parent('li').attr('data-href');
         if(pw=='0'){
             window.location.href = live_href;
         }else {
