@@ -6,14 +6,14 @@
         <h1><span>往期培训</span></h1>
         <hr>
         <ul class="live-list-wrap clearfix">
-            <?php foreach($back['lists'] as $v):?>
+            <?php foreach($issue['lists'] as $v):?>
             <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/back?llid=<?=$v['llid']?>">
                 <a href="javascript:void(0);">
                     <div class="pic-wrap">
                         <img src="<?=$v['avatar']?>">
                         <p class="bot-description">
-                            <span class="fl">时长：<?=$v['play']?></span>
-                            <span class="fr"><?=$v['play_time']?></span>
+                            <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
+                            <span class="fr"><?=$v['date']?></span>
                         </p>
                         <div class="opacity-wrap">
                             <i class="icon-play"></i>
