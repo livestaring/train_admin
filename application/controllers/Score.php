@@ -51,7 +51,7 @@ class ScoreController extends Controller
                 'score.number' => '分值类型错误',
                 'score.between' => '分值只能在 1 - 100 之间',
                 'comment.require' => '评价内容不可为空',
-                'comment.chsSymbol' => '评价内容只允许汉字、字母、数字和全角标点符号',
+                'comment.chsSymbol' => '评价内容只允许汉字、字母、数字和中文标点符号',
                 'comment.max' => '评价内容不能超过128个字符',
             ]);
             if ($validate->check($content)) {
