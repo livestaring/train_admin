@@ -762,8 +762,8 @@ class ModelModel
             ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>1])
             ->find();
         $userDec = explode(',',$live['section']);
-        if(!empty($userDec[0])){
-            $dec = count($userDec);
+        $dec = count($userDec);
+        if($dec){
             Db::name('live_list')
                 ->where('id',$llid)
                 ->setDec('enrol',$dec);
@@ -775,7 +775,7 @@ class ModelModel
                 ->setField('status', 2);
         }
 
-        $dataAnnex = json_decode($data['annex'],true);
+        $dataAnnex = $data['annex'];
         $liveAnnex = json_decode($live['annex'],true);
         $del = array_diff($liveAnnex,$dataAnnex);
         if(!empty($del)){
