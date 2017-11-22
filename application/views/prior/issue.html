@@ -1,6 +1,38 @@
 <?php include COMMON_PATH.'/index/header.html' ?>
 
-
+<div class="home-bot-wrap cl-live-wrap clearfix">
+    <div class="left-box">
+        <!--回放-->
+        <h1><span>往期培训</span></h1>
+        <hr>
+        <ul class="live-list-wrap clearfix">
+            <?php foreach($back['lists'] as $v):?>
+            <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/back?llid=<?=$v['llid']?>">
+                <a href="javascript:void(0);">
+                    <div class="pic-wrap">
+                        <img src="<?=$v['avatar']?>">
+                        <p class="bot-description">
+                            <span class="fl">时长：<?=$v['play']?></span>
+                            <span class="fr"><?=$v['play_time']?></span>
+                        </p>
+                        <div class="opacity-wrap">
+                            <i class="icon-play"></i>
+                        </div>
+                    </div>
+                    <div class="font-wrap">
+                        <p><?=$v['name']?></p>
+                        <p>
+                            讲师：<?=$v['nickname']?>
+                            <span class="fr thumbs-num"><i class="am-icon-user"></i>&nbsp;<?=$v['viewing']?></span>
+                        </p>
+                    </div>
+                </a>
+            </li>
+            <?php endforeach;?>
+        </ul>
+        <div data-page-total="<?=$back['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
+    </div>
+</div>
 
 <?php include COMMON_PATH.'/index/footer.html' ?>
 
@@ -13,6 +45,10 @@
                     ,laydate = layui.laydate //获得laydate模块
                     ,form = layui.form //获得laydate模块
                     ,element = layui.element;
+
+
+
+
 
         });
     })
