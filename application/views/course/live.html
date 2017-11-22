@@ -9,7 +9,7 @@
             <li class="fl" data-pw="<?=$v['password']?>">
                 <a href="/Home/live?llid=<?=$v['llid']?>">
                     <div class="pic-wrap">
-                        <img src="<?=$v['avatar']?>">
+                        <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
                         <p class="bot-description">
                             <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
                             <span class="fr"><?=$v['click']?>人</span>

@@ -34,11 +34,7 @@
                 </div>
                 <div class="forum-content clearfix">
                     <?php $images = explode(',',$v['images']);?>
-                    <?php if(!empty($images[0])):?>
-                    <img class="fl forum-pic-cover" src="<?=$images[0]?>" alt="<?=$v['title']?>">
-                    <?php else:?>
-                    <img class="fl forum-pic-cover" src="/index/img/logo.png" alt="<?=$v['title']?>">
-                    <?php endif;?>
+                    <img class="fl forum-pic-cover" src="<?=$images[0]?>" alt="<?=$v['title']?>" onerror = "iService.imgNoFind(this)">
                     <div class="fl forum-font-cover">
                         <p>
                             <span><?=$v['content']?></span>

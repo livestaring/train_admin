@@ -10,7 +10,7 @@
             <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/back?llid=<?=$v['llid']?>">
                 <a href="javascript:void(0);">
                     <div class="pic-wrap">
-                        <img src="<?=$v['avatar']?>">
+                        <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
                         <p class="bot-description">
                             <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
                             <span class="fr"><?=$v['date']?></span>

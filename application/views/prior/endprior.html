@@ -20,7 +20,7 @@
                             <?php foreach($end['lists'] as $v):?>
                             <li class="fl">
                                 <div class="pic-wrap">
-                                    <img src="<?=$v['avatar']?>">
+                                    <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
                                     <p class="bot-description">
                                         <span class="fl"><?=$v['date']?></span>
                                         <span class="fr"><?=$v['start_time']?>-<?=$v['end_time']?></span>

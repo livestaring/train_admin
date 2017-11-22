@@ -80,7 +80,7 @@
                 <div class="swiper-wrapper">
                     <?php foreach($annex as $v):?>
                     <div class="swiper-slide swiper-slide-active" style="">
-                        <img class="avatar" src="<?=$v?>">
+                        <img class="avatar" src="<?=$v?>" onerror = "iService.imgNoFind(this)">
                     </div>
                     <?php endforeach;?>
                 </div>
@@ -189,7 +189,7 @@
             <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/live?llid=<?=$v['llid']?>">
                 <a href="javascript:void(0);">
                     <div class="pic-wrap">
-                        <img src="<?=$v['avatar']?>">
+                        <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
                         <p class="bot-description">
                             <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
                             <span class="fr"><?=$v['click']?>人</span>
@@ -214,7 +214,7 @@
             <?php foreach($prior as $v):?>
             <li class="fl">
                 <div class="pic-wrap">
-                    <img src="<?=$v['avatar']?>">
+                    <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
                     <p class="bot-description">
                         <span class="fl"><?=$v['date']?></span>
                         <span class="fr"><?=$v['start_time']?>-<?=$v['end_time']?></span>
@@ -244,7 +244,7 @@
             <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/back?llid=<?=$v['llid']?>">
             <a href="javascript:void(0);">
                     <div class="pic-wrap">
-                        <img src="<?=$v['avatar']?>">
+                        <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
                         <p class="bot-description">
                             <span class="fl">时长：<?=$v['play']?></span>
                             <span class="fr"><?=$v['play_time']?></span>
@@ -273,7 +273,7 @@
             <ul class="good-list-wrap">
                 <?php foreach($excellent as $k=>$v):?>
                 <li class="clearfix">
-                    <i class="rank-num"><?=$k+1?></i><img class="avatar" src="<?=$v['avatar']?>"><div class="user-info">
+                    <i class="rank-num"><?=$k+1?></i><img class="avatar" src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)"><div class="user-info">
                     <p><?=$v['nickname']?></p>
                     <p><?=$v['section']?></p>
                 </div>

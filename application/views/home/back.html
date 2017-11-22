@@ -43,7 +43,7 @@
 
                     <?php foreach($annex as $v):?>
                     <div class="swiper-slide swiper-slide-active" style="">
-                        <img class="avatar" src="<?=$v?>">
+                        <img class="avatar" src="<?=$v?>" onerror = "iService.imgNoFind(this)">
                     </div>
                     <?php endforeach;?>
                 </div>

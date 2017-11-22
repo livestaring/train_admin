@@ -41,7 +41,7 @@
         <ul class="good-list-wrap">
             <?php foreach($excellent as $k=>$v):?>
             <li class="clearfix">
-                <i class="rank-num"><?=$k+1?></i><img class="avatar" src="<?=$v['avatar']?>"><div class="user-info">
+                <i class="rank-num"><?=$k+1?></i><img class="avatar" src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)"><div class="user-info">
                 <p><?=$v['nickname']?></p>
                 <p><?=$v['section']?></p>
             </div>
