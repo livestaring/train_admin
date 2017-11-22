@@ -51,11 +51,11 @@
                     <span style="display: inline-block; overflow: hidden; margin-left: 30px;">请按照数字命名图片：1.jpg，2.jpg，3.jpg...，并且图片不能超过2M</span>
                     <ul data-path="" data-file="" class="pic-list clearfix">
                         <?php foreach($prior['live']['annex'] as $v):?>
-                        <li data-url="<?=$v?>">
+                        <li class="old" data-url="<?=$v?>">
                             <img src="<?=$v?>">
                             <div class="info-card">
                                 <p>图片名字</p>
-                                <p><span class="pic-size">20kb</span> <i style="cursor: pointer;" class="pic-del">删除</i></p>
+                                <p><span class="pic-size"></span> <i style="cursor: pointer;" class="pic-del">删除</i></p>
                             </div>
                         </li>
                         <?php endforeach;?>
@@ -101,7 +101,6 @@
                 upload_num.html(upload_num.html()-1);
             });
 
-
             form.on('submit(submit)', function(data){
                 console.log(data.elem);//被执行事件的元素DOM对象，一般为button对象
                 console.log(data.form); //被执行提交的form对象，一般在存在form标签时才会返回
@@ -110,15 +109,21 @@
                 data.field.end_time +=':00';
                 var form_field = data.field;
                 form_field.section=$('#staff-obj').attr('data-section');
-                var path='',file='';
+                var path='',file='',url='';
                 if(upload_num.html!=0){
-
-                    var pic_li = $('.pic-list li');
-                    $.each(pic_li,function(e){
-                        path += $(this).attr('data-path')+',';
-                        file += $(this).attr('data-file')+',';
+                    var pic_li_new = $('.pic-list li.new');
+                    var pic_li_old = $('.pic-list li.old');
+                    $.each(pic_li_old,function(e){
+                        url.push($(this).attr('data-url'));
                     });
+                    if(pic_li_new.length!=0){
+                        $.each(pic_li_new,function(e){
+                            path += $(this).attr('data-path')+',';
+                            file += $(this).attr('data-file')+',';
+                        });
+                    }
                 }
+                form_field.annex = url;
                 form_field.path=path.slice(0,path.length-1);
                 form_field.file=file.slice(0,file.length-1);
                 console.log(form_field);
@@ -262,9 +267,9 @@
                                 return false;
                             } else {
                                 file_form = null;
-                                upload_num.html(k+1);
+                                upload_num.html(parseInt(upload_num.html())+1);
                                 $(
-                                    '<li data-path="'+data.data.path+'" data-file="'+data.data.file+'">'+
+                                    '<li class="new" data-path="'+data.data.path+'" data-file="'+data.data.file+'">'+
                                         '<img src="<?=$imgPath?>'+data.data.path+data.data.file+'" alt="">'+
                                             '<div class="info-card">'+
                                                 '<p>'+img_name+'</p>'+
