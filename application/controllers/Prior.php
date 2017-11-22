@@ -30,6 +30,11 @@ class PriorController extends Controller
         $this->getView()->assign("title", '培训');
     }
 
+    public function issueAction()
+    {
+        $this->getView()->assign("title", '我的');
+    }
+
     public function addPriorAction()
     {
         $users = $this->model->firmUsersAction($this->authentication['data']['firm']);
