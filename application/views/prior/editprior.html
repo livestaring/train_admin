@@ -40,14 +40,13 @@
             </div>
             <div class="clearfix item-wrap">
                 <b>房间密码：</b>
-                <div class="layui-block item"><input class="layui-input" name="password" type="password"  placeholder="无需密码可不填写"></div>
+                <div class="layui-block item"><input class="layui-input" name="password" type="password" value="<?php if(!empty($prior['live']['password'])):?><?=$prior['live']['password']?><?php endif;?>"  placeholder="无需密码可不填写"></div>
             </div>
-            <?=var_dump($prior['live'])?>
             <div class="clearfix item-wrap">
                 <b>课件上传：</b>
                 <div class="layui-block item">
                     <a href="javascript:void(0);" id="upload_btn_wrap"> <i class="icon iconfont icon-lianjie"></i>添加图片&nbsp;|<input id="upload_btn" multiple="multiple"  type="file" accept="image/jpg,image/jpeg,image/png"></a>
-                    <span style="display: inline-block; overflow: hidden;">已上传<i id="upload-num">0</i></span>
+                    <span style="display: inline-block; overflow: hidden;">已上传<i id="upload-num"><?=count($prior['live']['annex'])?>张图片</i></span>
                     <span style="display: inline-block; overflow: hidden; margin-left: 30px;">请按照数字命名图片：1.jpg，2.jpg，3.jpg...，并且图片不能超过2M</span>
                     <ul data-path="" data-file="" class="pic-list clearfix">
                         <?php foreach($prior['live']['annex'] as $v):?>
