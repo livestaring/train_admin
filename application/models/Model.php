@@ -729,7 +729,7 @@ class ModelModel
             Db::name('enroll')->insertAll($add);
             Db::name('live_list')->where('id',$llid)->setInc('enrol',$inc);
         }
-        $msg['push'] = $this->smsAction($user['id'],$data['section'],$llid);
+        $msg['push'] = $this->smsAction($data['section'],$llid);
         $msg['llid'] = $llid;
         $msg['message'] = '课程创建成功';
         return $msg;
@@ -828,7 +828,7 @@ class ModelModel
             Db::name('enroll')->insertAll($add);
         }
 
-        $msg['push'] = $this->smsAction($user['id'],$data['section'],$llid);
+        $msg['push'] = $this->smsAction($data['section'],$llid);
         $msg['message'] = '课程修改成功';
         return $msg;
     }
@@ -846,15 +846,11 @@ class ModelModel
         return$msg;
     }
 
-    public function smsAction($udid,$users,$llid)
+    public function smsAction($users,$llid)
     {
         $live = Db::name('live_list')
-            ->field('name,date')
+            ->field('name,date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time')
             ->where(['id'=>$llid])
-            ->find();
-        $user = Db::name('users_detail')
-            ->field('nickname,section,duties')
-            ->where(['id'=>$udid])
             ->find();
         $users = Db::name('users_detail')
             ->field('phone')
@@ -866,7 +862,7 @@ class ModelModel
                 $phone[] =$v['phone'];
             }
             $data['phone'] = implode(',',$phone);
-            $data['content'] = $user['section'].'-'.$user['duties'].':'.$user['nickname'].'提示您注意参加培训：'.$live['name'].'('.$live['date'].')【天满星科技】';
+            $data['content'] ='Live training新培训通知！ 培训名称：'.$live['name'].'；培训时间：'.$live['date'].' '.$live['start_time'].'-'.$live['end_time'].'；请您准时参加！【天满星科技】';
         }else{
             $data = false;
         }

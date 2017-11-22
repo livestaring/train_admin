@@ -19,7 +19,7 @@
         </div>
         <div class="right-box fr">
             <div class="clearfix item-wrap">
-                <b>课程名称：</b>
+                <b>课程名称：<input type="hidden" value="<?=$prior['live']['llid']?>" name="llid"></b>
                 <div class="layui-block item"><input class="layui-input" name="name" type="text" value="<?=$prior['live']['name']?>" placeholder="培训名称"></div>
             </div>
             <div class="clearfix item-wrap">
@@ -141,7 +141,7 @@
 
             function formSubmit(form_field){
                 var param = {
-                    url:'prior/addPriorPost',
+                    url:'prior/editPriorPost',
                     data:form_field
                 };
                 $.JsonRpc(param,function(data){
