@@ -261,6 +261,10 @@ class ModelModel
                 $address = $root.'/Society/'.$path;
                 $filePath = HTTP_WEB.VERSION_LIVESTAR.'/Society/'.$path.$file;
                 break;
+            case 3:
+                $address = $root.'/Live/'.$path;
+                $filePath = HTTP_WEB.VERSION_LIVESTAR.'/Live/'.$path.$file;
+                break;
             default:
                 $address = $root.'/Default/'.$path;
                 $filePath = HTTP_WEB.VERSION_LIVESTAR.'/Default/'.$path.$file;
@@ -677,8 +681,8 @@ class ModelModel
             $path = $data['path'];
             $file = $data['file'];
             if($path && $file) {
-                $path = json_decode($path,true);
-                $file = json_decode($file,true);
+                $path = explode(',',$path);
+                $file = explode(',',$file);
                 if (count($path) && count($file)) {
                     foreach ($path as $k => $v) {
                         $filePath[$k] = $this->moveImg($v, $file[$k], 3);
@@ -764,8 +768,8 @@ class ModelModel
         if(!empty($data['path']) && !empty($data['file'])){
             $path = $data['path'];
             $file = $data['file'];
-            $path = json_decode($path,true);
-            $file = json_decode($file,true);
+            $path = explode(',',$path);
+            $file = explode(',',$file);
             if(count($path) && count($file)){
                 foreach ($path as $k => $v){
                     $filePath[] = $this->moveImg($v,$file[$k],3);
