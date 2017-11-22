@@ -705,6 +705,7 @@ class ModelModel
         $data['users'] = Db::name('users_detail')
             ->field('id as udid,nickname')
             ->where(['id'=>['in',$data['live']['section']]])
+            ->order('id desc')
             ->select();
         $data['question'] = Db::name('question')
             ->where(['udid'=>$user['id'],'firm'=>$user['firm'],'llid'=>$llid,'status'=>1])
