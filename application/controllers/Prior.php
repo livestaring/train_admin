@@ -38,6 +38,22 @@ class PriorController extends Controller
         $this->getView()->assign("title", '往期');
     }
 
+    public function waitPriorAction()
+    {
+        $page=$this->getRequest()->get("page");
+        $wait = $this->model->waitPriorAction($this->authentication['data'],$page);
+        $this->getView()->assign("wait", $wait);
+        $this->getView()->assign("title", '待培训');
+    }
+
+    public function endPriorAction()
+    {
+        $page=$this->getRequest()->get("page");
+        $end = $this->model->endPriorAction($this->authentication['data'],$page);
+        $this->getView()->assign("end", $end);
+        $this->getView()->assign("title", '已培训');
+    }
+
     public function addPriorAction()
     {
         $users = $this->model->firmUsersAction($this->authentication['data']['firm']);

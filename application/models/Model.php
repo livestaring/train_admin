@@ -364,20 +364,6 @@ class ModelModel
         return $data;
     }
 
-    public function bookedAction($data,$page,$number=PAGE_NUMBER)
-    {
-        $data['lists'] = Db::name('enroll')
-            ->field('ll.id as llid,ll.name,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.enrol,ud.nickname,ud.avatar,ifnull(e.status, 2) as booked')->alias('e')
-            ->join('live_list ll','ll.id = e.follow')
-            ->join('users_detail ud','ud.id = ll.udid')
-            ->where(['e.status'=>1,'e.firm'=>$data['firm'],'e.udid'=>$data['id']])
-            ->page($page,$number)
-            ->select();
-        $data['page'] = $page;
-        $data['count'] = Db::name('enroll')->where('udid',$data['id'])->count();
-        return $data;
-    }
-
     public function societyListsAction($firm,$page,$number=PAGE_NUMBER)
     {
         $data['lists'] = Db::name('society')
@@ -666,6 +652,43 @@ class ModelModel
             ->where('firm',$firm)
             ->order('id desc')
             ->select();
+        return $data;
+    }
+
+    public function waitPriorAction($user,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists'] = Db::name('live_list')
+            ->field('ll.id as llid,ll.name,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.status,ll.volume,ll.click,ll.enrol,ud.nickname,ud.avatar')->alias('ll')
+            ->join('users_detail ud','ll.udid = ud.id')
+            ->join('enroll e','ll.id = e.follow AND e.status = 1 AND e.udid = '.$user['id'])
+            ->where(['ll.firm'=>$user['firm'],'ll.status'=>['in','1,2']])
+            ->page($page,$number)
+            ->order('ll.id desc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('live_list')->alias('ll')
+            ->join('enroll e','ll.id = e.follow AND e.status = 1 AND e.udid = '.$user['id'])
+            ->where(['ll.firm'=>$user['firm'],'ll.status'=>['in','1,2']])
+            ->count();
+        return $data;
+    }
+
+    public function endPriorAction($user,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists'] = Db::name('live_list')
+            ->field('ll.id as llid,ll.name,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.password,ll.volume,ll.viewing,100 as score,ud.nickname,ud.avatar')->alias('ll')
+            ->join('users_detail ud','ll.udid = ud.id')
+            ->join('enroll e','ll.id = e.follow AND e.status = 1 AND e.udid = '.$user['id'])
+//            ->join('score s','ll.id = s.llid AND s.firm ='.$user['firm'],'LEFT')//批量计算评分暂时不可用
+            ->where(['ll.firm'=>$user['firm'],'ll.status'=>9])
+            ->page($page,$number)
+            ->order('ll.id desc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('live_list')->alias('ll')
+            ->join('enroll e','ll.id = e.follow AND e.status = 1 AND e.udid = '.$user['id'])
+            ->where(['ll.firm'=>$user['firm'],'ll.status'=>9])
+            ->count();
         return $data;
     }
 
