@@ -117,7 +117,6 @@
                 form_field.section=$('#staff-obj').attr('data-section');
                 var path='',file='';
                 if(upload_num.html!=0){
-
                     var pic_li = $('.pic-list li');
                     $.each(pic_li,function(e){
                         path += $(this).attr('data-path')+',';
@@ -323,7 +322,7 @@
                                 return false;
                             } else {
                                 file_form = null;
-                                upload_num.html(k+1);
+                                upload_num.html(parseInt(upload_num.html())+1);
                                 $(
                                     '<li data-path="'+data.data.path+'" data-file="'+data.data.file+'">'+
                                         '<img src="<?=$imgPath?>'+data.data.path+data.data.file+'" alt="">'+
