@@ -42,10 +42,10 @@
                 </dl>
             </li>
             <li class="layui-nav-item fr" id="nav-user">
-                <a  href="/user/site"><img id="user-avatar" src="<?=$user['avatar']?>" alt="<?=$user['nickname']?>"></a>
+                <a  href="/user/site"><img id="user-avatar" src="<?=$user['avatar']?>" alt="<?=$user['nickname']?>" onerror = "iService.imgNoFind(this)"></a>
                 <div class="layui-nav-child user-info-wrap"> <!-- 二级菜单 -->
                     <div class="top">
-                        <img src="<?=$user['avatar']?>" alt="">
+                        <img src="<?=$user['avatar']?>" onerror = "iService.imgNoFind(this)">
                         <div class="user-info">
                             <p><b class="user-name"><?=$user['nickname']?></b>&nbsp;<?=$user['section']?></p>
                             <p>成绩：<?=$user['ranking']['count']?>题&nbsp;&nbsp;第<?=$user['ranking']['ranking']?>名</p>

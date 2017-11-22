@@ -7,7 +7,7 @@
     </div>
     <div class="forum-detail-wrap">
         <div class="author-info-title">
-            <img class="author-avatar" src="<?=$detailed['society']['avatar']?>" alt="<?=$detailed['society']['nickname']?>">
+            <img class="author-avatar" src="<?=$detailed['society']['avatar']?>" alt="<?=$detailed['society']['nickname']?>" onerror = "iService.imgNoFind(this)">
             <div class="layui-inline">
                 <b class=""><?=$detailed['society']['nickname']?>/<?=$detailed['society']['section']?></b>
                 <span class="forum-date">发布日期：<?=$detailed['society']['createtime']?></span>
@@ -40,7 +40,7 @@
                 <?php foreach($detailed['comment'] as $v):?>
                 <li>
                     <div class="comment-info clearfix">
-                        <img class="avatar" src="<?=$v['avatar']?>" alt="" />&nbsp;<span><?=$v['nickname']?></span>
+                        <img class="avatar" src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">&nbsp;<span><?=$v['nickname']?></span>
                         <i class="fr"><?=$v['createtime']?></i>
                     </div>
                     <p class="comment-font"><?=$v['content']?></p>
