@@ -22,7 +22,7 @@ class PriorController extends Controller
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
-    public function indexAction()
+    public function myAction()
     {
         $page=$this->getRequest()->get("page");
         $myAction = $this->model->myAction($this->authentication['data'],$page);
@@ -32,6 +32,9 @@ class PriorController extends Controller
 
     public function issueAction()
     {
+        $page=$this->getRequest()->get("page");
+        $issue = $this->model-issueAction($this->authentication['data'],$page);
+        $this->getView()->assign("issue", $issue);
         $this->getView()->assign("title", '往期');
     }
 
