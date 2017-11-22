@@ -1096,7 +1096,7 @@ form.staff-select input{
     margin-bottom: 10px;
 }
 #booked-tab-content > .layui-tab-title .layui-this {
-    background: #fff;
+    background: #fcfcfe;
     color: #666;
     /*border-top: 1px solid #ccc;*/
 }
