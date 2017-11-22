@@ -97,14 +97,6 @@ class UserController extends Controller
         $this->getView()->assign("title", '我的成绩');
     }
 
-    public function bookedAction()
-    {
-        $page=$this->getRequest()->get("page");
-        $booked = $this->model->bookedAction($this->authentication['data'],$page);
-        $this->getView()->assign("booked", $booked);
-        $this->getView()->assign("title", '报名记录');
-    }
-
     public function recordAction()
     {
         $page=$this->getRequest()->get("page");
