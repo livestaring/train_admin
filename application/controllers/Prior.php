@@ -98,11 +98,11 @@ class PriorController extends Controller
     public function editPriorAction()
     {
         $llid=$this->getRequest()->get("llid");
-        $edit = $this->model->editPriorAction($llid,$this->authentication['data']);
+        $prior = $this->model->editPriorAction($llid,$this->authentication['data']);
         $users = $this->model->firmUsersAction($this->authentication['data']['firm']);
         $this->getView()->assign("users", $users);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
-        $this->getView()->assign("edit", $edit);
+        $this->getView()->assign("prior", $prior);
         $this->getView()->assign("title", '修改');
     }
 
