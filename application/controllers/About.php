@@ -32,7 +32,7 @@ class AboutController extends Controller
             if($file['size'] > 2097152){
                 $code = 400;
                 $data['message'] = '图片尺寸不可超过2M';
-            }elseif($type['extension'] !=  'png' && $type['extension'] !=  'jpg' && $type['extension'] !=  'jpeg'){
+            }elseif($type['extension'] !=  'png' && $type['extension'] !=  'jpg' && $type['extension'] !=  'jpeg' && $type['extension'] !=  'PNG' && $type['extension'] !=  'JPG' && $type['extension'] !=  'JPEG'){
                 $code = 400;
                 $data['message'] = '只能上传PNG和JPG格式的图片';
             }elseif($file['error']){
