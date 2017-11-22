@@ -47,6 +47,7 @@
                 <div class="layui-block item">
                     <a href="javascript:void(0);" id="upload_btn_wrap"> <i class="icon iconfont icon-lianjie"></i>添加图片&nbsp;|<input id="upload_btn" multiple="multiple"  type="file" accept="image/jpg,image/jpeg,image/png"></a>
                     <span style="display: inline-block; overflow: hidden;">已上传<i id="upload-num">0</i></span>
+                    <i class="layui-icon layui-anim layui-anim-rotate layui-anim-loop loopNone" style="height: 48px;line-height: 48px; margin-left:8px; vertical-align: top;overflow: hidden;"></i>
                     <span style="display: inline-block; overflow: hidden; margin-left: 30px;">请按照数字命名图片：1.jpg，2.jpg，3.jpg...，并且图片不能超过2M</span>
                     <ul data-path="" data-file="" class="pic-list clearfix">
                         <!--<li>
@@ -106,8 +107,13 @@
                 upload_num.html(upload_num.html()-1);
             });
 
+            var btnSubmit = $('.btn-submit');
 
             form.on('submit(submit)', function(data){
+                if(btnSubmit.hasClass('false')){
+                    layer.msg('课件尚未上传完，请稍后提交', {icon: 2,anim: 6,time:2*1000});
+                    return false;
+                }
                 console.log(data.elem);//被执行事件的元素DOM对象，一般为button对象
                 console.log(data.form); //被执行提交的form对象，一般在存在form标签时才会返回
                 console.log(data.field); //当前容器的全部表单字段，名值对形式：{name: value}
@@ -139,11 +145,12 @@
                     if(data.code==200){
                         if(data.content.volume == 1){
                             location.href='/Mobile/Question/edit?llid='+data.data.llid+'&token='+data.data.token;
+                        }else {
+                            location.href = '/Prior/my';
                         }
                     }else {
                         layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
                     }
-
                 });
             }
             var staff_li = $('.staff-member-wrap li');
@@ -306,6 +313,7 @@
                     var img_name = file_arr[img_arr[k].nameIndex].name;
                     var img_size = file_arr[img_arr[k].nameIndex].size;
                     file_form.append('img',file_arr[img_arr[k].nameIndex]); //单独传一个图片
+
                     $.ajax({
                         type: "post",
                         url: "/about/upload",
@@ -338,6 +346,10 @@
                                     setTimeout(function(){
                                         uploadImg(k);
                                     },500);
+                                }else {
+//                                    图片全部上传完毕
+                                    btnSubmit.removeClass('false');
+                                    $('.layui-anim-loop').addClass('loopNone');
                                 }
                             }
                         },
@@ -346,10 +358,10 @@
                         }
                     });
                 }
+                btnSubmit.addClass('false');
+                $('.layui-anim-loop').removeClass('loopNone');
                 uploadImg(k);
-
             });
-
         });
 
     })

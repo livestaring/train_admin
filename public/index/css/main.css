@@ -1226,7 +1226,6 @@ ul.pr-record-list li b{
     height: 50px;
     line-height: 50px;
     color: #aaa;
-
 }
 .fd-wrap .btn-forum-send{
     color: #1dddac;
@@ -1910,12 +1909,9 @@ form.pr-main-content #upload_btn_wrap{
     display: inline-block;
     width: 90px;
 }
-
-
-
-
-
-
+i.loopNone{
+    visibility: hidden;
+}
 
 
 
