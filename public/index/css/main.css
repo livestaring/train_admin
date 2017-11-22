@@ -1080,6 +1080,34 @@ form.staff-select input{
     line-height: 30px;
     color: #aaa;
 }
+
+/*报名记录*/
+#booked-tab-content{
+    margin: 0;
+}
+#booked-tab-content .layui-tab-title li{
+    min-width: 100px;
+}
+#booked-tab-content .layui-tab-title{
+    background: #f4f4f4;
+    border: none;
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+#booked-tab-content > .layui-tab-title .layui-this {
+    background: #fff;
+    color: #666;
+    /*border-top: 1px solid #ccc;*/
+}
+#booked-tab-content > .layui-tab-title .layui-this:after, .layui-tab-brief > .layui-tab-more li.layui-this:before {
+    border-top: 1px solid #ccc;
+}
+#booked-tab-content > .layui-tab-title .layui-this:after, .layui-tab-brief > .layui-tab-more li.layui-this:after {
+    border-bottom: none;
+}
+
+
 /*recharge*/
 .pr-wrap .pr-record-wrap{
     width: 740px;
