@@ -13,14 +13,14 @@
             </div>
             <ul class="staff-member-wrap" style="overflow: auto; height:730px">
                 <?php foreach($users as $v):?>
-                    <li data-sid="<?=$v['udid']?>"><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
+                    <li data-sid="<?=$v['udid']?>"<?php foreach($prior['users'] as $u):?><?php if($v['udid'] == $u['udid']):?>class="active"<?php endif;?><?php endforeach;?>><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
                 <?php endforeach;?>
             </ul>
         </div>
         <div class="right-box fr">
             <div class="clearfix item-wrap">
                 <b>课程名称：</b>
-                <div class="layui-block item"><input class="layui-input" name="name" type="text" value="" placeholder="培训名称"></div>
+                <div class="layui-block item"><input class="layui-input" name="name" type="text" value="<?=$prior['live']['name']?>" placeholder="培训名称"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>开播日期：</b>
@@ -32,16 +32,17 @@
             </div>
             <div class="clearfix item-wrap">
                 <b>培训对象：</b>
-                <div class="layui-block item"><textarea  data-section="" id="staff-obj" class="layui-textarea" readonly="" placeholder="从左侧选择培训对象"></textarea></div>
+                <div class="layui-block item"><textarea  data-section="" id="staff-obj" class="layui-textarea" readonly="" placeholder="从左侧选择培训对象"><?php foreach($prior['users'] as $v):?><?=$v['nickname'].'  ；'?><?php endforeach;?></textarea></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>培训人数：</b>
-                <div class="layui-block item"><input class="layui-input" readonly name="number" type="text" placeholder="培训人数"></div>
+                <div class="layui-block item"><input class="layui-input" readonly name="number" type="text" placeholder="培训人数" value="<?=$prior['live']['number']?>"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>房间密码：</b>
-                <div class="layui-block item"><input class="layui-input" name="password" type="password" placeholder="无需密码可不填写"></div>
+                <div class="layui-block item"><input class="layui-input" name="password" type="password"  placeholder="无需密码可不填写"></div>
             </div>
+            <?=var_dump($prior['live'])?>
             <div class="clearfix item-wrap">
                 <b>课件上传：</b>
                 <div class="layui-block item">
@@ -49,13 +50,15 @@
                     <span style="display: inline-block; overflow: hidden;">已上传<i id="upload-num">0</i></span>
                     <span style="display: inline-block; overflow: hidden; margin-left: 30px;">请按照数字命名图片：1.jpg，2.jpg，3.jpg...，并且图片不能超过2M</span>
                     <ul data-path="" data-file="" class="pic-list clearfix">
-                        <li data-path="'+data.data.path+'" data-file="'+data.data.file+'">
-                        <img src="<?=$imgPath?>'+data.data.path+data.data.file+'" alt="">
+                        <?php foreach($prior['live']['annex'] as $v):?>
+                        <li data-url="<?=$v?>">
+                            <img src="<?=$v?>">
                             <div class="info-card">
                                 <p>图片名字</p>
                                 <p><span class="pic-size">20kb</span> <i style="cursor: pointer;" class="pic-del">删除</i></p>
                             </div>
                         </li>
+                        <?php endforeach;?>
                     </ul>
                 </div>
 
@@ -63,13 +66,13 @@
             <div class="clearfix item-wrap">
                 <b>课后考卷：</b>
                 <div class="layui-block item">
-                    <input type="radio" name="volume" value="0" title="不需要" checked="">
-                    <input type="radio" name="volume" value="1" title="需要">
+                    <input type="radio" name="volume" value="0" title="不需要" <?php if(empty($prior['live']['volume'])):?>checked<?php endif;?>>
+                    <input type="radio" name="volume" value="1" title="需要" <?php if(!empty($prior['live']['volume'])):?>checked<?php endif;?>>
                 </div>
             </div>
             <div class="clearfix item-wrap">
                 <b>课程简介：</b>
-                <div class="layui-block item"><textarea name="introduction" id="" placeholder="课程简介" class="layui-textarea" ></textarea></div>
+                <div class="layui-block item"><textarea name="introduction" id="" placeholder="课程简介" class="layui-textarea" ><?=$prior['live']['introduction']?></textarea></div>
             </div>
             <span lay-submit lay-filter="submit" class="fr btn-submit">提交</span>
         </div>
@@ -144,7 +147,7 @@
                 var staffStr = '',staff_id='';
                 $.each(staff_li,function(e){
                     if($(this).hasClass('active')){
-                        staffStr += $(this).html()+'；&nbsp;&nbsp;';
+                        staffStr += $(this).html()+'；';
                         staff_id += $(this).attr('data-sid')+',';
                     }
                 });
@@ -177,9 +180,9 @@
             });
 
             //php-define
-            var data_start = '2017-02-12',
-                    time_start = '09:22',
-                    time_end = '10:22';
+            var data_start = "<?=$prior['live']['date']?>",
+                    time_start = "<?=$prior['live']['start_time']?>",
+                    time_end = "<?=$prior['live']['end_time']?>";
 
             var insDate = laydate.render({
                 elem: '#advance_date'
