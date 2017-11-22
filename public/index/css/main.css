@@ -1870,13 +1870,17 @@ form.pr-main-content #upload_btn_wrap{
 }
 .pic-list li .info-card{
     display: inline-block;
+    vertical-align: middle;
 }
 .pic-list li img{
     width: 30px;
     height: 30px;
+    margin: 0 8px;
 }
-
-
+.pic-list li .info-card span.pic-size{
+    display: inline-block;
+    width: 90px;
+}
 
 
 

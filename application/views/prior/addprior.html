@@ -139,8 +139,8 @@
                     console.log(data);
                     if(data.code==200){
                         if(data.content.volume == 1){
-                            location.href='/Mobile/Question/edit?llid='+data.data.llid+'&token='+data.data.token
-       t                 }
+                            location.href='/Mobile/Question/edit?llid='+data.data.llid+'&token='+data.data.token;
+                        }
                     }else {
                         layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
                     }
@@ -329,7 +329,7 @@
                                         '<img src="<?=$imgPath?>'+data.data.path+data.data.file+'" alt="">'+
                                             '<div class="info-card">'+
                                                 '<p>'+img_name+'</p>'+
-                                                '<p><span>'+bytesToSize(img_size)+'</span> <i style="cursor: pointer;" class="pic-del">删除</i></p>'+
+                                                '<p><span class="pic-size">'+bytesToSize(img_size)+'</span> <i style="cursor: pointer;" class="pic-del">删除</i></p>'+
                                             '</div>'+
                                     '</li>'
                                 ).appendTo(pic_list);

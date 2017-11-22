@@ -20,7 +20,7 @@
         <div class="right-box fr">
             <div class="clearfix item-wrap">
                 <b>课程名称：</b>
-                <div class="layui-block item"><input class="layui-input" name="name" type="text" placeholder="培训名称"></div>
+                <div class="layui-block item"><input class="layui-input" name="name" type="text" value="" placeholder="培训名称"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>开播日期：</b>
@@ -49,21 +49,13 @@
                     <span style="display: inline-block; overflow: hidden;">已上传<i id="upload-num">0</i></span>
                     <span style="display: inline-block; overflow: hidden; margin-left: 30px;">请按照数字命名图片：1.jpg，2.jpg，3.jpg...，并且图片不能超过2M</span>
                     <ul data-path="" data-file="" class="pic-list clearfix">
-                        <!--<li>
-                            <img src="" alt="">
+                        <li data-path="'+data.data.path+'" data-file="'+data.data.file+'">
+                        <img src="<?=$imgPath?>'+data.data.path+data.data.file+'" alt="">
                             <div class="info-card">
-                                <p>1.jpg</p>
-                                <p><span>102kb</span> <i>删除</i></p>
+                                <p>图片名字</p>
+                                <p><span class="pic-size">20kb</span> <i style="cursor: pointer;" class="pic-del">删除</i></p>
                             </div>
                         </li>
-
-                        <li>
-                            <img src="" alt="">
-                            <div class="info-card">
-                                <p>1.jpg</p>
-                                <p><span>102kb</span> <i>删除</i></p>
-                            </div>
-                        </li>-->
                     </ul>
                 </div>
 
@@ -139,8 +131,8 @@
                     console.log(data);
                     if(data.code==200){
                         if(data.content.volume == 1){
-                            location.href='/Mobile/Question/edit?llid='+data.data.llid+'&token='+data.data.token
-       t                 }
+                            location.href='/Mobile/Question/edit?llid='+data.data.llid+'&token='+data.data.token;
+                        }
                     }else {
                         layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
                     }
@@ -184,36 +176,22 @@
                 checkStaff();
             });
 
-            /*var start = {
-                min: laydate.now()
-                ,max: '2099-06-16 23:59:59'
-                ,istime:true
-                ,format: 'YYYY-MM-DD hh:mm:ss'
-                ,istoday: false
-                ,choose: function(datas){
-                }
-            };*/
-          /*  document.getElementById('advance_time_start').onclick = function(){
-             start.elem = this;
-             laydate(start);
-             };
-
-             laydate.render({
-             elem: '#advance_time_start' //指定元素
-             ,trigger: 'click' //采用click弹出
-
-             });
-             */
+            //php-define
+            var data_start = '2017-02-12',
+                    time_start = '09:22',
+                    time_end = '10:22';
 
             var insDate = laydate.render({
                 elem: '#advance_date'
 //                    ,theme: '#393D49'
+                ,value: data_start
                 ,min:String(iService.getNowFormatDate('-'))
             });
 
             var insStart = laydate.render({
                 elem: '#advance_time_start'
 //                ,theme: '#393D49'
+                ,value: time_start
                 ,type: 'time'
                 ,istime:true
                 ,format:'HH:mm'
@@ -223,52 +201,10 @@
             var insEnd = laydate.render({
                 elem: '#advance_time_end'
 //                ,theme: '#393D49'
+                ,value: time_end
                 ,type: 'time'
                 ,format:'HH:mm'
             });
-            /*var ins1 = laydate.render({
-                elem: '#advance_time_start'
-                ,type: 'datetime'
-                ,trigger: 'click' //采用click弹出
-                ,min:String(iService.getNowFormatDate('-'))
-
-                /!*,change: function(value, date, endDate){
-//                    ins1.hint(value); //在控件上弹出value值
-                    var ins2 = null;
-                        ins2 = laydate.render({
-                        elem: '#advance_time_end'
-                        ,min: value
-                        ,max: '2080-10-14'
-                        ,ready: function(){
-//                            ins2.hint('日期可选值设定在 <br> 2016-10-14 到 2080-10-14');
-                        }
-                    });
-                }*!/
-                ,done: function(value, date, endDate) {
-                    console.log(value); //得到日期生成的值，如：2017-08-18
-                    console.log(date); //得到日期时间对象：{year: 2017, month: 8, date: 18, hours: 0, minutes: 0, seconds: 0}
-                    var min = $.extend({},date);
-                    min.month = min.month-1;
-                    endIns.config.min = min;
-                    $(endIns.config.elem).focus().val('');
-
-                }
-
-            });
-
-
-            var endIns = laydate.render({
-                elem: '#advance_time_end'
-                ,type: 'datetime'
-                ,max: '2080-10-14'
-                ,ready: function(){
-//                            ins2.hint('日期可选值设定在 <br> 2016-10-14 到 2080-10-14');
-                }
-
-
-            })*/
-
-
 
             function bytesToSize(bytes) {
                 if (bytes === 0) return '0 B';
@@ -329,7 +265,7 @@
                                         '<img src="<?=$imgPath?>'+data.data.path+data.data.file+'" alt="">'+
                                             '<div class="info-card">'+
                                                 '<p>'+img_name+'</p>'+
-                                                '<p><span>'+bytesToSize(img_size)+'</span> <i style="cursor: pointer;" class="pic-del">删除</i></p>'+
+                                                '<p><span class="pic-size">'+bytesToSize(img_size)+'</span> <i style="cursor: pointer;" class="pic-del">删除</i></p>'+
                                             '</div>'+
                                     '</li>'
                                 ).appendTo(pic_list);
