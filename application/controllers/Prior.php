@@ -33,7 +33,7 @@ class PriorController extends Controller
     public function issueAction()
     {
         $page=$this->getRequest()->get("page");
-        $issue = $this->model-issueAction($this->authentication['data'],$page);
+        $issue = $this->model->issueAction($this->authentication['data'],$page);
         $this->getView()->assign("issue", $issue);
         $this->getView()->assign("title", '往期');
     }
