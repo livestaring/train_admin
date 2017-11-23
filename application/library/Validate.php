@@ -566,8 +566,8 @@ class Validate
                 $result = $this->regex($value, '/^[\x{4e00}-\x{9fa5}a-zA-Z0-9\_\-]+$/u');
                 break;
             case 'chsSymbol':
-                // 只允许汉字、字母、数字和中文标点符号
-                $result = $this->regex($value, '/^[\x{4e00}-\x{9fa5}a-zA-Z0-9\（\）\<\>\《\》\【\】\“\”\‘\’\：\；\，\。\、\！\？\～\——]+$/u');
+                // 只允许汉字、字母、数字和中文标点符号及破折号-
+                $result = $this->regex($value, '/^[\x{4e00}-\x{9fa5}a-zA-Z0-9\（\）\<\>\《\》\【\】\“\”\‘\’\：\；\，\。\、\！\？\～\—\-]+$/u');
                 break;
             case 'activeUrl':
                 // 是否为有效的网址
