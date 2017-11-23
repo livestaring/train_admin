@@ -9,6 +9,8 @@ function portalNavActive(index){
 
 $(function(){
 
+    $('.scroll-wrap').height(window.innerHeight-70);
+
     $('.home-bot-wrap .live-list-wrap li a').hover(function(){
         $(this).parent('li').addClass('active').siblings('li').removeClass('active');
     },function(){
