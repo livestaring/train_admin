@@ -144,7 +144,7 @@
                     console.log(data);
                     if(data.code==200){
                         if(data.content.volume == 1){
-                            location.href='/Mobile/Question/edit?llid='+data.data.llid+'&token='+data.data.token;
+                            location.href='/Question/addquestion?llid='+data.data.llid;
                         }else {
                             location.href = '/Prior/my';
                         }
