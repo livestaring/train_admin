@@ -403,7 +403,7 @@
         </h3>
         <section class="top">
             <div class="top-left-wrap">
-                <img class="host-avatar" src='/share/img/avatar.png'>
+                <img class="host-avatar" src="<?=$info['avatar']?>"  onerror = "iService.imgNoFind(this)">
                 <article class="info">
                     <span class="host-name"><?=$info['nickname']?></span>
                     <span class="fans-num"><?=$info['click']?></span>在线
@@ -437,7 +437,7 @@
         </h3>
         <section class="top">
             <div class="top-left-wrap">
-                <img class="host-avatar" src='/share/img/avatar.png' />
+                <img class="host-avatar" src="<?=$info['avatar']?>"  onerror = "iService.imgNoFind(this)">
                 <article class="info">
                     <span class="host-name"><?=$info['nickname']?></span>
                     <span class="fans-num"><?=$info['viewing']?></span>观看
@@ -450,7 +450,7 @@
 
     <!--直播结束页面展示-->
     <div class="playback-tips-wrap" style=" display: none;">
-        <img class="avatar" src="/share/img/avatar.png" />
+        <img class="avatar" src="<?=$info['avatar']?>"  onerror = "iService.imgNoFind(this)">
         <p class="teach"><?=$info['name']?>:<?=$info['nickname']?></p>
         <h3>直播已结束</h3>
         <div class="back-info-wrap">
