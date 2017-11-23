@@ -84,12 +84,12 @@ body{
     left: 0;
     z-index: 5;
     width: 100%;
-    min-width: 1280px;
+    min-width: 1220px;
 }
 #nav-bar{
-    width: 1280px;
+    width: 1220px;
     margin: 0 auto;
-    padding: 0 50px;
+    padding: 0 20px;
 }
 
 /*user-avatar*/
@@ -247,7 +247,7 @@ body{
     overflow: hidden;
     display: none;
     width: 100%;
-    min-width: 1280px;
+    min-width: 1220px;
 }
 .footer.bottom{
     position: fixed;
@@ -272,10 +272,11 @@ body{
     height: 0;
 }
 .main-content{
-    width: 1280px;
+    width: 1220px;
     margin: 0 auto;
-    padding: 0 50px;
+    padding: 0 20px;
 }
+
 .home-live-content{
     padding: 12px 20px 24px;
     border: 1px solid #ededef;
@@ -562,8 +563,6 @@ body{
 }
 /*index  bottom*/
 .home-bot-wrap{
-    width: 1280px;
-    padding: 0 50px;
     margin: 16px auto 70px;
 }
 .home-bot-wrap .left-box{
@@ -817,8 +816,7 @@ ul.good-list-wrap li span.que-num i{
 
 /*优秀学员*/
 .se-wrap{
-    width: 1280px;
-    padding: 20px 50px 20px;
+    padding: 20px 20px 20px;
     margin: 0 auto;
 }
 
@@ -954,8 +952,7 @@ form.staff-select input{
     font-size: 16px;
 }
 .pt-wrap{
-    width: 1280px;
-    padding: 20px 50px 20px;
+    padding: 20px 20px 20px;
     margin: 0 auto;
 }
 .pt-wrap .left-box{
@@ -1623,6 +1620,8 @@ span.option-serial{
 .sr-wrap .left-box .user-result-wrap>li i{
     font-size: 20px;
     color: #1dddac;
+    display: inline-block;
+    width: 20px;
 }
 .sr-wrap .left-box .user-result-wrap>li i.am-icon-file-text-o{
     font-size: 18px;
@@ -1724,8 +1723,7 @@ span.date{
 }
 /*培训发布（预播）*/
 .pr-add-wrap{
-    width: 1280px;
-    padding: 20px 50px 20px;
+    padding: 20px 20px 20px;
     margin: 0 auto;
 }
 .pr-add-wrap .pr-top-wrap{
@@ -1817,8 +1815,8 @@ form.pr-main-content .left-box .s-check-wrap{
     cursor: pointer;
 }
 .prior-home-wrap{
-    width: 1280px;
-    padding: 20px 50px 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
     margin: 0 auto;
 }
 .prior-home-wrap .title-top{
@@ -1914,7 +1912,18 @@ i.loopNone{
 }
 .icon-binkaobei{
     cursor: pointer;
-
 }
 
-/*sdfsdf*/
+.middle-content{
+    width: 1220px;
+    padding: 0 20px;
+    margin: 16px auto 70px;
+}
+
+
+
+
+
+
+
+
