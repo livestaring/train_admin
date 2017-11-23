@@ -323,7 +323,12 @@ class ModelModel
             $database['section'] = '未填写';
             $database['duties'] = '未填写';
         }else{
-            Db::name('users_detail')->where(['phone'=>$data['phone'],'status'=>1])->update(['lastip'=>$ip]);
+            if(empty($database['firm'])){
+                $updata['firm'] = $data['firm'];
+                $database['firm'] =$data['firm'];
+            }
+            $updata['lastip'] =$ip;
+            Db::name('users_detail')->where(['phone'=>$data['phone'],'status'=>1])->update($updata);
         }
         $database['ranking'] = $this->rankingAction($database['firm'],$database['id']);
         return $database;
