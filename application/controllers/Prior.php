@@ -105,7 +105,6 @@ class PriorController extends Controller
                 if(!empty($data['push'])){
                     $data['push'] = $this->bindipSend($data['push']);
                 }
-                $data['token'] = $this->authentication['token'];
                 $code = 200;
             }else{
                 $code = 400;
