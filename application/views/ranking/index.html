@@ -4,7 +4,7 @@
         <div class="title">2017年度(共<?=$myRanking['ranking']['count']?>题)</div>
         <ul class="user-result-wrap">
             <li class="first">
-                <img class="avatar" src="<?=$user['avatar']?>" alt="<?=$user['nickname']?>">
+                <img class="avatar" src="<?=$user['avatar']?>" alt="<?=$user['nickname']?>"  onerror = "iService.imgNoFind(this)">
                 <p><span class="am-icon-venus"></span><?=$user['nickname']?> &nbsp;<?=$user['section']?></p>
             </li>
             <li>
