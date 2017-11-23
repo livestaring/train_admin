@@ -61,7 +61,7 @@
                 <?php foreach($score['lists'] as $k=>$v):?>
 
                 <li class="clearfix">
-                    <img class="avatar" src="<?=$v['avatar']?>" alt=""><div class="info">
+                    <img class="avatar" src="<?=$v['avatar']?>"  onerror = "iService.imgNoFind(this)"><div class="info">
                     <p><?=$v['nickname']?> - <?=$v['section']?> (<?=$v['score']?>分)</p>
                     <p><?=$v['comment']?></p>
                 </div>
