@@ -88,7 +88,7 @@ class LoginController extends Controller
                 $code = 200;
                 $ip = $this->ip(1,true);
                 $data['data'] = $this->model->signInAction($content,$ip);
-                if(!empty($data['data'])){
+                if($data['data']['status']){
                     $message = new Messages();
                     $message->account_import([(string)$data['data']['id'],$data['data']['nickname'],$data['data']['avatar']]);
                     $data['tim'] = $message->usrsig($data['data']['id']);
@@ -96,6 +96,9 @@ class LoginController extends Controller
                     $this->session->token = $data['token'];
                     $data['udid'] = $data['data']['id'];
                     unset($data['data']['id']);
+                }else{
+                    $code = 400;
+                    $data['message'] = '账户已被禁用';
                 }
             }elseif($vCode != $content['code']){
                 $code = 400;

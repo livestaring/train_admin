@@ -298,7 +298,7 @@ class ModelModel
     public function signInAction($data,$ip)
     {
         $database =  Db::name('users_detail')
-            ->field('id,phone,avatar,nickname,firm,sex,type,section,duties')
+            ->field('id,phone,avatar,nickname,firm,sex,status,type,section,duties')
             ->where('phone',$data['phone'])
             ->find();
         if(empty($database)){
@@ -319,6 +319,7 @@ class ModelModel
             $database['nickname'] =$nickname;
             $database['firm'] = $data['firm'];
             $database['sex'] = 0;
+            $database['status'] = 1;
             $database['type'] = 0;
             $database['section'] = '未填写';
             $database['duties'] = '未填写';
