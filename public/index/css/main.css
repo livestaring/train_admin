@@ -68,7 +68,9 @@
 .mCSB_inside > .mCSB_container{
     margin-right: 10px!important;
 }
-
+.disabled{
+    background: #f6f6f6;
+}
 html,body{
     font-size: 14px;
     min-height: 0;

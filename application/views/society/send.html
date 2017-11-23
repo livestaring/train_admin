@@ -5,7 +5,7 @@
         <div class="title">我的论坛</div>
         <ul class="user-result-wrap">
             <li class="first">
-                <img class="avatar" src="<?=$user['avatar']?>" alt="">
+                <img class="avatar" src="<?=$user['avatar']?>" alt="" onerror="iService.imgNoFind(this);">
                 <p><span class="am-icon-venus"></span>&nbsp;<?=$user['nickname']?>&nbsp;<?=$user['section']?></p>
             </li>
             <li class="last">

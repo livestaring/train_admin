@@ -108,7 +108,7 @@ function showGroupSystemMsg(type, typeCh, group_id, group_name, msg_content, msg
     webim.Log.warn(sysMsgStr);
     if(type==5){
         //群被解散
-
+        location.reload();
         /*if(!iService.getQueryString('llid')){
             //首页直播;
             setTimeout(function(){
@@ -121,7 +121,10 @@ function showGroupSystemMsg(type, typeCh, group_id, group_name, msg_content, msg
             },2000);
         }*/
     }
-
     console.log(sysMsgStr);
-
 }
+
+
+
+
+

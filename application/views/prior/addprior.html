@@ -24,19 +24,19 @@
             </div>
             <div class="clearfix item-wrap">
                 <b>开播日期：</b>
-                <div class="layui-inline item"><input class="layui-input" name="date" id="advance_date" placeholder="开播日期" type="text"></div>
+                <div class="layui-inline item"><input class="layui-input" name="date" id="advance_date" readonly="readonly" placeholder="开播日期" type="text"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>开播时间：</b>
-                <div class="layui-inline item"><input class="layui-input" name="start_time" type="text" id="advance_time_start" placeholder="开始时间" /></div>&nbsp;&nbsp;至&nbsp;&nbsp;<div class="layui-inline item"><input class="layui-input" name="end_time" type="text" id="advance_time_end" placeholder="结束时间" /></div>
+                <div class="layui-inline item"><input class="layui-input" name="start_time" type="text" id="advance_time_start" readonly="readonly" placeholder="开始时间" /></div>&nbsp;&nbsp;至&nbsp;&nbsp;<div class="layui-inline item"><input class="layui-input" readonly="readonly" name="end_time" type="text" id="advance_time_end" placeholder="结束时间" /></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>培训对象：</b>
-                <div class="layui-block item"><textarea  data-section="" id="staff-obj" class="layui-textarea" readonly="" placeholder="从左侧选择培训对象"></textarea></div>
+                <div class="layui-block item"><textarea  data-section="" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"></textarea></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>培训人数：</b>
-                <div class="layui-block item"><input class="layui-input" readonly name="number" type="text" placeholder="培训人数"></div>
+                <div class="layui-block item"><input class="layui-input disabled" readonly name="number" type="text" placeholder="培训人数"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>房间密码：</b>
@@ -48,7 +48,7 @@
                     <a href="javascript:void(0);" id="upload_btn_wrap"> <i class="icon iconfont icon-lianjie"></i>添加图片&nbsp;|<input id="upload_btn" multiple="multiple"  type="file" accept="image/jpg,image/jpeg,image/png"></a>
                     <span style="display: inline-block; overflow: hidden;">已上传<i id="upload-num">0</i></span>
                     <i class="layui-icon layui-anim layui-anim-rotate layui-anim-loop loopNone" style="height: 48px;line-height: 48px; margin-left:8px; vertical-align: top;overflow: hidden;"></i>
-                    <span style="display: inline-block; overflow: hidden; margin-left: 30px;">请按照数字命名图片：1.jpg，2.jpg，3.jpg...，并且图片不能超过2M</span>
+                    <span style="display: inline-block; overflow: hidden; margin-left: 30px;">图片命名规律：幻灯片1.jpg，幻灯片2.jpg...，每张图片不能超过2M，每次最多可选20张</span>
                     <ul data-path="" data-file="" class="pic-list clearfix">
                         <!--<li>
                             <img src="" alt="">
@@ -290,12 +290,18 @@
                 var file_arr = $("#upload_btn")[0].files;
                 var img_arr = [];
 
+                var pattern = /\d+(?=\.)/;  //匹配序号
                 for(var i = 0, le = file_arr.length; i < le; i++){
-                    if(isNaN(file_arr[i].name.split('.')[0])){
-                        layer.msg('图片名应为数字，请修改名字后重新上传', {icon: 2,anim: 6,time:2*1000});
+                    if(le>20){
+                        layer.msg('每次最多上传20张，请重新选择', {icon: 2,anim: 6,time:2*1000});
                         return false;
                     }
-                    img_arr.push({nameIndex:i,name:file_arr[i].name.split('.')[0],size:file_arr[i].size});
+                    var name_eq = file_arr[i].name.match(pattern);
+                    if(!name_eq){
+                        layer.msg('图片名不规范，请修改名字后重新上传', {icon: 2,anim: 6,time:2*1000});
+                        return false;
+                    }
+                    img_arr.push({nameIndex:i,name:name_eq,size:file_arr[i].size});
                 }
 
                 function compare(propertyName) {
@@ -324,7 +330,6 @@
                         datatype: "JSON",
                         success: function (obj) {
                             var data = $.parseJSON(obj);
-                            console.log(data);
                             if (data.code != 200) {
                                 layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
                                 return false;
@@ -355,6 +360,11 @@
                         },
                         error: function (XMLHttpRequest, textStatus, errorThrown) {
                             console.log(XMLHttpRequest.readyState);
+                            if(XMLHttpRequest.status==413){
+                                console.log(XMLHttpRequest);
+                            }
+                            btnSubmit.removeClass('false');
+                            $('.layui-anim-loop').removeClass('loopNone');
                         }
                     });
                 }
