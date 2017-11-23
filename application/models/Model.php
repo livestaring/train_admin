@@ -526,6 +526,29 @@ class ModelModel
         return $msg;
     }
 
+    public function addQuestionPostAction($llid,$content,$user)
+    {
+        $data = [];
+        foreach ($content as $k=>$v){
+            $data[$k]['udid']=$user['id'];
+            $data[$k]['firm']=$user['firm'];
+            $data[$k]['llid']=$llid;
+            $data[$k]['topic']=$v['topic'];
+            $data[$k]['option_a']=$v['option_a'];
+            $data[$k]['option_b']=$v['option_b'];
+            $data[$k]['option_c']=$v['option_c'];
+            $data[$k]['option']=$v['option'];
+            $data[$k]['status']=1;
+        }
+        if(!empty($data)){
+            Db::name('question')->insertAll($data);
+            $data['message'] = '试题添加成功并已启用';
+        }else{
+            $data['message'] = '你未提交试题';
+        }
+        return $data;
+    }
+
     public function resultsAction($llid,$user)
     {
         $data['lists'] = Db::name('answer')

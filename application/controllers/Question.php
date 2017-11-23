@@ -22,6 +22,95 @@ class QuestionController extends Controller
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
+    public function addQuestionAction()
+    {
+        $this->getView()->assign("title", '题目编辑');
+    }
+
+    public function addQuestionPostAction()
+    {
+        if($this->getRequest()->isPost()){
+            $content = $this->getRequest()->getPost();
+            $validate = new Validate([
+                'llid' => 'require|number|egt:1|exist:live_list,id',
+                'result' => 'require',
+                'topic' => 'require|chsSymbol|min:4|max:64',
+                'option_a' => 'require|chsSymbol|min:2|max:32',
+                'option_b' => 'require|chsSymbol|min:2|max:32',
+                'option_c' => 'require|chsSymbol|min:2|max:32',
+                'option' => 'require|number|between:1,3',
+            ]);
+            $validate->message([
+                'llid.require' => '课程不能为空',
+                'llid.number' => '课程类型错误',
+                'llid.egt' => '课程错误',
+                'llid.exist' => '课程不存在',
+                'result.require' => '题目不能为空',
+                'topic.require' => '题目内容不可为空',
+                'topic.chsAlphaNum' => '题目只允许汉字、字母、数字和全角标点符号',
+                'topic.min' => '题目内容最小长度为4个字符',
+                'topic.max' => '题目内容最大长度为64个字符',
+                'option_a.require' => 'A选项内容不可为空',
+                'option_a.chsAlphaNum' => 'A选项只允许汉字、字母、数字和全角标点符号',
+                'option_a.min' => 'A选项内容最小长度为2个字符',
+                'option_a.max' => 'A选项内容最大长度为32个字符',
+                'option_b.require' => 'B选项内容不可为空',
+                'option_b.chsAlphaNum' => 'B选项只允许汉字、字母、数字和全角标点符号',
+                'option_b.min' => 'B选项内容最小长度为2个字符',
+                'option_b.max' => 'B选项内容最大长度为32个字符',
+                'option_c.require' => 'C选项内容不可为空',
+                'option_c.chsAlphaNum' => 'C选项只允许汉字、字母、数字和全角标点符号',
+                'option_c.min' => 'C选项内容最小长度为2个字符',
+                'option_c.max' => 'C选项内容最大长度为32个字符',
+                'option.require' => '正确选项不可为空',
+                'option.number' => '正确选项只能为数字',
+                'option.between' => '正确选项不在范围内',
+            ]);
+            $validate->scene([
+                'basic'  => ['llid','result'],
+                'detailed'  => ['topic','option_a','option_b','option_c','option'],
+            ]);
+            $arrResult = json_decode($content['result'],true);
+            if (!is_array($arrResult)) {
+                $code = 400;
+                $data['message'] = '题目类型不正确';
+            }elseif ($validate->scene('basic')->check($content)) {
+                $verification = 1;
+                $code = 401;
+                $data['message'] = '只允许汉字、字母、数字和全角标点符号';
+                foreach ($arrResult as $k=>$v){
+                    if(!$validate->scene('detailed')->check($v)){
+                        $verification = 0;
+                        $data['number'] = $k+1;
+                        $code = 401;
+                        $data['message'] = $validate->getError();
+                        break;
+                    }
+                }
+                if($verification){
+                    $data = $this->model->addQuestionPostAction($content['llid'],$arrResult,$user);
+                    $code = 200;
+                }
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $this->getRequest()->getRequest();
+        }
+        $this->returnApi($data,$code,$content);
+    }
+
+    public function resultsAction()
+    {
+        $llid=$this->getRequest()->get("llid");
+        $results = $this->model->resultsAction($llid,$this->authentication['data']);
+        $this->getView()->assign("title", '结果');
+        $this->getView()->assign("results", $results);
+    }
+
     public function answerAction()
     {
         $llid=$this->getRequest()->get("llid");
@@ -34,14 +123,6 @@ class QuestionController extends Controller
         $answer = $this->model->answerAction($llid,$this->authentication['data']);
         $this->getView()->assign("title", '考试');
         $this->getView()->assign("answer", $answer);
-    }
-
-    public function resultsAction()
-    {
-        $llid=$this->getRequest()->get("llid");
-        $results = $this->model->resultsAction($llid,$this->authentication['data']);
-        $this->getView()->assign("title", '结果');
-        $this->getView()->assign("results", $results);
     }
 
     public function answerPostAction()
