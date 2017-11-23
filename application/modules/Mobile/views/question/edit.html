@@ -245,7 +245,11 @@
                 if(data.code==200){
                     mui.toast(data.data.message);
                     setTimeout(function(){
-                        location.reload();
+                        if(iService.getUserAgent().isiOS){
+                            editFinishPaper(0);
+                        }else {
+                            h5button.editFinishPaper(0);
+                        }
                     },1500);
                 }else if(data.code==401){
                     $('.edit-btn-wrap').css('visibility','hidden');
@@ -256,20 +260,10 @@
                 }
             }
         });
-
     })
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
 
 
 
