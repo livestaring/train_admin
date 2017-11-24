@@ -153,6 +153,7 @@
             $('textarea').autosize();
         }
 
+        var QUEMAX = 50;
         var question_total = 0,
                 que_arr=[],
                 que_cur=1;//当前题数
@@ -169,6 +170,8 @@
                     option_c:$('#contentC').val(),
                     option:$('input[name=correct-options]:checked').val()
                 };
+
+
                 if(question_total == que_cur-1){
                     //新添加一道题  que_cur-1为数组下标
 //                    que_arr.push(que_arr_cur);
@@ -185,6 +188,9 @@
                     coverQuestion(que_arr,que_cur);
                 }
                 que_cur += 1;
+                if(que_cur==QUEMAX){
+                    $('#btn-next').hide();
+                }
                 if(que_cur==1){
                     $('.edit-btn-wrap').addClass('first');
                 }else {
@@ -199,6 +205,8 @@
             e.preventDefault();
             //最后一道题不存，否则点击上一题的时候就该验证，如果信息填写不全，用户还要手动删除
             que_cur -= 1;
+            $('#btn-next').show();
+
             if(que_cur==1){
                 $('.edit-btn-wrap').addClass('first');
             }else {
