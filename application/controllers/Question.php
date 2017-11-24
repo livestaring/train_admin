@@ -88,7 +88,7 @@ class QuestionController extends Controller
                     }
                 }
                 if($verification){
-                    $data = $this->model->addQuestionPostAction($content['llid'],$arrResult,$user);
+                    $data = $this->model->addQuestionPostAction($content['llid'],$arrResult,$this->authentication['data']);
                     $code = 200;
                 }
             }else{
