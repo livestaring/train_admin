@@ -303,6 +303,14 @@
         'userSig': "<?=$video['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
         'headurl': "<?=$video['avatar']?>", //当前用户默认头像，选填
     };
+    var my_swiper = new Swiper('.swiper-container', {
+        nextButton: '.swiper-button-next',
+        prevButton: '.swiper-button-prev',
+        pagination: '.swiper-pagination',
+//        autoplay:'1500',
+        loop:true,
+        paginationType: 'fraction'
+    });
 </script>
 <script type="text/javascript" src="/index/sdk/webim.js?v=1"></script>
 <script type="text/javascript" src="/index/sdk/json2.js"></script>
@@ -339,14 +347,6 @@
             }
         });
 
-        var my_swiper = new Swiper('.swiper-container', {
-            nextButton: '.swiper-button-next',
-            prevButton: '.swiper-button-prev',
-            pagination: '.swiper-pagination',
-            autoplay:'1500',
-            loop:true,
-            paginationType: 'fraction'
-        });
         layui.use(['element','layer', 'laypage', 'laydate'], function(){
             var layer = layui.layer //获得layer模块
                     ,laypage = layui.laypage //获得laypage模块
