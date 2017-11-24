@@ -408,7 +408,7 @@ function showMsg(msg) {
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:  //9
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_SWIPER:  //10主播滑动轮播图
-            my_swiper.slideTo(msg_test.msg.index, 800, false);
+            my_swiper.slideTo( parseInt(msg_test.msg)+1, 800, false);
             break;
         case webim.GROUP_MSG_SUB_TYPE.TIP://群提示消息
             contentSpan.innerHTML = "[群提示消息]" + convertMsgtoHtml(msg);
