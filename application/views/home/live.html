@@ -152,6 +152,7 @@
             </div>
             </div>
             <div id="video-train">
+                <span class="icon-fullscreen"></span>
                 <div class="tips-wrap"></div>
             </div>
         </div>
@@ -344,6 +345,21 @@
                         }
                     }
 //                    showPlayBtn();
+
+                    if(player.playing()){
+                        fullscreenBtn.show();
+                    }else {
+                        fullscreenBtn.hide();
+                    }
+                    if(msg.type=="load"){
+                        fullscreenBtn.off("lclick").on("click",function(){
+                            if(!player.playing()){
+                                return false;
+                            }
+                            player.fullscreen(true);
+                        });
+                    }
+
                 }
             });
 

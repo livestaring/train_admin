@@ -84,7 +84,19 @@ body{
     position: relative;
 }
 
+.icon-fullscreen {
+    display: inline-block;
+    width: 48px;
+    height: 48px;
+    background-image: url(/index/img/icon-expand.png)!important;
+    background-repeat: no-repeat;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    cursor: pointer;
+    z-index: 1;
 
+}
 
 div.scroll-wrap {
     overflow-y: auto;
