@@ -157,7 +157,7 @@
             $('input[name=correct-options]').get(que_arr[que_cur].option-1).checked = true;
             $('textarea').autosize();
         }
-
+        var QUEMAX = 50; //最大题数
         var question_total = 0,
                 que_arr=[],
                 que_cur=1;//当前题数
@@ -190,6 +190,9 @@
                     coverQuestion(que_arr,que_cur);
                 }
                 que_cur += 1;
+                if(que_cur==QUEMAX){
+                    $('#btn-next').hide();
+                }
                 if(que_cur==1){
                     $('.edit-btn-wrap').addClass('first');
                 }else {
@@ -204,6 +207,7 @@
             e.preventDefault();
             //最后一道题不存，否则点击上一题的时候就该验证，如果信息填写不全，用户还要手动删除
             que_cur -= 1;
+            $('#btn-next').show();
             if(que_cur==1){
                 $('.edit-btn-wrap').addClass('first');
             }else {
