@@ -36,11 +36,18 @@
                 <?php $udid[] = $v['udid'];?>
                 <?php $nickname = $nickname.$v['nickname'].'  ；'?>
                 <?php endforeach;?>
-                <div class="layui-block item"><textarea  data-section="<?=implode(',',$udid);?>" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"><?=$nickname?></textarea></div>
+                <div class="staff-out-wrap">
+                    <div class="layui-block item">
+                        <textarea  data-section="<?=implode(',',$udid);?>" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"><?=$nickname?></textarea>
+                    </div>
+                    <div class="layui-block item">
+                        <textarea  data-section="" id="staff-obj-add" class="layui-textarea"  placeholder="手动添加培训对象"></textarea>
+                    </div>
+                </div>
             </div>
             <div class="clearfix item-wrap">
                 <b>培训人数：</b>
-                <div class="layui-block item"><input class="layui-input disabled" readonly name="number" type="text" placeholder="培训人数" value="<?=$prior['live']['number']?>"></div>
+                <div class="layui-block item"><input class="layui-input"  name="number" type="text" placeholder="培训人数" value="<?=$prior['live']['number']?>"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>房间密码：</b>

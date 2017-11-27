@@ -1781,6 +1781,31 @@ form.pr-main-content .right-box{
     width: 920px;
     min-height: 768px;
 }
+.pr-add-wrap .staff-out-wrap{
+    margin-left: 76px;
+    margin-right: 20px;
+}
+.pr-add-wrap .staff-out-wrap div.layui-block{
+    margin-right: 0!important;
+    margin-left: 0!important;
+}
+.pr-add-wrap .staff-out-wrap #staff-obj{
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    resize: none;
+}
+.pr-add-wrap .staff-out-wrap #staff-obj-add{
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    margin-top: -4px;
+    resize: none;
+}
+.pr-add-wrap .staff-out-wrap:hover .layui-textarea {
+    border-color: #D2D2D2 !important;
+}
+
 
 .staff-member-wrap li{
     height: 32px;

@@ -32,11 +32,18 @@
             </div>
             <div class="clearfix item-wrap">
                 <b>培训对象：</b>
-                <div class="layui-block item"><textarea  data-section="" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"></textarea></div>
+                <div class="staff-out-wrap">
+                    <div class="layui-block item">
+                        <textarea  data-section="" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"></textarea>
+                    </div>
+                    <div class="layui-block item">
+                        <textarea  data-section="" id="staff-obj-add" class="layui-textarea"  placeholder="手动添加培训对象"></textarea>
+                    </div>
+                </div>
             </div>
             <div class="clearfix item-wrap">
                 <b>培训人数：</b>
-                <div class="layui-block item"><input class="layui-input disabled" readonly name="number" type="text" placeholder="培训人数"></div>
+                <div class="layui-block item"><input class="layui-input" name="number" type="text" placeholder="培训人数"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>房间密码：</b>
@@ -90,6 +97,7 @@
 <script>
     navActive(4);
     $(function(){
+
         layui.use(['element','layer','form', 'laypage', 'laydate'], function(){
             var layer = layui.layer //获得layer模块
                     ,laypage = layui.laypage //获得laypage模块
