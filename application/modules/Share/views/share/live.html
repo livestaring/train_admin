@@ -12,6 +12,7 @@
     <title>LiveTraining<?=$title?></title>
     <script src="/share/js/sdk/TcPlayer-2.2.0.js"></script>
     <script type="text/javascript" src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
+    <link rel="stylesheet" href="/index/js/swiper/swiper.min.css">
     <link rel="stylesheet" href="/share/css/mui.min.css">
     <style>
         *{
@@ -226,6 +227,7 @@
             bottom: 20px;
             z-index: 3;
             display: none;
+            /*background: rgba(255,255,255,0.7);*/
         }
         .footer .tool-wrap{
             height: 44px;
@@ -237,9 +239,7 @@
             height: 44px;
             background: url(/share/img/icon_chat.png) no-repeat;
             background-size: cover;
-
         }
-
         .footer #js-talk-ipt-wrap{
             background: rgba(255,255,255,0.8);
             position: relative;
@@ -389,6 +389,79 @@
             margin: 20px 0 8px;
         }
 
+        /*轮播图*/
+        .swiper-out-wrap{
+            position: absolute;
+            left: 0;
+            bottom: 20px;
+            width: 100%;
+            height: 44%;
+            z-index: 3;
+            background: rgba(255,255,255,1);
+            display: none;
+        }
+
+        .slide-wrap{
+            width: 100%;
+            height: 100%;
+        }
+        .slide-wrap .swiper-button-next{
+            width: 36px;
+            height: 36px;
+            background: url("/index/img/pc-sprite.png") 36px 36px;
+        }
+        .slide-wrap .swiper-button-prev{
+            width: 36px;
+            height: 36px;
+            background: url("/index/img/pc-sprite.png") 0 36px;
+        }
+
+       /* .slide-wrap .swiper-slide img{
+            min-height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 50%;
+            left: 0;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+
+        }*/
+
+        /*.swiper-wrapper{
+            height: 100%;
+        }
+
+        .swiper-slide{
+            height: 100%;
+
+        }
+
+        .swiper-slide img{
+            width: 100%;
+            height: 100%;
+
+        }*/
+        
+        .icon-ppt{
+            position: absolute;
+            right: 10px;
+            bottom: 30px;
+            z-index: 4;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABUCAYAAAAcaxDBAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA3FpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNS1jMDE0IDc5LjE1MTQ4MSwgMjAxMy8wMy8xMy0xMjowOToxNSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDphMWVlZjZlMC0zMTcyLTc2NDYtYjRiNi1jZDkwODg5NTU3NDYiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6QTQ2MzQyRjVDREI5MTFFNzk3MkI4N0YyMUY5MEIzMDMiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6QTQ2MzQyRjRDREI5MTFFNzk3MkI4N0YyMUY5MEIzMDMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIChXaW5kb3dzKSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjQwZDdmNzZmLTFiMjAtZmI0MS1hYzczLTkyM2JhMzQzYjI1ZiIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDphMWVlZjZlMC0zMTcyLTc2NDYtYjRiNi1jZDkwODg5NTU3NDYiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4J8N/qAAAD9klEQVR42uyaS0gVURjH7y172kOyh1RUi8CK3gViFBGGqC2kInKXRc9VUPSgTUEQFSEWQWhKLcqKVrq4JCUtokVQEBlBIFRaZBRiWeYjnf4f94vS7oOrc851xv8Hf87MGZhvzm++8z5Bx3ECNPdsBBEQKIESKI1ACZRAaQRKoARKI1ACJVACpREogRIojUAJlEATsmAwGFOwzdA7yHFBXdCOeD5jfIs7ZTa5SRfrQ+F3AZJ6KAVqhjoH4WoKNBHqgTbBb22iL3CNg7zIlOL4PeSErdKFMpQ6f60dykoWh2S2oZM0bXLxnXXQOCiEwi1mpzR4uwnd1ibgHqDOI9BB1n7pmAQmNAu6D6jTbH5AivESOs5S6SigMf0ezTfUEXbB51ZcPoCyoVrcb0D+V88DRUG2I6mKUhOeGBxdSMdUgMtH0AqoGvf5yP/p9QgtUZiXoDf9ni2DsgxCbQXEPIW6HrolkYv8Hi8DnQm1oRAHI0TvKdPRAr8f4CcXl4+hQqgC97uQ73gVqFivxT7hOIAVR8iXoVk6JM8aoZNeBppouxtCsijK41eIroII+R81zVTFssJhBVSbiblRnrVGyT8vbWScYeBsbU+9PWwagK2DRkZ51hOlrXS0Kpufq3sNKOC0eXlmMRTb0Eydjw/EGvFDWgi0r93RMepAbCd0nUD72tMYnU88a2aV/78N3e3lNpR7Sn6OUHRIo5BsgRYaeH2aphn9pr3t0DXos6+AopBSW2qgPMOuZkSYKclyX5bfInSbwpR59znohwWfqdBlaLUfq/wRTU+gY7phqVbs0cs6X3VKKFgOklXQex2H2rL9mpb5rZc/rGkporPb0k+Uar4yEF6pqvYT0OlQPiR7PuUW/R7QtBI/8ZefgK7RtNzWwgiiU84EFAXCi99X/TawXwJJNb9o0adsNY+HQviJjX4DKt9QJfs/Fn3udbszGgpAR/9zfcHiiGItEjmmI5EZ8hPQOZo+R3S+tOh3n6YV8Ntr4o+ZlFhrpDk71KTPcyxGZzrUAXVDGSY4JCtC5USJbJo9Q5TUWfRbHAgfCaqB32ZTf81qhOJeDvm+0GdFFqNT/L5WvxtNcUgG0FzNfwulWASao34bBK4poMmo8n8WQUrcnKEk0BmVmTyKYzVCcb1c81qgCRajUxaV5ZhjJzTVJAfTESrz88lwlK2r8Wc0/wqi5LslmLIlXQqJ/7vw+8Wkv6DhExVnoWOB8Mli2WpI1fxPUIelAJUV+rHQN1kiBNCGaBHqBaBypOa0ruykJWmIJj/uIXQ01gTCK0CHnXEbmUAJlEBpBEqgBEojUAIlUBqBEiiBEiiNQAmUQGkESqAESiNQAvW2/RZgANMOFIIZy7iHAAAAAElFTkSuQmCC") no-repeat;
+            background-size: cover;
+            background-color: rgba(0,0,0,0.3);
+        }
+
+        .icon-close{
+            background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMTM4IDc5LjE1OTgyNCwgMjAxNi8wOS8xNC0wMTowOTowMSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6MTAzODZGNzBCRUMyMTFFNzg4RThENDQ0MTJGRTVBNTMiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MTAzODZGNkZCRUMyMTFFNzg4RThENDQ0MTJGRTVBNTMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTcgKFdpbmRvd3MpIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6OTVCM0VFRTNCRUMxMTFFNzg3Rjg5ODMxQkIwQzI0RDQiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6OTVCM0VFRTRCRUMxMTFFNzg3Rjg5ODMxQkIwQzI0RDQiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz6z2/sQAAAB10lEQVR42uyYu0oDQRSGXU3ijcRboaKdjT6ELyCoCF5QUBFb8Um0EEwpokKCUZDEQrAVbLQWwcJCxAgqXoImGrP+g39wWDYWuSwjngMfWXbD7HzZOWfOxrJtu+ovhyUCIiACIiACIiACIvCPBao9uk8D8P0yh21wZapAFzgEiwXEomAcnBY1ulpCFabX/o6o43wIJHgtAnzFjO/FE8iCNHjRztWANTAI9sAsv2dsDliOe0bAKIiDOfBhehKr+zzyeItrfgdMgqdSBvZ5JJBhMq+CKUrMlGVkD5K4B1yCLBM2XM7xvXgCARBi4qpoA8sgqCX0OVgB7ybuxJ1M2j7wRoFakOP1OnAEBkDK1FainRNPOypSXuAeJL3uhTo4qYwzrTipO3BrajPXCA5AvyZg8fgB1IMzlslkJQWKTWK18STAhbaDplgqJ7SxW00VUNViyeV8mJ+f4NlleRkj4BabYJoSLWDIJWGNfB9Q6z3GyatyuQCuWSqNf6FpYj8/pkmoaNbqvLECfrAOhsEue5yco5waK6ByZwOMgH0wz8TNR5B7gd/UJI5x8jH286+O6yegu9RWuZIb2Q045trPFfhhAi5i8reKCIiACIiACIiACIiACPzElwADADDh0Ebr487vAAAAAElFTkSuQmCC") no-repeat;
+            background-size: cover;
+            background-color: rgba(0,0,0,0.3);
+
+        }
+
     </style>
     <cross-domain-policy>
         <allow-access-from domain="*.qq.com" secure="false"/>
@@ -419,6 +492,7 @@
             </ul>
         </div>
         <span class="play-btn"></span>
+        <span class="icon-ppt icon-open"></span>
         <!--底部聊天输入框-->
         <div class="footer">
             <div class="tool-wrap">
@@ -446,10 +520,35 @@
             <span class="host-sid"><?=$info['llid']?></span>
         </section>
         <span class="play-btn"></span>
+        <span class="icon-ppt icon-open"></span>
+    </div>
+
+    <div class="swiper-out-wrap">
+        <div class="slide-wrap swiper-container swiper-container-horizontal">
+            <!-- Add Pagination -->
+            <!--<div class="top">
+                <span class="title">课件</span>
+                <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
+            </div>-->
+            <div class="swiper-wrapper">
+                <div class="swiper-slide swiper-slide-active" style="background: url('/index/img/logo.png') center no-repeat; background-size: contain;">
+                    <!--<img class="avatar" src="/index/img/logo.png" >-->
+                </div>
+                <div class="swiper-slide swiper-slide-active" style="background: url('/index/img/logo.png') center no-repeat; background-size: contain;">
+                </div>
+                <div class="swiper-slide swiper-slide-active" style="background: url('/index/img/logo.png') center no-repeat; background-size: contain;">
+                </div>
+            </div>
+
+            <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
+            <!-- Add Arrows -->
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
     </div>
 
     <!--直播结束页面展示-->
-    <div class="playback-tips-wrap" style=" display: none;">
+    <div class="playback-tips-wrap" style="display: none;">
         <img class="avatar" src="<?=$info['avatar']?>"  onerror = "iService.imgNoFind(this)">
         <p class="teach"><?=$info['name']?>:<?=$info['nickname']?></p>
         <h3>直播已结束</h3>
@@ -469,13 +568,28 @@
 
 
 </div>
-
+<script type="text/javascript" src="/index/js/swiper/swiper.min.js"></script>
 <script src="/share/js/jquery.min.js"></script>
 <script src="/share/js/common.js"></script>
 <script src="/share/js/mui.min.js"></script>
 <script src="/share/js/sdk/webim.js"></script>
 <script src="/share/js/sdk/json2.js"></script>
 <script src="/share/js/jrrpc.js"></script>
+
+<script>
+    var my_swiper = new Swiper('.swiper-container', {
+        nextButton: '.swiper-button-next',
+        prevButton: '.swiper-button-prev',
+        pagination: '.swiper-pagination',
+        observer:true, //修改swiper自己或子元素时，自动初始化swiper
+        observeParents:true, //修改swiper的父元素时，自动初始化swiper
+//      autoplay:'1500',
+        loop:true,
+        paginationType: 'fraction',
+        onInit: function(swiper){
+        }
+    });
+</script>
 
 <script type="text/javascript">
 
@@ -507,6 +621,10 @@
                 shopping_wrap = $("#shopping-wrap"),//右侧广告
                 play_btn = $(".play-btn"),
                 tool_footer = $(".footer"),
+                icon_ppt = $(".icon-ppt"),
+                icon_open = $(".icon-open"),
+                icon_close = $(".icon-close"),
+                swiper_wrap = $(".swiper-out-wrap"),
                 btn_talk = $("#js-start-talk"), //聊天图标
                 talk_wrap = $("#js-talk-ipt-wrap"),//聊天容器
                 chat_input =  $("#js-talk-ipt"),//聊天input
@@ -517,12 +635,22 @@
                 live_height = 0,
                 screen_height = window.screen.height,//屏幕高度
                 andr_height = screen_height - 20, //安卓手机视频高度设为满屏减去20
-                inner_height = window.innerHeight,//窗口的文档显示区的高度
+                inner_height = window.innerHeight, //窗口的文档显示区的高度
                 video_height = inner_height,
                 u = navigator.userAgent,
                 isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1,
                 isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/),
                 play_wrap = '';
+
+        icon_ppt.on('click',function(){
+            if($(this).hasClass('icon-close')){
+                swiper_wrap.hide();
+                $(this).removeClass('icon-close')
+            }else {
+                swiper_wrap.show();
+                $(this).addClass('icon-close')
+            }
+        });
 
         if(live_code==2){
             $('#play_video').show();
@@ -586,10 +714,21 @@
                 }
                 var player_vcp = $(".vcp-player"),
                         player_video = $("video");
+
                 function playToggle (){
                     if(player.playing()){
                         play_btn.hide();
                         tool_footer.show();
+                        if(live_code==2){
+                            if(btn_talk.is(':hidden')){
+                                icon_ppt.hide();
+                            }else {
+                                icon_ppt.show();
+                            }
+                        }else {
+                            icon_ppt.show();
+                        }
+
                         shopping_wrap.show();
                         if(isAndroid){
                             player_vcp.attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
@@ -603,6 +742,8 @@
                             player_vcp.attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
                             player_video.attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
                         }
+                        icon_ppt.hide();
+                        swiper_wrap.hide();
                     }
                 }
                 playToggle();
@@ -615,12 +756,14 @@
         btn_talk.on("click",function(){
             tool_wrap.hide();
             talk_wrap.show();
+            icon_ppt.hide();
         });
 
         chat_input.blur(function(){
             if(!$(this).val()){
                 talk_wrap.hide();
                 tool_wrap.show();
+                icon_ppt.show();
             }
         });
         chat_input.focus(function(){
