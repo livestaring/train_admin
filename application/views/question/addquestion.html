@@ -20,6 +20,13 @@
 
 <div class="content-main">
     <form action="" id="questions-form-wrap" onsubmit="return false;">
+
+        <div class="options-wrap multiple-wrap">
+            <label for="optionA">单选</label><input type="radio" value="1" name="choice" checked id="">
+            <label for="optionB">多选</label><input value="2" type="radio" name="choice" id="">
+        </div>
+
+
         <ul class="questions-wrap">
             <li class="questions-item clearfix"><span class="fl">1</span> <textarea name="question" id="question" placeholder="编辑题目"></textarea></li>
             <li class="option-item clearfix"><span class="fl">A</span> <textarea name="contentA" id="contentA" placeholder="编辑选项内容"></textarea></li>
@@ -28,7 +35,14 @@
         </ul>
 
         <div class="options-wrap">
-            <span>正确答案：</span><label for="optionA">A</label><input type="radio" value="1" name="correct-options" id="optionA"><label for="optionB">B</label><input value="2" type="radio" name="correct-options" id="optionB"><label for="optionC">C</label><input value="3" type="radio" name="correct-options" id="optionC">
+            <span>正确答案：</span>
+            <label for="optionA">A</label><input value="1" type="checkbox" name="correct-options" id="optionA">
+            <label for="optionB">B</label><input value="2" type="checkbox" name="correct-options" id="optionB">
+            <label for="optionC">C</label><input value="3" type="checkbox" name="correct-options" id="optionC">
+            <!--<label>checkbox示例</label>
+            <input name="checkbox1" value="Item 1" type="checkbox" checked>
+            <input name="checkbox1" value="Item 2" type="checkbox" >
+            <input name="checkbox1" value="Item 3" type="checkbox" >-->
         </div>
 
         <div class="edit-btn-wrap first clearfix">
@@ -74,6 +88,12 @@
     }
     $(function(){
         mui.init();
+        //单选多选
+        var que_type = $("input[name='choice']");
+        que_type.on('change',function(){
+
+        });
+
 
         $(".back-btn").on('click',exitEdit);
         $('textarea').autosize();

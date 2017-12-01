@@ -338,6 +338,18 @@ div.option-item span{
     margin-bottom: 20px;
 }*/
 
+[data-dpr="1"] .multiple-wrap {
+  margin: 10px 0 10px 10px!important;
+}
+
+[data-dpr="2"] .multiple-wrap {
+  margin: 20px 0 20px 20px!important;
+}
+
+[data-dpr="3"] .multiple-wrap {
+  margin: 30px 0 30px 30px!important;
+}
+
 [data-dpr="1"] .options-wrap {
   margin: 30px 0 50px 10px;
 }
@@ -380,6 +392,7 @@ div.option-item span{
   border: none;
   margin: 0 0.933333rem 0 0.106667rem;
   background: none;
+  -webkit-appearance: none;
 }
 
 .options-wrap input:before {
@@ -402,6 +415,7 @@ div.option-item span{
   background: none;
 }
 
+.options-wrap input[type=checkbox]:checked:before,
 .options-wrap input[type=radio]:checked:before {
   content: '\e441';
   color: #007aff;

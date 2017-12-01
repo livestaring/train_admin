@@ -1770,6 +1770,7 @@ form.pr-main-content .left-box{
     height: 768px;
     box-shadow: 0 2px 4px rgba(0,0,0,.12);
     border: 1px solid #ededef;
+    background: #fff;
 }
 form.pr-main-content>div{
     display: inline-block;
@@ -1780,6 +1781,10 @@ form.pr-main-content .right-box{
     border: 1px solid #ededef;
     width: 920px;
     min-height: 768px;
+}
+
+#member-push-add{
+    cursor: pointer;
 }
 .pr-add-wrap .staff-out-wrap{
     margin-left: 76px;
@@ -1794,6 +1799,8 @@ form.pr-main-content .right-box{
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
     resize: none;
+
+
 }
 .pr-add-wrap .staff-out-wrap #staff-obj-add{
     border-top: 0;
@@ -1807,15 +1814,43 @@ form.pr-main-content .right-box{
 }
 
 
+
+/*添加手机号input*/
+
+#tel-wrap{
+
+    border-top: 1px solid #ededed;
+    border-bottom: 1px solid #ededed;
+    background: #fff;
+}
+
+#tel-wrap .tel-input{
+    width: 170px;
+    height: 38px;
+    line-height: 38px;
+    padding: 0 8px;
+    background: none;
+
+}
+
+form.pr-main-content .left-box .bot-title{
+    height: 36px;
+    line-height: 36px;
+    background: #fff;
+    padding-left: 8px;
+    border-bottom: 1px solid #ededed;
+}
+.staff-member-wrap{
+    background: #fff;
+}
 .staff-member-wrap li{
     height: 32px;
     line-height: 32px;
     color: #505050;
     text-align: center;
-    margin-top: 10px;
     cursor: pointer;
     background: #f5f5f5;
-
+    border-bottom: 1px solid #ededed;
 }
 /*.staff-member-wrap li:hover{
     background: #caf0e9;
@@ -1830,6 +1865,7 @@ form.pr-main-content .left-box .s-check-wrap{
     height: 36px;
     line-height: 36px;
     padding-left: 20px;
+    background: #fff;
 }
 
 .pr-add-wrap .right-box{
@@ -1849,6 +1885,7 @@ form.pr-main-content .left-box .s-check-wrap{
     margin-top: 4px;
 }
 .pr-add-wrap .layui-form-radio{
+    min-width: 100px;
     margin: -6px 10px 0 0;
 }
 .pr-add-wrap .item-wrap div.layui-block{
