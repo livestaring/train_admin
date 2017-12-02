@@ -226,4 +226,30 @@ class PriorController extends Controller
         }
         $this->returnApi($data,$code,$content);
     }
+    public function addPhoneAction()
+    {
+        if($this->getRequest()->isPost()){
+            $content = $this->getRequest()->getPost();
+            $validate = new Validate([
+                'phone' => 'require|number|length:11',
+            ]);
+            $validate->message([
+                'phone.require' => '手机号不能为空',
+                'phone.number' => '手机号只能是数字',
+                'phone.length' => '手机号长度错误',
+            ]);
+            if ($validate->check($content)) {
+                    $data = $this->model->addPhoneAction($this->authentication['data'],$content);
+                    $code = 200;
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $this->getRequest()->getRequest();
+        }
+        $this->returnApi($data,$code,$content);
+    }
 }

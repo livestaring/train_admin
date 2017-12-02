@@ -878,11 +878,11 @@ class ModelModel
         return$msg;
     }
 
-    public function addPhoneAction($user,$phone)
+    public function addPhoneAction($user,$data)
     {
         $where['udid'] = $user['id'];
         $where['firm'] =$user['firm'];
-        $where['phone'] = $phone;
+        $where['phone'] = $data['phone'];
         $phone = Db::name('phones')->field('id as pid,phone')->where($where)->find();
         if($phone){
             $msg['phone'] = $phone;

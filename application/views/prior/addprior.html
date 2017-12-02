@@ -25,7 +25,7 @@
             <h3 class="bot-title">企业人员列表</h3>
             <ul class="staff-member-wrap" style="overflow: auto; height:360px">
                 <?php foreach($users['user'] as $v):?>
-                    <li data-sid="<?=$v['udid']?>"><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
+                    <li data-udid="<?=$v['udid']?>"><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
                 <?php endforeach;?>
             </ul>
         </div>
@@ -46,7 +46,7 @@
                 <b>培训对象：</b>
                 <div class="staff-out-wrap">
                     <div class="layui-block item">
-                        <textarea  data-section="" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"></textarea>
+                        <textarea  data-notify="" data-phone="" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"></textarea>
                     </div>
                     <div class="layui-block item">
                         <textarea  data-section="" id="staff-obj-add" class="layui-textarea"  placeholder="手动添加培训对象"></textarea>
@@ -150,18 +150,17 @@
                     return false;
                 }
                 var param = {
-                    url:'prior/',
+                    url:'prior/addPhone',
                     data:{
-                        tel:tel_val
+                        phone:tel_val
                     }
                 };
 
-                return false;
                 $.JsonRpc(param,function(data){
                     console.log(data);
                     if(data.code==200){
-                        $('<li class="active">手机号</li>').appendTo('#staff-user-add');
-                        checkStaff();
+                        $('<li class="active" data-pid="'+data.data.phone.pid+'">'+data.data.phone.phone+'</li>').appendTo('#staff-user-add');
+                        checkPhone();
                     }else {
                         layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
                     }
@@ -187,7 +186,7 @@
                 data.field.start_time +=':00';
                 data.field.end_time +=':00';
                 var form_field = data.field;
-                form_field.section=$('#staff-obj').attr('data-section');
+                form_field.section=$('#staff-obj').attr('data-notify');
                 var path='',file='';
                 if(upload_num.html!=0){
                     var pic_li = $('.pic-list li');
@@ -226,7 +225,7 @@
                 $.each(staff_li,function(e){
                     if($(this).hasClass('active')){
                         staffStr += $(this).html()+'；&nbsp;&nbsp;';
-                        staff_id += $(this).attr('data-sid')+',';
+                        staff_id += $(this).attr('data-udid')+',';
                     }
                 });
                 staff_id = staff_id.slice(0,staff_id.length-1);
@@ -236,7 +235,24 @@
                 }else {
                     $('input[name=number]').val('');
                 }
-                $('#staff-obj').html(staffStr).attr('data-section',staff_id);
+                $('#staff-obj').html(staffStr).attr('data-notify',staff_id);
+            }
+            function checkPhone(){
+                var staffStr = '',staff_id='';
+                $.each(staff_li,function(e){
+                    if($(this).hasClass('active')){
+                        staffStr += $(this).html()+'；&nbsp;&nbsp;';
+                        staff_id += $(this).attr('data-pid')+',';
+                    }
+                });
+                staff_id = staff_id.slice(0,staff_id.length-1);
+                var number = $('.staff-member-wrap li.active').length;
+                if(number!=0){
+                    $('input[name=number]').val(number);
+                }else {
+                    $('input[name=number]').val('');
+                }
+                $('#staff-obj').html(staffStr).attr('data-phone',staff_id);
             }
             staff_li.on('click',function(){
                 $(this).toggleClass('active');
