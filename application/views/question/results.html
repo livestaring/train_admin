@@ -22,21 +22,30 @@
                             <?=$k+1?>、
                         </span>
                     </div>
+                    <?php $q_correct = explode(',',$v['q_correct'])?>
+                    <?php $m_correct = explode(',',$v['m_correct'])?>
                     <p class="question"><?=$v['topic']?>
-                        <?php if($v['q_correct'] == 1):?>
-                            <?php if($v['m_correct'] == 1):?>
+                        <?php if($v['type'] == 2):?>
+                            (多选题)正确选项<?=count($q_correct)?>个,已选(<?=count($m_correct)?>)个
+                        <?php else:?>
+                            (单选题)
+                        <?php endif;?>
+                        <?php if($m_correct[0] == 1):?>
+                            <?php if(($q_correct[0] == 1) && ($m_correct[0] == 1)):?>
                                 <span class="user-selected">A <i>正确</i></span>
                             <?php else:?>
                                 <span class="user-selected wrong">A <i>错误</i></span>
                             <?php endif;?>
-                        <?php elseif($v['q_correct'] == 2):?>
-                            <?php if($v['m_correct'] == 2):?>
+                        <?php endif;?>
+                        <?php if($m_correct[0] == 2 || $m_correct[1] == 2):?>
+                            <?php if(($q_correct[0] == 2 || $q_correct[1] == 2) && ($m_correct[0] == 2 || $m_correct[1] == 2)):?>
                                 <span class="user-selected">B <i>正确</i></span>
                             <?php else:?>
                                 <span class="user-selected wrong">B <i>错误</i></span>
                             <?php endif;?>
-                        <?php elseif($v['q_correct'] == 3):?>
-                            <?php if($v['m_correct'] == 3):?>
+                        <?php endif;?>
+                        <?php if($m_correct[0] == 3 || $m_correct[1] == 3 || $m_correct[2] == 3):?>
+                            <?php if(($q_correct[0] == 3 || $q_correct[1] == 3 || $q_correct[2] == 3) && ($m_correct[0] == 3 || $m_correct[1] == 3 || $m_correct[2] == 3)):?>
                                 <span class="user-selected">C <i>正确</i></span>
                             <?php else:?>
                                 <span class="user-selected wrong">C <i>错误</i></span>
@@ -45,13 +54,13 @@
                     </p>
                 </div>
 
-                <?php if($v['m_correct'] == 1):?>
+                <?php if(($q_correct[0] == 1) && ($m_correct[0] == 1)):?>
                     <div class="option-item activeA  clearfix" data-eq="1" data-option="A">
                         <span class="layui-icon right">&#xe605;</span>
                         <p class="option-text"><?=$v['option_a']?></p>
                     </div>
                 <?php else:?>
-                    <?php if($v['q_correct'] == 1):?>
+                    <?php if($m_correct[0] == 1):?>
                         <div class="option-item activeW  clearfix" data-eq="1" data-option="A">
                             <span class="layui-icon wrong">&#x1006;</span>
                             <p class="option-text"><?=$v['option_a']?></p>
@@ -64,13 +73,13 @@
                     <?php endif;?>
                 <?php endif;?>
 
-                <?php if($v['m_correct'] == 2):?>
+                <?php if(($q_correct[0] == 2 || $q_correct[1] == 2) && ($m_correct[0] == 2 || $m_correct[1] == 2)):?>
                     <div class="option-item activeA  clearfix" data-eq="2" data-option="B">
                         <span class="layui-icon right">&#xe605;</span>
                         <p class="option-text"><?=$v['option_b']?></p>
                     </div>
                 <?php else:?>
-                    <?php if($v['q_correct'] == 2):?>
+                    <?php if($m_correct[0] == 2 || $m_correct[1] == 2):?>
                         <div class="option-item activeW  clearfix" data-eq="2" data-option="B">
                             <span class="layui-icon wrong">&#x1006;</span>
                             <p class="option-text"><?=$v['option_b']?></p>
@@ -83,13 +92,13 @@
                     <?php endif;?>
                 <?php endif;?>
 
-                <?php if($v['m_correct'] == 3):?>
+                <?php if(($q_correct[0] == 3 || $q_correct[1] == 3 || $q_correct[2] == 3) && ($m_correct[0] == 3 || $m_correct[1] == 3 || $m_correct[2] == 3)):?>
                     <div class="option-item activeA  clearfix" data-eq="3" data-option="C">
                         <span class="layui-icon right">&#xe605;</span>
                         <p class="option-text"><?=$v['option_c']?></p>
                     </div>
                 <?php else:?>
-                    <?php if($v['q_correct'] == 3):?>
+                    <?php if($m_correct[0] == 3 || $m_correct[1] == 3 || $m_correct[2] == 3):?>
                         <div class="option-item activeW  clearfix" data-eq="3" data-option="C">
                             <span class="layui-icon wrong">&#x1006;</span>
                             <p class="option-text"><?=$v['option_c']?></p>
