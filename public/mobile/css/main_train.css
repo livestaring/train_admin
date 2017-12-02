@@ -351,14 +351,17 @@ div.option-item span{
 }
 
 [data-dpr="1"] .options-wrap {
+  height: 25px;
   margin: 30px 0 50px 10px;
 }
 
 [data-dpr="2"] .options-wrap {
+  height: 50px;
   margin: 60px 0 100px 20px;
 }
 
 [data-dpr="3"] .options-wrap {
+  height: 75px;
   margin: 90px 0 150px 30px;
 }
 
@@ -393,6 +396,21 @@ div.option-item span{
   margin: 0 0.933333rem 0 0.106667rem;
   background: none;
   -webkit-appearance: none;
+}
+
+[data-dpr="1"] .options-wrap input {
+  width: 28px;
+  height: 28px;
+}
+
+[data-dpr="2"] .options-wrap input {
+  width: 56px;
+  height: 56px;
+}
+
+[data-dpr="3"] .options-wrap input {
+  width: 84px;
+  height: 84px;
 }
 
 .options-wrap input:before {
