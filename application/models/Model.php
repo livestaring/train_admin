@@ -538,6 +538,7 @@ class ModelModel
             $data[$k]['option_b']=$v['option_b'];
             $data[$k]['option_c']=$v['option_c'];
             $data[$k]['option']=$v['option'];
+            $data[$k]['type']=$v['type'];
             $data[$k]['status']=1;
         }
         if(!empty($data)){
