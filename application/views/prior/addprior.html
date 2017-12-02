@@ -23,7 +23,7 @@
                 <?php endforeach;?>
             </ul>
             <h3 class="bot-title">企业人员列表</h3>
-            <ul class="staff-member-wrap" style="overflow: auto; height:360px">
+            <ul id="staff-company" class="staff-member-wrap" style="overflow: auto; height:360px">
                 <?php foreach($users['user'] as $v):?>
                     <li data-udid="<?=$v['udid']?>"><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
                 <?php endforeach;?>
@@ -49,7 +49,7 @@
                         <textarea  data-notify="" data-phone="" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"></textarea>
                     </div>
                     <div class="layui-block item">
-                        <textarea  name="section" id="staff-obj-add" class="layui-textarea"  placeholder="手动添加培训对象"></textarea>
+                        <textarea  name="section" id="staff-obj-add" class="layui-textarea" placeholder="手动添加培训对象"></textarea>
                     </div>
                 </div>
             </div>
@@ -160,7 +160,7 @@
                     console.log(data);
                     if(data.code==200){
                         $('<li class="active" data-pid="'+data.data.phone.pid+'">'+data.data.phone.phone+'</li>').appendTo('#staff-user-add');
-                        checkPhone();
+                        checkStaff();
                     }else {
                         layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
                     }
@@ -186,7 +186,10 @@
                 data.field.start_time +=':00';
                 data.field.end_time +=':00';
                 var form_field = data.field;
-                form_field.section=$('#staff-obj').attr('data-notify');
+                form_field.notify=$('#staff-obj').attr('data-notify');
+                form_field.phone=$('#staff-obj').attr('data-phone');
+
+
                 var path='',file='';
                 if(upload_num.html!=0){
                     var pic_li = $('.pic-list li');
@@ -221,42 +224,39 @@
             }
             var staff_li = $('.staff-member-wrap li');
             function checkStaff(){
-                var staffStr = '',staff_id='';
-                $.each(staff_li,function(e){
+                var staffStr = '',
+                    staff_id='',
+                    staff_add_Str='',
+                    staff_add_id='',
+                    staff_add_li = $('#staff-user-add li'),
+                    com_staff_li = $('#staff-company li');
+
+                $.each(staff_add_li,function(e){
+                    if($(this).hasClass('active')){
+                        staff_add_Str += $(this).html()+'；&nbsp;&nbsp;';
+                        staff_add_id += $(this).attr('data-pid')+',';
+                    }
+                });
+
+                $.each(com_staff_li,function(e){
                     if($(this).hasClass('active')){
                         staffStr += $(this).html()+'；&nbsp;&nbsp;';
                         staff_id += $(this).attr('data-udid')+',';
                     }
                 });
                 staff_id = staff_id.slice(0,staff_id.length-1);
+                staff_add_id = staff_add_id.slice(0,staff_add_id.length-1);
                 var number = $('.staff-member-wrap li.active').length;
                 if(number!=0){
                     $('input[name=number]').val(number);
                 }else {
                     $('input[name=number]').val('');
                 }
-                $('#staff-obj').html(staffStr).attr('data-notify',staff_id);
+                $('#staff-obj').html(staff_add_Str+staffStr).attr({'data-notify':staff_id,'data-phone':staff_add_id});
             }
-            function checkPhone(){
-                var staffStr = '',staff_id='';
-                $.each(staff_li,function(e){
-                    if($(this).hasClass('active')){
-                        staffStr += $(this).html()+'；&nbsp;&nbsp;';
-                        staff_id += $(this).attr('data-pid')+',';
-                    }
-                });
-                staff_id = staff_id.slice(0,staff_id.length-1);
-                var number = $('.staff-member-wrap li.active').length;
-                if(number!=0){
-                    $('input[name=number]').val(number);
-                }else {
-                    $('input[name=number]').val('');
-                }
-                $('#staff-obj').html(staffStr).attr('data-phone',staff_id);
-            }
+
             staff_li.on('click',function(){
                 $(this).toggleClass('active');
-                checkPhone();
                 checkStaff();
             });
             form.render(); //更新全部
