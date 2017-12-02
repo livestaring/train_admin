@@ -759,14 +759,17 @@ class ModelModel
     public function editPriorAction($llid,$user)
     {
         $data['live'] = Db::name('live_list')
-            ->field('id as llid,name,date,left(start_time,5) as start_time,left(end_time,5) as end_time,password,section,number,volume,introduction,annex')
+            ->field('id as llid,name,date,left(start_time,5) as start_time,left(end_time,5) as end_time,password,section,notify,phone,number,share,view,volume,introduction,annex')
             ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>1])
             ->find();
         $data['live']['annex']=json_decode($data['live']['annex'],true);
         $data['users'] = Db::name('users_detail')
-            ->field('id as udid,nickname')
-            ->where(['id'=>['in',$data['live']['section']]])
-            ->order('id desc')
+            ->field('id as udid,nickname,phone')
+            ->where(['id'=>['in',$data['live']['notify']]])
+            ->select();
+        $data['phones'] = Db::name('phones')
+            ->field('id as pid,phone')
+            ->where(['id'=>['in',$data['live']['phone']]])
             ->select();
         return $data;
     }
@@ -776,26 +779,34 @@ class ModelModel
         $llid = $data['llid'];
         unset($data['llid']);
         $live = Db::name('live_list')
-            ->field('section,annex')
+            ->field('notify,phone,annex')
             ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>1])
             ->find();
-        $userDec = explode(',',$live['section']);
+        $userDec = explode(',',$live['notify']);
         $dec = count($userDec);
+        $livePhone = explode(',',$live['phone']);
+        $phone = count($livePhone);
+        Db::name('live_list')
+            ->where('id',$llid)
+            ->setDec('enrol',$dec+$phone);
         if($dec){
-            Db::name('live_list')
-                ->where('id',$llid)
-                ->setDec('enrol',$dec);
-            $where['udid'] = ['in',$live['section']];
+            $where['udid'] = ['in',$live['notify']];
             $where['firm'] = $user['firm'];
             $where['follow'] = $llid;
             Db::name('enroll')
                 ->where($where)
                 ->setField('status', 2);
         }
-
         $dataAnnex = $data['annex'];
         $liveAnnex = json_decode($live['annex'],true);
+        if(!$dataAnnex){
+            $dataAnnex = [];
+        }
+        if(!$liveAnnex){
+            $liveAnnex = [];
+        }
         $del = array_diff($liveAnnex,$dataAnnex);
+
         if(!empty($del)){
             foreach ($del as $v){
                 $url = parse_url($v);
@@ -803,7 +814,6 @@ class ModelModel
             }
         }
         $filePath = array_intersect($liveAnnex,$dataAnnex);
-
         if(!empty($data['path']) && !empty($data['file'])){
             $path = $data['path'];
             $file = $data['file'];
@@ -822,14 +832,16 @@ class ModelModel
         Db::name('live_list')
             ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>1])
             ->update($data);
-        $userInc = explode(',',$data['section']);
-        if(!empty($userInc[0])){
-            $inc = count($userInc);
-            Db::name('live_list')
-                ->where('id',$llid)
-                ->setInc('enrol',$inc);
-            $section = implode(',',array_intersect($userDec,$userInc));
-            $where['udid'] = ['in',$section];
+        $userInc = explode(',',$data['notify']);
+        $inc = count($userInc);
+        $phone = count(explode(',',$data['phone']));
+        Db::name('live_list')
+            ->where('id',$llid)
+            ->setInc('enrol',$inc+$phone);
+
+        if($inc){
+            $notify = implode(',',array_intersect($userDec,$userInc));
+            $where['udid'] = ['in',$notify];
             $where['firm'] = $user['firm'];
             $where['follow'] = $llid;
             Db::name('enroll')
@@ -844,9 +856,11 @@ class ModelModel
                 $add[$k]['status'] = 1;
             }
             Db::name('enroll')->insertAll($add);
+            $msg['content'] ='Live training新培训通知！ 培训名称：'.$data['name'].'；培训时间：'.$data['date'].' '.substr($data['start_time'],0,5).'-'.substr($data['end_time'],0,5).'；请您准时参加！';
+            $time = strtotime($data['date'].' '.$data['start_time']) - 1800;
+            $redis = Yaf_Registry::get('redis');
+            $redis->set('Push-'.$time, json_encode(['users'=>$data['notify'],'llid'=>$llid]),$time - strtotime(date('Y-m-d h:i')));
         }
-
-        $msg['push'] = $this->smsAction($data['section'],$llid);
         $msg['message'] = '课程修改成功';
         return $msg;
     }

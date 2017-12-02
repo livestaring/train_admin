@@ -12,8 +12,8 @@
                 <input type="checkbox" name="s-checkbox" lay-filter="s-checkbox" lay-skin="primary" title="全选">
             </div>
             <ul class="staff-member-wrap" style="overflow: auto; height:730px">
-                <?php foreach($users as $v):?>
-                    <li data-sid="<?=$v['udid']?>"<?php foreach($prior['users'] as $u):?><?php if($v['udid'] == $u['udid']):?>class="active"<?php endif;?><?php endforeach;?>><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
+                <?php foreach($users['user'] as $v):?>
+                    <li data-sid="<?=$v['udid']?>" <?php foreach($prior['users'] as $u):?><?php if($v['udid'] == $u['udid']):?>class="active"<?php endif;?><?php endforeach;?>><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
                 <?php endforeach;?>
             </ul>
         </div>
@@ -32,13 +32,22 @@
             </div>
             <div class="clearfix item-wrap">
                 <b>培训对象：</b>
+                <?php $udid[]=$pid[]=[]?>
+                <?php if($prior['users']):?>
                 <?php foreach($prior['users'] as $v):?>
                 <?php $udid[] = $v['udid'];?>
                 <?php $nickname = $nickname.$v['nickname'].'  ；'?>
                 <?php endforeach;?>
+                <?php endif;?>
+                <?php if($prior['phones']):?>
+                <?php foreach($prior['phones'] as $v):?>
+                <?php $pid[] = $v['pid'];?>
+                <?php $nickname = $nickname.$v['phone'].'  ；'?>
+                <?php endforeach;?>
+                <?php endif;?>
                 <div class="staff-out-wrap">
                     <div class="layui-block item">
-                        <textarea  data-section="<?=implode(',',$udid);?>" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"><?=$nickname?></textarea>
+                        <textarea  data-notify="<?=implode(',',$udid);?>"  data-phone="<?=implode(',',$pid);?>" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"><?=$nickname?></textarea>
                     </div>
                     <div class="layui-block item">
                         <textarea  data-section="" id="staff-obj-add" class="layui-textarea"  placeholder="手动添加培训对象"></textarea>
@@ -79,6 +88,20 @@
                 <div class="layui-block item">
                     <input type="radio" name="volume" value="0" title="不需要" <?php if(empty($prior['live']['volume'])):?>checked<?php endif;?>>
                     <input type="radio" name="volume" value="1" title="需要" <?php if(!empty($prior['live']['volume'])):?>checked<?php endif;?>>
+                </div>
+            </div>
+            <div class="clearfix item-wrap">
+                <b>直播分享：</b>
+                <div class="layui-block item">
+                    <input type="radio" name="share" value="1" title="允许" <?php if(empty($prior['live']['view'])):?>checked<?php endif;?>>
+                    <input type="radio" name="share" value="0" title="禁止" <?php if(empty($prior['live']['view'])):?>checked<?php endif;?>>
+                </div>
+            </div>
+            <div class="clearfix item-wrap">
+                <b>直播课件：</b>
+                <div class="layui-block item">
+                    <input type="radio" name="view" value="1" title="允许" <?php if(empty($prior['live']['view'])):?>checked<?php endif;?>>
+                    <input type="radio" name="view" value="0" title="禁止" <?php if(empty($prior['live']['view'])):?>checked<?php endif;?>>
                 </div>
             </div>
             <div class="clearfix item-wrap">
