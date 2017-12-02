@@ -18,14 +18,13 @@
                 <span id="member-push-add" class="">添加</span>
             </div>
             <ul id="staff-user-add" class="staff-member-wrap" style="overflow: auto; max-height:280px">
-                <li>sdfsdf</li>
-                <li>sdfsdf</li>
-                <li>sdfsdf</li>
-                <li>sdfsdf</li>
+                <?php foreach($users['phone'] as $v):?>
+                <li data-pid="<?=$v['pid']?>"><?=$v['phone']?></li>
+                <?php endforeach;?>
             </ul>
             <h3 class="bot-title">企业人员列表</h3>
             <ul class="staff-member-wrap" style="overflow: auto; height:360px">
-                <?php foreach($users as $v):?>
+                <?php foreach($users['user'] as $v):?>
                     <li data-sid="<?=$v['udid']?>"><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
                 <?php endforeach;?>
             </ul>
@@ -100,15 +99,15 @@
             <div class="clearfix item-wrap">
                 <b>直播分享：</b>
                 <div class="layui-block item">
-                    <input type="radio" name="share" value="0" title="允许" checked="">
-                    <input type="radio" name="share" value="1" title="禁止">
+                    <input type="radio" name="share" value="1" title="允许" checked>
+                    <input type="radio" name="share" value="0" title="禁止">
                 </div>
             </div>
             <div class="clearfix item-wrap">
                 <b>直播课件：</b>
                 <div class="layui-block item">
-                    <input type="radio" name="pptview" value="0" title="允许观看" checked="">
-                    <input type="radio" name="pptview" value="1" title="禁止观看">
+                    <input type="radio" name="view" value="1" title="允许" checked>
+                    <input type="radio" name="view" value="0" title="禁止">
                 </div>
             </div>
 
