@@ -61,11 +61,11 @@
             var question_num = data.length;
             var correct_num = 0;
             $.each(data,function(i){
-                if(data[i].q_option==data[i].y_option){
+                if(data[i].q_correct==data[i].m_correct){
                     correct_num +=1;
-                    $('<div class="item"><b><a href="review?llid='+appParam.llid+'&token='+appParam.token+'&eq='+(parseInt(i)+1)+'&meq='+data[i].q_option+'&ceq='+data[i].y_option+'">'+(parseInt(i)+1)+'</a></b></div>').appendTo(".re-show-wrap");
+                    $('<div class="item"><b><a href="review?llid='+appParam.llid+'&token='+appParam.token+'&eq='+(parseInt(i)+1)+'&meq='+data[i].q_correct+'&ceq='+data[i].m_correct+'">'+(parseInt(i)+1)+'</a></b></div>').appendTo(".re-show-wrap");
                 }else {
-                    $('<div class="item"><b class="mistake"><a href="review?llid='+appParam.llid+'&token='+appParam.token+'&eq='+(parseInt(i)+1)+'&meq='+data[i].q_option+'&ceq='+data[i].y_option+'">'+(parseInt(i)+1)+'</a></b></div>').appendTo(".re-show-wrap");
+                    $('<div class="item"><b class="mistake"><a href="review?llid='+appParam.llid+'&token='+appParam.token+'&eq='+(parseInt(i)+1)+'&meq='+data[i].q_correct+'&ceq='+data[i].m_correct+'">'+(parseInt(i)+1)+'</a></b></div>').appendTo(".re-show-wrap");
                 }
             });
             $('.correct_num').html(correct_num);

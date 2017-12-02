@@ -507,9 +507,9 @@ class ModelModel
             $data[$k]['udid'] = $user['id'];
             $data[$k]['firm'] = $user['firm'];
             $data[$k]['llid'] = $content['llid'];
-            $data[$k]['q_option'] = $question['option'];
-            $data[$k]['y_option'] = $v['option'];
-            if($question['option'] == $v['option']){
+            $data[$k]['q_correct'] = $question['correct'];
+            $data[$k]['m_correct'] = $v['correct'];
+            if($question['correct'] == $v['correct']){
                 $correct++;
             }
         }
@@ -537,7 +537,7 @@ class ModelModel
             $data[$k]['option_a']=$v['option_a'];
             $data[$k]['option_b']=$v['option_b'];
             $data[$k]['option_c']=$v['option_c'];
-            $data[$k]['option']=$v['option'];
+            $data[$k]['correct']=$v['correct'];
             $data[$k]['type']=$v['type'];
             $data[$k]['status']=1;
         }
@@ -553,7 +553,7 @@ class ModelModel
     public function resultsAction($llid,$user)
     {
         $data['lists'] = Db::name('answer')
-            ->field('q.topic,q.option_a,q.option_b,q.option_c,a.q_option,a.y_option')->alias('a')
+            ->field('q.topic,q.option_a,q.option_b,q.option_c,a.q_correct,a.m_correct')->alias('a')
             ->join('question q','q.id = a.qid')
             ->where(['a.udid'=>$user['id'],'a.firm'=>$user['firm'],'a.llid'=>$llid])
             ->select();

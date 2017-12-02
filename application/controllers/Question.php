@@ -39,7 +39,7 @@ class QuestionController extends Controller
                 'option_a' => 'require|chsSymbol|min:2|max:32',
                 'option_b' => 'require|chsSymbol|min:2|max:32',
                 'option_c' => 'require|chsSymbol|min:2|max:32',
-                'option' => 'require',
+                'correct' => 'require',
             ]);
             $validate->message([
                 'llid.require' => '课程不能为空',
@@ -66,11 +66,11 @@ class QuestionController extends Controller
                 'option_c.chsAlphaNum' => 'C选项只允许汉字、字母、数字和全角标点符号',
                 'option_c.min' => 'C选项内容最小长度为2个字符',
                 'option_c.max' => 'C选项内容最大长度为32个字符',
-                'option.require' => '正确选项不可为空',
+                'correct.require' => '正确选项不可为空',
             ]);
             $validate->scene([
                 'basic'  => ['llid','result'],
-                'detailed'  => ['topic','option_a','option_b','option_c','option'],
+                'detailed'  => ['topic','option_a','option_b','option_c','correct'],
             ]);
             $arrResult = json_decode($content['result'],true);
             if (!is_array($arrResult)) {

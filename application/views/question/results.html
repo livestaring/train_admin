@@ -23,20 +23,20 @@
                         </span>
                     </div>
                     <p class="question"><?=$v['topic']?>
-                        <?php if($v['q_option'] == 1):?>
-                            <?php if($v['y_option'] == 1):?>
+                        <?php if($v['q_correct'] == 1):?>
+                            <?php if($v['m_correct'] == 1):?>
                                 <span class="user-selected">A <i>正确</i></span>
                             <?php else:?>
                                 <span class="user-selected wrong">A <i>错误</i></span>
                             <?php endif;?>
-                        <?php elseif($v['q_option'] == 2):?>
-                            <?php if($v['y_option'] == 2):?>
+                        <?php elseif($v['q_correct'] == 2):?>
+                            <?php if($v['m_correct'] == 2):?>
                                 <span class="user-selected">B <i>正确</i></span>
                             <?php else:?>
                                 <span class="user-selected wrong">B <i>错误</i></span>
                             <?php endif;?>
-                        <?php elseif($v['q_option'] == 3):?>
-                            <?php if($v['y_option'] == 3):?>
+                        <?php elseif($v['q_correct'] == 3):?>
+                            <?php if($v['m_correct'] == 3):?>
                                 <span class="user-selected">C <i>正确</i></span>
                             <?php else:?>
                                 <span class="user-selected wrong">C <i>错误</i></span>
@@ -45,13 +45,13 @@
                     </p>
                 </div>
 
-                <?php if($v['y_option'] == 1):?>
+                <?php if($v['m_correct'] == 1):?>
                     <div class="option-item activeA  clearfix" data-eq="1" data-option="A">
                         <span class="layui-icon right">&#xe605;</span>
                         <p class="option-text"><?=$v['option_a']?></p>
                     </div>
                 <?php else:?>
-                    <?php if($v['q_option'] == 1):?>
+                    <?php if($v['q_correct'] == 1):?>
                         <div class="option-item activeW  clearfix" data-eq="1" data-option="A">
                             <span class="layui-icon wrong">&#x1006;</span>
                             <p class="option-text"><?=$v['option_a']?></p>
@@ -64,13 +64,13 @@
                     <?php endif;?>
                 <?php endif;?>
 
-                <?php if($v['y_option'] == 2):?>
+                <?php if($v['m_correct'] == 2):?>
                     <div class="option-item activeA  clearfix" data-eq="2" data-option="B">
                         <span class="layui-icon right">&#xe605;</span>
                         <p class="option-text"><?=$v['option_b']?></p>
                     </div>
                 <?php else:?>
-                    <?php if($v['q_option'] == 2):?>
+                    <?php if($v['q_correct'] == 2):?>
                         <div class="option-item activeW  clearfix" data-eq="2" data-option="B">
                             <span class="layui-icon wrong">&#x1006;</span>
                             <p class="option-text"><?=$v['option_b']?></p>
@@ -83,13 +83,13 @@
                     <?php endif;?>
                 <?php endif;?>
 
-                <?php if($v['y_option'] == 3):?>
+                <?php if($v['m_correct'] == 3):?>
                     <div class="option-item activeA  clearfix" data-eq="3" data-option="C">
                         <span class="layui-icon right">&#xe605;</span>
                         <p class="option-text"><?=$v['option_c']?></p>
                     </div>
                 <?php else:?>
-                    <?php if($v['q_option'] == 3):?>
+                    <?php if($v['q_correct'] == 3):?>
                         <div class="option-item activeW  clearfix" data-eq="3" data-option="C">
                             <span class="layui-icon wrong">&#x1006;</span>
                             <p class="option-text"><?=$v['option_c']?></p>
