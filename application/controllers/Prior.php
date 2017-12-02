@@ -231,12 +231,13 @@ class PriorController extends Controller
         if($this->getRequest()->isPost()){
             $content = $this->getRequest()->getPost();
             $validate = new Validate([
-                'phone' => 'require|number|length:11',
+                'phone' => 'require|number|length:11|between:13000000000,19999999999',
             ]);
             $validate->message([
                 'phone.require' => '手机号不能为空',
                 'phone.number' => '手机号只能是数字',
                 'phone.length' => '手机号长度错误',
+                'phone.between' => '手机号不在正常范围内',
             ]);
             if ($validate->check($content)) {
                     $data = $this->model->addPhoneAction($this->authentication['data'],$content);
