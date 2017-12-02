@@ -25,9 +25,9 @@
                 <?php endforeach;?>
             </ul>
             <h3 class="bot-title">企业人员列表</h3>
-            <ul class="staff-member-wrap" style="overflow: auto; height:360px">
+            <ul id="staff-company" class="staff-member-wrap" style="overflow: auto; height:360px">
                 <?php foreach($users['user'] as $v):?>
-                <li data-sid="<?=$v['udid']?>" <?php foreach($prior['users'] as $u):?><?php if($v['udid'] == $u['udid']):?>class="active"<?php endif;?><?php endforeach;?>><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
+                <li data-udid="<?=$v['udid']?>" <?php foreach($prior['users'] as $u):?><?php if($v['udid'] == $u['udid']):?>class="active"<?php endif;?><?php endforeach;?>><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
                 <?php endforeach;?>
             </ul>
         </div>
@@ -143,6 +143,39 @@
                 formSubmit();
             });*/
 
+            var push_add = $('#member-push-add'),
+                    tel_add = $('.tel-input');
+
+            push_add[0].onclick = function(){
+                var tel_val = tel_add.val();
+                var tel_reg = /^1[3|4|5|6|7|8|9][0-9]{9}$/; //验证规则
+                if(!tel_val){
+                    layer.msg('添加的手机号不能为空', {icon: 2,anim: 6,time:2*1000});
+                    return false;
+                }else if(!tel_reg.test(tel_val)){
+                    layer.msg('手机号格式有误', {icon: 2,anim: 6,time:2*1000});
+                    return false;
+                }
+                var param = {
+                    url:'prior/addPhone',
+                    data:{
+                        phone:tel_val
+                    }
+                };
+
+                $.JsonRpc(param,function(data){
+                    console.log(data);
+                    if(data.code==200){
+                        $('<li class="active" data-pid="'+data.data.phone.pid+'">'+data.data.phone.phone+'</li>').prependTo('#staff-user-add');
+                        checkStaff();
+                    }else {
+                        layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                    }
+                });
+            };
+
+
+
             var pic_list = $('.pic-list'),upload_num = $('#upload-num');
             pic_list.on('click','.pic-del',function(){
                 $(this).parents('li').remove();
@@ -161,7 +194,8 @@
                 data.field.start_time +=':00';
                 data.field.end_time +=':00';
                 var form_field = data.field;
-                form_field.section=$('#staff-obj').attr('data-notify');
+                form_field.notify=$('#staff-obj').attr('data-notify');
+                form_field.phone=$('#staff-obj').attr('data-phone');
                 var path='',file='',url=[];
                 if(upload_num.html!=0){
                     var pic_li_new = $('.pic-list li.new');
@@ -202,46 +236,45 @@
 
                 });
             }
+
             var staff_li = $('.staff-member-wrap li');
             function checkStaff(){
-                var staffStr = '',staff_id='';
-                $.each(staff_li,function(e){
+                var staffStr = '',
+                        staff_id='',
+                        staff_add_Str='',
+                        staff_add_id='',
+                        staff_add_li = $('#staff-user-add li'),
+                        com_staff_li = $('#staff-company li');
+
+                $.each(staff_add_li,function(e){
                     if($(this).hasClass('active')){
-                        staffStr += $(this).html()+'；';
-                        staff_id += $(this).attr('data-sid')+',';
+                        staff_add_Str += $(this).html()+'；&nbsp;&nbsp;';
+                        staff_add_id += $(this).attr('data-pid')+',';
                     }
                 });
-                staff_id = staff_id.slice(0,staff_id.length-1);
-                var number = $('.staff-member-wrap li.active').length;
-                if(number!=0){
-                    $('input[name=number]').val(number);
-                }else {
-                    $('input[name=number]').val('');
-                }
-                $('#staff-obj').html(staffStr).attr('data-notify',staff_id);
-            }
-            function checkPhone(){
-                var staffStr = '',staff_id='';
-                $.each(staff_li,function(e){
+
+                $.each(com_staff_li,function(e){
                     if($(this).hasClass('active')){
                         staffStr += $(this).html()+'；&nbsp;&nbsp;';
-                        staff_id += $(this).attr('data-pid')+',';
+                        staff_id += $(this).attr('data-udid')+',';
                     }
                 });
                 staff_id = staff_id.slice(0,staff_id.length-1);
+                staff_add_id = staff_add_id.slice(0,staff_add_id.length-1);
                 var number = $('.staff-member-wrap li.active').length;
                 if(number!=0){
                     $('input[name=number]').val(number);
                 }else {
                     $('input[name=number]').val('');
                 }
-                $('#staff-obj').html(staffStr).attr('data-phone',staff_id);
+                $('#staff-obj').html(staff_add_Str+staffStr).attr({'data-notify':staff_id,'data-phone':staff_add_id});
             }
-            staff_li.on('click',function(){
+
+            $('.staff-member-wrap').on('click','li',function(){
                 $(this).toggleClass('active');
-                checkPhone();
                 checkStaff();
             });
+
             form.render(); //更新全部
 
             form.on('checkbox(s-checkbox)', function(data){

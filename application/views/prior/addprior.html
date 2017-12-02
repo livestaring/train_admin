@@ -189,7 +189,6 @@
                 form_field.notify=$('#staff-obj').attr('data-notify');
                 form_field.phone=$('#staff-obj').attr('data-phone');
 
-
                 var path='',file='';
                 if(upload_num.html!=0){
                     var pic_li = $('.pic-list li');
@@ -255,7 +254,7 @@
                 $('#staff-obj').html(staff_add_Str+staffStr).attr({'data-notify':staff_id,'data-phone':staff_add_id});
             }
 
-            staff_li.on('click',function(){
+            $('.staff-member-wrap').on('click','li',function(){
                 $(this).toggleClass('active');
                 checkStaff();
             });
