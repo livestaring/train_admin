@@ -34,11 +34,12 @@ class QuestionController extends Controller
             $validate = new Validate([
                 'llid' => 'require|number|egt:1|exist:live_list,id',
                 'result' => 'require',
+                'type' => 'require|number|between:1,2',
                 'topic' => 'require|chsSymbol|min:4|max:64',
                 'option_a' => 'require|chsSymbol|min:2|max:32',
                 'option_b' => 'require|chsSymbol|min:2|max:32',
                 'option_c' => 'require|chsSymbol|min:2|max:32',
-                'option' => 'require|number|between:1,3',
+                'option' => 'require',
             ]);
             $validate->message([
                 'llid.require' => '课程不能为空',
@@ -46,6 +47,9 @@ class QuestionController extends Controller
                 'llid.egt' => '课程错误',
                 'llid.exist' => '课程不存在',
                 'result.require' => '题目不能为空',
+                'type.require' => '题目类型不可为空',
+                'type.number' => '题目类型只能为数字',
+                'type.between' => '题目类型不在范围内',
                 'topic.require' => '题目内容不可为空',
                 'topic.chsAlphaNum' => '题目只允许汉字、字母、数字和全角标点符号',
                 'topic.min' => '题目内容最小长度为4个字符',
@@ -63,8 +67,6 @@ class QuestionController extends Controller
                 'option_c.min' => 'C选项内容最小长度为2个字符',
                 'option_c.max' => 'C选项内容最大长度为32个字符',
                 'option.require' => '正确选项不可为空',
-                'option.number' => '正确选项只能为数字',
-                'option.between' => '正确选项不在范围内',
             ]);
             $validate->scene([
                 'basic'  => ['llid','result'],
