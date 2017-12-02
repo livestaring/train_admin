@@ -12,7 +12,7 @@ switch(ENV) {
     case 'DEV':
         ini_set('display_errors', 'on');
         define('HTTP_WEB', 'http://192.168.1.111:8032/');
-        define('VERSION_LIVESTAR', 'v003');
+        define('VERSION_LIVESTAR', 'v004');
         define('PAGE_NUMBER',  6);
         break;
     case 'TEST':
@@ -41,7 +41,7 @@ switch(ENV) {
         ini_set('error_log', $logFile);
 
         define('HTTP_WEB', 'http://train.img.livestaring.com/');
-        define('VERSION_LIVESTAR', 'v003');
+        define('VERSION_LIVESTAR', 'v004');
         define('PAGE_NUMBER',  24);
         break;
 }
