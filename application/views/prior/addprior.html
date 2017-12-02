@@ -159,7 +159,7 @@
                 $.JsonRpc(param,function(data){
                     console.log(data);
                     if(data.code==200){
-                        $('<li class="active" data-pid="'+data.data.phone.pid+'">'+data.data.phone.phone+'</li>').appendTo('#staff-user-add');
+                        $('<li class="active" data-pid="'+data.data.phone.pid+'">'+data.data.phone.phone+'</li>').prependTo('#staff-user-add');
                         checkStaff();
                     }else {
                         layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
