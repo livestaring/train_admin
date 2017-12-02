@@ -256,6 +256,7 @@
             }
             staff_li.on('click',function(){
                 $(this).toggleClass('active');
+                checkPhone();
                 checkStaff();
             });
             form.render(); //更新全部
