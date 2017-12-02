@@ -107,14 +107,14 @@
             <div class="clearfix item-wrap">
                 <b>直播分享：</b>
                 <div class="layui-block item">
-                    <input type="radio" name="share" value="1" title="允许" <?php if(empty($prior['live']['view'])):?>checked<?php endif;?>>
-                    <input type="radio" name="share" value="0" title="禁止" <?php if(empty($prior['live']['view'])):?>checked<?php endif;?>>
+                    <input type="radio" name="share" value="1" title="允许" <?php if(!empty($prior['live']['share'])):?>checked<?php endif;?>>
+                    <input type="radio" name="share" value="0" title="禁止" <?php if(empty($prior['live']['share'])):?>checked<?php endif;?>>
                 </div>
             </div>
             <div class="clearfix item-wrap">
                 <b>直播课件：</b>
                 <div class="layui-block item">
-                    <input type="radio" name="view" value="1" title="允许" <?php if(empty($prior['live']['view'])):?>checked<?php endif;?>>
+                    <input type="radio" name="view" value="1" title="允许" <?php if(!empty($prior['live']['view'])):?>checked<?php endif;?>>
                     <input type="radio" name="view" value="0" title="禁止" <?php if(empty($prior['live']['view'])):?>checked<?php endif;?>>
                 </div>
             </div>
