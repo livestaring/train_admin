@@ -11,9 +11,23 @@
             <div class="s-check-wrap">
                 <input type="checkbox" name="s-checkbox" lay-filter="s-checkbox" lay-skin="primary" title="全选">
             </div>
-            <ul class="staff-member-wrap" style="overflow: auto; height:730px">
+
+            <div id="tel-wrap">
+                <div class="layui-inline">
+                    <input class="tel-input" type="text" placeholder="添加推送人员手机">
+                </div>
+                <span id="member-push-add" class="">添加</span>
+            </div>
+            <ul id="staff-user-add" class="staff-member-wrap" style="overflow: auto; max-height:280px">
+                <?php foreach($users['phone'] as $v):?>
+                <li data-pid="<?=$v['pid']?>" <?php foreach($prior['phones'] as $u):?><?php if($v['pid'] == $u['pid']):?>class="active"<?php endif;?><?php endforeach;?>><?=$v['phone']?></li>
+
+                <?php endforeach;?>
+            </ul>
+            <h3 class="bot-title">企业人员列表</h3>
+            <ul class="staff-member-wrap" style="overflow: auto; height:360px">
                 <?php foreach($users['user'] as $v):?>
-                    <li data-sid="<?=$v['udid']?>" <?php foreach($prior['users'] as $u):?><?php if($v['udid'] == $u['udid']):?>class="active"<?php endif;?><?php endforeach;?>><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
+                <li data-sid="<?=$v['udid']?>" <?php foreach($prior['users'] as $u):?><?php if($v['udid'] == $u['udid']):?>class="active"<?php endif;?><?php endforeach;?>><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
                 <?php endforeach;?>
             </ul>
         </div>
@@ -50,7 +64,7 @@
                         <textarea  data-notify="<?=implode(',',$udid);?>"  data-phone="<?=implode(',',$pid);?>" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"><?=$nickname?></textarea>
                     </div>
                     <div class="layui-block item">
-                        <textarea  data-section="" id="staff-obj-add" class="layui-textarea"  placeholder="手动添加培训对象"></textarea>
+                        <textarea  name="section" id="staff-obj-add" class="layui-textarea"  placeholder="手动添加培训对象"></textarea>
                     </div>
                 </div>
             </div>
@@ -147,7 +161,7 @@
                 data.field.start_time +=':00';
                 data.field.end_time +=':00';
                 var form_field = data.field;
-                form_field.section=$('#staff-obj').attr('data-section');
+                form_field.section=$('#staff-obj').attr('data-notify');
                 var path='',file='',url=[];
                 if(upload_num.html!=0){
                     var pic_li_new = $('.pic-list li.new');
@@ -204,7 +218,7 @@
                 }else {
                     $('input[name=number]').val('');
                 }
-                $('#staff-obj').html(staffStr).attr('data-section',staff_id);
+                $('#staff-obj').html(staffStr).attr('data-notify',staff_id);
             }
             function checkPhone(){
                 var staffStr = '',staff_id='';
