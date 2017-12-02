@@ -160,7 +160,7 @@
             }
             var qid = $(this).attr('qid');
             var option = parseInt($('.option-item').index($('.active')))+1;
-            answers.push({'qid':qid,'option':option});
+            answers.push({'qid':qid,'correct':option});
             var nowpage = parseInt(btn_next.attr('now-page'))+1;
             btn_next.attr('now-page',nowpage);
             showQuestion(nowpage);
@@ -181,7 +181,7 @@
             }
             var qid = btn_next.attr('qid');
             var option = parseInt($('.option-item').index($('.active')))+1;
-            answers.push({'qid':qid,'option':option});
+            answers.push({'qid':qid,'correct':option});
 
             var req = {
                 postData:'Question/answer',
