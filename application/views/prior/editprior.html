@@ -206,8 +206,26 @@
                 }
                 $('#staff-obj').html(staffStr).attr('data-section',staff_id);
             }
+            function checkPhone(){
+                var staffStr = '',staff_id='';
+                $.each(staff_li,function(e){
+                    if($(this).hasClass('active')){
+                        staffStr += $(this).html()+'；&nbsp;&nbsp;';
+                        staff_id += $(this).attr('data-pid')+',';
+                    }
+                });
+                staff_id = staff_id.slice(0,staff_id.length-1);
+                var number = $('.staff-member-wrap li.active').length;
+                if(number!=0){
+                    $('input[name=number]').val(number);
+                }else {
+                    $('input[name=number]').val('');
+                }
+                $('#staff-obj').html(staffStr).attr('data-phone',staff_id);
+            }
             staff_li.on('click',function(){
                 $(this).toggleClass('active');
+                checkPhone();
                 checkStaff();
             });
             form.render(); //更新全部
