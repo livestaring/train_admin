@@ -502,7 +502,7 @@ class ModelModel
         $result = json_decode($content['result'],true);
         $correct=0;
         foreach ($result as $k=>$v){
-            $question = Db::name('question')->field('id ,option')->where(['id'=>$v['qid']])->find();
+            $question = Db::name('question')->field('id ,correct')->where(['id'=>$v['qid']])->find();
             $data[$k]['qid'] = $question['id'];
             $data[$k]['udid'] = $user['id'];
             $data[$k]['firm'] = $user['firm'];
@@ -553,7 +553,7 @@ class ModelModel
     public function resultsAction($llid,$user)
     {
         $data['lists'] = Db::name('answer')
-            ->field('q.topic,q.option_a,q.option_b,q.option_c,a.q_correct,a.m_correct')->alias('a')
+            ->field('q.topic,q.option_a,q.option_b,q.option_c,q.type,a.q_correct,a.m_correct')->alias('a')
             ->join('question q','q.id = a.qid')
             ->where(['a.udid'=>$user['id'],'a.firm'=>$user['firm'],'a.llid'=>$llid])
             ->select();
