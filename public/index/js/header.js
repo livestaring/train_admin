@@ -199,7 +199,7 @@ $(function(){
                     if(data.data.sex){
                         data.data.sex==1?sex_text='男':(data.data.sex==2?sex_text='女':sex_text='保密');
                     }
-                    $('b.sex').attr('data-sex','').html(sex_text);
+                    $('b.sex').attr('data-sex',data.data.sex).html(sex_text);
                 }
             }
             $.JsonRpc(param,successFun);

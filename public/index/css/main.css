@@ -1932,6 +1932,7 @@ form.pr-main-content .left-box .s-check-wrap{
     height: 44px;
     line-height: 44px;
     border-bottom: 1px solid #ccc;
+    width: 100%;
     overflow: hidden;
 }
 .prior-home-wrap .prior-list-wrap li .prior-data, .prior-home-wrap .prior-list-wrap li .prior-time{
