@@ -297,7 +297,10 @@
                 <?php endif;?>
 
             if(!play_url){
-                $('.tips-wrap').html('直播已经结束').show();
+                $('.tips-wrap').html('直播已经结束，即将跳转回放列表').show();
+                setTimeout(function(){
+                    location.href = '/course/back';
+                },2000);
                 return false;
             }
             var player =  new TcPlayer('video-train', {
