@@ -20,6 +20,10 @@
 
 <div class="content-main">
     <form action="" id="questions-form-wrap" onsubmit="return false;">
+        <div class="options-wrap multiple-wrap">
+            <label for="optionA">单选</label><input type="radio" value="1" name="type" checked id="">
+            <label for="optionB">多选</label><input value="2" type="radio" name="type" id="">
+        </div>
         <ul class="questions-wrap">
             <li class="questions-item clearfix"><span class="fl">1</span> <textarea name="question" id="question" placeholder="编辑题目"></textarea></li>
             <li class="option-item clearfix"><span class="fl">A</span> <textarea name="contentA" id="contentA" placeholder="编辑选项内容"></textarea></li>
@@ -68,6 +72,33 @@
     }
     $(function(){
         mui.init();
+
+        //单选多选
+        var que_type = $("input[name='type']");
+        que_type.on('change',function(){
+            var type = $('input[name=type]:checked').val();
+            if(type==1){
+                $('input[name=correct-options]').attr('type','radio');
+
+            }else if(type==2){
+                $('input[name=correct-options]').attr('type','checkbox');
+
+            }
+
+        });
+
+        $('input[name=correct-options]').on('change',function(){
+            console.log($('input[name=correct-options]:checked'));
+
+            var option_choose = $('input[name=correct-options]:checked');
+            var option_str = '';
+            $.each(option_choose,function(e){
+                option_str+=$(this).val()+',';
+            });
+            option_str.slice(0,option_str.length-1);
+        });
+
+
         var appParam = iService.getAppParam();
 
         $(".back-btn").on('click',exitEdit);
@@ -135,6 +166,7 @@
 
         function emptyQuestion(que_cur){
             $('input[name=correct-options]').attr("checked",false);
+            $('input[name=type]').get(0).checked = true;
             $(".questions-wrap").html(
                     '<li class="questions-item clearfix"><span class="fl">'+(que_cur+1)+'</span> <textarea name="question" id="question" placeholder="编辑题目"></textarea></li>'+
                     '<li class="option-item clearfix"><span class="fl">A</span> <textarea name="contentA" id="contentA" placeholder="编辑选项内容"></textarea></li>'+
@@ -144,12 +176,22 @@
         }
 
         function coverQuestion(que_arr,que_cur){
+            $('input[name=type]').get(que_arr[que_cur].type-1).checked = true;
             $(".questions-wrap").html(
-                    '<li class="questions-item clearfix"><span class="fl">'+(que_cur+1)+'</span> <textarea name="question" id="question" placeholder="编辑题目">'+que_arr[que_cur].topic+'</textarea></li>'+
-                    '<li class="option-item clearfix"><span class="fl">A</span> <textarea name="contentA" id="contentA" placeholder="编辑选项内容">'+que_arr[que_cur].option_a+'</textarea></li>'+
-                    '<li class="option-item clearfix"><span class="fl">B</span> <textarea name="contentB" id="contentB" placeholder="编辑选项内容">'+que_arr[que_cur].option_b+'</textarea></li>'+
-                    '<li class="option-item clearfix"><span class="fl">C</span> <textarea name="contentC" id="contentC" placeholder="编辑选项内容">'+que_arr[que_cur].option_c+'</textarea></li>');
-            $('input[name=correct-options]').get(que_arr[que_cur].option-1).checked = true;
+                '<li class="questions-item clearfix"><span class="fl">'+(que_cur+1)+'</span> <textarea name="question" id="question" placeholder="编辑题目">'+que_arr[que_cur].topic+'</textarea></li>'+
+                '<li class="option-item clearfix"><span class="fl">A</span> <textarea name="contentA" id="contentA" placeholder="编辑选项内容">'+que_arr[que_cur].option_a+'</textarea></li>'+
+                '<li class="option-item clearfix"><span class="fl">B</span> <textarea name="contentB" id="contentB" placeholder="编辑选项内容">'+que_arr[que_cur].option_b+'</textarea></li>'+
+                '<li class="option-item clearfix"><span class="fl">C</span> <textarea name="contentC" id="contentC" placeholder="编辑选项内容">'+que_arr[que_cur].option_c+'</textarea></li>');
+            if(que_arr[que_cur].type==1){
+                $('input[name=correct-options]').attr('type','radio');
+            }else if(que_arr[que_cur].type==2){
+                $('input[name=correct-options]').attr('type','checkbox');
+            }
+            var option_arr = que_arr[que_cur].option.split(',');
+            $.each(option_arr,function(e){
+                $('input[name=correct-options]').get(option_arr[e]-1).checked = true;
+            });
+//            $('input[name=correct-options]').get(que_arr[que_cur].option-1).checked = true;
             $('textarea').autosize();
         }
 
@@ -163,14 +205,21 @@
             if(!$("#questions-form-wrap").valid()){
                 return false;
             }else {
+                var option_choose = $('input[name=correct-options]:checked');
+                var option_str = '';
+                $.each(option_choose,function(e){
+                    option_str+=$(this).val()+',';
+                });
+                option_str = option_str.slice(0,option_str.length-1);
+
                 var que_arr_cur = {
+                    type:$('input[name=type]:checked').val(),
                     topic:$('#question').val(),
                     option_a:$('#contentA').val(),
                     option_b:$('#contentB').val(),
                     option_c:$('#contentC').val(),
-                    option:$('input[name=correct-options]:checked').val()
+                    correct:option_str
                 };
-
 
                 if(question_total == que_cur-1){
                     //新添加一道题  que_cur-1为数组下标
@@ -224,15 +273,35 @@
             if(!$("#questions-form-wrap").valid()){
                 return false;
             }
+
+            var option_choose = $('input[name=correct-options]:checked');
+            var option_str = '';
+            $.each(option_choose,function(e){
+                option_str+=$(this).val()+',';
+            });
+            option_str = option_str.slice(0,option_str.length-1);
             var que_arr_cur = {
+                type:$('input[name=type]:checked').val(),
                 topic:$('#question').val(),
                 option_a:$('#contentA').val(),
                 option_b:$('#contentB').val(),
                 option_c:$('#contentC').val(),
-                option:$('input[name=correct-options]:checked').val()
+                correct:option_str
             };
+
             que_arr[que_cur-1] = que_arr_cur;
             question_total = que_arr.length;
+
+            var que_a = [],que_b = [];
+            $.each(que_arr,function(e){
+                if(que_arr[e].type==1){
+                    que_a.push(que_arr[e]);
+                }else if(que_arr[e].type==2){
+                    que_b.push(que_arr[e]);
+                }
+            });
+            console.log(que_a); //单选答案
+            console.log(que_b); //多选答案
 
             var llid = iService.getQueryString('llid');
             var token = iService.getQueryString('token');
