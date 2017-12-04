@@ -73,12 +73,6 @@
         document.getElementById('btn-exit').addEventListener('tap',exitEdit);
         $(".back-btn").on('click',exitEdit);
 
-        //        选择答案
-        mui('.questions-wrap').on('tap','.option-item',function(){
-            $(this).addClass('active').children('span').addClass('active');
-            $(this).siblings('.option-item').removeClass('active').children('span').removeClass('active');
-        });
-
         var question_arr = [],
                 answers = [],//答案数组
                 btn_next = $('#btn-next'),
@@ -87,7 +81,21 @@
                 questions_wrap = $('.questions-wrap'),
                 questions_total = $('.questions-total'),
                 option_item = $('.option-item'),
-                btn_submit = $('#btn-submit');
+                btn_submit = $('#btn-submit'),que_count;
+
+        //        选择答案
+        mui('.questions-wrap').off('click').on('click','.option-item',function(){
+            if($(this).siblings('.questions-item').attr('data-type')==2){
+                $(this).toggleClass('active').children('span').toggleClass('active');
+
+            }else {
+                $(this).addClass('active').children('span').addClass('active');
+                $(this).siblings('.option-item').removeClass('active').children('span').removeClass('active');
+            }
+
+        });
+
+
 
         function getQuestion(page){
             var param = {
@@ -109,6 +117,7 @@
                 if(page==nowpage){
                     if(page==1){
                         questions_total.html('/'+result.data.count);
+                        que_count = result.data.count;
                         btn_next.attr('total-page',result.data.count);
                         getQuestion(2);
                     }
@@ -130,9 +139,13 @@
             }*/
             questions_cur.html(page);
             btn_next.attr('qid',question_arr[k].qid);
+            var quee_type='单选题';
+            if(question_arr[k].type==2){
+                quee_type='多选题';
+            }
             questions_wrap.html(
-                    '<div class="questions-item clearfix">'+
-                    '<div><span class="num-now-wrap fl">'+page+'、</span></div><p class="question">'+question_arr[k].topic+'？</p>'+
+                    '<div class="questions-item clearfix" data-type="'+question_arr[k].type+'">'+
+                    '<div><span class="num-now-wrap fl">'+page+'、</span></div><p class="question">'+question_arr[k].topic+'？('+quee_type+')</p>'+
                     '</div>'+
                     '<div class="option-item clearfix" style="">'+
                     '<span>A</span><p class="option-text">'+question_arr[k].option_a+'</p>'+
@@ -142,6 +155,9 @@
                     '</div>'+
                     '<div class="option-item clearfix">'+
                     '<span>C</span><p class="option-text">'+question_arr[k].option_c+'</p>'+
+                    '</div>'+
+                    '<div class="option-item clearfix">'+
+                    '<span>D</span><p class="option-text">'+question_arr[k].option_d+'</p>'+
                     '</div>'
             );
             $.each($(".option-item span"),function(){
@@ -159,8 +175,18 @@
                 return false;
             }
             var qid = $(this).attr('qid');
-            var option = parseInt($('.option-item').index($('.active')))+1;
-            answers.push({'qid':qid,'correct':option});
+//            var option = $(this).attr('data-correct');
+            var option = '';
+            var option_co = $('.option-item').parent('.questions-wrap').find('.option-item.active');
+            $.each(option_co,function(){
+                if($(this).hasClass('active')){
+                    option += parseInt(parseInt($('.option-item').index($(this)))+1)+','
+                }
+            });
+            option = option.slice(0,option.length-1);
+            if(answers.length<que_count){
+                answers.push({'qid':qid,'correct':option});
+            }
             var nowpage = parseInt(btn_next.attr('now-page'))+1;
             btn_next.attr('now-page',nowpage);
             showQuestion(nowpage);
@@ -181,7 +207,7 @@
             }
             var qid = btn_next.attr('qid');
             var option = parseInt($('.option-item').index($('.active')))+1;
-            answers.push({'qid':qid,'correct':option});
+            answers.push({qid:qid,correct:option});
 
             var req = {
                 postData:'Question/answer',
