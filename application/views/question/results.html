@@ -51,6 +51,13 @@
                                 <span class="user-selected wrong">C <i>错误</i></span>
                             <?php endif;?>
                         <?php endif;?>
+                        <?php if($m_correct[0] == 4 || $m_correct[1] == 4 || $m_correct[2] == 4 || $m_correct[3] == 4):?>
+                            <?php if(($q_correct[0] == 4 || $q_correct[1] == 4 || $q_correct[2] == 4 || $q_correct[3] == 4) && ($m_correct[0] == 4 || $m_correct[1] == 4 || $m_correct[2] == 4 || $m_correct[3] == 4)):?>
+                                <span class="user-selected">D <i>正确</i></span>
+                            <?php else:?>
+                                <span class="user-selected wrong">D <i>错误</i></span>
+                            <?php endif;?>
+                        <?php endif;?>
                     </p>
                 </div>
 
@@ -107,6 +114,25 @@
                         <div class="option-item clearfix" data-eq="3" data-option="C">
                             <span class="option-serial">C、</span>
                             <p class="option-text"><?=$v['option_c']?></p>
+                        </div>
+                    <?php endif;?>
+                <?php endif;?>
+
+                <?php if(($q_correct[0] == 4 || $q_correct[1] == 4 || $q_correct[2] == 4 || $q_correct[3] == 4) && ($m_correct[0] == 4 || $m_correct[1] == 4 || $m_correct[2] == 4 || $m_correct[3] == 4)):?>
+                    <div class="option-item activeA  clearfix" data-eq="4" data-option="D">
+                        <span class="layui-icon right">&#xe605;</span>
+                        <p class="option-text"><?=$v['option_d']?></p>
+                    </div>
+                <?php else:?>
+                    <?php if($m_correct[0] == 4 || $m_correct[1] == 4 || $m_correct[2] == 4 || $m_correct[3] == 4):?>
+                        <div class="option-item activeW  clearfix" data-eq="4" data-option="D">
+                            <span class="layui-icon wrong">&#x1006;</span>
+                            <p class="option-text"><?=$v['option_d']?></p>
+                        </div>
+                    <?php else:?>
+                        <div class="option-item clearfix" data-eq="4" data-option="D">
+                            <span class="option-serial">D、</span>
+                            <p class="option-text"><?=$v['option_d']?></p>
                         </div>
                     <?php endif;?>
                 <?php endif;?>
