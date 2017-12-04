@@ -7,7 +7,7 @@
     <div class="as-wrap">
         <ul class="question-list-wrap">
             <?php foreach($answer['lists'] as $k=>$v):?>
-                <li data-qid="<?=$v['qid']?>">
+                <li data-qid="<?=$v['qid']?>" data-type="<?=$v['type']?>">
                     <div class="questions-item clearfix">
                         <div ><span class="num-now-wrap fl"><?=$k+1?>、</span></div><p class="question"><?=$v['topic']?>
                         <?php if($v['type'] == 2):?>
@@ -56,9 +56,23 @@
             });
 
             $li_item.on('click',function(){
-                $(this).addClass('activeA').siblings('.option-item').removeClass('activeA');
-
-                $(this).siblings('.questions-item').find('.user-selected').html($(this).attr('data-option'))
+                if($(this).parent('li').attr('data-type')==2){
+                    $(this).toggleClass('activeA');
+                    var option_item_active = $(this).parent('li').find('.activeA');
+                    var answer = '',eq_str = '';
+                    $.each(option_item_active,function(){
+                        answer += $(this).attr('data-option')+',';
+                        eq_str+=$(this).attr('data-eq')+',';
+                    });
+                    answer = answer.slice(0,answer.length-1);
+                    eq_str = eq_str.slice(0,eq_str.length-1);
+                    $(this).parent('li').attr('data-eq',eq_str);
+                    $(this).siblings('.questions-item').find('.user-selected').html(answer);
+                }else {
+                    $(this).parent('li').attr('data-eq',$(this).attr('data-eq'));
+                    $(this).addClass('activeA').siblings('.option-item').removeClass('activeA');
+                    $(this).siblings('.questions-item').find('.user-selected').html($(this).attr('data-option'));
+                }
             });
 
             $('#question-submit').on('click',function(){
@@ -83,7 +97,7 @@
                         });
                         return false;
                     }else {
-                        result.push({'qid':$(this).attr('data-qid'),'correct':$(this).find('.activeA').attr('data-eq')});
+                        result.push({'qid':$(this).attr('data-qid'),'correct':$(this).attr('data-eq')});
                         if(e==ques_li.length-1){
                             //提交题目00
                             console.log(1);
