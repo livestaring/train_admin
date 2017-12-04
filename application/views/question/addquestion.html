@@ -31,11 +31,12 @@
             <li class="option-item clearfix"><span class="fl">A</span> <textarea name="contentA" id="contentA" placeholder="编辑选项内容"></textarea></li>
             <li class="option-item clearfix"><span class="fl">B</span> <textarea name="contentB" id="contentB" placeholder="编辑选项内容"></textarea></li>
             <li class="option-item clearfix"><span class="fl">C</span> <textarea name="contentC" id="contentC" placeholder="编辑选项内容"></textarea></li>
+            <li class="option-item clearfix"><span class="fl">D</span> <textarea name="contentD" id="contentD" placeholder="编辑选项内容"></textarea></li>
         </ul>
 
         <div class="options-wrap">
             <span>正确答案：</span>
-            <label for="optionA">A</label><input value="1" type="radio" name="correct-options" id="optionA"><label for="optionB">B</label><input value="2" type="radio" name="correct-options" id="optionB"><label for="optionC">C</label><input value="3" type="radio" name="correct-options" id="optionC">
+            <label for="optionA">A</label><input value="1" type="radio" name="correct-options" id="optionA"><label for="optionB">B</label><input value="2" type="radio" name="correct-options" id="optionB"><label for="optionC">C</label><input value="3" type="radio" name="correct-options" id="optionC"><label for="optionC">D</label><input value="4" type="radio" name="correct-options" id="optionD">
         </div>
 
         <div class="edit-btn-wrap first clearfix">
@@ -139,6 +140,10 @@
                     required: true,
                     rangelength:[2,32]
                 },
+                contentD: {
+                    required: true,
+                    rangelength:[2,32]
+                },
                 password: {
                     required: true,
                     minlength: 5
@@ -164,6 +169,10 @@
                     required: "选项C不可为空",
                     rangelength:"选项内容长度为2-32个字符"
                 },
+                contentD: {
+                    required: "选项D不可为空",
+                    rangelength:"选项内容长度为2-32个字符"
+                },
                 'correct-options':{
                     required: '正确选项不可为空'
                 }
@@ -178,7 +187,8 @@
                     '<li class="questions-item clearfix"><span class="fl">'+(que_cur+1)+'</span> <textarea name="question" id="question" placeholder="编辑题目"></textarea></li>'+
                     '<li class="option-item clearfix"><span class="fl">A</span> <textarea name="contentA" id="contentA" placeholder="编辑选项内容"></textarea></li>'+
                     '<li class="option-item clearfix"><span class="fl">B</span> <textarea name="contentB" id="contentB" placeholder="编辑选项内容"></textarea></li>'+
-                    '<li class="option-item clearfix"><span class="fl">C</span> <textarea name="contentC" id="contentC" placeholder="编辑选项内容"></textarea></li>');
+                    '<li class="option-item clearfix"><span class="fl">C</span> <textarea name="contentC" id="contentC" placeholder="编辑选项内容"></textarea></li>'+
+                    '<li class="option-item clearfix"><span class="fl">D</span> <textarea name="contentD" id="contentD" placeholder="编辑选项内容"></textarea></li>');
             $('textarea').autosize();
         }
 
@@ -188,7 +198,8 @@
                     '<li class="questions-item clearfix"><span class="fl">'+(que_cur+1)+'</span> <textarea name="question" id="question" placeholder="编辑题目">'+que_arr[que_cur].topic+'</textarea></li>'+
                     '<li class="option-item clearfix"><span class="fl">A</span> <textarea name="contentA" id="contentA" placeholder="编辑选项内容">'+que_arr[que_cur].option_a+'</textarea></li>'+
                     '<li class="option-item clearfix"><span class="fl">B</span> <textarea name="contentB" id="contentB" placeholder="编辑选项内容">'+que_arr[que_cur].option_b+'</textarea></li>'+
-                    '<li class="option-item clearfix"><span class="fl">C</span> <textarea name="contentC" id="contentC" placeholder="编辑选项内容">'+que_arr[que_cur].option_c+'</textarea></li>');
+                    '<li class="option-item clearfix"><span class="fl">C</span> <textarea name="contentC" id="contentC" placeholder="编辑选项内容">'+que_arr[que_cur].option_c+'</textarea></li>'+
+                    '<li class="option-item clearfix"><span class="fl">D</span> <textarea name="contentD" id="contentD" placeholder="编辑选项内容">'+que_arr[que_cur].option_d+'</textarea></li>');
             if(que_arr[que_cur].type==1){
                 $('input[name=correct-options]').attr('type','radio');
             }else if(que_arr[que_cur].type==2){
@@ -225,6 +236,7 @@
                     option_a:$('#contentA').val(),
                     option_b:$('#contentB').val(),
                     option_c:$('#contentC').val(),
+                    option_d:$('#contentD').val(),
                     correct:option_str
                 };
                 if(question_total == que_cur-1){
@@ -290,6 +302,7 @@
                 option_a:$('#contentA').val(),
                 option_b:$('#contentB').val(),
                 option_c:$('#contentC').val(),
+                option_d:$('#contentD').val(),
                 correct:option_str
             };
             que_arr[que_cur-1] = que_arr_cur;
