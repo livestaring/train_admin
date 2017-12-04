@@ -26,38 +26,27 @@
                     <?php $m_correct = explode(',',$v['m_correct'])?>
                     <p class="question"><?=$v['topic']?>
                         <?php if($v['type'] == 2):?>
-                            (多选题)正确选项<?=count($q_correct)?>个,已选(<?=count($m_correct)?>)个
+                            (多选题)
                         <?php else:?>
                             (单选题)
                         <?php endif;?>
-                        <?php if($m_correct[0] == 1):?>
-                            <?php if(($q_correct[0] == 1) && ($m_correct[0] == 1)):?>
-                                <span class="user-selected">A <i>正确</i></span>
-                            <?php else:?>
-                                <span class="user-selected wrong">A <i>错误</i></span>
-                            <?php endif;?>
+                        <?php if($v['q_correct'] == $v['m_correct']):?>
+                            <span class="user-selected"><i>正确</i></span>
+                        <?php else:?>
+                            <span class="user-selected wrong"><i>错误</i></span>
                         <?php endif;?>
-                        <?php if($m_correct[0] == 2 || $m_correct[1] == 2):?>
-                            <?php if(($q_correct[0] == 2 || $q_correct[1] == 2) && ($m_correct[0] == 2 || $m_correct[1] == 2)):?>
-                                <span class="user-selected">B <i>正确</i></span>
-                            <?php else:?>
-                                <span class="user-selected wrong">B <i>错误</i></span>
-                            <?php endif;?>
-                        <?php endif;?>
-                        <?php if($m_correct[0] == 3 || $m_correct[1] == 3 || $m_correct[2] == 3):?>
-                            <?php if(($q_correct[0] == 3 || $q_correct[1] == 3 || $q_correct[2] == 3) && ($m_correct[0] == 3 || $m_correct[1] == 3 || $m_correct[2] == 3)):?>
-                                <span class="user-selected">C <i>正确</i></span>
-                            <?php else:?>
-                                <span class="user-selected wrong">C <i>错误</i></span>
-                            <?php endif;?>
-                        <?php endif;?>
-                        <?php if($m_correct[0] == 4 || $m_correct[1] == 4 || $m_correct[2] == 4 || $m_correct[3] == 4):?>
-                            <?php if(($q_correct[0] == 4 || $q_correct[1] == 4 || $q_correct[2] == 4 || $q_correct[3] == 4) && ($m_correct[0] == 4 || $m_correct[1] == 4 || $m_correct[2] == 4 || $m_correct[3] == 4)):?>
-                                <span class="user-selected">D <i>正确</i></span>
-                            <?php else:?>
-                                <span class="user-selected wrong">D <i>错误</i></span>
-                            <?php endif;?>
-                        <?php endif;?>
+
+                        你选择的:&nbsp;
+                        <?php if($m_correct[0] == 1):?>A<?php endif;?>
+                        <?php if($m_correct[0] == 2 || $m_correct[1] == 2):?>B<?php endif;?>
+                        <?php if($m_correct[0] == 3 || $m_correct[1] == 3 || $m_correct[2] == 3):?>C<?php endif;?>
+                        <?php if($m_correct[0] == 4 || $m_correct[1] == 4 || $m_correct[2] == 4 || $m_correct[3] == 4):?>D<?php endif;?>
+
+                        正确答案:&nbsp;
+                        <?php if($q_correct[0] == 1):?>A<?php endif;?>
+                        <?php if($q_correct[0] == 2 || $q_correct[1] == 2):?>B<?php endif;?>
+                        <?php if($q_correct[0] == 3 || $q_correct[1] == 3 || $q_correct[2] == 3):?>C<?php endif;?>
+                        <?php if($q_correct[0] == 4 || $q_correct[1] == 4 || $q_correct[2] == 4 || $q_correct[3] == 4):?>D<?php endif;?>
                     </p>
                 </div>
 
