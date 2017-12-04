@@ -1623,8 +1623,7 @@ span.option-serial{
     margin-right: 10px;
     text-align: center;
     padding-left: 3px;
-
-
+    white-space: nowrap;
 }
 
 .question-list-wrap .option-item.activeW{
