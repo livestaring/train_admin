@@ -1574,6 +1574,7 @@ ul.pr-record-list li b{
     vertical-align: middle;
     line-height: 0;
     letter-spacing: 0;
+    margin-top: -4px;
 }
 .question-list-wrap p.question .user-selected i{
     font-size: 14px;
