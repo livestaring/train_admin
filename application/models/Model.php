@@ -485,7 +485,7 @@ class ModelModel
     public function answerAction($llid,$user)
     {
         $data['lists'] = Db::name('question')
-            ->field('id as qid,topic,option_a,option_b,option_c')
+            ->field('id as qid,topic,option_a,option_b,option_c,option_d')
             ->where(['firm'=>$user['firm'],'llid'=>$llid,'status'=>1])
             ->order('id desc')
             ->select();
@@ -537,6 +537,7 @@ class ModelModel
             $data[$k]['option_a']=$v['option_a'];
             $data[$k]['option_b']=$v['option_b'];
             $data[$k]['option_c']=$v['option_c'];
+            $data[$k]['option_d']=$v['option_d'];
             $data[$k]['correct']=$v['correct'];
             $data[$k]['type']=$v['type'];
             $data[$k]['status']=1;
@@ -553,7 +554,7 @@ class ModelModel
     public function resultsAction($llid,$user)
     {
         $data['lists'] = Db::name('answer')
-            ->field('q.topic,q.option_a,q.option_b,q.option_c,q.type,a.q_correct,a.m_correct')->alias('a')
+            ->field('q.topic,q.option_a,q.option_b,q.option_c,q.option_d,q.type,a.q_correct,a.m_correct')->alias('a')
             ->join('question q','q.id = a.qid')
             ->where(['a.udid'=>$user['id'],'a.firm'=>$user['firm'],'a.llid'=>$llid])
             ->select();
