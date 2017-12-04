@@ -9,7 +9,13 @@
             <?php foreach($answer['lists'] as $k=>$v):?>
                 <li data-qid="<?=$v['qid']?>">
                     <div class="questions-item clearfix">
-                        <div ><span class="num-now-wrap fl"><?=$k+1?>、</span></div><p class="question"><?=$v['topic']?><span class="user-selected"></span></p>
+                        <div ><span class="num-now-wrap fl"><?=$k+1?>、</span></div><p class="question"><?=$v['topic']?>
+                        <?php if($v['type'] == 2):?>
+                        (多选题)
+                        <?php else:?>
+                        (单选题)
+                        <?php endif;?>
+                        <span class="user-selected"></span></p>
                     </div>
                     <div class="option-item  clearfix" data-eq="1" data-option="A" style="">
                         <span>A、</span><p class="option-text"><?=$v['option_a']?></p>

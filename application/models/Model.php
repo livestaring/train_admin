@@ -485,7 +485,7 @@ class ModelModel
     public function answerAction($llid,$user)
     {
         $data['lists'] = Db::name('question')
-            ->field('id as qid,topic,option_a,option_b,option_c,option_d')
+            ->field('id as qid,topic,option_a,option_b,option_c,option_d,type')
             ->where(['firm'=>$user['firm'],'llid'=>$llid,'status'=>1])
             ->order('id desc')
             ->select();
