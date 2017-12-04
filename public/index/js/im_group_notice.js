@@ -108,7 +108,10 @@ function showGroupSystemMsg(type, typeCh, group_id, group_name, msg_content, msg
     webim.Log.warn(sysMsgStr);
     if(type==5){
         //群被解散
-        location.href = 'course/back';
+        $('.tips-wrap').html('直播已经结束，即将跳转回放列表').show();
+        setTimeout(function(){
+            location.href = '/course/back';
+        },2000);
 
         //location.reload();
 
