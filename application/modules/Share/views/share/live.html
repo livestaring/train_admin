@@ -467,6 +467,12 @@
         <allow-access-from domain="*.qq.com" secure="false"/>
     </cross-domain-policy>
 </head>
+
+<script>
+    function imgNoFind(that){
+        that.setAttribute('src','/index/img/logo.png');
+    }
+</script>
 <body>
 <div class="main">
     <!--直播wrap-->
@@ -476,7 +482,7 @@
         </h3>
         <section class="top">
             <div class="top-left-wrap">
-                <img class="host-avatar" src="<?=$info['avatar']?>"  onerror = "iService.imgNoFind(this)">
+                <img class="host-avatar" src="<?=$info['avatar']?>"  onerror = "imgNoFind(this)">
                 <article class="info">
                     <span class="host-name"><?=$info['nickname']?></span>
                     <span class="fans-num"><?=$info['click']?></span>在线
@@ -511,7 +517,7 @@
         </h3>
         <section class="top">
             <div class="top-left-wrap">
-                <img class="host-avatar" src="<?=$info['avatar']?>"  onerror = "iService.imgNoFind(this)">
+                <img class="host-avatar" src="<?=$info['avatar']?>"  onerror = "imgNoFind(this)">
                 <article class="info">
                     <span class="host-name"><?=$info['nickname']?></span>
                     <span class="fans-num"><?=$info['viewing']?></span>观看
@@ -549,7 +555,7 @@
 
     <!--直播结束页面展示-->
     <div class="playback-tips-wrap" style="display: none;">
-        <img class="avatar" src="<?=$info['avatar']?>"  onerror = "iService.imgNoFind(this)">
+        <img class="avatar" src="<?=$info['avatar']?>"  onerror = "imgNoFind(this)">
         <p class="teach"><?=$info['name']?>:<?=$info['nickname']?></p>
         <h3>直播已结束</h3>
         <div class="back-info-wrap">
@@ -666,6 +672,7 @@
             $('.playback-tips-wrap').show();
             live_url = "";
             live_flv_url = "";
+            return false;
         }
 
         function IsPC() {

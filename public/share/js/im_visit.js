@@ -586,7 +586,7 @@ $(function(){
                 if(err.ErrorCode==10010){
                     mui.alert('网络异常，确定刷新页面', ' ', '确定', function(e) {
                         setTimeout(function(){
-                            window.location.href = location.href+'?time='+((new Date()).getTime());
+                            window.location.href = location.href.split('&')[0]+'&time='+((new Date()).getTime());
                         },500);
                     });
                     //window.location.href = location.href+'?time='+((new Date()).getTime());
