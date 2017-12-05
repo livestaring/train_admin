@@ -36,6 +36,9 @@
         <div class="option-item clearfix">
             <span>C</span><p class="option-text"></p>
         </div>
+        <div class="option-item clearfix">
+            <span>D</span><p class="option-text"></p>
+        </div>
     </section>
     <section class="rv-tips-wrap">
         <p class="rv-tips rv-co"></p>
@@ -73,6 +76,23 @@
             correctEq = iService.getQueryString('ceq'),
             myEq = iService.getQueryString('meq');
 
+        function getOption(str_arr){
+            var arr_option = ['A','B','C','D'];
+            var str = '';
+            $.each(str_arr,function(e){
+                str += arr_option[str_arr[e]-1];
+            });
+            return str;
+        }
+
+        var myEqArr = myEq.split(',');
+        var correctEqArr = correctEq.split(',');
+
+        var myEqOption = getOption(myEqArr);
+        var correctEqOption = getOption(correctEqArr);
+
+
+
         function getQuestion(page){
             var param = {
                 postData:'Question/lists',
@@ -83,12 +103,15 @@
             $.extend(param.data,appParam);
             $.JsonRpc(param,function(result){
                 console.log(result.data.lists[0]);
-
                 var data = result.data.lists[0];
+                var que_type = '(单选题)';
+                if(data.type==2){
+                    que_type = '(多选题)';
+                }
 
                 questions_wrap.html(
                         '<div class="questions-item clearfix">'+
-                        '<div><span class="num-now-wrap fl">'+page+'、</span></div><p class="question">'+data.topic+'？</p>'+
+                        '<div><span class="num-now-wrap fl">'+page+'、</span></div><p class="question">'+data.topic+'？'+que_type+'</p>'+
                         '</div>'+
                         '<div class="option-item clearfix" style="">'+
                         '<span>A</span><p class="option-text">'+data.option_a+'</p>'+
@@ -98,7 +121,10 @@
                         '</div>'+
                         '<div class="option-item clearfix">'+
                         '<span>C</span><p class="option-text">'+data.option_c+'</p>'+
-                        '</div>'
+                        '</div>'+
+                '<div class="option-item clearfix">'+
+                '<span>D</span><p class="option-text">'+data.option_d+'</p>'+
+                '</div>'
                 );
 
                 var optionItemSpan = $('.option-item span');
@@ -109,21 +135,43 @@
                 });
 
                 var optionItem= $('.option-item');
-                optionItem.eq(correctEq-1).addClass('active');
-                optionItem.eq(correctEq-1).find('span').addClass('active');
+
+//                optionItem.eq(correctEq-1).addClass('active');
+//                optionItem.eq(correctEq-1).find('span').addClass('active');
+
+                $.each(myEqArr,function(e){
+                    if(correctEqArr.indexOf(myEqArr[e])>=0){
+                        optionItem.eq(myEqArr[e]-1).addClass('active');
+                        optionItem.eq(myEqArr[e]-1).find('span').addClass('active');
+                    }else {
+                        optionItem.eq(myEqArr[e]-1).addClass('myActive');
+                    }
+                });
+
+
 
                 var rvCo = $('.rv-co'),
                         rvMy = $('.rv-my'),
                         rvRe = $('.rv-re');
 
+
                 if(correctEq!=myEq){
-                    optionItem.eq(myEq-1).addClass('myActive');
+
+
+
                     rvRe.html('你答错了');
                 }else {
                     rvRe.html('你答对了');
                 }
 
-                correctEq = parseInt(correctEq);
+
+
+
+                rvCo.html('正确答案为'+correctEqOption);
+                rvMy.html('你选择的选项为'+myEqOption);
+
+
+                /*correctEq = parseInt(correctEq);
                 myEq = parseInt(myEq);
                 switch (correctEq){
                     case 1:
@@ -147,7 +195,7 @@
                     case 3:
                         rvMy.html('你选择的选项为C');
                         break;
-                }
+                }*/
 
 
 
