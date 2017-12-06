@@ -41,7 +41,7 @@ $(function(){
                 '<!--[if IE]>'+
                 '<span class="placeholder">请输入视频验证码</span>'+
                 '<![endif]-->'+
-                '<input name="pw-input" placeholder="请输入视频密码" type="password" />'+
+                '<input name="pw-input" placeholder="请输入视频密码" type="password" autocomplete="new-password" />'+
                 '</div>'+
                 '<div class="item-wrap" style="text-align: center;">'+
                 '<div style="display: inline-block">'+
