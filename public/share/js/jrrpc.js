@@ -20,8 +20,8 @@ jQuery.extend({
             //token:'CjMDNFs5Uj8ObQJsBDoNYQBgAjgIaw==',
             //channel:'201314-59bf7148'
         };
-        //var url = 'http://192.168.1.111:8090/v002/'+param.postData;
-        var url = 'http://train.api.livestaring.com/v002/'+param.postData;
+        var url = '/'+param.postData;
+        //var url = 'http://train.api.livestaring.com/v004/'+param.postData;
         param = $.extend(param.data,param_public);
         $.ajax({
             type: "post",
@@ -40,6 +40,7 @@ jQuery.extend({
                         var response = $.parseJSON(obj);
                         if(response.code == 400){
                             mui.alert(response.data.message,' ',function(){
+                                location.reload();
                             });
                             if(me){
                                 me.resetload();

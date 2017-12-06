@@ -162,7 +162,7 @@
             height: 100px;
             left: 0;
             bottom: 80px;
-            z-index: 10001;
+            z-index: 1001;
             overflow: hidden;
             overflow-y: auto;
         }
@@ -575,11 +575,9 @@
     </div>
     <!--弹窗-->
 
-    <?=$info['password']?>
-    <div style="width: 100%; height: 100%; line-height: 100%; text-align: center; vertical-align: middle; background: #fff; position: absolute;top: 0; left: 0; z-index: 5;">
-        <span style="position: absolute;top: 50%;left: 0;width: 100%; color: #333;">请刷新输入密码观看</span>
+    <div id="pass-in" style="width: 100%; height: 100%; line-height: 100%; text-align: center; vertical-align: middle; background: rgb(136, 136, 136); position: absolute;top: 0; left: 0; z-index: 1002;">
+        <span style="position: absolute;top: 50%;left: 0;width: 100%; color: #fff;"></span>
     </div>
-
 
 </div>
 <script type="text/javascript" src="/index/js/swiper/swiper.min.js"></script>
@@ -591,11 +589,36 @@
 <script src="/share/js/jrrpc.js"></script>
 
 <script>
-    mui.prompt('','请输入观看密码','请输入观看密码',['取消','确认'],function(){
-        console.log(1);
 
-    },'password');
-    document.querySelector('.mui-popup-input input').type='password';
+    var password = "<?=$info['password']?>";
+    if(password!=0){
+        function successFunc(data){
+            console.log(data);
+            if(data.code==200){
+                $('#pass-in').hide();
+            }
+        }
+        mui.prompt('','请输入观看密码','请输入观看密码',['确认'],function(e){
+            if (e.index == 0) {
+                var param = {
+                    postData:'share/share/password',
+                    data:{
+                        llid:"<?=$info['llid']?>",
+                        password:$('input[type=password]').val()
+                    }
+                };
+                $.JsonRpc(param, successFunc);
+            }
+
+            console.log(1);
+        },'div');
+        document.querySelector('.mui-popup-input input').autocomplete='new-password';
+        document.querySelector('.mui-popup-input input').type='password';
+    }else {
+        $('#pass-in').hide();
+
+    }
+
 
     var my_swiper = new Swiper('.swiper-container', {
         nextButton: '.swiper-button-next',
