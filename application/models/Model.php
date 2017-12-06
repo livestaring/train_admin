@@ -86,12 +86,12 @@ class ModelModel
             ->field('ll.id as llid,ll.name,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.enrol,ud.nickname,ud.avatar,ifnull(e.status, 2) as booked')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->join('enroll e','ll.id = e.follow AND e.udid = '.$user['id'],'LEFT')
-            ->where(['ll.firm'=>$user['firm'],'ll.status'=>1])
+            ->where(['ll.firm'=>$user['firm'],'ll.status'=>['in','1,3']])
             ->page($page,$number)
             ->order('ll.id desc')
             ->select();
         $data['page'] = $page;
-        $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'status'=>1])->count();
+        $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'status'=>['in','1,3']])->count();
         return $data;
     }
 
@@ -651,12 +651,12 @@ class ModelModel
     {
         $data['lists'] = Db::name('live_list')
             ->field('id as llid,name,date,left(start_time,5) as start_time,left(end_time,5) as end_time,volume,enrol')
-            ->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>1])
+            ->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>['in','1,3']])
             ->page($page,$number)
             ->order('id desc')
             ->select();
         $data['page'] = $page;
-        $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>1])->count();
+        $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>['in','1,3']])->count();
         return $data;
     }
 
@@ -762,7 +762,7 @@ class ModelModel
     {
         $data['live'] = Db::name('live_list')
             ->field('id as llid,name,date,left(start_time,5) as start_time,left(end_time,5) as end_time,password,section,notify,phone,number,share,view,volume,introduction,annex')
-            ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>1])
+            ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>['in','1,3']])
             ->find();
         $data['live']['annex']=json_decode($data['live']['annex'],true);
         $data['users'] = Db::name('users_detail')
@@ -782,7 +782,7 @@ class ModelModel
         unset($data['llid']);
         $live = Db::name('live_list')
             ->field('notify,phone,annex')
-            ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>1])
+            ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>['in','1,3']])
             ->find();
         $userDec = explode(',',$live['notify']);
         $dec = count($userDec);
@@ -832,7 +832,7 @@ class ModelModel
         $data['annex'] = json_encode(array_merge($filePath));
 
         Db::name('live_list')
-            ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>1])
+            ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>['in','1,3']])
             ->update($data);
         $userInc = explode(',',$data['notify']);
         $inc = count($userInc);
@@ -917,7 +917,7 @@ class ModelModel
     {
         $live = Db::name('live_list')
             ->field('notify,phone')
-            ->where(['id'=>$content['llid'],'status'=>1])
+            ->where(['id'=>$content['llid'],'status'=>['in','1,3']])
             ->find();
         if($content['notify']){
             $data['notify'] = $content['notify'].','.$live['notify'];
@@ -927,7 +927,7 @@ class ModelModel
         }
         if($data){
             Db::name('live_list')
-                ->where(['id'=>$content['llid'],'status'=>1])
+                ->where(['id'=>$content['llid'],'status'=>['in','1,3']])
                 ->update($data);
             Db::name('live_list')
                 ->where('id',$content['llid'])
@@ -941,13 +941,13 @@ class ModelModel
     {
         $live = Db::name('live_list')
             ->field('notify,phone')
-            ->where(['id'=>$content['llid'],'status'=>1])
+            ->where(['id'=>$content['llid'],'status'=>['in','1,3']])
             ->find();
         $phone = [];
         if($live['notify']){
             $userPhones = Db::name('users_detail')
                 ->field('phone')
-                ->where(['id'=>['in',$live['notify']],'status'=>1])
+                ->where(['id'=>['in',$live['notify']],'status'=>['in','1,3']])
                 ->select();
             foreach ($userPhones as $v){
                 $phone[] = $v['phone'];
