@@ -18,6 +18,11 @@ class ModelModel
             ->where(['ll.id'=>$llid,'ll.firm'=>$user['firm'],'ll.status'=>2])
             ->order('ll.id desc')
             ->find();
+        $play = Db::name('live_list')
+            ->field('SEC_TO_TIME(TIMESTAMPDIFF(SECOND,play_time,NOW())) as play')
+            ->where(['id'=>$llid,'firm'=>$user['firm']])
+            ->find();
+        $data['play'] = $play['play'];
         return $data;
     }
     public function backAction($user,$llid)
@@ -48,6 +53,11 @@ class ModelModel
             ->where(['ll.firm'=>$user['firm'],'ll.status'=>2])
             ->order('ll.id desc')
             ->find();
+        $play = Db::name('live_list')
+            ->field('SEC_TO_TIME(TIMESTAMPDIFF(SECOND,play_time,NOW())) as play')
+            ->where(['id'=>$data['llid'],'firm'=>$user['firm']])
+            ->find();
+        $data['play'] = $play['play'];
         return $data;
     }
 
