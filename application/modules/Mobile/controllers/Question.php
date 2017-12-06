@@ -34,4 +34,10 @@ class QuestionController extends Controller
     {
         $this->getView()->assign("title", '考题回顾');
     }
+    public function previewAction()
+    {
+        $this->getView()->assign("title", '试卷预览');
+    }
+
+
 }
