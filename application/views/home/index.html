@@ -97,7 +97,6 @@
                 </div>
             </div>
         </div>
-        <?=$play['play']?>
         <?php if(0):?>
         <div style="float: right">
             <div class="live-mid-content" style="margin: 0 18px 0 0;">
@@ -148,6 +147,9 @@
                     <span class="icon-view-3">
                         <b>在线</b>
                         <i class="fans-num"><?=$play['click']?></i>
+                    </span>
+                    <span class="time-wrap">
+                        已开播：<i class="time-tamp"><?=$play['play']?></i>
                     </span>
                 </p>
             </div>
@@ -345,6 +347,9 @@
 
 
     $(function(){
+        var play_time = "<?=$play['play']?>";
+        iService.showTiming(play_time,$('.time-tamp')[0]);
+
         $(".comment-input").keydown(function(e) {
             if (e.keyCode == 13) {
                 onSendMsg(1);

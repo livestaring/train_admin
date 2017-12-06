@@ -1156,6 +1156,12 @@ ul.pr-record-list li b{
     margin-left: 26px;
 }
 /*正在直播*/
+
+.live-mid-content .time-wrap{
+    margin: 2px 0 0 10px;
+    color: #505050;
+
+}
 .cl-wrap{
     width: 1280px;
     padding:  0 auto;
