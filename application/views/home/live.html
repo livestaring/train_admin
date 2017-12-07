@@ -3,55 +3,6 @@
 <link href="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.css" rel="stylesheet" type="text/css"/>
 <link href="/index/css/live.css" rel="stylesheet" type="text/css"/>
 <?php $annex = json_decode($play['annex'],true);?>
-<?php if(0):?>
-<style type="text/css">
-    .vcp-player video {
-        transform: rotate(90deg);
-    }
-    .vcp-poster-pic.cover{
-        -ms-transform: translate(-50%, -50%) rotate(90deg);
-        -webkit-transform: translate(-50%, -50%) rotate(90deg);
-        transform: translate(-50%, -50%) rotate(90deg);
-    }
-    #video-train {
-        width: 710px;
-        height: 402px;
-        margin: 0 auto;
-    }
-    .comment-wrap {
-        height: 240px;
-    }
-    .comment-out-wrap {
-        height: 300px;
-        margin-top: 10px;
-     }
-    .comment-out-wrap.clearfix{
-        line-height: 24px;
-    }
-    .comment-list-wrap .clearfix{
-        margin-bottom:10px;
-    }
-    .mCustomScrollBox {
-        max-width: 710px;
-        margin: 0 auto;
-    }
-    .clearfix .comment{
-        word-break:break-all;
-    }
-    .clearfix .nickname{
-        padding-left: 10px;
-        float: left;
-    }
-    .clearfix .avatar{
-        height: 28px;
-    }
-    .comment-list-wrap li .comment-info {
-        width: 645px;
-        padding: 4px 6px;
-        word-break:break-all;
-    }
-</style>
-<?php endif;?>
 <div class="main-content">
     <!--直播-->
     <div class="home-live-content clearfix">
@@ -97,46 +48,6 @@
                 </div>
             </div>
         </div>
-
-        <?php if(0):?>
-        <div style="float: right">
-            <div class="live-mid-content" style="margin: 0 18px 0 0;">
-                <div class="top">
-                    <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)">
-                    <div class="info">
-                        <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
-                        <p>
-                            <?php if(!empty($play['volume'])):?>
-                            <a href="/question/answer?llid=<?=$play['llid']?>"><span class="icon-view-2">考试</span></a>
-                            <?php endif;?>
-                            <span class="icon-view-3">
-                                <b>在线</b><i class="fans-num"><?=$play['click']?></i>
-                            </span>
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="live-right-content">
-                <?php if($play['share']):?>
-                    <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
-                <?php endif;?>
-            </div>
-            <div id="video-train">
-                <div class="tips-wrap"></div>
-            </div>
-            <div class="comment-out-wrap">
-                <div class="comment-wrap scroll-common-wrap">
-                    <ul class="comment-list-wrap clearfix">
-
-                    </ul>
-                </div>
-                <div class="comment-tool-wrap">
-                    <input placeholder="和大家一起讨论吧" id="send_msg_text" class="comment-input" type="text" />
-                    <i class="fr" id="btn-send" onclick="onSendMsg(1);">发送</i>
-                </div>
-            </div>
-        </div>
-        <?php else:?>
         <div class="live-mid-content ">
             <div class="top">
                 <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)"><div class="info">
@@ -185,7 +96,6 @@
             /Gift/giftSend
             参数：cid、llid
         </div>
-        <?php endif;?>
     </div>
 </div>
 <?php include COMMON_PATH.'/index/footer.html' ?>
@@ -303,13 +213,8 @@
             //回放 9代表回放  2代表直播   <?=$play['status']?>;
             var play_url = "<?=$video['url'][2]?>",
                 flv_mp4 = "<?=$video['url'][1]?>",
-                <?php if(0):?>
-                    live_width = 712,
-                    live_height = 400;
-                <?php else:?>
-                    live_height = 712,
-                    live_width = 400;
-                <?php endif;?>
+                live_height = 712,
+                live_width = 400;
 
             if(!play_url){
                 $('.tips-wrap').html('直播已经结束，即将跳转回放列表').show();
