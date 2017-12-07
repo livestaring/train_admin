@@ -39,5 +39,8 @@ class QuestionController extends Controller
         $this->getView()->assign("title", '试卷预览');
     }
 
-
+    public function reeditAction()
+    {
+        $this->getView()->assign("title", '试卷修改');
+    }
 }
