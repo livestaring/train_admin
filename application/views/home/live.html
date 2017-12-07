@@ -87,14 +87,13 @@
                     <input placeholder="和大家一起讨论吧" id="send_msg_text" class="comment-input" type="text" />
                     <i class="fr" id="btn-send" onclick="onSendMsg(1);">发送</i>
                 </div>
+                <div class="gift-wrap">
+                    <div class="gift-list">
+                        <?php foreach($gift as $v):?><a data-cid="<?=$v['cid']?>" data-name="<?=$v['name']?>" class="gift-item " href="javascript:void(0);"><img onerror = "iService.imgNoFind(this)" src="<?=$v['image']?>" alt="" /></a><?php endforeach;?>
+                    </div>
+                    <i class="noselect" id="btn-gift-send">赠送<br />礼物</i>
+                </div>
             </div>
-            <?php foreach($gift as $v):?>
-            <img class="avatar" src="<?=$v['image']?>" data-cid="<?=$v['cid']?>" onerror = "iService.imgNoFind(this)" width="100" />
-            <?php endforeach;?>
-            llid:<?=$play['llid']?><br>
-            发送礼物地址：
-            /Gift/giftSend
-            参数：cid、llid
         </div>
     </div>
 </div>
@@ -156,6 +155,44 @@
     var scrollAuto = function(now_wrap){
         $(now_wrap).mCustomScrollbar("scrollTo","bottom",{scrollInertia:500,scrollEasing:"easeInOutSmooth"});
     };
+
+    var $gift_item = $('.gift-list a');
+    $gift_item.on('click',function(){
+        $(this).addClass('active').siblings('a').removeClass('active');
+    });
+    var llid = "<?=$play['llid']?>";
+    var send_gift_btn = $("#btn-gift-send");
+
+    send_gift_btn.on("click",function(){
+        setTimeout(function(){
+            var $gift_active = $(".gift-list").find("a.active");
+            var gift_src = $gift_active.find('img').attr('src');
+            if($gift_active[0]){
+                var cid = $gift_active.attr("data-cid");
+            }else {
+                alert("请先选择礼物");
+                return false;
+            }
+            var gift_send_param = {
+                url:'Gift/giftSend',
+                data:{
+                    llid:llid,
+                    cid:cid
+                }
+            };
+            $.JsonRpc(gift_send_param,function(data){
+                if(data.code==200){
+//            : "已向主播送出礼物,24,大礼包,http://train.img.livestaring.com/gift/4.png",
+                    onSendMsg(8,'已向主播送出礼物'+','+data.content.cid+','+$gift_active.attr('data-name')+','+gift_src);
+//                    $gift_active.removeClass("active");
+                }else {
+                    alert(data.data.message);
+                }
+            });
+        },500);
+
+    });
+
 
     $(function(){
 

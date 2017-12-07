@@ -505,8 +505,9 @@ div.scroll-wrap {
     position: relative;
 }
 .comment-wrap{
-    height: 646px;
+    height: 480px;
     /*overflow: auto;*/
+    padding-bottom: 10px;
 }
 
 .comment-out-wrap .comment-tool-wrap{
@@ -515,7 +516,7 @@ div.scroll-wrap {
 
 .comment-tool-wrap{
     position: absolute;
-    bottom: 0;
+    bottom: 170px;
     left: 0;
 }
 .comment-tool-wrap{
@@ -570,7 +571,6 @@ div.scroll-wrap {
     border-radius: 4px;
     margin-left: 10px;
 }*/
-
 .comment-out-wrap .comment-list-wrap li .comment-info{
     display: inline-block;
     width: 290px;
@@ -580,8 +580,6 @@ div.scroll-wrap {
     margin-left: 10px;
 }
 
-
-
 .live-right-content .comment-list-wrap li .comment-info .comment{
     display: inline;
     color: #505050;
@@ -589,6 +587,68 @@ div.scroll-wrap {
 .live-right-content .comment-list-wrap li .comment-info .nickname{
     color: #ccc;
 }
+/*send-gift*/
+.gift-wrap{
+    border: 1px solid #f6f6f6;
+    border-radius: 5px;
+    overflow: hidden;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+
+}
+.gift-wrap:after{
+    content: '';
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    border-bottom: 1px solid #f6f6f6;
+}
+.gift-wrap .gift-list{
+    display: inline-block;
+    width: 300px;
+
+}
+.gift-wrap .gift-list a{
+    display: inline-block;
+    width: 100px;
+    height: 78px;
+    line-height: 78px;
+    border-right: 1px solid #f6f6f6;
+    text-align: center;
+
+}
+.gift-wrap .gift-list a img{
+    height: 100%;
+
+}
+.gift-wrap .gift-list a:hover {
+    background: #f6f6f6;
+
+}
+.gift-wrap .gift-list a.active {
+    background: #f6f6f6;
+
+}
+.gift-wrap #btn-gift-send{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 100%;
+    text-align: center;
+    background: #fff;
+    border-left: 1px solid #f6f6f6;
+    cursor: pointer;
+    padding-top: 56px;
+    color: #1dddac;
+    font-size: 16px;
+    z-index: 1;
+
+}
+
 /*index  bottom*/
 .home-bot-wrap{
     margin: 16px auto 70px;
@@ -1158,7 +1218,7 @@ ul.pr-record-list li b{
 /*正在直播*/
 
 .live-mid-content .time-wrap{
-    margin: 2px 0 0 10px;
+    margin: 2px;
     color: #505050;
 
 }

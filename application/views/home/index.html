@@ -88,7 +88,10 @@
                     <i class="fr" id="btn-send" onclick="onSendMsg(1)">发送</i>
                 </div>
                 <div class="gift-wrap">
-
+                    <div class="gift-list">
+                        <?php foreach($gift as $v):?><a data-cid="<?=$v['cid']?>" data-name="<?=$v['name']?>" class="gift-item " href="javascript:void(0);"><img onerror = "iService.imgNoFind(this)" src="<?=$v['image']?>" alt="" /></a><?php endforeach;?>
+                    </div>
+                    <i class="noselect" id="btn-gift-send">赠送<br />礼物</i>
                 </div>
             </div>
         </div>
@@ -259,8 +262,43 @@
         $(now_wrap).mCustomScrollbar("scrollTo","bottom",{scrollInertia:500,scrollEasing:"easeInOutSmooth"});
     };
 
+    var $gift_item = $('.gift-list a');
+    $gift_item.on('click',function(){
+        $(this).addClass('active').siblings('a').removeClass('active');
+    });
+    var llid = "<?=$play['llid']?>";
+    var send_gift_btn = $("#btn-gift-send");
+
+    send_gift_btn.on("click",function(){
+        var $gift_active = $(".gift-list").find("a.active");
+        var gift_src = $gift_active.find('img').attr('src');
+        if($gift_active[0]){
+            var cid = $gift_active.attr("data-cid");
+        }else {
+            alert("请先选择礼物");
+            return false;
+        }
+        var gift_send_param = {
+            url:'Gift/giftSend',
+            data:{
+                llid:llid,
+                cid:cid
+            }
+        };
+        $.JsonRpc(gift_send_param,function(data){
+            if(data.code==200){
+                onSendMsg(8, '已向主播送出礼物'+','+data.content.cid+','+$gift_active.attr('data-name')+','+gift_src);
+//                $gift_active.removeClass("active");
+            }else {
+                alert(data.data.message);
+            }
+        });
+    });
+
+
 
     $(function(){
+
         var play_time = "<?=$play['play']?>";
         iService.showTiming(play_time,$('.time-tamp')[0]);
 

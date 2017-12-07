@@ -404,11 +404,22 @@ function showMsg(msg) {
             showtGiftMessage();
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_GIFT:  //8
+            var gift_msg= msg_test.msg.split(",");
+            var tpl6 =
+                '<li class="clearfix">'+
+                '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)">'+
+                '<div class="comment-info fl">'+
+                '<span class="nickname">'+msg_test.nickName+'：</span>'+
+                '<p class="comment">'+gift_msg[0]+gift_msg[2]+'</p>'+
+                '</div>'+
+                '</li>';
+            $(tpl6).appendTo(ul);
+            scrollAuto($(".comments-wrap"));
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:  //9
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_SWIPER:  //10主播滑动轮播图
-            my_swiper.slideTo( parseInt(msg_test.msg)+1, 800, false);
+            my_swiper.slideTo(parseInt(msg_test.msg)+1, 800, false);
             break;
         case webim.GROUP_MSG_SUB_TYPE.TIP://群提示消息
             contentSpan.innerHTML = "[群提示消息]" + convertMsgtoHtml(msg);
