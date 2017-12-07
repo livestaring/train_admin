@@ -2281,3 +2281,18 @@ p.content-sub {
 .edit-btn-wrap.first #btn-next {
   float: none;
 }
+
+/*编辑试卷历史 试卷预览*/
+
+.preview-wrap div.title {
+  padding: 10px 0 0 10px;
+  color: #28d2b5;
+}
+
+.preview-wrap .choose-wrap {
+  margin-bottom: 0;
+}
+
+.preview-wrap .choose-wrap .questions-item p.question {
+  margin-left: 0.533333rem;
+}
