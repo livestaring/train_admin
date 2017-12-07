@@ -107,11 +107,11 @@
             $.extend(param.data,appParam);
             $.JsonRpc(param,function(result){
 //                console.log(result);
-                if(result.data.answer){
+               /* if(result.data.answer){
                     // 跳到答题卡
                     window.location.href = 'result?token='+appParam.token+'&llid='+appParam.llid+'';
                     return false;
-                }
+                }*/
                 question_arr.push(result.data.lists[0]);
                 var nowpage = btn_next.attr('now-page');
                 if(page==nowpage){

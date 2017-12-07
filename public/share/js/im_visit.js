@@ -676,7 +676,9 @@ $(function(){
     sdkLogin();
 
     window.onbeforeunload = function(event){
-        quitBigGroup();
+        if(sessionStorage.sharepassword!=1){
+            quitBigGroup();
+        }
         /*if(notify.ReportType == 5){
         }else {
             quitBigGroup();

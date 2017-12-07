@@ -590,52 +590,6 @@
 
 <script>
 
-    var password = "<?=$info['password']?>";
-    if(password!=0){
-        function successFunc(data){
-            console.log(data);
-            if(data.code==200){
-                $('#pass-in').hide();
-            }
-        }
-        mui.prompt('','请输入观看密码','请输入观看密码',['确认'],function(e){
-            if (e.index == 0) {
-                var param = {
-                    postData:'share/share/password',
-                    data:{
-                        llid:"<?=$info['llid']?>",
-                        password:$('input[type=password]').val()
-                    }
-                };
-                $.JsonRpc(param, successFunc);
-            }
-
-            console.log(1);
-        },'div');
-        document.querySelector('.mui-popup-input input').autocomplete='new-password';
-        document.querySelector('.mui-popup-input input').type='password';
-    }else {
-        $('#pass-in').hide();
-
-    }
-
-
-    var my_swiper = new Swiper('.swiper-container', {
-        nextButton: '.swiper-button-next',
-        prevButton: '.swiper-button-prev',
-        pagination: '.swiper-pagination',
-        observer:true, //修改swiper自己或子元素时，自动初始化swiper
-        observeParents:true, //修改swiper的父元素时，自动初始化swiper
-//      autoplay:'1500',
-        loop:true,
-        paginationType: 'fraction',
-        onInit: function(swiper){
-        }
-    });
-</script>
-
-<script type="text/javascript">
-
     var avChatRoomId = "<?=$info['channel']?>";//群组ID
     function getLogInfo (){
         //调用后台接口得到用户im信息以及视频状态
@@ -651,8 +605,52 @@
         return loginInfo;
     }
 
+    var my_swiper = new Swiper('.swiper-container', {
+        nextButton: '.swiper-button-next',
+        prevButton: '.swiper-button-prev',
+        pagination: '.swiper-pagination',
+        observer:true, //修改swiper自己或子元素时，自动初始化swiper
+        observeParents:true, //修改swiper的父元素时，自动初始化swiper
+//      autoplay:'1500',
+        loop:true,
+        paginationType: 'fraction',
+        onInit: function(swiper){
+        }
+    });
+
+    var password = "<?=$info['password']?>";
+
+    sessionStorage.sharepassword = 2;
+
+    if(password!=0){
+        function successFunc(data){
+            console.log(data);
+            if(data.code==200){
+                $('#pass-in').hide();
+                $.getScript("/share/js/im_visit.js");
+            }
+        }
+        mui.prompt('','请输入观看密码','请输入观看密码',['确认'],function(e){
+            if (e.index == 0) {
+                var param = {
+                    postData:'share/share/password',
+                    data:{
+                        llid:"<?=$info['llid']?>",
+                        password:$('input[type=password]').val()
+                    }
+                };
+                $.JsonRpc(param, successFunc);
+            }
+        },'div');
+        document.querySelector('.mui-popup-input input').autocomplete='new-password';
+        document.querySelector('.mui-popup-input input').type='password';
+    }else {
+        $('#pass-in').hide();
+        $.getScript("/share/js/im_visit.js");
+    }
+
 </script>
-<script src="/share/js/im_visit.js"></script>
+<!--<script src="/share/js/im_visit.js"></script>-->
 <script>
     $(function(){
         mui.init();
