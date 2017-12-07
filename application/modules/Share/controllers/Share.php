@@ -22,14 +22,16 @@ class ShareController extends Controller
             ->find();
         $user['sdkAppID'] = 1400043256;
         $user['accountType'] = 17845;
-        $user['nickname'] = '学员';
-        $user['udid'] = mt_rand(100000000, 999999999);
+        $udid = mt_rand(100000000, 999999999);
+        $user['nickname'] = '学员'.substr($udid,-3);
+        $user['udid'] = $udid;
+        $user['avatar'] = 'http://train.livestaring.com/index/img/logo.png';
         if($info['status'] == 2){
             Db::name('live_list')->where(['id'=>$info['llid']])->inc('click')->setInc('viewing');
             $url = $this->getPlayUrl($info['channel']);
             $message = new Messages();
             $user['tim'] = $message->usrsig($user['udid']);
-            $message->account_import([(string)$user['udid'],$user['nickname']]);
+            $message->account_import([(string)$user['udid'],$user['nickname'],$user['avatar']]);
         }elseif ($info['status'] == 9){
             $video = new Videos();
             $url = $video->getVideoInfo($info['video']);
