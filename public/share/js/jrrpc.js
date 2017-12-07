@@ -40,6 +40,7 @@ jQuery.extend({
                         var response = $.parseJSON(obj);
                         if(response.code == 400){
                             mui.alert(response.data.message,' ',function(){
+                                sessionStorage.sharepassword = '1'; //1代表由于密码错误而刷新
                                 location.reload();
                             });
                             if(me){
