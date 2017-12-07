@@ -177,6 +177,13 @@
                     <i class="fr" id="btn-send" onclick="onSendMsg(1);">发送</i>
                 </div>
             </div>
+            <?php foreach($gift as $v):?>
+            <img class="avatar" src="<?=$v['image']?>" data-cid="<?=$v['cid']?>" onerror = "iService.imgNoFind(this)" width="100" />
+            <?php endforeach;?>
+            llid:<?=$play['llid']?><br>
+            发送礼物地址：
+            /Gift/giftSend
+            参数：cid、llid
         </div>
         <?php endif;?>
     </div>
