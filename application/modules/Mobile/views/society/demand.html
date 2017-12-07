@@ -55,7 +55,7 @@
         iService.iosInput();
         function getMsgList(page,me){
             var param = {
-                postData:'Society/demandLists',
+                postData:'Demand/lists',
                 data:{
                     page:page
                 }
@@ -122,7 +122,7 @@
                 return false;
             }
             var req = {
-                postData:'Society/demandAdd',
+                postData:'Demand/add',
                 data:{
                     content:content
                 }
