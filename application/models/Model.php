@@ -114,7 +114,7 @@ class ModelModel
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.firm'=>$user['firm'],'ll.status'=>9])
             ->page($page,$number)
-            ->order('ll.id desc')
+            ->order('ll.play_time desc')
             ->select();
         $data['page'] = $page;
         $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'status'=>9])->count();
@@ -1004,7 +1004,7 @@ class ModelModel
             Db::name('prizes')->insert($data);
             $configDb = Db::name('config')->field('amount')->where('id',$content['cid'])->find();
             Db::name('live_list')->where('id',$content['llid'])->setInc('score',$configDb['amount']);
-            $msg['message'] = '已向主播送出 '.$configDb['name'];
+            $msg['message'] = '已向主播送出礼物';
         }
         return $msg;
     }
