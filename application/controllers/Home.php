@@ -39,11 +39,13 @@ class HomeController extends Controller
         $live = $this->model->liveListsAction($this->authentication['data'],1,4);
         $back = $this->model->backListsAction($this->authentication['data'],1,4);
         $excellent = $this->model->excellentAction($this->authentication['data']['firm'],1);
+        $gift = $this->model->giftListsAction();
         $this->getView()->assign("play", $play);
         $this->getView()->assign("prior", $prior['lists']);
         $this->getView()->assign("live", $live['lists']);
         $this->getView()->assign("back", $back['lists']);
         $this->getView()->assign("excellent", $excellent['top']);
+        $this->getView()->assign("gift", $gift);
         $this->getView()->assign("title", '首页');
     }
 
@@ -64,7 +66,10 @@ class HomeController extends Controller
             $this->model->addWatchAction($llid,$this->authentication['data']['firm'],2);
             $this->getView()->assign("video", $video);
         }
+        $gift = $this->model->giftListsAction();
         $this->getView()->assign("play", $play);
+        $this->getView()->assign("gift", $gift);
+        $this->getView()->assign("title", '直播');
     }
 
     public function backAction()
@@ -85,6 +90,7 @@ class HomeController extends Controller
             $this->getView()->assign("video", $video);
         }
         $this->getView()->assign("play", $play);
+        $this->getView()->assign("title", '回放');
     }
 
     public function enrollAction()
