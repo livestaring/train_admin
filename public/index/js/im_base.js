@@ -354,7 +354,7 @@ function showMsg(msg) {
 
             var tpl1 =
                 '<li class="clearfix">'+
-                    '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)">'+
+                    '<img class="avatar fl" src="'+msg_test.headPic+'" onerror="iService.imgNoFind(this)">'+
                     '<div class="comment-info fl">'+
                     '<span class="nickname">'+msg_test.nickName+'：</span>'+
                 '<p class="comment">'+msg_test.msg+'</p>'+
@@ -368,7 +368,7 @@ function showMsg(msg) {
             fansInNum.html(parseInt(fansInNum.html())+1);
             var tpl2=
                 '<li class="clearfix">'+
-                '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)">'+
+                '<img class="avatar fl" src="'+msg_test.headPic+'" onerror="iService.imgNoFind(this)">'+
                 '<div class="comment-info fl">'+
                 '<span class="nickname">'+msg_test.nickName+'：</span>'+
                 '<p class="comment">'+msg_test.msg+'</p>'+
@@ -382,7 +382,7 @@ function showMsg(msg) {
             fansInNum.html(parseInt(fansInNum.html())-1);
             var tpl3=
                 '<li class="clearfix">'+
-                '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)">'+
+                '<img class="avatar fl" src="'+msg_test.headPic+'" onerror="iService.imgNoFind(this)">'+
                 '<div class="comment-info fl">'+
                 '<span class="nickname">'+msg_test.nickName+'：</span>'+
                 '<p class="comment">'+msg_test.msg+'</p>'+
@@ -407,7 +407,7 @@ function showMsg(msg) {
             var gift_msg= msg_test.msg.split(",");
             var tpl6 =
                 '<li class="clearfix">'+
-                '<img class="avatar fl" src="/index/img/logo.png" onerror="iService.imgNoFind(this)">'+
+                '<img class="avatar fl" src="'+msg_test.headPic+'" onerror="iService.imgNoFind(this)">'+
                 '<div class="comment-info fl">'+
                 '<span class="nickname">'+msg_test.nickName+'：</span>'+
                 '<p class="comment">'+gift_msg[0]+gift_msg[2]+'</p>'+
