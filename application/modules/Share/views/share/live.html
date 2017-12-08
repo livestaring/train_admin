@@ -549,9 +549,7 @@
                 <div class="swiper-slide swiper-slide-active" style="background: url('/index/img/logo.png') center no-repeat; background-size: contain;">
                 </div>
             </div>
-            <?php if($info['password'])):?>
                 <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
-            <?php endif;?>
             <!-- Add Arrows -->
             <div class="swiper-button-next"></div>
             <div class="swiper-button-prev"></div>
@@ -576,7 +574,7 @@
     </div>
     <!--弹窗-->
 
-    <div id="pass-in" style="width: 100%; height: 100%; line-height: 100%; text-align: center; vertical-align: middle; background: rgb(136, 136, 136); position: absolute;top: 0; left: 0; z-index: 1002;">
+    <div id="pass-in" style=" display:none; width: 100%; height: 100%; line-height: 100%; text-align: center; vertical-align: middle; background: rgb(136, 136, 136); position: absolute;top: 0; left: 0; z-index: 1002;">
         <span style="position: absolute;top: 50%;left: 0;width: 100%; color: #fff;"></span>
     </div>
 
@@ -624,6 +622,7 @@
     sessionStorage.sharepassword = 2;
 
     if(password!=0){
+        $('#pass-in').show();
         function successFunc(data){
             console.log(data);
             if(data.code==200){
