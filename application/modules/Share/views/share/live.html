@@ -549,10 +549,9 @@
                 <div class="swiper-slide swiper-slide-active" style="background: url('/index/img/logo.png') center no-repeat; background-size: contain;">
                 </div>
             </div>
-            <!--<?=$info['password']?>-->
-            <!--判断这个是0的时候不加载下面一行-->
-            <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
-
+            <?php if($info['password'])):?>
+                <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
+            <?php endif;?>
             <!-- Add Arrows -->
             <div class="swiper-button-next"></div>
             <div class="swiper-button-prev"></div>
