@@ -538,6 +538,46 @@ class ModelModel
         return $msg;
     }
 
+    public function editQuestionAction($llid,$qid,$user)
+    {
+        $data = Db::name('question')
+            ->field('id as qid,llid,topic,option_a,option_b,option_c,option_d,type,correct')
+            ->where(['firm'=>$user['firm'],'udid'=>$user['id'],'llid'=>$llid,'id'=>$qid])
+            ->find();
+        return $data;
+    }
+
+    public function editPostAction($content,$user)
+    {
+        $data['topic']=$content['topic'];
+        $data['option_a']=$content['option_a'];
+        $data['option_b']=$content['option_b'];
+        $data['option_c']=$content['option_c'];
+        $data['option_d']=$content['option_d'];
+        $data['correct']=$content['correct'];
+        $data['type']=$content['type'];
+        Db::name('question')
+            ->where(['id'=>$content['qid'],'firm'=>$user['firm'],'udid'=>$user['id'],'llid'=>$content['llid'],'status'=>1])
+            ->update($data);
+        $msg['message'] = '题目修改成功';
+        return $msg;
+    }
+
+    public function delQuestionAction($content,$user)
+    {
+        $where['id']=$content['qid'];
+        $where['udid']=$user['id'];
+        $where['firm']=$user['firm'];
+        $where['llid']=$content['llid'];
+        $where['type']=$content['type'];
+        $where['status']=1;
+        Db::name('question')
+            ->where($where)
+            ->update(['status'=>0]);
+        $msg['message'] = '题目删除成功';
+        return $msg;
+    }
+
     public function addQuestionPostAction($llid,$content,$user)
     {
         $data = [];

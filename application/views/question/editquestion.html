@@ -1,0 +1,56 @@
+<?php include COMMON_PATH.'/index/header.html' ?>
+<div class="home-bot-wrap main-content question-wrap clearfix">
+    <div class="as-wrap">
+        <ul class="question-list-wrap">
+            <li data-qid="<?=$edit['qid']?>" data-type="<?=$edit['type']?>">
+                <div class="questions-item clearfix">
+                    <div ><span class="num-now-wrap fl"><?=$k+1?>、</span></div><p class="question"><?=$edit['topic']?>
+                    <?php if($edit['type'] == 2):?>
+                    (多选题)
+                    <?php else:?>
+                    (单选题)
+                    <?php endif;?>
+                    <span class="user-selected"></span></p>
+                </div>
+                <div class="option-item  clearfix" data-eq="1" data-option="A" style="">
+                    <span>A、</span><p class="option-text"><?=$edit['option_a']?></p>
+                </div>
+                <div class="option-item clearfix" data-eq="2" data-option="B">
+                    <span>B、</span><p class="option-text"><?=$edit['option_b']?></p>
+                </div>
+                <div class="option-item clearfix" data-eq="3" data-option="C">
+                    <span>C、</span><p class="option-text"><?=$edit['option_c']?></p>
+                </div>
+                <div class="option-item clearfix" data-eq="4" data-option="D">
+                    <span>D、</span><p class="option-text"><?=$edit['option_d']?></p>
+                </div>
+            </li>
+        </ul>
+        <span id="question-submit">提交</span>
+        <?=$edit['llid']?>
+        <?=$edit['qid']?>
+        修改提交参数 llid、qid
+        地址Question/editQuestionPost
+        删除题目参数 llid、qid、type
+        地址Question/delQuestion
+    </div>
+</div>
+<?php include COMMON_PATH.'/index/footer.html' ?>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
