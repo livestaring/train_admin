@@ -199,7 +199,9 @@
     $(function(){
 
         var play_time = "<?=$play['play']?>";
-        iService.showTiming(play_time,$('.time-tamp')[0]);
+        if(!play_time){
+            iService.showTiming(play_time,$('.time-tamp')[0]);
+        }
 
         $(".comment-input").keydown(function(e) {
             if (e.keyCode == 13) {

@@ -38,16 +38,7 @@ jQuery.extend({
                         var arr = obj.split('<link');
                         obj = arr[0];
                         var response = $.parseJSON(obj);
-                        if(response.code == 400){
-                            mui.alert(response.data.message,' ',function(){
-                                sessionStorage.sharepassword = '1'; //1代表由于密码错误而刷新
-                                location.reload();
-                            });
-                            if(me){
-                                me.resetload();
-                            }
-                            return false;
-                        } else if(response.code == 300){
+                         if(response.code == 300){
                             mui.alert(response.data.message,' ',function(){
                                 //调用安卓方法
                             });

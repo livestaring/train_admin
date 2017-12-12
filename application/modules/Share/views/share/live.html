@@ -119,7 +119,7 @@
             background-position: -1px -81px;
             background-image: url("/share/img/sprite_icon.png");
             background-repeat: no-repeat;
-            z-index: 1000;
+            z-index: 1001;
             display: none;
         }
 
@@ -628,22 +628,36 @@
             if(data.code==200){
                 $('#pass-in').hide();
                 $.getScript("/share/js/im_visit.js");
+            }else
+            if(data.code == 400){
+                mui.alert(data.data.message,' ',function(){
+                    sessionStorage.sharepassword = '1'; //1代表由于密码错误而刷新
+                    checkPassword();
+//                    window.location.href = location.href.split('&')[0]+'&time='+((new Date()).getTime());
+                    //location.reload();
+                });
+                return false;
             }
         }
-        mui.prompt('','请输入观看密码','请输入观看密码',['确认'],function(e){
-            if (e.index == 0) {
-                var param = {
-                    postData:'share/share/password',
-                    data:{
-                        llid:"<?=$info['llid']?>",
-                        password:$('input[type=password]').val()
-                    }
-                };
-                $.JsonRpc(param, successFunc);
-            }
-        },'div');
-        document.querySelector('.mui-popup-input input').autocomplete='new-password';
-        document.querySelector('.mui-popup-input input').type='password';
+
+        function checkPassword(){
+            mui.prompt('','请输入观看密码','请输入观看密码',['确认'],function(e){
+                if (e.index == 0) {
+                    var param = {
+                        postData:'share/share/password',
+                        data:{
+                            llid:"<?=$info['llid']?>",
+                            password:$('input[type=password]').val()
+                        }
+                    };
+                    $.JsonRpc(param, successFunc);
+                }
+            },'div');
+            document.querySelector('.mui-popup-input input').autocomplete='new-password';
+            document.querySelector('.mui-popup-input input').type='password';
+            $(document.querySelector('.mui-popup-input input')).attr({maxlength:"6"});
+        }
+        checkPassword();
     }else {
         $('#pass-in').hide();
         $.getScript("/share/js/im_visit.js");
