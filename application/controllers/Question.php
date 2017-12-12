@@ -169,7 +169,7 @@ class QuestionController extends Controller
         $edit = $this->model->editQuestionAction($llid,$qid,$this->authentication['data']);
 
         $this->getView()->assign("edit", $edit);
-        $this->getView()->assign("title", '考试');
+        $this->getView()->assign("title", '修改');
     }
 
     public function editQuestionPostAction()
@@ -271,5 +271,13 @@ class QuestionController extends Controller
             $content = $this->getRequest()->getRequest();
         }
         $this->returnApi($data,$code,$content);
+    }
+
+    public function previewAction()
+    {
+        $llid=$this->getRequest()->get("llid");
+        $preview = $this->model->previewAction($llid,$this->authentication['data']);
+        $this->getView()->assign("preview", $preview);
+        $this->getView()->assign("title", '预览');
     }
 }

@@ -1,0 +1,58 @@
+<?php include COMMON_PATH.'/index/header.html' ?>
+<!--考试答题-->
+<div class="home-bot-wrap main-content question-wrap clearfix">
+    <div class="as-wrap">
+        <ul class="question-list-wrap">
+            <?php foreach($preview as $k=>$v):?>
+            <li data-qid="<?=$v['qid']?>" data-type="<?=$v['type']?>">
+                <div class="questions-item clearfix">
+                    <div ><span class="num-now-wrap fl"><?=$k+1?>、</span></div><p class="question"><?=$v['topic']?>
+                    <?php if($v['type'] == 2):?>
+                    (多选题)
+                    <?php else:?>
+                    (单选题)
+                    <?php endif;?>
+                    <span class="user-selected"></span></p>
+                </div>
+                <div class="option-item  clearfix" data-eq="1" data-option="A" style="">
+                    <span>A、</span><p class="option-text"><?=$v['option_a']?></p>
+                </div>
+                <div class="option-item clearfix" data-eq="2" data-option="B">
+                    <span>B、</span><p class="option-text"><?=$v['option_b']?></p>
+                </div>
+                <div class="option-item clearfix" data-eq="3" data-option="C">
+                    <span>C、</span><p class="option-text"><?=$v['option_c']?></p>
+                </div>
+                <div class="option-item clearfix" data-eq="4" data-option="D">
+                    <span>D、</span><p class="option-text"><?=$v['option_d']?></p>
+                </div>
+            </li>
+            <?php endforeach;?>
+            <?=$edit['qid']?>
+            删除题目参数 llid、qid、type
+            地址Question/delQuestion
+        </ul>
+        <span id="question-submit">提交</span>
+    </div>
+</div>
+<?php include COMMON_PATH.'/index/footer.html' ?>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
