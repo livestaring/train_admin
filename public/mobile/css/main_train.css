@@ -2296,3 +2296,9 @@ p.content-sub {
 .preview-wrap .choose-wrap .questions-item p.question {
   margin-left: 0.533333rem;
 }
+
+.btn-del {
+  color: #ff7c7a;
+  font-size: 0.373333rem;
+  text-align: center;
+}
