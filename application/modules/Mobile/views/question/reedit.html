@@ -197,7 +197,7 @@
 
 
         //题目预览
-        var postdata = 'Question/view';
+        var postdata = 'Question/edit';
         var param = {
             postData: postdata,
             data:{
@@ -213,6 +213,9 @@
             console.log(data);
             if(data.code==200){
                 //该题目数据
+
+
+
                 modifyOrDel();
             }else{
                 mui.alert(data.data.message,' ',function(){});
@@ -282,7 +285,7 @@
                 var llid = iService.getQueryString('llid');
                 var qid = iService.getQueryString('qid');
                 var token = iService.getQueryString('token');
-                var postdata = 'Question/edit';
+                var postdata = 'Question/editPost';
                 var param = {
                     postData:postdata,
                     data:{

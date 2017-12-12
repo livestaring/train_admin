@@ -2299,6 +2299,17 @@ p.content-sub {
 
 .btn-del {
   color: #ff7c7a;
-  font-size: 0.373333rem;
   text-align: center;
+}
+
+[data-dpr="1"] .btn-del {
+  font-size: 14px;
+}
+
+[data-dpr="2"] .btn-del {
+  font-size: 28px;
+}
+
+[data-dpr="3"] .btn-del {
+  font-size: 42px;
 }
