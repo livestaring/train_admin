@@ -16,7 +16,7 @@ class ShareController extends Controller
     {
         $llid=$this->getRequest()->get("llid");
         $info = Db::name('live_list')
-            ->field('ll.id as llid,ll.name,if(ll.password,1,0) as password,ll.play,ll.click,ll.viewing,ll.channel,ll.status,ll.video,ll.annex,ud.nickname,ud.avatar')->alias('ll')
+            ->field('ll.id as llid,ll.name,if(ll.password,1,0) as password,ll.view,ll.play,ll.click,ll.viewing,ll.channel,ll.status,ll.annex,ll.video,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.id'=>$llid])
             ->find();
@@ -38,7 +38,11 @@ class ShareController extends Controller
         }else{
             $url = [];
         }
-        $info['annex'] = json_decode($info['annex'],true);
+        if($info['view']){
+            $info['annex'] = json_decode($info['annex'],true);
+        }else{
+            $info['annex'] = [];
+        }
         $this->getView()->assign("url", $url);
         $this->getView()->assign("user", $user);
         $this->getView()->assign("info", $info);
