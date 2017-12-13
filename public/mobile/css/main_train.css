@@ -239,6 +239,26 @@ button:enabled:active {
   /*background: url("../img/icon-back.png") center center no-repeat;*/
 }
 
+#back-btn-wrap .add-btn {
+  position: absolute;
+  line-height: 44px;
+  right: 0.133333rem;
+  color: #fff;
+  /*background: url("../img/icon-back.png") center center no-repeat;*/
+}
+
+[data-dpr="1"] #back-btn-wrap .add-btn {
+  font-size: 16px;
+}
+
+[data-dpr="2"] #back-btn-wrap .add-btn {
+  font-size: 32px;
+}
+
+[data-dpr="3"] #back-btn-wrap .add-btn {
+  font-size: 48px;
+}
+
 #back-btn-wrap .back-btn:before {
   line-height: 44px;
   font-family: Muiicons;

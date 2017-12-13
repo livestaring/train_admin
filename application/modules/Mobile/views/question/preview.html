@@ -16,13 +16,14 @@
 <body>
 <div id="back-btn-wrap">
     <a class="back-btn" href="javascript:history.go(-1)"></a>试卷预览
-</div>
+    <a class="add-btn" href="javascript:void(0);">添加题目</a>
 
+
+</div>
 <div v-cloak class="content-main preview-wrap">
     <div class="title">
         题目
     </div>
-
 </div>
 <script src="/mobile/js/jquery.min.js"></script>
 <script src="/mobile/js/common.js"></script>
@@ -33,6 +34,9 @@
     $(function(){
         mui.init();
         var appParam = iService.getAppParam();
+        $('.add-btn').on('click',function(){
+            window.
+        });
 
         function exitEdit(e){
             e.preventDefault();
@@ -59,9 +63,12 @@
         $.extend(param.data,appParam);
         $.JsonRpc(param,function(result){
             console.log(result);
-
+            if(!result.data.length){
+                var html_tips = '<p class="null-wrap">当前没有添加的题目</p>';
+                $(html_tips).appendTo('.content-main');
+                return false;
+            }
             var str_html = '';
-
             var question_arr = result.data;
             $.each(question_arr,function(k){
                 var quee_type = '单选题';
@@ -88,7 +95,7 @@
                 str_html +=
                         '<section class="questions-wrap choose-wrap">'+
                         '<div class="questions-item clearfix" data-type="'+question_arr[k].type+'">'+
-                        '<div><span class="num-now-wrap fl">'+(k+1)+'、</span></div><p class="question">('+quee_type+')'+question_arr[k].topic+'？<a href="reedit?qid='+question_arr[k].qid+'">编辑题目</a></p>'+
+                        '<div><span class="num-now-wrap fl">'+(k+1)+'、</span></div><p class="question">('+quee_type+')'+question_arr[k].topic+'？<a href="reedit?qid='+question_arr[k].qid+'&token='+appParam.token+'&llid='+appParam.llid+'">编辑题目</a></p>'+
                         '</div>'+
                         '<div class="option-item clearfix '+class_a_c+'" style="">'+
                         '<span class="'+class_a_c+'">A</span><p class="option-text">'+question_arr[k].option_a+'</p>'+

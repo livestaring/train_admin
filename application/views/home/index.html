@@ -301,9 +301,13 @@
 
     $(function(){
 
-        var play_time = "<?=$play['play']?>";
-        if(!play_time){
-            iService.showTiming(play_time,$('.time-tamp')[0]);
+        var live_status = "<?=$play['status']?>";
+
+        if(live_status==2){
+            var play_time = "<?=$play['play']?>";
+            if(play_time!=''){
+                iService.showTiming(play_time,$('.time-tamp')[0]);
+            }
         }
 
         $(".comment-input").keydown(function(e) {

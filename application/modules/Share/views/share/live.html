@@ -87,6 +87,10 @@
             border-radius: 5px;
             min-width: 30px;
             text-align: center;
+            font-size: 16px;
+        }
+        .top .host-sid i{
+            font-style: normal;
         }
         .comments-wrap .vcp-playing,.comments-wrap .vcp-player{
             margin: 0 auto;
@@ -492,7 +496,7 @@
                     <span class="fans-num"><?=$info['click']?></span>在线
                 </article>
             </div>
-            <span class="host-sid">ID:<?=$info['llid']?></span>
+            <span class="host-sid">已开播：<i id="live_time"></i></span>
         </section>
 
         <!--聊天内容-->
@@ -529,7 +533,7 @@
             </div>
             <span class="host-sid"><?=$info['llid']?></span>
         </section>
-        <span class="play-btn"></span>
+        <span class="play-btn" style="display: none;"></span>
         <span class="icon-ppt icon-open" style="display: none;"></span>
     </div>
 
@@ -621,47 +625,57 @@
 
     sessionStorage.sharepassword = 2;
 
-    if(password!=0){
-        $('#pass-in').show();
-        function successFunc(data){
-            console.log(data);
-            if(data.code==200){
-                $('#pass-in').hide();
-                $.getScript("/share/js/im_visit.js");
-            }else
-            if(data.code == 400){
-                mui.alert(data.data.message,' ',function(){
-                    sessionStorage.sharepassword = '1'; //1代表由于密码错误而刷新
-                    checkPassword();
-//                    window.location.href = location.href.split('&')[0]+'&time='+((new Date()).getTime());
-                    //location.reload();
-                });
-                return false;
-            }
+    var live_status = "<?=$info['status']?>"; // 2 直播，9.回放 ，5.结束
+    if(live_status==2){
+        var play_time = "<?=$info['play']?>";
+        if(play_time!=''){
+            iService.showTiming(play_time,$('#live_time')[0]); //开播时间
         }
-
-        function checkPassword(){
-            mui.prompt('','请输入观看密码','请输入观看密码',['确认'],function(e){
-                if (e.index == 0) {
-                    var param = {
-                        postData:'share/share/password',
-                        data:{
-                            llid:"<?=$info['llid']?>",
-                            password:$('input[type=password]').val()
-                        }
-                    };
-                    $.JsonRpc(param, successFunc);
-                }
-            },'div');
-            document.querySelector('.mui-popup-input input').autocomplete='new-password';
-            document.querySelector('.mui-popup-input input').type='password';
-            $(document.querySelector('.mui-popup-input input')).attr({maxlength:"6"});
-        }
-        checkPassword();
-    }else {
-        $('#pass-in').hide();
-        $.getScript("/share/js/im_visit.js");
     }
+
+    if(live_status==2||live_status==9){
+        if(password!=0){
+            $('#pass-in').show();
+            function successFunc(data){
+                console.log(data);
+                if(data.code==200){
+                    $('#pass-in').hide();
+                    $.getScript("/share/js/im_visit.js");
+                }else
+                if(data.code == 400){
+                    mui.alert(data.data.message,' ',function(){
+                        sessionStorage.sharepassword = '1'; //1代表由于密码错误而刷新
+                        checkPassword();
+                        //window.location.href = location.href.split('&')[0]+'&time='+((new Date()).getTime());
+                    });
+                    return false;
+                }
+            }
+
+            function checkPassword(){
+                mui.prompt('','请输入观看密码','请输入观看密码',['确认'],function(e){
+                    if (e.index == 0) {
+                        var param = {
+                            postData:'share/share/password',
+                            data:{
+                                llid:"<?=$info['llid']?>",
+                                password:$('input[type=password]').val()
+                            }
+                        };
+                        $.JsonRpc(param, successFunc);
+                    }
+                },'div');
+                document.querySelector('.mui-popup-input input').autocomplete='new-password';
+                document.querySelector('.mui-popup-input input').type='password';
+                $(document.querySelector('.mui-popup-input input')).attr({maxlength:"6"});
+            }
+            checkPassword();
+        }else {
+            $('#pass-in').hide();
+            $.getScript("/share/js/im_visit.js");
+        }
+    }
+
 
 </script>
 <!--<script src="/share/js/im_visit.js"></script>-->
@@ -707,7 +721,8 @@
             }
         });
 
-        if(live_code==2){
+        var str_control = 'none';
+            if(live_code==2){
             $('#play_video').show();
             play_wrap = 'play_video';
             live_url = "<?=$url['2']?>";
@@ -717,6 +732,7 @@
             play_wrap = 'back_video';
             live_url = "<?=$url['transcodeList'][0]['url']?>";
             live_flv_url = "<?=$url['transcodeList'][1]['url']?>";
+            str_control = 'system'
         }else{
             $('.playback-tips-wrap').show();
             live_url = "";
@@ -743,24 +759,29 @@
             $(".main").width(500).css({"position":"relative","overflow":"hidden"});
             live_width =500;
             live_height = live_width*16/9;
+            str_control = 'none';
+            $('#back_video .play-btn').show();
         }else {
             live_flv_url = "";
             live_width = window.screen.width;
             live_height = Math.ceil(live_width*16/9);
         }
 
+
+
         var player =  new TcPlayer(play_wrap, {
             "m3u8": live_url,
             "flv":  live_flv_url, //增加了一个flv的播放地址，用于PC平台的播放
             "autoplay" : false,      //iOS下safari浏览器是不开放这个能力的
             "coverpic" : {"style": "cover", "src": coverpic_src},
-            "controls":"none",
+            "controls":str_control,
             "live": live_flag,
             "x5_player":true,
             "x5_type":"h5",
             "x5_fullscreen":true,
             "width" :  live_width,
-            "height" : video_height,
+//            "height" : video_height,
+            "height" : andr_height,
             listener: function (msg) {
                 // console.log('listener',msg);
                 if(msg.type == 'error'){
@@ -771,41 +792,44 @@
                 var player_vcp = $(".vcp-player"),
                         player_video = $("video");
 
-                function playToggle (){
-                    if(player.playing()){
-                        play_btn.hide();
-                        tool_footer.show();
-                        /*if(live_code==2){
-                            if(btn_talk.is(':hidden')){
-                                icon_ppt.hide();
-                            }else {
-                                icon_ppt.show();
+                if(live_code==2||flag) {
+                    function playToggle (){
+                        if(player.playing()){
+                            play_btn.hide();
+                            tool_footer.show();
+                            /*if(live_code==2){
+                             if(btn_talk.is(':hidden')){
+                             icon_ppt.hide();
+                             }else {
+                             icon_ppt.show();
+                             }
+                             }else {
+                             icon_ppt.show();
+                             }*/
+
+                            shopping_wrap.show();
+                            if(isAndroid){
+                                player_vcp.attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
+                                player_video.attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
                             }
                         }else {
-                            icon_ppt.show();
-                        }*/
-
-                        shopping_wrap.show();
-                        if(isAndroid){
-                            player_vcp.attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
-                            player_video.attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
+                            shopping_wrap.hide();
+                            tool_footer.hide();
+                            play_btn.show();
+                            if(isAndroid){
+                                player_vcp.attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
+                                player_video.attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
+                            }
+                            icon_ppt.hide();
+                            swiper_wrap.hide();
                         }
-                    }else {
-                        shopping_wrap.hide();
-                        tool_footer.hide();
-                        play_btn.show();
-                        if(isAndroid){
-                            player_vcp.attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
-                            player_video.attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
-                        }
-                        icon_ppt.hide();
-                        swiper_wrap.hide();
                     }
+                    playToggle();
+                    play_btn.off("click").on("click",function(){
+                        player.play();
+                    });
                 }
-                playToggle();
-                play_btn.off("click").on("click",function(){
-                    player.play();
-                });
+
             }
         });
 

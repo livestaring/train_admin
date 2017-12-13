@@ -166,6 +166,35 @@ var iService = function(){
         return appData;
     }
 
+    function showTiming(time_stamp,time_wrap){
+        function addStr(str){
+            if(String(str).length==1){
+                str = '0'+str
+            }
+            return str;
+        }
+        var time_init = time_stamp.split(':');
+        function addTime(time_stamp){
+            var h = time_stamp[0],
+                m = time_stamp[1] ,
+                s = time_stamp[2];
+            s = parseInt(s) + 1;
+            if(s==60){
+                m = parseInt(m) + 1;
+                s = 0;
+            }
+            if(m==60){
+                h = parseInt(h) + 1;
+                m = 0;
+            }
+            time_stamp = addStr(h)+':'+addStr(m)+':'+addStr(s);
+            time_wrap.innerHTML = time_stamp;
+            setTimeout(function(){
+                addTime(time_stamp.split(':'));
+            },1000)
+        }
+        addTime(time_init);
+    }
     return{
         getUserAgent:getUserAgent,
         getQueryString:getQueryString,
@@ -178,10 +207,10 @@ var iService = function(){
         inputAnimate:inputAnimate,
         imgNoFind:imgNoFind,
         iosInput:iosInput,
-        getAppParam:getAppParam
+        getAppParam:getAppParam,
+        showTiming:showTiming
     }
 }();
-
 
 /*$('body').bind('contextmenu', function(e) {
     e.preventDefault();

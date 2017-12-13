@@ -12,6 +12,11 @@
     <link rel="stylesheet" href="/mobile/css/main_train.css">
     <script src="/mobile/js/flexible_css.debug.js"></script>
     <script src="/mobile/js/flexible.debug.js"></script>
+    <style>
+        #questions-form-wrap{
+            visibility: hidden;
+        }
+    </style>
 </head>
 <body>
 <div id="back-btn-wrap">
@@ -19,9 +24,10 @@
 </div>
 
 <div class="content-main">
+
     <form action="" data-qid="" id="questions-form-wrap" onsubmit="return false;">
         <div class="options-wrap multiple-wrap">
-            <label for="optionA">单选</label><input type="radio" value="1" name="type" checked id="">
+            <label for="optionA">单选</label><input type="radio" value="1" name="type" id="">
             <label for="optionB">多选</label><input value="2" type="radio" name="type" id="">
         </div>
         <ul class="questions-wrap">
@@ -50,6 +56,7 @@
 <script src="/mobile/js/autosize.js"></script>
 <script src="/mobile/js/jQueryValidate/jquery.validate.min.js"></script>
 <script src="/mobile/js/jQueryValidate/jquery.validate.method.js"></script>
+<script src="https://cdn.jsdelivr.net/vue/latest/vue.js"></script>
 
 <script>
     function exitEdit(){
@@ -78,9 +85,7 @@
 
             }else if(type==2){
                 $('input[name=correct-options]').attr('type','checkbox');
-
             }
-
         });
 
         $('input[name=correct-options]').on('change',function(){
@@ -96,7 +101,6 @@
         var appParam = iService.getAppParam();
 
         $(".back-btn").on('click',exitEdit);
-        $('textarea').autosize();
 
         //验证元素
         var validateElement = {
@@ -196,7 +200,8 @@
                 token = iService.getQueryString('token');
 
 
-        //题目预览
+
+        var input_option = $('input[name=correct-options]');
         var postdata = 'Question/edit';
         var param = {
             postData: postdata,
@@ -214,19 +219,35 @@
             if(data.code==200){
                 //该题目数据
 
-
-
+                questions_form.attr('data-type',data.data.type);
+                if(data.data.type==2){
+                    $('input[name=type]').get(1).checked = true;
+                    input_option.attr('type','checkbox');
+                }else {
+                    $('input[name=type]').get(0).checked = true;
+                    input_option.attr('type','radio');
+                }
+                var correct_arr = data.data.correct.split(',');
+                $.each(correct_arr,function(k){
+                    input_option.get(correct_arr[k]-1).checked = true;
+                });
+                $('#question').html(data.data.topic);
+                $('#contentA').html(data.data.option_a);
+                $('#contentB').html(data.data.option_b);
+                $('#contentC').html(data.data.option_c);
+                $('#contentD').html(data.data.option_d);
+                $('#questions-form-wrap').css('visibility','visible');
+                $('textarea').autosize();
                 modifyOrDel();
             }else{
                 mui.alert(data.data.message,' ',function(){});
             }
         }
 
-
 //        删除和修改
         function modifyOrDel(){
             //删除题目
-            btn_del.on('touchend,mousedown',function(){
+            btn_del.on('touchend mousedown',function(){
                 mui.confirm('确定删除此题目？', ['取消','确定'], function(e) {
                     if (e.index == 1) {
                         //删除题目
@@ -248,7 +269,7 @@
                             console.log(data);
                             if(data.code==200){
                                 mui.toast(data.data.message);
-                                location.href = '/question/preview';
+                                location.href = 'preview';
 
                             }else{
                                 mui.alert(data.data.message,' ',function(){});
@@ -261,7 +282,7 @@
             });
 
             //提交题目
-            btn_submit.on('touchend,mousedown',function(){
+            btn_submit.on('touchend mousedown',function(){
                 $("#questions-form-wrap").validate(validateElement);
                 if(!$("#questions-form-wrap").valid()){
                     return false;
@@ -308,7 +329,7 @@
                     console.log(data);
                     if(data.code==200){
                         mui.toast(data.data.message);
-                        location.href = '/question/preview';
+                        location.href = 'preview';
 
                     }else{
                         mui.alert(data.data.message,' ',function(){});
