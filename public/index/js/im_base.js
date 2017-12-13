@@ -1,5 +1,5 @@
 
-var selSessHeadUrl = "http://livetrain-1253124583.cosbj.myqcloud.com/log.png"; //默认群组头像
+var selSessHeadUrl = "http://img.livestaring.com/log.png"; //默认群组头像
 
 
 /*
