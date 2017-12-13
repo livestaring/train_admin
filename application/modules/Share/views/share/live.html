@@ -478,7 +478,7 @@
 
 <script>
     function imgNoFind(that){
-        that.setAttribute('src','/index/img/logo.png');
+        that.setAttribute('src','http://img.livestaring.com/log.png');
     }
 </script>
 <body>
@@ -594,7 +594,7 @@
             'identifier': "<?=$user['udid']?>", //当前用户ID,必须是否字符串类型，选填
             'identifierNick': "<?=$user['nickname']?>", //当前用户昵称，选填
             'userSig': "<?=$user['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
-            'headurl': "", //当前用户默认头像，选填
+            'headurl': "<?=$user['avatar']?>", //当前用户默认头像，选填
         };
         return loginInfo;
     }
