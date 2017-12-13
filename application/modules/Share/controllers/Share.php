@@ -25,7 +25,7 @@ class ShareController extends Controller
         $udid = mt_rand(100000000, 999999999);
         $user['nickname'] = '学员'.substr($udid,-3);
         $user['udid'] = $udid;
-        $user['avatar'] = 'http://train.livestaring.com/index/img/logo.png';
+        $user['avatar'] = 'http://livetrain-1253124583.cosbj.myqcloud.com/log.png';
         if($info['status'] == 2){
             Db::name('live_list')->where(['id'=>$info['llid']])->inc('click')->setInc('viewing');
             $url = $this->getPlayUrl($info['channel']);
