@@ -539,22 +539,12 @@
 
     <div class="swiper-out-wrap">
         <div class="slide-wrap swiper-container swiper-container-horizontal">
-            <!-- Add Pagination -->
-            <!--<div class="top">
-                <span class="title">课件</span>
-                <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
-            </div>-->
             <div class="swiper-wrapper">
-                <div class="swiper-slide swiper-slide-active" style="background: url('/index/img/logo.png') center no-repeat; background-size: contain;">
-                    <!--<img class="avatar" src="/index/img/logo.png" >-->
-                </div>
-                <div class="swiper-slide swiper-slide-active" style="background: url('/index/img/logo.png') center no-repeat; background-size: contain;">
-                </div>
-                <div class="swiper-slide swiper-slide-active" style="background: url('/index/img/logo.png') center no-repeat; background-size: contain;">
-                </div>
+                <?php foreach($info['annex'] as $v):?>
+                <div class="swiper-slide swiper-slide-active" style="background: url('<?=$v?>') center no-repeat; background-size: contain;"></div>
+                <?php endforeach;?>
             </div>
                 <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
-            <!-- Add Arrows -->
             <div class="swiper-button-next"></div>
             <div class="swiper-button-prev"></div>
         </div>
