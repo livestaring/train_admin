@@ -12,6 +12,11 @@ Yaf_Loader::import(EXTEND_PATH.'/qvideo/Videos.php');
 
 class ShareController extends Controller
 {
+    public function init()
+    {
+        $this->session = Yaf_Session::getInstance();
+    }
+
     public function liveAction()
     {
         $llid=$this->getRequest()->get("llid");
@@ -20,18 +25,25 @@ class ShareController extends Controller
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.id'=>$llid])
             ->find();
-        $user['sdkAppID'] = 1400043256;
-        $user['accountType'] = 17845;
-        $udid = mt_rand(100000000, 999999999);
-        $user['nickname'] = '学员'.substr($udid,-3);
-        $user['udid'] = $udid;
-        $user['avatar'] = 'http://img.livestaring.com/log.png';
         if($info['status'] == 2){
-            Db::name('live_list')->where(['id'=>$info['llid']])->inc('click')->setInc('viewing');
+            $play = Db::name('live_list')->field('SEC_TO_TIME(TIMESTAMPDIFF(SECOND,play_time,NOW())) as play')->where(['id' => $llid])->find();
+            $info['play'] = $play['play'];
             $url = $this->getPlayUrl($info['channel']);
-            $message = new Messages();
-            $user['tim'] = $message->usrsig($user['udid']);
-            $message->account_import([(string)$user['udid'],$user['nickname'],$user['avatar']]);
+            if(!$this->session->user){
+                Db::name('live_list')->where(['id'=>$info['llid']])->inc('click')->setInc('viewing');
+                $user['sdkAppID'] = 1400043256;
+                $user['accountType'] = 17845;
+                $udid = mt_rand(100000000, 999999999);
+                $user['nickname'] = '学员'.substr($udid,-3);
+                $user['udid'] = $udid;
+                $user['avatar'] = 'http://img.livestaring.com/log.png';
+                $message = new Messages();
+                $user['tim'] = $message->usrsig($user['udid']);
+                $message->account_import([(string)$user['udid'],$user['nickname'],$user['avatar']]);
+                $this->session->user=$user;
+            }else{
+                $user = $this->session->user;
+            }
         }elseif ($info['status'] == 9){
             $video = new Videos();
             $url = $video->getVideoInfo($info['video']);
