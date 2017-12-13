@@ -536,7 +536,7 @@
         <span class="play-btn" style="display: none;"></span>
         <span class="icon-ppt icon-open" style="display: none;"></span>
     </div>
-
+    <?php if($info['annex']):?>
     <div class="swiper-out-wrap">
         <div class="slide-wrap swiper-container swiper-container-horizontal">
             <div class="swiper-wrapper">
@@ -549,6 +549,7 @@
             <div class="swiper-button-prev"></div>
         </div>
     </div>
+    <?php endif;?>
 
     <!--直播结束页面展示-->
     <div class="playback-tips-wrap" style="display: none;">
