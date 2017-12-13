@@ -47,7 +47,9 @@ class ShareController extends Controller
         }elseif ($info['status'] == 9){
             $video = new Videos();
             $url = $video->getVideoInfo($info['video']);
+            $user = [];
         }else{
+            $user = [];
             $url = [];
         }
         if($info['view']){
