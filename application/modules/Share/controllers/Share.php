@@ -17,6 +17,52 @@ class ShareController extends Controller
         $this->session = Yaf_Session::getInstance();
     }
 
+    public function indexAction()
+    {
+        $llid=$this->getRequest()->get("llid");
+        $info = Db::name('live_list')
+            ->field('ll.id as llid,ll.name,if(ll.password,1,0) as password,ll.status,ll.play,ll.viewing,ud.nickname,ud.avatar')->alias('ll')
+            ->join('users_detail ud','ll.udid = ud.id')
+            ->where(['ll.id'=>$llid])
+            ->find();
+        if($info['status'] == 2){
+            $this->redirect('live?llid='.$llid);
+            exit;
+        }
+        if($info['status'] == 9){
+            $this->redirect('back?llid='.$llid);
+            exit;
+        }
+        $this->getView()->assign("info", $info);
+    }
+
+    public function backAction()
+    {
+        $llid=$this->getRequest()->get("llid");
+        $info = Db::name('live_list')
+            ->field('ll.id as llid,if(ll.password,1,0) as password,ll.view,ll.viewing,ll.status,ll.annex,ll.image,ll.video,ud.nickname,ud.avatar')->alias('ll')
+            ->join('users_detail ud','ll.udid = ud.id')
+            ->where(['ll.id'=>$llid])
+            ->find();
+        Db::name('live_list')->where(['id'=>$llid])->setInc('viewing');
+        if($info['status'] != 9){
+            $this->redirect('index?llid='.$llid);
+            exit;
+        }
+        if($info['view']){
+            $info['annex'] = json_decode($info['annex'],true);
+        }else{
+            $info['annex'] = [];
+        }
+        $video = new Videos();
+        $url = $video->getVideoInfo($info['video']);
+        $user['sdkAppID'] = 1400043256;
+        $user['accountType'] = 17845;
+        $this->getView()->assign("url", $url);
+        $this->getView()->assign("user", $user);
+        $this->getView()->assign("info", $info);
+    }
+
     public function liveAction()
     {
         $llid=$this->getRequest()->get("llid");
@@ -25,31 +71,29 @@ class ShareController extends Controller
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.id'=>$llid])
             ->find();
-        $user['sdkAppID'] = 1400043256;
-        $user['accountType'] = 17845;
-        if($info['status'] == 2){
-            $play = Db::name('live_list')->field('SEC_TO_TIME(TIMESTAMPDIFF(SECOND,play_time,NOW())) as play')->where(['id' => $llid])->find();
-            $info['play'] = $play['play'];
-            $url = $this->getPlayUrl($info['channel']);
-            if(!$this->session->user){
-                Db::name('live_list')->where(['id'=>$info['llid']])->inc('click')->setInc('viewing');
-                $udid = mt_rand(100000000, 999999999);
-                $user['nickname'] = '学员'.substr($udid,-3);
-                $user['udid'] = $udid;
-                $user['avatar'] = 'http://img.livestaring.com/log.png';
-                $message = new Messages();
-                $user['tim'] = $message->usrsig($user['udid']);
-                $message->account_import([(string)$user['udid'],$user['nickname'],$user['avatar']]);
-                $this->session->user=$user;
-            }else{
-                $user = $this->session->user;
-            }
-        }elseif ($info['status'] == 9){
-            $video = new Videos();
-            $url = $video->getVideoInfo($info['video']);
-        }else{
-            $url = [];
+        if($info['status'] != 2){
+            $this->redirect('index?llid='.$llid);
+            exit;
         }
+        $play = Db::name('live_list')->field('SEC_TO_TIME(TIMESTAMPDIFF(SECOND,play_time,NOW())) as play')->where(['id' => $llid])->find();
+        $info['play'] = $play['play'];
+        $url = $this->getPlayUrl($info['channel']);
+        if(!$this->session->user){
+            Db::name('live_list')->where(['id'=>$info['llid']])->inc('click')->setInc('viewing');
+            $user['sdkAppID'] = 1400043256;
+            $user['accountType'] = 17845;
+            $udid = mt_rand(100000000, 999999999);
+            $user['nickname'] = '学员'.substr($udid,-3);
+            $user['udid'] = $udid;
+            $user['avatar'] = 'http://img.livestaring.com/log.png';
+            $message = new Messages();
+            $user['tim'] = $message->usrsig($user['udid']);
+            $message->account_import([(string)$user['udid'],$user['nickname'],$user['avatar']]);
+            $this->session->user=$user;
+        }else{
+            $user = $this->session->user;
+        }
+
         if($info['view']){
             $info['annex'] = json_decode($info['annex'],true);
         }else{
