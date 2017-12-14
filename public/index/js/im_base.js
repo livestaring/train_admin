@@ -267,6 +267,88 @@ function applyJoinBigGroup(groupId) {
     );
 }
 
+//礼物队列
+function GiftQueue() {
+    //初始化队列（使用数组实现）
+    var giftMsg = [];
+
+    //向队列（尾部）中插入元素
+    this.enqueue = function(element) {
+        giftMsg.push(element);
+    };
+    //从队列（头部）中弹出一个元素，并返回该元素
+    this.dequeue = function() {
+        return giftMsg.shift();
+    };
+    //查看队列最前面的元素（数组中索引为0的元素）
+    this.front = function() {
+        return giftMsg[0];
+    };
+    //查看队列是否为空，如果为空，返回true；否则返回false
+    this.isEmpty = function() {
+        return giftMsg.length == 0;
+    };
+    //查看队列的长度
+    this.size = function() {
+        return giftMsg.length;
+    };
+    //查看队列
+    this.print = function() {
+    //以字符串形势返回
+    return giftMsg.toString();
+    }
+}
+var queue = new GiftQueue();
+//礼物动画
+var gift_wrap = $('#gift-show-wrap');
+function giftShow(msg_id,gift_id,send_num){
+
+    if(!queue.isEmpty()){
+        var msg_front = queue.dequeue();
+        var gift_msg= msg_front.msg.split(",");
+        if(msg_id==msg_front.nickName&&gift_msg[1]==gift_id){
+            send_num += 1;
+            var num_el = gift_wrap.children('li').first().find('.gift-num');
+            num_el.removeClass('scale-start').hide().html('X'+send_num).show().addClass('scale-start');
+            //num_el.hide();
+            //num_el.html('X'+send_num).show().addClass('scale-start');
+
+        }else {
+            send_num = 1;
+            msg_id = msg_front.nickName;
+            gift_id = gift_msg[1];
+            gift_wrap.empty();
+            var gift_li =
+                '<li>'+
+                '<img class="fans-avatar" src="'+msg_front.headPic+'" alt="" onerror="iService.imgNoFind(this)"/>'+
+                '<div class="fans-info">'+
+                '<h3>'+msg_front.nickName+'</h3>'+
+                '<p>送了一个'+gift_msg[2]+'</p>'+
+                '</div>'+
+                '<img class="gift-img" src="'+gift_msg[3]+'" alt="" />'+
+                    '<span class="gift-num">X'+send_num+'</span>'+
+                '</li>';
+            gift_wrap.html(gift_li);
+            gift_wrap.children('li').first().animate({'left':'20px'},function(){
+                var li_this = $(this);
+                li_this.find('.gift-num').show().addClass('scale-start');
+            });
+        }
+        setTimeout(function(){
+            giftShow(msg_id,gift_id,send_num);
+        },1000);
+    }else {
+        send_num = 0;
+        if(gift_wrap.children('li').length!=0){
+            gift_wrap.empty();
+        }
+        setTimeout(function(){
+            giftShow('',0);
+        },1000);
+    }
+}
+giftShow('','',0);
+
 //显示消息（群普通+点赞+提示+红包）
 function showMsg(msg) {
     var isSelfSend, fromAccount, fromAccountNick, sessType, subType;
@@ -415,6 +497,25 @@ function showMsg(msg) {
                 '</li>';
             $(tpl6).appendTo(ul);
             scrollAuto($(".comments-wrap"));
+            queue.enqueue(msg_test);
+
+
+           /* var gift_li =
+                    '<li>'+
+                    '<img class="fans-avatar" src="'+msg_test.headPic+'" alt="" onerror="iService.imgNoFind(this)"/>'+
+                    '<div class="fans-info">'+
+                    '<h3>'+msg_test.nickName+'</h3>'+
+                    '<p>送了一个'+gift_msg[2]+'</p>'+
+                    '</div>'+
+                    '<img class="gift-img" src="'+gift_msg[3]+'" alt="" />'+
+                    //'<span class="gift-num">X2</span>'+
+                    '</li>';
+            $('#gift-show-wrap').html(gift_li);
+            $('#gift-show-wrap li:first').animate({'left':'50px'},function(){
+                //$('#gift-show-wrap li:first').find('.gift-num').show().addClass('scale-start');
+                var li_this = $(this);
+                setTimeout(function(){li_this.hide();},1000);
+            });*/
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:  //9
             break;

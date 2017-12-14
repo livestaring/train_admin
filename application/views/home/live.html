@@ -69,6 +69,17 @@
             <div id="video-train">
                 <span class="icon-fullscreen"></span>
                 <div class="tips-wrap"></div>
+                <ul id="gift-show-wrap">
+                    <li>
+                        <img class="fans-avatar" src="flower_mark.png" alt="" />
+                        <div class="fans-info">
+                            <h3>Wakeup</h3>
+                            <p>送一个鲜花</p>
+                        </div>
+                        <img class="gift-img" src="flower_mark.png" alt="" />
+                        <span class="gift-num">X2</span>
+                    </li>
+                </ul>
             </div>
         </div>
         <div class="live-right-content">
@@ -166,32 +177,38 @@
     var send_gift_btn = $("#btn-gift-send");
 
     send_gift_btn.on("click",function(){
-        setTimeout(function(){
-            var $gift_active = $(".gift-list").find("a.active");
-            var gift_src = $gift_active.find('img').attr('src');
-            if($gift_active[0]){
-                var cid = $gift_active.attr("data-cid");
-            }else {
-                alert("请先选择礼物");
-                return false;
+        if($(this).hasClass('disabled')){
+            return false;
+        }else {
+            send_gift_btn.addClass('disabled');
+            setTimeout(function(){
+                send_gift_btn.removeClass('disabled');
+            },300);
+        }
+        var $gift_active = $(".gift-list").find("a.active");
+        var gift_src = $gift_active.find('img').attr('src');
+        if($gift_active[0]){
+            var cid = $gift_active.attr("data-cid");
+        }else {
+            alert("请先选择礼物");
+            return false;
+        }
+        var gift_send_param = {
+            url:'Gift/giftSend',
+            data:{
+                llid:llid,
+                cid:cid
             }
-            var gift_send_param = {
-                url:'Gift/giftSend',
-                data:{
-                    llid:llid,
-                    cid:cid
-                }
-            };
-            $.JsonRpc(gift_send_param,function(data){
-                if(data.code==200){
+        };
+        $.JsonRpc(gift_send_param,function(data){
+            if(data.code==200){
 //            : "已向主播送出礼物,24,大礼包,http://train.img.livestaring.com/gift/4.png",
-                    onSendMsg(8,'已向主播送出礼物'+','+data.content.cid+','+$gift_active.attr('data-name')+','+gift_src);
+                onSendMsg(8,'已向主播送出礼物'+','+data.content.cid+','+$gift_active.attr('data-name')+','+gift_src);
 //                    $gift_active.removeClass("active");
-                }else {
-                    alert(data.data.message);
-                }
-            });
-        },500);
+            }else {
+                alert(data.data.message);
+            }
+        });
 
     });
 
