@@ -64,18 +64,20 @@
 
 <script>
     function exitEdit(){
+        var channelType = iService.getQueryString('channelType');
+        var llid = iService.getQueryString('llid');
+        var token = iService.getQueryString('token');
+        //channelType为1代表从预览页面跳入，否则则为第一次提交从app跳入
         var btnArray = ['确定', '取消'];
         mui.confirm('题目尚未提交，退出将会清除所有编辑，你确定退出吗', '退出编辑', btnArray, function(e) {
             if (e.index == 1) {
                 //继续答题 不做处理
             } else {
-                window.history.go(-1);
-
-                /*if(iService.getUserAgent().isiOS){
-                    editFinishPaper(0);
+                if(channelType==1){
+                    window.location.href = 'preview?token='+token+'&llid='+llid+'';
                 }else {
-                    h5button.editFinishPaper(0);
-                }*/
+                    window.history.go(-1);
+                }
             }
         });
     }
@@ -319,6 +321,7 @@
             console.log(que_b); //多选答案
 
             var llid = iService.getQueryString('llid');
+            var token = iService.getQueryString('token');
 
             var postdata = 'Question/addQuestionPost';
             var param = {
@@ -335,7 +338,8 @@
                 if(data.code==200){
                     mui.toast(data.data.message);
                     setTimeout(function(){
-                        location.href = '/Prior/my';
+                        window.location.href = '/Prior/preview?llid='+llid+'';
+//                        location.href = '/Prior/my';
                     },1500);
                 }else if(data.code==401){
                     $('.edit-btn-wrap').css('visibility','hidden');
