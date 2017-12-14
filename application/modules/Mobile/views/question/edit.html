@@ -58,15 +58,23 @@
 
 <script>
     function exitEdit(){
+        var channelType = iService.getQueryString('channelType');
+        var llid = iService.getQueryString('llid');
+        var token = iService.getQueryString('token');
+        //channelType为1代表从预览页面跳入，否则则为第一次提交从app跳入
         var btnArray = ['确定', '取消'];
         mui.confirm('题目尚未提交，退出将会清除所有编辑，你确定退出吗', '退出编辑', btnArray, function(e) {
             if (e.index == 1) {
             //继续答题 不做处理
             } else {
-                if(iService.getUserAgent().isiOS){
-                    editFinishPaper(0);
+                if(channelType==1){
+                    window.location.href = 'preview?token='+token+'&llid='+llid+'';
                 }else {
-                    h5button.editFinishPaper(0);
+                    if(iService.getUserAgent().isiOS){
+                        editFinishPaper(0);
+                    }else if(iService.getUserAgent().isAndroid){
+                        h5button.editFinishPaper(0);
+                    }
                 }
             }
         });
@@ -175,7 +183,7 @@
 
         function emptyQuestion(que_cur){
             $('input[name=correct-options]').attr("checked",false);
-            $('input[name=type]').get(0).checked = true;
+//            $('input[name=type]').get(0).checked = true;
             $(".questions-wrap").html(
                     '<li class="questions-item clearfix"><span class="fl">'+(que_cur+1)+'</span> <textarea name="question" id="question" placeholder="编辑题目"></textarea></li>'+
                     '<li class="option-item clearfix"><span class="fl">A</span> <textarea name="contentA" id="contentA" placeholder="编辑选项内容"></textarea></li>'+
@@ -335,11 +343,7 @@
                 if(data.code==200){
                     mui.toast(data.data.message);
                     setTimeout(function(){
-                        if(iService.getUserAgent().isiOS){
-                            editFinishPaper(0);
-                        }else {
-                            h5button.editFinishPaper(0);
-                        }
+                        window.location.href = 'preview?token='+token+'&llid='+llid+'';
                     },1500);
                 }else if(data.code==401){
                     $('.edit-btn-wrap').css('visibility','hidden');

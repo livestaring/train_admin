@@ -60,7 +60,10 @@
 
 <script>
     function exitEdit(){
-        var btnArray = ['确定', '取消'];
+        var llid = iService.getQueryString('llid'),
+            token = iService.getQueryString('token');
+        window.location.href = 'preview?token='+token+'&llid='+llid+'';
+        /*var btnArray = ['确定', '取消'];
         mui.confirm('题目尚未提交，退出将会清除所有编辑，你确定退出吗', '退出编辑', btnArray, function(e) {
             if (e.index == 1) {
             //继续答题 不做处理
@@ -71,7 +74,7 @@
                     h5button.editFinishPaper(0);
                 }
             }
-        });
+        });*/
     }
     $(function(){
         mui.init();
@@ -269,8 +272,7 @@
                             console.log(data);
                             if(data.code==200){
                                 mui.toast(data.data.message);
-                                location.href = 'preview';
-
+                                window.location.href = 'preview?token='+token+'&llid='+llid+'';
                             }else{
                                 mui.alert(data.data.message,' ',function(){});
                             }
@@ -329,7 +331,7 @@
                     console.log(data);
                     if(data.code==200){
                         mui.toast(data.data.message);
-                        location.href = 'preview';
+                        window.location.href = 'preview?token='+token+'&llid='+llid+'';
 
                     }else{
                         mui.alert(data.data.message,' ',function(){});

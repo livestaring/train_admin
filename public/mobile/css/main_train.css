@@ -242,7 +242,7 @@ button:enabled:active {
 #back-btn-wrap .add-btn {
   position: absolute;
   line-height: 44px;
-  right: 0.133333rem;
+  right: 10px;
   color: #fff;
   /*background: url("../img/icon-back.png") center center no-repeat;*/
 }
@@ -2313,8 +2313,16 @@ p.content-sub {
   margin-bottom: 0;
 }
 
-.preview-wrap .choose-wrap .questions-item p.question {
-  margin-left: 0.533333rem;
+[data-dpr="1"] .preview-wrap .choose-wrap .questions-item p.question {
+  margin-left: 20px;
+}
+
+[data-dpr="2"] .preview-wrap .choose-wrap .questions-item p.question {
+  margin-left: 40px;
+}
+
+[data-dpr="3"] .preview-wrap .choose-wrap .questions-item p.question {
+  margin-left: 60px;
 }
 
 .btn-del {

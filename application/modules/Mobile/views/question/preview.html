@@ -31,29 +31,25 @@
 <script src="/mobile/js/jrrpc.js"></script>
 
 <script>
+    function exitEdit(e){
+        e.preventDefault();
+        //回到app
+        if(iService.getUserAgent().isiOS){
+            FinishPaper(0);
+        }else {
+            h5button.FinishPaper(0);
+        }
+    }
+</script>
+<script>
     $(function(){
         mui.init();
         var appParam = iService.getAppParam();
         $('.add-btn').on('click',function(){
-            window.
+            window.location.href = 'edit?token='+appParam.token+'&llid='+appParam.llid+'&channelType=1';
         });
 
-        function exitEdit(e){
-            e.preventDefault();
-            var btnArray = ['退出', '继续答题'];
-            mui.confirm('选择退出之前所答题目将全部清除，你确定退出吗', '退出答题', btnArray, function(e) {
-                if (e.index == 1) {
-//                    继续答题
-                } else {
-//                    回到app
-                    if(iService.getUserAgent().isiOS){
-                        FinishPaper();
-                    }else {
-                        h5button.FinishPaper();
-                    }
-                }
-            });
-        }
+        $(".back-btn").on('click',exitEdit);
 
         var param = {
             postData:'Question/preview',
