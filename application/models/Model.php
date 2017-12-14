@@ -580,7 +580,7 @@ class ModelModel
     public function previewAction($llid,$user)
     {
         $data = Db::name('question')
-            ->field('id as qid,topic,option_a,option_b,option_c,option_d,type,correct')
+            ->field('id as qid,llid,topic,option_a,option_b,option_c,option_d,type,correct')
             ->where(['firm'=>$user['firm'],'udid'=>$user['id'],'llid'=>$llid,'status'=>1])
             ->order('id asc')
             ->select();

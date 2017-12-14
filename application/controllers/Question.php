@@ -167,7 +167,6 @@ class QuestionController extends Controller
         $llid=$this->getRequest()->get("llid");
         $qid=$this->getRequest()->get("qid");
         $edit = $this->model->editQuestionAction($llid,$qid,$this->authentication['data']);
-
         $this->getView()->assign("edit", $edit);
         $this->getView()->assign("title", '修改');
     }
