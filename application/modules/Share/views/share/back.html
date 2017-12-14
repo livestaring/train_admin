@@ -288,11 +288,10 @@
 <script>
 
     function getLogInfo (){
-        //调用后台接口得到用户im信息以及视频状态
         var loginInfo = {
-            'sdkAppID': "<?=$user['sdkAppID']?>", //用户所属应用id,必填
-            'appIDAt3rd': "<?=$user['sdkAppID']?>", //用户所属应用id，必填
-            'accountType': "<?=$user['accountType']?>", //用户所属应用帐号类型，必填
+            'sdkAppID': "1400043256",
+            'appIDAt3rd': "1400043256",
+            'accountType': "17845",
         };
         return loginInfo;
     }
@@ -301,19 +300,15 @@
         nextButton: '.swiper-button-next',
         prevButton: '.swiper-button-prev',
         pagination: '.swiper-pagination',
-        observer:true, //修改swiper自己或子元素时，自动初始化swiper
-        observeParents:true, //修改swiper的父元素时，自动初始化swiper
-//      autoplay:'1500',
+        observer:true,
+        observeParents:true,
         loop:true,
         paginationType: 'fraction',
         onInit: function(swiper){
         }
     });
-
     var password = "<?=$info['password']?>";
-
     sessionStorage.sharepassword = 2;
-
     if(password!=0){
         $('#pass-in').show();
         function successFunc(data){
@@ -323,13 +318,12 @@
             }else
             if(data.code == 400){
                 mui.alert(data.data.message,' ',function(){
-                    sessionStorage.sharepassword = '1'; //1代表由于密码错误而刷新
+                    sessionStorage.sharepassword = '1';
                     checkPassword();
                 });
                 return false;
             }
         }
-
         function checkPassword(){
             mui.prompt('','请输入观看密码','请输入观看密码',['确认'],function(e){
                 if (e.index == 0) {
@@ -351,19 +345,18 @@
     }else {
         $('#pass-in').hide();
     }
-
     $(function(){
         mui.init();
         var
                 play_btn = $(".play-btn"),
                 icon_ppt = $(".icon-ppt"),
                 swiper_wrap = $(".swiper-out-wrap"),
-                flag = IsPC(), //true为PC端，false为手机端
+                flag = IsPC(),
                 live_width = 0,
                 live_height = 0,
-                screen_height = window.screen.height,//屏幕高度
-                andr_height = screen_height - 20, //安卓手机视频高度设为满屏减去20
-                inner_height = window.innerHeight, //窗口的文档显示区的高度
+                screen_height = window.screen.height,
+                andr_height = screen_height - 20,
+                inner_height = window.innerHeight,
                 video_height = inner_height,
                 u = navigator.userAgent,
                 isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1,
@@ -393,7 +386,6 @@
             }
             return flag;
         }
-
         var player =  new TcPlayer(play_wrap, {
             "m3u8": "<?=$url['transcodeList'][0]['url']?>",
             "flv":  "<?=$url['transcodeList'][1]['url']?>", //增加了一个flv的播放地址，用于PC平台的播放

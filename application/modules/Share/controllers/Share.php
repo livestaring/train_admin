@@ -56,10 +56,7 @@ class ShareController extends Controller
         }
         $video = new Videos();
         $url = $video->getVideoInfo($info['video']);
-        $user['sdkAppID'] = 1400043256;
-        $user['accountType'] = 17845;
         $this->getView()->assign("url", $url);
-        $this->getView()->assign("user", $user);
         $this->getView()->assign("info", $info);
     }
 
