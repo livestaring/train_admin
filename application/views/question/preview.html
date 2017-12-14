@@ -85,10 +85,9 @@
 <script>
     $(function(){
         mui.init();
-        var appParam = iService.getAppParam();
         var llid = iService.getQueryString('llid');
         $('.add-btn').on('click',function(){
-            window.location.href = 'editquestion?llid='+appParam.llid+'&channelType=1';
+            window.location.href = '/question/addquestion?llid='+llid+'&channelType=1';
         });
 
         $(".back-btn").on('click',exitEdit);

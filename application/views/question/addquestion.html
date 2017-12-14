@@ -338,7 +338,7 @@
                 if(data.code==200){
                     mui.toast(data.data.message);
                     setTimeout(function(){
-                        window.location.href = '/Prior/preview?llid='+llid+'';
+                        window.location.href = '/Question/preview?llid='+llid+'';
 //                        location.href = '/Prior/my';
                     },1500);
                 }else if(data.code==401){
