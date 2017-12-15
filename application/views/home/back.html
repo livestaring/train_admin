@@ -2,7 +2,6 @@
 <link rel="stylesheet" href="/index/js/swiper/swiper.min.css">
 <link href="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.css" rel="stylesheet" type="text/css"/>
 <link href="/index/css/live.css" rel="stylesheet" type="text/css"/>
-<?php $annex = json_decode($play['annex'],true);?>
 <div class="main-content">
     <!--回放-->
     <div class="home-live-content clearfix">
@@ -17,7 +16,7 @@
                     <p class=""><?=$play['introduction']?></p>
                 </div>
             </div>
-            <?php if(!empty($annex) && $play['view']):?>
+            <?php if(!empty($play['annex'])):?>
 
             <!--禁止看课件start  php-define  -->
             <div class="slide-wrap swiper-container swiper-container-horizontal">
@@ -29,7 +28,7 @@
                 <i class="icon-plus am-icon-search-plus"></i>
                 <div class="swiper-wrapper">
 
-                    <?php foreach($annex as $v):?>
+                    <?php foreach($play['annex'] as $v):?>
                     <div class="swiper-slide swiper-slide-active" style="">
                         <img class="avatar" src="<?=$v?>" onerror = "iService.imgNoFind(this)">
                     </div>
