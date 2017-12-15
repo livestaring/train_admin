@@ -76,7 +76,9 @@ video,embed{
 
 }
 
-
+.vcp-volume-icon{
+    display: none!important;
+}
 
 /*#video-train .am-icon-expand{
     position: absolute;

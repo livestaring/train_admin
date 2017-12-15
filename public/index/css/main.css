@@ -583,9 +583,11 @@ div.scroll-wrap {
 .live-right-content .comment-list-wrap li .comment-info .comment{
     display: inline;
     color: #505050;
+    word-break: break-all;
 }
 .live-right-content .comment-list-wrap li .comment-info .nickname{
     color: #ccc;
+    white-space:nowrap;
 }
 /*send-gift*/
 .gift-wrap{
@@ -1372,6 +1374,7 @@ ul.pr-record-list li b{
 }
 .forum-detail-wrap .comment-tool-wrap{
     position: relative;
+    bottom: 0;
 }
 .forum-action-wrap{
     height: 36px;
