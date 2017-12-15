@@ -7,10 +7,21 @@ var iService = function(){
         var u = navigator.userAgent,
             isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1,
             isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/),
-            agent = {
-                isAndroid:isAndroid,
-                isiOS:isiOS
-            };
+            isPC = true,
+            Agents = ["Android", "iPhone",
+            "SymbianOS", "Windows Phone",
+            "iPad", "iPod"];
+        for (var v = 0; v < Agents.length; v++) {
+            if (u.indexOf(Agents[v]) > 0) {
+                isPC = false;
+                break;
+            }
+        }
+        var agent = {
+            isAndroid:isAndroid,
+            isiOS:isiOS,
+            isPC:isPC
+        };
         return agent;
     }
     //获取链接参数
