@@ -42,12 +42,12 @@ class ShareController extends Controller
     {
         $llid=$this->getRequest()->get("llid");
         $info = Db::name('live_list')
-            ->field('ll.id as llid,if(ll.password,1,0) as password,ll.view,ll.viewing,ll.status,ll.annex,ll.image,ll.video,ud.nickname,ud.avatar')->alias('ll')
+            ->field('ll.id as llid,if(ll.password,1,0) as password,ll.share,ll.view,ll.viewing,ll.status,ll.annex,ll.image,ll.video,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.id'=>$llid])
             ->find();
         Db::name('live_list')->where(['id'=>$llid])->setInc('viewing');
-        if($info['status'] != 9){
+        if($info['status'] != 9 || !$info['share']){
             $this->redirect('index?llid='.$llid);
             exit;
         }
@@ -70,7 +70,7 @@ class ShareController extends Controller
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.id'=>$llid])
             ->find();
-        if($info['status'] != 2){
+        if($info['status'] != 2 || !$info['share']){
             $this->redirect('index?llid='.$llid);
             exit;
         }
