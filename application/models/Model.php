@@ -58,7 +58,7 @@ class ModelModel
     public function liveAction($user)
     {
         $data = Db::name('live_list')
-            ->field('ll.id as llid,ll.name,ll.view,ll.share,ll.volume,ll.annex,ll.channel,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.click,ll.introduction,ud.nickname,ud.avatar')->alias('ll')
+            ->field('ll.id as llid,ll.name,ll.view,ll.share,ll.volume,ll.annex,ll.channel,ll.status,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.click,ll.introduction,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.firm'=>$user['firm'],'ll.password'=>0,'ll.status'=>2])
             ->order('ll.id desc')
