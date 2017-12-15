@@ -66,7 +66,7 @@ class ShareController extends Controller
     {
         $llid=$this->getRequest()->get("llid");
         $info = Db::name('live_list')
-            ->field('ll.id as llid,ll.name,if(ll.password,1,0) as password,ll.view,ll.play,ll.click,ll.viewing,ll.channel,ll.status,ll.annex,ll.image,ll.video,ud.nickname,ud.avatar')->alias('ll')
+            ->field('ll.id as llid,ll.name,if(ll.password,1,0) as password,ll.share,ll.view,ll.play,ll.click,ll.viewing,ll.channel,ll.status,ll.annex,ll.image,ll.video,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->where(['ll.id'=>$llid])
             ->find();
@@ -74,7 +74,6 @@ class ShareController extends Controller
             $this->redirect('index?llid='.$llid);
             exit;
         }
-        var_dump($info);die;
         $play = Db::name('live_list')->field('SEC_TO_TIME(TIMESTAMPDIFF(SECOND,play_time,NOW())) as play')->where(['id' => $llid])->find();
         $info['play'] = $play['play'];
         $url = $this->getPlayUrl($info['channel']);
