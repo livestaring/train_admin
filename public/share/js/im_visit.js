@@ -337,24 +337,9 @@ $(function(){
                 //主播正常关闭直播，离开直播间
                     window.location.href = location.href+'?time='+((new Date()).getTime());
                 break;
-            /*case webim.GROUP_MSG_SUB_TYPE.COMMON://群普通消息
-             var message = $.parseJSON(String(convertMsgtoHtml(msg)));
-             var nickName = message.nickName,
-             msg = message.msg,
-             userId = message.userId,
-             headPic= message.headPic,
-             userAction =  message.userAction;
-             contentSpan.innerHTML = nickName+": "+msg;
-             break;
-             case webim.GROUP_MSG_SUB_TYPE.REDPACKET://群红包消息
-             contentSpan.innerHTML = "[群红包消息]" + convertMsgtoHtml(msg);
-             break;
-             case webim.GROUP_MSG_SUB_TYPE.LOVEMSG://群点赞消息
-             //业务自己可以增加逻辑，比如展示点赞动画效果
-             contentSpan.innerHTML = "[群点赞消息]" + convertMsgtoHtml(msg);
-             //展示点赞动画
-             showLoveMsgAnimation();
-             break;*/
+            case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_SWIPER:  //10主播滑动轮播图
+                my_swiper.slideTo(parseInt(msg_test.msg)+1, 800, false);
+                break;
             case webim.GROUP_MSG_SUB_TYPE.TIP://群提示消息
                 contentSpan.innerHTML = "[群提示消息]" + convertMsgtoHtml(msg);
                 break;
