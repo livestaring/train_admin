@@ -361,13 +361,14 @@ $(function(){
         });
 
         //提交评论
+        var btn_com_send = $('.fd-wrap #btn-send');
+        var el_input_com = $('.comment-input');
         function commontCommit(){
-            var sid = $(this).attr('data-sid'),
-                avatar_src = $(this).attr('data-avatar'),
-                nickname = $(this).attr('data-nickname'),
-                content = $(this).siblings('.comment-input').val();
-
-            $(this).siblings('.comment-input').val('');
+            var sid = btn_com_send.attr('data-sid'),
+                avatar_src = btn_com_send.attr('data-avatar'),
+                nickname = btn_com_send.attr('data-nickname'),
+                content = btn_com_send.siblings('.comment-input').val();
+            btn_com_send.siblings('.comment-input').val('');
             var param = {
                 url:'society/commentPost',
                 data:{
@@ -377,7 +378,7 @@ $(function(){
             };
             function successFun(data){
                 if(data.code!=200){
-                    layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
+                    layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
                 }else {
                     $('b.comment-num').html(parseInt($('b.comment-num').html())+1);  //后台返回的条数或者 +1
                     $(
@@ -396,10 +397,9 @@ $(function(){
             }
             $.JsonRpc(param,successFun);
         }
-        $('.fd-wrap #btn-send').off('click').on('click',function(){
+        btn_com_send.off('click').on('click',function(){
             commontCommit();
         });
-        var el_input_com = $('.comment-input');
         el_input_com.off('keydown').on('keydown',function(event){
             if (event.keyCode == 13)
             {
