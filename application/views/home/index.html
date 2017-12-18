@@ -280,6 +280,13 @@
     });
     var llid = "<?=$play['llid']?>";
     var send_gift_btn = $("#btn-gift-send");
+    var el_input_send = $('#send_msg_text');
+    el_input_send.on('keydown',function(event){
+        if (event.keyCode == 13)
+        {
+            onSendMsg(1);
+        }
+    });
 
     send_gift_btn.on("click",function(){
         if($(this).hasClass('disabled')){
