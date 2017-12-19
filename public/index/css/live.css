@@ -80,6 +80,13 @@ video,embed{
     display: none!important;
 }
 
+/*覆盖*/
+.vcp-volume{
+    cursor: default;
+}
+.vcp-volume:hover .vcp-volume-bg, .vcp-volume:hover .vcp-slider-vertical{
+    display: none!important;
+}
 /*#video-train .am-icon-expand{
     position: absolute;
     right: 0;
