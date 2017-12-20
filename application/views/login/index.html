@@ -5,6 +5,7 @@
     <meta http-equiv="" content="*">
     <title>梦洁学院</title>
     <link rel="stylesheet" href="/index/css/reset.css">
+    <link rel="stylesheet" href="/index/js/layui-master/src/css/layui.css">
     <style>
         /*login start*/
         #login-wrap{
@@ -62,6 +63,15 @@
             margin: 70px auto 10px;
             cursor: pointer;
         }
+        .layui-anim-rotate{
+            display: inline-block;
+            width: 30px;
+            height: 50px;
+            line-height: 50px;
+        }
+        #login-wrap #sub-login.disabled{
+            background: #333;
+        }
     </style>
     <script type="text/javascript" src="/index/js/common.js"></script>
 </head>
@@ -84,6 +94,7 @@
         </div>
         <a class="btn-getCode fr" href="javascript:void(0)">点击获取验证码</a>
         <div id="sub-login">登录</div>
+
     </form>
 </div>
 <script type="text/javascript" src="/index/js/jquery.min.js"></script>
@@ -128,8 +139,10 @@
         });
 
         //登录
+        var btn_login = $('#sub-login'),el_input = $('input');
         var url2 = '/Login/signIn';
-        $('#sub-login').on('click', function(){
+        function logIn(){
+
             var param = {
                 firm:$('input[name=comp-code]').val(),
                 phone:$('input[name=phone]').val(),
@@ -137,13 +150,34 @@
             };
             $.post(url2, param,function(data) {
                 data = $.parseJSON(data);
-                console.log(data);
                 if(data.code!=200){
                     layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                    btn_login.removeClass('disabled');
+                    btn_login.html('登录');
                 }else {
                     location.reload();
                 }
             });
+        }
+        function callLogIn(){
+            if(btn_login.hasClass('disabled')){
+                return false;
+            }else {
+                btn_login.addClass('disabled');
+                btn_login.html('&nbsp;登录中&nbsp;<i class="layui-icon layui-anim layui-anim-rotate layui-anim-loop">&#xe63d;</i>');
+                setTimeout(function(){
+                    logIn();
+                },1000);
+            }
+        }
+        btn_login.on('click', function(){
+            callLogIn();
+        });
+        el_input.on('keydown',function(event){
+            if (event.keyCode == 13)
+            {
+                callLogIn();
+            }
         });
     });
 

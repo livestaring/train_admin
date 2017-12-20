@@ -361,14 +361,14 @@ $(function(){
         });
 
         //提交评论
-        $('.fd-wrap #btn-send').off('click').on('click',function(){
-
-            var sid = $(this).attr('data-sid'),
-                avatar_src = $(this).attr('data-avatar'),
-                nickname = $(this).attr('data-nickname'),
-                content = $(this).siblings('.comment-input').val();
-
-            $(this).siblings('.comment-input').val('');
+        var btn_com_send = $('.fd-wrap #btn-send');
+        var el_input_com = $('.comment-input');
+        function commontCommit(){
+            var sid = btn_com_send.attr('data-sid'),
+                avatar_src = btn_com_send.attr('data-avatar'),
+                nickname = btn_com_send.attr('data-nickname'),
+                content = btn_com_send.siblings('.comment-input').val();
+            btn_com_send.siblings('.comment-input').val('');
             var param = {
                 url:'society/commentPost',
                 data:{
@@ -378,24 +378,33 @@ $(function(){
             };
             function successFun(data){
                 if(data.code!=200){
-                    layer.msg(data.data.message, {icon: 1,anim: 6,time:2*1000});
+                    layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
                 }else {
                     $('b.comment-num').html(parseInt($('b.comment-num').html())+1);  //后台返回的条数或者 +1
                     $(
-                    '<li>'+
-                    '<div class="comment-info clearfix">'+
+                        '<li>'+
+                        '<div class="comment-info clearfix">'+
                         '<img class="avatar" src="'+avatar_src+'" alt="">&nbsp;'+
-                    '<span>'+nickname+'</span>'+
-                    '<i class="fr">'+iService.CurentTime()+'</i>'+
-                    '</div>'+
-                    '<p class="comment-font">'+content+'</p>'+
-                    '</li>'
+                        '<span>'+nickname+'</span>'+
+                        '<i class="fr">'+iService.CurentTime()+'</i>'+
+                        '</div>'+
+                        '<p class="comment-font">'+content+'</p>'+
+                        '</li>'
                     ).prependTo('.comment-list-wrap');
                     layer.msg('评论成功',{anim:0,time:1500});
                     //返回内容如下
                 }
             }
             $.JsonRpc(param,successFun);
+        }
+        btn_com_send.off('click').on('click',function(){
+            commontCommit();
+        });
+        el_input_com.off('keydown').on('keydown',function(event){
+            if (event.keyCode == 13)
+            {
+                commontCommit();
+            }
         });
 
         //子评论
