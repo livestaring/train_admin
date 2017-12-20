@@ -111,32 +111,60 @@
 <!--列表部分-->
 <div class="home-bot-wrap main-content">
     <div class="left-box">
-        <!--正在直播-->
-        <h1><span>正在直播</span><a class="fr" href="/Course/live">更多</a></h1>
-        <hr>
-        <ul class="live-list-wrap clearfix">
-            <?php foreach($live as $v):?>
-            <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/live?llid=<?=$v['llid']?>">
-                <a href="javascript:void(0);">
-                    <div class="pic-wrap">
-                        <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
-                        <p class="bot-description">
-                            <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
-                            <span class="fr"><?=$v['click']?>人</span>
-                        </p>
-                        <div class="opacity-wrap">
-                            <i class="icon-play"></i>
-                        </div>
-                    </div>
-                    <div class="font-wrap">
-                        <p><?=$v['name']?></p>
-                        <p>讲师：<?=$v['nickname']?></p>
-                    </div>
-                </a>
+        <!--会议-->
+        <div id="living-meeting">
+            <h1><span>视频会议</span><a class="fr" href="/Course/live">更多</a></h1>
+            <hr>
 
-            </li>
-            <?php endforeach;?>
-        </ul>
+            <ul class="live-list-wrap clearfix">
+                <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/live?llid=<?=$v['llid']?>">
+                    <a href="javascript:void(0);">
+                        <div class="pic-wrap">
+                            <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
+                            <p class="bot-description">
+                                <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
+                                <span class="fr"><?=$v['click']?>人</span>
+                            </p>
+                            <div class="opacity-wrap">
+                                <i class="icon-play"></i>
+                            </div>
+                        </div>
+                        <div class="font-wrap">
+                            <p><?=$v['name']?></p>
+                            <p>主播：<?=$v['nickname']?></p>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!--正在直播-->
+        <div id="living-wrap">
+            <h1><span>正在直播</span><a class="fr" href="/Course/live">更多</a></h1>
+            <hr>
+            <ul class="live-list-wrap clearfix">
+                <?php foreach($live as $v):?>
+                <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/live?llid=<?=$v['llid']?>">
+                    <a href="javascript:void(0);">
+                        <div class="pic-wrap">
+                            <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
+                            <p class="bot-description">
+                                <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
+                                <span class="fr"><?=$v['click']?>人</span>
+                            </p>
+                            <div class="opacity-wrap">
+                                <i class="icon-play"></i>
+                            </div>
+                        </div>
+                        <div class="font-wrap">
+                            <p><?=$v['name']?></p>
+                            <p>讲师：<?=$v['nickname']?></p>
+                        </div>
+                    </a>
+                </li>
+                <?php endforeach;?>
+            </ul>
+        </div>
+
         <!--预告-->
         <h1><span>精彩预告</span><a class="fr" href="/Course/prior">更多</a></h1>
         <hr>
