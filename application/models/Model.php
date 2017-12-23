@@ -10,6 +10,21 @@ Yaf_Loader::import(EXTEND_PATH.'/jpush/Client.php');
 
 class ModelModel
 {
+
+    public function meetingAction($firm,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists']  = Db::name('meeting')
+            ->field('m.id as mid,left(right(m.play_time, 17), 14) as play_time,if(m.password,1,0) as password,m.click,CONCAT(ud.nickname,"的视频会议") as name,ud.avatar')->alias('m')
+            ->join('users_detail ud','m.udid = ud.id')
+            ->where(['m.firm'=>$firm,'m.status'=>1])
+            ->page($page,$number)
+            ->order('m.id desc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('meeting')->where(['firm'=>$firm,'status'=>1])->count();
+        return $data;
+    }
+
     public function playAction($user,$llid)
     {
         $data = Db::name('live_list')
