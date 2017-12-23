@@ -35,11 +35,13 @@ class HomeController extends Controller
             $video['channel'] = $play['channel'];
             $this->getView()->assign("video", $video);
         }
+        $meeting = $this->model->meetingAction($this->authentication['data']['firm'],1,4);
         $prior = $this->model->priorListsAction($this->authentication['data'],1,4);
         $live = $this->model->liveListsAction($this->authentication['data'],1,4);
         $back = $this->model->backListsAction($this->authentication['data'],1,4);
         $excellent = $this->model->excellentAction($this->authentication['data']['firm'],1);
         $gift = $this->model->giftListsAction();
+        $this->getView()->assign("meeting", $meeting['lists']);
         $this->getView()->assign("play", $play);
         $this->getView()->assign("prior", $prior['lists']);
         $this->getView()->assign("live", $live['lists']);
