@@ -24,11 +24,18 @@ class MeetingController extends Controller
 
     public function indexAction()
     {
+        $page=$this->getRequest()->get("page");
+        $user = $this->authentication['data'];
+        $meeting = $this->model->meetingAction($user['firm'],$page);
+        $this->getView()->assign("meeting", $meeting);
         $this->getView()->assign("title", '会议列表');
     }
 
     public function liveAction()
     {
+        $mid=$this->getRequest()->get("mid");
+//        $backMeeting = $this->model->backMeetingAction($this->authentication['data'],$mid);
+//        $this->getView()->assign("backMeeting", $backMeeting);
         $this->getView()->assign("title", '观看会议');
     }
 }
