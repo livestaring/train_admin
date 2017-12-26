@@ -19,6 +19,7 @@ class HomeController extends Controller
         $this->model = new ModelModel();
         $this->meeting = new MeetingModel();
         $this->question = new QuestionModel();
+        $this->course = new CourseModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
@@ -38,9 +39,9 @@ class HomeController extends Controller
             $this->getView()->assign("video", $video);
         }
         $meeting = $this->meeting->listsAction($this->authentication['data']['firm'],1,4);
-        $prior = $this->model->priorListsAction($this->authentication['data'],1,4);
-        $live = $this->model->liveListsAction($this->authentication['data'],1,4);
-        $back = $this->model->backListsAction($this->authentication['data'],1,4);
+        $prior = $this->course->priorListsAction($this->authentication['data'],1,4);
+        $live = $this->course->liveListsAction($this->authentication['data'],1,4);
+        $back = $this->course->backListsAction($this->authentication['data'],1,4);
         $excellent = $this->question->excellentAction($this->authentication['data']['firm'],1);
         $gift = $this->model->giftListsAction();
         $this->getView()->assign("meeting", $meeting['lists']);
@@ -97,33 +98,6 @@ class HomeController extends Controller
         $this->getView()->assign("title", '回放');
     }
 
-    public function enrollAction()
-    {
-        if($this->getRequest()->isPost()){
-            $content = $this->getRequest()->getPost();
-            $validate = new Validate([
-                'llid' => 'require|number|egt:1|exist:live_list,id',
-            ]);
-            $validate->message([
-                'llid.require' => '课程不能为空',
-                'llid.number' => '课程类型错误',
-                'llid.egt' => '课程错误',
-                'llid.exist' => '课程不存在',
-            ]);
-            if ($validate->check($content)) {
-                $data = $this->model->enrollAction($content['llid'],$this->authentication['data']);
-                $code = 200;
-            }else{
-                $code = 400;
-                $data['message'] = $validate->getError();
-            }
-        }else{
-            $code = 500;
-            $data['message'] = '请求错误';
-            $content = $this->getRequest()->getRequest();
-        }
-        $this->returnApi($data,$code,$content);
-    }
 
     public function passwordAction()
     {

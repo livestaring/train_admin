@@ -17,8 +17,8 @@ class UserController extends Controller
             $this->redirect('/');
             exit;
         }
-        $this->model = new ModelModel();
         $this->question = new QuestionModel();
+        $this->user = new UserModel();
         $this->getView()->assign("user", $this->authentication['data']);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
     }
@@ -73,7 +73,7 @@ class UserController extends Controller
                         $path = 0;
                         $file = 0;
                     }
-                    $data = $this->model->editUserAction($data,$this->authentication['data']['id'],$path,$file);
+                    $data = $this->user->editAction($data,$this->authentication['data']['id'],$path,$file);
                     $redis = Yaf_Registry::get('redis');
                     $jsToken = json_decode($redis->get('User-'.$this->authentication['data']['phone']),true);
                     unset($jsToken['data']);
@@ -101,7 +101,7 @@ class UserController extends Controller
     public function recordAction()
     {
         $page=$this->getRequest()->get("page");
-        $record = $this->model->recordAction($this->authentication['data']['id'],$page);
+        $record = $this->user->recordAction($this->authentication['data']['id'],$page);
         $this->getView()->assign("record", $record);
         $this->getView()->assign("title", '充值记录');
     }
