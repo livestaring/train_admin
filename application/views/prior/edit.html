@@ -2,7 +2,7 @@
 
 <div class="pr-add-wrap main-content">
     <div class="pr-top-wrap clearfix">
-        <div class="left-title">人员列表</div>
+        <div class="left-title">企业人员列表</div>
         <span>培训设置</span>
 
     </div>
@@ -11,6 +11,7 @@
             <div class="s-check-wrap">
                 <input type="checkbox" name="s-checkbox" lay-filter="s-checkbox" lay-skin="primary" title="全选">
             </div>
+
             <div id="tel-wrap">
                 <div class="layui-inline">
                     <input class="tel-input" type="text" placeholder="添加推送人员手机">
@@ -19,24 +20,25 @@
             </div>
             <ul id="staff-user-add" class="staff-member-wrap" style="overflow: auto; max-height:280px">
                 <?php foreach($users['phone'] as $v):?>
-                <li data-pid="<?=$v['pid']?>"><?=$v['phone']?></li>
+                <li data-pid="<?=$v['pid']?>" <?php foreach($prior['phones'] as $u):?><?php if($v['pid'] == $u['pid']):?>class="active"<?php endif;?><?php endforeach;?>><?=$v['phone']?></li>
+
                 <?php endforeach;?>
             </ul>
             <h3 class="bot-title">企业人员列表</h3>
             <ul id="staff-company" class="staff-member-wrap" style="overflow: auto; height:360px">
                 <?php foreach($users['user'] as $v):?>
-                    <li data-udid="<?=$v['udid']?>"><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
+                <li data-udid="<?=$v['udid']?>" <?php foreach($prior['users'] as $u):?><?php if($v['udid'] == $u['udid']):?>class="active"<?php endif;?><?php endforeach;?>><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
                 <?php endforeach;?>
             </ul>
         </div>
         <div class="right-box fr">
             <div class="clearfix item-wrap">
-                <b>课程名称：</b>
-                <div class="layui-block item"><input class="layui-input" name="name" type="text" placeholder="培训名称"></div>
+                <b>课程名称：<input type="hidden" value="<?=$prior['live']['llid']?>" name="llid"></b>
+                <div class="layui-block item"><input class="layui-input" name="name" type="text" value="<?=$prior['live']['name']?>" placeholder="培训名称"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>开播日期：</b>
-                <div class="layui-inline item"><input class="layui-input" name="date" id="advance_date" readonly="readonly" placeholder="开播日期" type="text"></div>
+                <div class="layui-inline item"><input class="layui-input" readonly="readonly" name="date" id="advance_date" placeholder="开播日期" type="text"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>开播时间：</b>
@@ -44,46 +46,53 @@
             </div>
             <div class="clearfix item-wrap">
                 <b>培训对象：</b>
+                <?php $udid=$pid=[]?>
+                <?php if($prior['users']):?>
+                <?php foreach($prior['users'] as $v):?>
+                <?php $udid[] = $v['udid'];?>
+                <?php $nickname = $nickname.$v['nickname'].'  ；'?>
+                <?php endforeach;?>
+                <?php endif;?>
+                <?php if($prior['phones']):?>
+                <?php foreach($prior['phones'] as $v):?>
+                <?php $pid[] = $v['pid'];?>
+                <?php $nickname = $nickname.$v['phone'].'  ；'?>
+                <?php endforeach;?>
+                <?php endif;?>
                 <div class="staff-out-wrap">
                     <div class="layui-block item">
-                        <textarea  data-notify="" data-phone="" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"></textarea>
+                        <textarea  data-notify="<?=implode(',',$udid);?>"  data-phone="<?=implode(',',$pid);?>" id="staff-obj" class="layui-textarea disabled" readonly="" placeholder="从左侧选择培训对象"><?=$nickname?></textarea>
                     </div>
                     <div class="layui-block item">
-                        <textarea  name="section" id="staff-obj-add" class="layui-textarea" placeholder="手动添加培训对象"></textarea>
+                        <textarea  name="section" id="staff-obj-add" class="layui-textarea"  placeholder="手动添加培训对象"></textarea>
                     </div>
                 </div>
             </div>
             <div class="clearfix item-wrap">
                 <b>培训人数：</b>
-                <div class="layui-block item"><input class="layui-input" name="number" type="text" placeholder="培训人数"></div>
+                <div class="layui-block item"><input class="layui-input"  name="number" type="text" placeholder="培训人数" value="<?=$prior['live']['number']?>"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>房间密码：</b>
-                <div class="layui-block item"><input class="layui-input" name="password" autocomplete="new-password" type="password" placeholder="无需密码可不填写"></div>
+                <div class="layui-block item"><input class="layui-input" name="password" autocomplete="new-password" type="password" value="<?php if(!empty($prior['live']['password'])):?><?=$prior['live']['password']?><?php endif;?>"  placeholder="无需密码可不填写"></div>
             </div>
             <div class="clearfix item-wrap">
                 <b>课件上传：</b>
                 <div class="layui-block item">
                     <a href="javascript:void(0);" id="upload_btn_wrap"> <i class="icon iconfont icon-lianjie"></i>添加图片&nbsp;|<input id="upload_btn" multiple="multiple"  type="file" accept="image/jpg,image/jpeg,image/png"></a>
-                    <span style="display: inline-block; overflow: hidden;">已上传<i id="upload-num">0</i></span>
+                    <span style="display: inline-block; overflow: hidden;">已上传<i id="upload-num"><?=count($prior['live']['annex'])?></i>张图片</span>
                     <i class="layui-icon layui-anim layui-anim-rotate layui-anim-loop loopNone" style="height: 48px;line-height: 48px; margin-left:8px; vertical-align: top;overflow: hidden;"></i>
                     <span style="display: inline-block; overflow: hidden; margin-left: 30px;">图片命名规律：幻灯片1.jpg，幻灯片2.jpg...，每张图片不能超过2M，每次最多可选20张</span>
                     <ul data-path="" data-file="" class="pic-list clearfix">
-                        <!--<li>
-                            <img src="" alt="">
+                        <?php foreach($prior['live']['annex'] as $v):?>
+                        <li class="old" data-url="<?=$v?>">
+                            <img src="<?=$v?>">
                             <div class="info-card">
-                                <p>1.jpg</p>
-                                <p><span>102kb</span> <i>删除</i></p>
+                                <p>图片名字</p>
+                                <p><span class="pic-size">已上传</span> <i style="cursor: pointer;" class="pic-del">删除</i></p>
                             </div>
                         </li>
-
-                        <li>
-                            <img src="" alt="">
-                            <div class="info-card">
-                                <p>1.jpg</p>
-                                <p><span>102kb</span> <i>删除</i></p>
-                            </div>
-                        </li>-->
+                        <?php endforeach;?>
                     </ul>
                 </div>
 
@@ -91,28 +100,27 @@
             <div class="clearfix item-wrap">
                 <b>课后考卷：</b>
                 <div class="layui-block item">
-                    <input type="radio" name="volume" value="0" title="不需要" checked="">
-                    <input type="radio" name="volume" value="1" title="需要">
+                    <input type="radio" name="volume" value="0" title="不需要" <?php if(empty($prior['live']['volume'])):?>checked<?php endif;?>>
+                    <input type="radio" name="volume" value="1" title="需要" <?php if(!empty($prior['live']['volume'])):?>checked<?php endif;?>>
                 </div>
             </div>
             <div class="clearfix item-wrap">
                 <b>直播分享：</b>
                 <div class="layui-block item">
-                    <input type="radio" name="share" value="1" title="允许" checked>
-                    <input type="radio" name="share" value="0" title="禁止">
+                    <input type="radio" name="share" value="1" title="允许" <?php if(!empty($prior['live']['share'])):?>checked<?php endif;?>>
+                    <input type="radio" name="share" value="0" title="禁止" <?php if(empty($prior['live']['share'])):?>checked<?php endif;?>>
                 </div>
             </div>
             <div class="clearfix item-wrap">
                 <b>直播课件：</b>
                 <div class="layui-block item">
-                    <input type="radio" name="view" value="1" title="允许" checked>
-                    <input type="radio" name="view" value="0" title="禁止">
+                    <input type="radio" name="view" value="1" title="允许" <?php if(!empty($prior['live']['view'])):?>checked<?php endif;?>>
+                    <input type="radio" name="view" value="0" title="禁止" <?php if(empty($prior['live']['view'])):?>checked<?php endif;?>>
                 </div>
             </div>
-
             <div class="clearfix item-wrap">
                 <b>课程简介：</b>
-                <div class="layui-block item"><textarea name="introduction" id="" placeholder="课程简介" class="layui-textarea" ></textarea></div>
+                <div class="layui-block item"><textarea name="introduction" id="" placeholder="课程简介" class="layui-textarea" ><?=$prior['live']['introduction']?></textarea></div>
             </div>
             <span lay-submit lay-filter="submit" class="fr btn-submit">提交</span>
         </div>
@@ -124,7 +132,6 @@
 <script>
     navActive(5);
     $(function(){
-
         layui.use(['element','layer','form', 'laypage', 'laydate'], function(){
             var layer = layui.layer //获得layer模块
                     ,laypage = layui.laypage //获得laypage模块
@@ -137,7 +144,7 @@
             });*/
 
             var push_add = $('#member-push-add'),
-                tel_add = $('.tel-input');
+                    tel_add = $('.tel-input');
 
             push_add[0].onclick = function(){
                 var tel_val = tel_add.val();
@@ -167,12 +174,13 @@
                 });
             };
 
+
+
             var pic_list = $('.pic-list'),upload_num = $('#upload-num');
             pic_list.on('click','.pic-del',function(){
                 $(this).parents('li').remove();
                 upload_num.html(upload_num.html()-1);
             });
-
             var btnSubmit = $('.btn-submit');
 
             form.on('submit(submit)', function(data){
@@ -188,15 +196,21 @@
                 var form_field = data.field;
                 form_field.notify=$('#staff-obj').attr('data-notify');
                 form_field.phone=$('#staff-obj').attr('data-phone');
-
-                var path='',file='';
+                var path='',file='',url=[];
                 if(upload_num.html!=0){
-                    var pic_li = $('.pic-list li');
-                    $.each(pic_li,function(e){
-                        path += $(this).attr('data-path')+',';
-                        file += $(this).attr('data-file')+',';
+                    var pic_li_new = $('.pic-list li.new');
+                    var pic_li_old = $('.pic-list li.old');
+                    $.each(pic_li_old,function(e){
+                        url.push($(this).attr('data-url'));
                     });
+                    if(pic_li_new.length!=0){
+                        $.each(pic_li_new,function(e){
+                            path += $(this).attr('data-path')+',';
+                            file += $(this).attr('data-file')+',';
+                        });
+                    }
                 }
+                form_field.annex = url;
                 form_field.path=path.slice(0,path.length-1);
                 form_field.file=file.slice(0,file.length-1);
                 console.log(form_field);
@@ -205,30 +219,32 @@
 
             function formSubmit(form_field){
                 var param = {
-                    url:'prior/addPriorPost',
+                    url:'prior/editPost',
                     data:form_field
                 };
                 $.JsonRpc(param,function(data){
                     console.log(data);
                     if(data.code==200){
                         if(data.content.volume == 1){
-                            location.href='/Question/add?llid='+data.data.llid;
+                            location.href="/Question/add?llid=<?=$prior['live']['llid']?>";
                         }else {
                             location.href = '/Prior/my';
                         }
                     }else {
                         layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
                     }
+
                 });
             }
+
             var staff_li = $('.staff-member-wrap li');
             function checkStaff(){
                 var staffStr = '',
-                    staff_id='',
-                    staff_add_Str='',
-                    staff_add_id='',
-                    staff_add_li = $('#staff-user-add li'),
-                    com_staff_li = $('#staff-company li');
+                        staff_id='',
+                        staff_add_Str='',
+                        staff_add_id='',
+                        staff_add_li = $('#staff-user-add li'),
+                        com_staff_li = $('#staff-company li');
 
                 $.each(staff_add_li,function(e){
                     if($(this).hasClass('active')){
@@ -258,6 +274,7 @@
                 $(this).toggleClass('active');
                 checkStaff();
             });
+
             form.render(); //更新全部
 
             form.on('checkbox(s-checkbox)', function(data){
@@ -273,36 +290,22 @@
                 checkStaff();
             });
 
-            /*var start = {
-                min: laydate.now()
-                ,max: '2099-06-16 23:59:59'
-                ,istime:true
-                ,format: 'YYYY-MM-DD hh:mm:ss'
-                ,istoday: false
-                ,choose: function(datas){
-                }
-            };*/
-          /*  document.getElementById('advance_time_start').onclick = function(){
-             start.elem = this;
-             laydate(start);
-             };
-
-             laydate.render({
-             elem: '#advance_time_start' //指定元素
-             ,trigger: 'click' //采用click弹出
-
-             });
-             */
+            //php-define
+            var data_start = "<?=$prior['live']['date']?>",
+                    time_start = "<?=$prior['live']['start_time']?>",
+                    time_end = "<?=$prior['live']['end_time']?>";
 
             var insDate = laydate.render({
                 elem: '#advance_date'
 //                    ,theme: '#393D49'
+                ,value: data_start
                 ,min:String(iService.getNowFormatDate('-'))
             });
 
             var insStart = laydate.render({
                 elem: '#advance_time_start'
 //                ,theme: '#393D49'
+                ,value: time_start
                 ,type: 'time'
                 ,istime:true
                 ,format:'HH:mm'
@@ -312,52 +315,10 @@
             var insEnd = laydate.render({
                 elem: '#advance_time_end'
 //                ,theme: '#393D49'
+                ,value: time_end
                 ,type: 'time'
                 ,format:'HH:mm'
             });
-            /*var ins1 = laydate.render({
-                elem: '#advance_time_start'
-                ,type: 'datetime'
-                ,trigger: 'click' //采用click弹出
-                ,min:String(iService.getNowFormatDate('-'))
-
-                /!*,change: function(value, date, endDate){
-//                    ins1.hint(value); //在控件上弹出value值
-                    var ins2 = null;
-                        ins2 = laydate.render({
-                        elem: '#advance_time_end'
-                        ,min: value
-                        ,max: '2080-10-14'
-                        ,ready: function(){
-//                            ins2.hint('日期可选值设定在 <br> 2016-10-14 到 2080-10-14');
-                        }
-                    });
-                }*!/
-                ,done: function(value, date, endDate) {
-                    console.log(value); //得到日期生成的值，如：2017-08-18
-                    console.log(date); //得到日期时间对象：{year: 2017, month: 8, date: 18, hours: 0, minutes: 0, seconds: 0}
-                    var min = $.extend({},date);
-                    min.month = min.month-1;
-                    endIns.config.min = min;
-                    $(endIns.config.elem).focus().val('');
-
-                }
-
-            });
-
-
-            var endIns = laydate.render({
-                elem: '#advance_time_end'
-                ,type: 'datetime'
-                ,max: '2080-10-14'
-                ,ready: function(){
-//                            ins2.hint('日期可选值设定在 <br> 2016-10-14 到 2080-10-14');
-                }
-
-
-            })*/
-
-
 
             function bytesToSize(bytes) {
                 if (bytes === 0) return '0 B';
@@ -372,8 +333,8 @@
             $('#upload_btn').off('change').on('change',function(){
                 var file_arr = $("#upload_btn")[0].files;
                 var img_arr = [];
-
                 var pattern = /\d+(?=\.)/;  //匹配序号
+
                 for(var i = 0, le = file_arr.length; i < le; i++){
                     if(le>20){
                         layer.msg('每次最多上传20张，请重新选择', {icon: 2,anim: 6,time:2*1000});
@@ -402,7 +363,6 @@
                     var img_name = file_arr[img_arr[k].nameIndex].name;
                     var img_size = file_arr[img_arr[k].nameIndex].size;
                     file_form.append('img',file_arr[img_arr[k].nameIndex]); //单独传一个图片
-
                     $.ajax({
                         type: "post",
                         url: "/about/upload",
@@ -413,6 +373,7 @@
                         datatype: "JSON",
                         success: function (obj) {
                             var data = $.parseJSON(obj);
+                            console.log(data);
                             if (data.code != 200) {
                                 layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
                                 return false;
@@ -420,7 +381,7 @@
                                 file_form = null;
                                 upload_num.html(parseInt(upload_num.html())+1);
                                 $(
-                                    '<li data-path="'+data.data.path+'" data-file="'+data.data.file+'">'+
+                                    '<li class="new" data-path="'+data.data.path+'" data-file="'+data.data.file+'">'+
                                         '<img src="<?=$imgPath?>'+data.data.path+data.data.file+'" alt="">'+
                                             '<div class="info-card">'+
                                                 '<p>'+img_name+'</p>'+
@@ -454,7 +415,9 @@
                 btnSubmit.addClass('false');
                 $('.layui-anim-loop').removeClass('loopNone');
                 uploadImg(k);
+
             });
+
         });
 
     })

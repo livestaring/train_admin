@@ -11,13 +11,13 @@
 
             <div class="layui-tab layui-tab-brief" id="booked-tab-content">
                 <ul class="layui-tab-title">
-                    <li><a href="/prior/waitprior">待培训</a></li>
-                    <li class="layui-this"><a href="/prior/endprior">已培训</a></li>
+                    <li class="layui-this"><a href="/prior/wait">待培训</a></li>
+                    <li><a href="/prior/end">已培训</a></li>
                 </ul>
                 <div class="layui-tab-content" style="padding: 10px 0;">
                     <div class="layui-tab-item layui-show">
                         <ul class="live-list-wrap advance-list-wrap clearfix">
-                            <?php foreach($end['lists'] as $v):?>
+                            <?php foreach($wait['lists'] as $v):?>
                             <li class="fl">
                                 <div class="pic-wrap">
                                     <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
@@ -44,13 +44,8 @@
                         </ul>
                     </div>
                 </div>
-                <div data-page-total="<?=$end['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
-
-
-
+                <div data-page-total="<?=$wait['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
             </div>
-
-
         </div>
     </div>
 </div>
