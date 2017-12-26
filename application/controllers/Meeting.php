@@ -7,9 +7,12 @@
  */
 
 Yaf_Loader::import(CONTROLLERS_PATH.'Controller.php');
+Yaf_Loader::import(EXTEND_PATH.'/qvideo/Videos.php');
 
 class MeetingController extends Controller
 {
+    protected $sdkAppID = 1400043256;
+    protected $accountType = 17845;
     public function init()
     {
         $this->authentication = $this->authentication();
@@ -18,7 +21,7 @@ class MeetingController extends Controller
             $this->redirect('/');
             exit;
         }
-        $this->model = new ModelModel();
+        $this->meeting = new MeetingModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
@@ -26,7 +29,7 @@ class MeetingController extends Controller
     {
         $page=$this->getRequest()->get("page");
         $user = $this->authentication['data'];
-        $meeting = $this->model->meetingAction($user['firm'],$page);
+        $meeting = $this->meeting->listsAction($user['firm'],$page);
         $this->getView()->assign("meeting", $meeting);
         $this->getView()->assign("title", '会议列表');
     }
@@ -34,8 +37,57 @@ class MeetingController extends Controller
     public function liveAction()
     {
         $mid=$this->getRequest()->get("mid");
-//        $backMeeting = $this->model->backMeetingAction($this->authentication['data'],$mid);
-//        $this->getView()->assign("backMeeting", $backMeeting);
+        $live = $this->meeting->liveAction($this->authentication['data'],$mid);
+        $videos = new Videos();
+        $video['url'] = $videos->getPlayUrl($live['channel']);
+        $video['sdkAppID'] = $this->sdkAppID;
+        $video['accountType'] = $this->accountType;
+        $video['nickname'] = $this->authentication['data']['nickname'];
+        $video['udid'] = $this->authentication['data']['id'];
+        $video['avatar'] = $this->authentication['data']['avatar'];
+        $video['tim'] = $this->authentication['tim'];
+        $video['channel'] = $live['channel'];
+        $this->getView()->assign("video", $video);
+        $this->getView()->assign("live", $live);
         $this->getView()->assign("title", '观看会议');
+    }
+
+    public function passwordAction()
+    {
+        if($this->getRequest()->isPost()){
+            $content = $this->getRequest()->getPost();
+            $validate = new Validate([
+                'mid' => 'require|number|egt:1|exist:meeting,id',
+                'password' => 'require|number|length:6|between:100000,999999',
+            ]);
+            $validate->message([
+                'mid.require' => '会议不能为空',
+                'mid.number' => '会议类型错误',
+                'mid.egt' => '会议错误',
+                'mid.exist' => '会议不存在',
+                'password.require' => '密码不能为空',
+                'password.number' => '密码错误',
+                'password.length' => '密码错误',
+                'password.between' => '密码错误',
+            ]);
+            if ($validate->check($content)) {
+                $data = $this->meeting->passwordAction($content,$this->authentication['data']);
+                if(!$data){
+                    $code = 400;
+                    $data['message'] = '密码错误';
+                }else{
+                    $code = 200;
+                    $data['message'] = '验证通过';
+                }
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $this->getRequest()->getRequest();
+        }
+        $this->returnApi($data,$code,$content);
     }
 }

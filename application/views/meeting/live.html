@@ -7,35 +7,9 @@
     <div class="home-live-content clearfix">
         <div class="live-left-content ">
             <div class="top">
-                <span class="btn-view-mini">培训时间</span>
-                <p class="train-time"><?=$play['date']?>  <?=$play['start_time']?>-<?=$play['end_time']?></p>
+                <span class="btn-view-mini">会议开始时间</span>
+                <p class="train-time"><?=$live['play_time']?></p>
             </div>
-            <div class="train-brief-wrap ">
-                <div class="train-brief-sm-wrap scroll-common-wrap">
-                    <h3>课程简介</h3>
-                    <p class=""><?=$play['introduction']?></p>
-                </div>
-            </div>
-            <?php if(!empty($play['annex'])):?>
-            <div class="slide-wrap swiper-container swiper-container-horizontal">
-                <!-- Add Pagination -->
-                <div class="top">
-                    <span class="title">课件</span>
-                    <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
-                </div>
-                <i class="icon-plus am-icon-search-plus"></i>
-                <div class="swiper-wrapper">
-                    <?php foreach($play['annex'] as $v):?>
-                    <div class="swiper-slide swiper-slide-active" style="">
-                        <img class="avatar" src="<?=$v?>" onerror = "iService.imgNoFind(this)" />
-                    </div>
-                    <?php endforeach;?>
-                </div>
-                <!-- Add Arrows -->
-                <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev"></div>
-            </div>
-            <?php endif;?>
             <div class="code-wrap clearfix">
                 <img class="code fl" src="/index/img/code-down.png" alt="">
                 <div class="fr">
@@ -47,18 +21,15 @@
         </div>
         <div class="live-mid-content ">
             <div class="top">
-                <img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)"><div class="info">
-                <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
+                <img class="avatar" src="<?=$live['avatar']?>"  onerror = "iService.imgNoFind(this)"><div class="info">
+                <p class="tips"><span><?=$live['name']?></span></p>
                 <p>
-                    <?php if(!empty($play['volume'])):?>
-                    <a href="/question/answer?llid=<?=$play['llid']?>"><span class="icon-view-2">考试</span></a>
-                    <?php endif;?>
                     <span class="icon-view-3">
                         <b>在线</b>
-                        <i class="fans-num"><?=$play['click']?></i>
+                        <i class="fans-num"><?=$live['click']?></i>
                     </span>
                     <span class="time-wrap">
-                        已开播：<i class="time-tamp"><?=$play['play']?></i>
+                        已开播：<i class="time-tamp"><?=$live['play']?></i>
                     </span>
                 </p>
             </div>
@@ -81,9 +52,7 @@
         </div>
         <div class="live-right-content">
             <div class="top">
-                <?php if($play['share']):?>
                 <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
-                <?php endif;?>
             </div>
             <div class="comment-out-wrap">
                 <div class="comment-wrap scroll-common-wrap" style="height: 640px;">
@@ -95,12 +64,6 @@
                     <input placeholder="和大家一起讨论吧" id="send_msg_text" class="comment-input" type="text" />
                     <i class="fr" id="btn-send" onclick="onSendMsg(1);">发送</i>
                 </div>
-                <!--<div class="gift-wrap">
-                    <div class="gift-list">
-                        <?php foreach($gift as $v):?><a data-cid="<?=$v['cid']?>" data-name="<?=$v['name']?>" class="gift-item " href="javascript:void(0);"><img onerror = "iService.imgNoFind(this)" src="<?=$v['image']?>" alt="" /></a><?php endforeach;?>
-                    </div>
-                    <i class="noselect" id="btn-gift-send">赠送<br />礼物</i>
-                </div>-->
             </div>
         </div>
     </div>
@@ -114,7 +77,6 @@
 
 <script type="text/javascript">
     var avChatRoomId = "<?=$video['channel']?>";//群组ID
-    //    function getLogInfo (){}     return loginInfo;
 
     //调用后台接口得到用户im信息以及视频状态
     var loginInfo = {
@@ -166,64 +128,10 @@
         $(now_wrap).mCustomScrollbar("scrollTo","bottom",{scrollInertia:500,scrollEasing:"easeInOutSmooth"});
     };
 
-    var $gift_item = $('.gift-list a');
-    $gift_item.on('click',function(){
-        $(this).addClass('active').siblings('a').removeClass('active');
-    });
-    var llid = "<?=$play['llid']?>";
-    var send_gift_btn = $("#btn-gift-send");
-    var el_input_send = $('#send_msg_text');
-    el_input_send.on('keydown',function(event){
-        if (event.keyCode == 13)
-        {
-            onSendMsg(1);
-        }
-    });
-    send_gift_btn.on("click",function(){
-        if($(this).hasClass('disabled')){
-            return false;
-        }else {
-            send_gift_btn.addClass('disabled');
-            setTimeout(function(){
-                send_gift_btn.removeClass('disabled');
-            },300);
-        }
-        var $gift_active = $(".gift-list").find("a.active");
-        var gift_src = $gift_active.find('img').attr('src');
-        if($gift_active[0]){
-            var cid = $gift_active.attr("data-cid");
-        }else {
-            alert("请先选择礼物");
-            return false;
-        }
-        var gift_send_param = {
-            url:'Gift/giftSend',
-            data:{
-                llid:llid,
-                cid:cid
-            }
-        };
-        $.JsonRpc(gift_send_param,function(data){
-            if(data.code==200){
-//            : "已向主播送出礼物,24,大礼包,http://train.img.livestaring.com/gift/4.png",
-                onSendMsg(8,'已向主播送出礼物'+','+data.content.cid+','+$gift_active.attr('data-name')+','+gift_src);
-//                    $gift_active.removeClass("active");
-            }else {
-                alert(data.data.message);
-            }
-        });
-
-    });
-
-
     $(function(){
-        var live_status = "<?=$play['status']?>";
-
-        if(live_status==2){
-            var play_time = "<?=$play['play']?>";
-            if(play_time!=''){
-                iService.showTiming(play_time,$('.time-tamp')[0]);
-            }
+        var play_time = "<?=$live['play']?>";
+        if(play_time!=''){
+            iService.showTiming(play_time,$('.time-tamp')[0]);
         }
 
         $(".comment-input").keydown(function(e) {
@@ -269,12 +177,11 @@
                             width : 120,
                             height : 120
                         });
-                        qrcode.makeCode('http://'+'<?=$_SERVER["HTTP_HOST"]?>/Share/share/live?llid=<?=$play["llid"]?>');
+                        qrcode.makeCode('http://'+'<?=$_SERVER["HTTP_HOST"]?>/Share/meeting/index?mid=<?=$live["mid"]?>');
                     }
                 });
             });
 
-            //回放 9代表回放  2代表直播   <?=$play['status']?>;
             var play_url = "<?=$video['url'][2]?>",
                     flv_mp4 = "<?=$video['url'][1]?>",
                     live_height = 712,
@@ -283,7 +190,7 @@
             if(!play_url){
                 $('.tips-wrap').html('直播已经结束，即将跳转回放列表').show();
                 setTimeout(function(){
-                    location.href = '/course/back';
+                    location.href = '/meeting/index';
                 },2000);
                 return false;
             }
@@ -311,7 +218,7 @@
                         function count_down(time_total){
                             var time_rest = time_total - 1;
                             if(time_rest<=0){
-                                window.location.href = '/course/live';
+                                window.location.href = '/meeting/index';
                             }else {
                                 setTimeout(function(){
                                     $('.tips-wrap').html('直播已结束,'+time_rest+'s后跳转到直播列表');
