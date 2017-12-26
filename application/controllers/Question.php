@@ -18,26 +18,26 @@ class QuestionController extends Controller
             $this->redirect('/');
             exit;
         }
-        $this->model = new ModelModel();
+        $this->question = new QuestionModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
     public function indexAction()
     {
         $page=$this->getRequest()->get("page");
-        $excellent = $this->model->excellentAction($this->authentication['data']['firm'],$page);
-        $myRanking = $this->model->myRankingAction($this->authentication['data']);
+        $excellent = $this->question->excellentAction($this->authentication['data']['firm'],$page);
+        $myRanking = $this->question->myRankingAction($this->authentication['data']);
         $this->getView()->assign("excellent", $excellent['top']);
         $this->getView()->assign("myRanking", $myRanking);
         $this->getView()->assign("title", '学员');
     }
 
-    public function addQuestionAction()
+    public function addAction()
     {
         $this->getView()->assign("title", '题目编辑');
     }
 
-    public function addQuestionPostAction()
+    public function addPostAction()
     {
         if($this->getRequest()->isPost()){
             $content = $this->getRequest()->getPost();
@@ -105,7 +105,7 @@ class QuestionController extends Controller
                     }
                 }
                 if($verification){
-                    $data = $this->model->addQuestionPostAction($content['llid'],$arrResult,$this->authentication['data']);
+                    $data = $this->question->addPostAction($content['llid'],$arrResult,$this->authentication['data']);
                     $code = 200;
                 }
             }else{
@@ -123,7 +123,7 @@ class QuestionController extends Controller
     public function resultsAction()
     {
         $llid=$this->getRequest()->get("llid");
-        $results = $this->model->resultsAction($llid,$this->authentication['data']);
+        $results = $this->question->resultsAction($llid,$this->authentication['data']);
         $this->getView()->assign("title", '结果');
         $this->getView()->assign("results", $results);
     }
@@ -131,13 +131,13 @@ class QuestionController extends Controller
     public function answerAction()
     {
         $llid=$this->getRequest()->get("llid");
-        $results = $this->model->resultsAction($llid,$this->authentication['data']);
+        $results = $this->question->resultsAction($llid,$this->authentication['data']);
         if($results['lists'])
         {
             $this->redirect('/question/results?llid='.$llid);
             exit;
         }
-        $answer = $this->model->answerAction($llid,$this->authentication['data']);
+        $answer = $this->question->answerAction($llid,$this->authentication['data']);
         $this->getView()->assign("title", '考试');
         $this->getView()->assign("answer", $answer);
     }
@@ -158,7 +158,7 @@ class QuestionController extends Controller
                 'result.require' => '答题结果不能为空',
             ]);
             if ($validate->check($content)) {
-                    $data = $this->model->answerPostAction($content,$this->authentication['data']);
+                    $data = $this->question->answerPostAction($content,$this->authentication['data']);
                     $code = 200;
             }else{
                 $code = 400;
@@ -172,16 +172,16 @@ class QuestionController extends Controller
         $this->returnApi($data,$code,$content);
     }
 
-    public function editQuestionAction()
+    public function editAction()
     {
         $llid=$this->getRequest()->get("llid");
         $qid=$this->getRequest()->get("qid");
-        $edit = $this->model->editQuestionAction($llid,$qid,$this->authentication['data']);
+        $edit = $this->question->editAction($llid,$qid,$this->authentication['data']);
         $this->getView()->assign("edit", $edit);
         $this->getView()->assign("title", '修改');
     }
 
-    public function editQuestionPostAction()
+    public function editPostAction()
     {
         if($this->getRequest()->isPost()){
             $content = $this->getRequest()->getPost();
@@ -231,7 +231,7 @@ class QuestionController extends Controller
                 'correct.require' => '正确选项不可为空',
             ]);
             if ($validate->check($content)) {
-                $data = $this->model->editQuestionPostAction($content,$this->authentication['data']);
+                $data = $this->question->editPostAction($content,$this->authentication['data']);
                 $code = 200;
             }else{
                 $code = 400;
@@ -245,7 +245,7 @@ class QuestionController extends Controller
         $this->returnApi($data,$code,$content);
     }
 
-    public function delQuestionAction()
+    public function delAction()
     {
         if($this->getRequest()->isPost()){
             $content = $this->getRequest()->getPost();
@@ -268,7 +268,7 @@ class QuestionController extends Controller
                 'type.between' => '题目类型不在范围内',
             ]);
             if ($validate->check($content)) {
-                $data = $this->model->delQuestionAction($content,$this->authentication['data']);
+                $data = $this->question->delAction($content,$this->authentication['data']);
                 $code = 200;
             }else{
                 $code = 400;
@@ -285,7 +285,7 @@ class QuestionController extends Controller
     public function previewAction()
     {
         $llid=$this->getRequest()->get("llid");
-        $preview = $this->model->previewAction($llid,$this->authentication['data']);
+        $preview = $this->question->previewAction($llid,$this->authentication['data']);
         $this->getView()->assign("preview", $preview);
         $this->getView()->assign("title", '预览');
     }
