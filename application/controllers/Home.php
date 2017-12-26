@@ -17,6 +17,7 @@ class HomeController extends Controller
             exit;
         }
         $this->model = new ModelModel();
+        $this->meeting = new MeetingModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
@@ -35,7 +36,7 @@ class HomeController extends Controller
             $video['channel'] = $play['channel'];
             $this->getView()->assign("video", $video);
         }
-        $meeting = $this->model->meetingAction($this->authentication['data']['firm'],1,4);
+        $meeting = $this->meeting->listsAction($this->authentication['data']['firm'],1,4);
         $prior = $this->model->priorListsAction($this->authentication['data'],1,4);
         $live = $this->model->liveListsAction($this->authentication['data'],1,4);
         $back = $this->model->backListsAction($this->authentication['data'],1,4);
