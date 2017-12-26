@@ -521,7 +521,12 @@ function showMsg(msg) {
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_SWIPER:  //10主播滑动轮播图
             my_swiper.slideTo(parseInt(msg_test.msg)+1, 800, false);
             break;
-        case webim.GROUP_MSG_SUB_TYPE.TIP://群提示消息
+        case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE:  //11邀请上麦
+
+            //判断id是否是当前web端登陆的人员
+            onSendMsg(1,'web端暂不支持上麦，请扫码下载APP');
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.TIP:       //群提示消息
             contentSpan.innerHTML = "[群提示消息]" + convertMsgtoHtml(msg);
             break;
     }
