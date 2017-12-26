@@ -18,6 +18,7 @@ class HomeController extends Controller
         }
         $this->model = new ModelModel();
         $this->meeting = new MeetingModel();
+        $this->question = new QuestionModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
@@ -40,7 +41,7 @@ class HomeController extends Controller
         $prior = $this->model->priorListsAction($this->authentication['data'],1,4);
         $live = $this->model->liveListsAction($this->authentication['data'],1,4);
         $back = $this->model->backListsAction($this->authentication['data'],1,4);
-        $excellent = $this->model->excellentAction($this->authentication['data']['firm'],1);
+        $excellent = $this->question->excellentAction($this->authentication['data']['firm'],1);
         $gift = $this->model->giftListsAction();
         $this->getView()->assign("meeting", $meeting['lists']);
         $this->getView()->assign("play", $play);

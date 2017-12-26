@@ -18,6 +18,7 @@ class UserController extends Controller
             exit;
         }
         $this->model = new ModelModel();
+        $this->question = new QuestionModel();
         $this->getView()->assign("user", $this->authentication['data']);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
     }
@@ -92,7 +93,7 @@ class UserController extends Controller
 
     public function resultAction()
     {
-        $myRanking = $this->model->myRankingAction($this->authentication['data']);
+        $myRanking = $this->question->myRankingAction($this->authentication['data']);
         $this->getView()->assign("myRanking", $myRanking);
         $this->getView()->assign("title", '我的成绩');
     }
