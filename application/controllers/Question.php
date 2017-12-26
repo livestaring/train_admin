@@ -22,6 +22,16 @@ class QuestionController extends Controller
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
+    public function indexAction()
+    {
+        $page=$this->getRequest()->get("page");
+        $excellent = $this->model->excellentAction($this->authentication['data']['firm'],$page);
+        $myRanking = $this->model->myRankingAction($this->authentication['data']);
+        $this->getView()->assign("excellent", $excellent['top']);
+        $this->getView()->assign("myRanking", $myRanking);
+        $this->getView()->assign("title", '学员');
+    }
+
     public function addQuestionAction()
     {
         $this->getView()->assign("title", '题目编辑');
