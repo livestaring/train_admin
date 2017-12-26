@@ -13,15 +13,15 @@ class SocietyController extends Controller
             $this->redirect('/');
             exit;
         }
-        $this->model = new ModelModel();
+        $this->society = new SocietyModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
     public function indexAction()
     {
         $page=$this->getRequest()->get("page");
-        $myPosts = $this->model->myPostsAction($this->authentication['data']);
-        $societyLists = $this->model->societyListsAction($this->authentication['data']['firm'],$page);
+        $myPosts = $this->society->myPostsAction($this->authentication['data']);
+        $societyLists = $this->society->listsAction($this->authentication['data']['firm'],$page);
         $this->getView()->assign("myPosts", $myPosts);
         $this->getView()->assign("societyLists", $societyLists);
         $this->getView()->assign("title", '论坛');
@@ -30,7 +30,7 @@ class SocietyController extends Controller
     public function detailAction()
     {
         $sid=$this->getRequest()->get("sid");
-        $detailed = $this->model->detailedAction($this->authentication['data']['firm'],$sid);
+        $detailed = $this->society->detailedAction($this->authentication['data']['firm'],$sid);
         $this->getView()->assign("detailed", $detailed);
         $this->getView()->assign("title", '详细');
     }
@@ -54,7 +54,7 @@ class SocietyController extends Controller
             ]);
             if ($validate->check($content)) {
                 $code = 200;
-                $data = $this->model->commentListsAction($this->authentication['data']['firm'],$content);
+                $data = $this->society->commentAction($this->authentication['data']['firm'],$content);
             }else{
                 $code = 400;
                 $data['message'] = $validate->getError();
@@ -86,7 +86,7 @@ class SocietyController extends Controller
             ]);
             if ($validate->check($content)) {
                 $code = 200;
-                $data = $this->model->commentPostAction($this->authentication['data'],$content);
+                $data = $this->society->commentPostAction($this->authentication['data'],$content);
             }else{
                 $code = 400;
                 $data['message'] = $validate->getError();
@@ -101,7 +101,7 @@ class SocietyController extends Controller
 
     public function sendAction()
     {
-        $myPosts = $this->model->myPostsAction($this->authentication['data']);
+        $myPosts = $this->society->myPostsAction($this->authentication['data']);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("myPosts", $myPosts);
         $this->getView()->assign("title", '发布');
@@ -128,7 +128,7 @@ class SocietyController extends Controller
             ]);
             if ($validate->check($content)) {
                 $code = 200;
-                $data = $this->model->sendPostAction($this->authentication['data'],$content);
+                $data = $this->society->sendPostAction($this->authentication['data'],$content);
             }else{
                 $code = 400;
                 $data['message'] = $validate->getError();
@@ -144,7 +144,7 @@ class SocietyController extends Controller
     public function postsAction()
     {
         $page=$this->getRequest()->get("page");
-        $posts = $this->model->postsAction($this->authentication['data'],$page);
+        $posts = $this->society->postsAction($this->authentication['data'],$page);
         $this->getView()->assign("posts", $posts);
         $this->getView()->assign("title", '我的');
     }
