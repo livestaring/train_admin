@@ -226,7 +226,7 @@
                     console.log(data);
                     if(data.code==200){
                         if(data.content.volume == 1){
-                            location.href="/Question/addquestion?llid=<?=$prior['live']['llid']?>";
+                            location.href="/Question/add?llid=<?=$prior['live']['llid']?>";
                         }else {
                             location.href = '/Prior/my';
                         }

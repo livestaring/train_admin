@@ -31,7 +31,7 @@
     <?php foreach($preview as $k=>$v):?>
         <section class="questions-wrap choose-wrap">
         <div class="questions-item clearfix" data-type="'+question_arr[k].type+'">
-            <div><span class="num-now-wrap fl"><?=$k+1?>、</span></div><p class="question">(<?php if($v['type'] == 1):?>单选题<?php elseif($v['type'] == 2):?>多选题<?php endif;?>)<?=$v['topic']?><a href="editquestion?qid=<?=$v['qid']?>&llid=<?=$v['llid']?>">编辑题目</a></p>
+            <div><span class="num-now-wrap fl"><?=$k+1?>、</span></div><p class="question">(<?php if($v['type'] == 1):?>单选题<?php elseif($v['type'] == 2):?>多选题<?php endif;?>)<?=$v['topic']?><a href="edit?qid=<?=$v['qid']?>&llid=<?=$v['llid']?>">编辑题目</a></p>
         </div>
         <?php $correct = explode(',',$v['correct'])?>
         <?php if($v['type'] == 1):?>
@@ -87,7 +87,7 @@
         mui.init();
         var llid = iService.getQueryString('llid');
         $('.add-btn').on('click',function(){
-            window.location.href = '/question/addquestion?llid='+llid+'&channelType=1';
+            window.location.href = '/question/add?llid='+llid+'&channelType=1';
         });
 
         $(".back-btn").on('click',exitEdit);
