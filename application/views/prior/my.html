@@ -3,13 +3,13 @@
 <div class="prior-home-wrap main-content">
     <div class="title-top clearfix">
         <span class="fl">我的发布 <i>（<?=$myAction['count']?>）</i></span>
-        <a href="/Prior/addPrior" class="fr">添加发布</a>
+        <a href="/Prior/add" class="fr">添加发布</a>
     </div>
     <ul class="prior-list-wrap">
         <?php foreach($myAction['lists'] as $k=>$v):?>
         <li class="clearfix">
             <div class="fl">
-                <a href="/Prior/editPrior?llid=<?=$v['llid']?>" class="icon iconfont icon-bianji"></a>
+                <a href="/Prior/edit?llid=<?=$v['llid']?>" class="icon iconfont icon-bianji"></a>
                 <span class="prior-data"><?=$v['date']?></span>
                 <span class="prior-time"><?=$v['start_time']?> - <?=$v['end_time']?></span>
                 <span class="prior-name"><?=$v['name']?></span>
@@ -62,7 +62,7 @@
                     success: function(layero, index){
                         $('.btn-modify').off('click').on('click',function(){
                             var param = {
-                                url:'Prior/delPrior',
+                                url:'Prior/del',
                                 data:{
                                     llid:llid
                                 }
