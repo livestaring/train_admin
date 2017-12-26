@@ -197,7 +197,7 @@
                 mui.confirm('确定删除此题目？', ['取消','确定'], function(e) {
                     if (e.index == 1) {
                         //删除题目
-                        var postdata = 'Question/delQuestion';
+                        var postdata = 'Question/del';
                         var param = {
                             url:postdata,
                             data:{
@@ -247,7 +247,7 @@
                 var llid = iService.getQueryString('llid');
                 var qid = iService.getQueryString('qid');
                 var token = iService.getQueryString('token');
-                var postdata = 'Question/editQuestionPost';
+                var postdata = 'Question/editPost';
                 var param = {
                     url:postdata,
                     data:{
