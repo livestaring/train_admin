@@ -18,14 +18,14 @@ class PriorController extends Controller
             $this->redirect('/');
             exit;
         }
-        $this->model = new ModelModel();
+        $this->prior = new PriorModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
     public function myAction()
     {
         $page=$this->getRequest()->get("page");
-        $myAction = $this->model->myAction($this->authentication['data'],$page);
+        $myAction = $this->prior->myAction($this->authentication['data'],$page);
         $this->getView()->assign("myAction", $myAction);
         $this->getView()->assign("title", '培训');
     }
@@ -33,36 +33,36 @@ class PriorController extends Controller
     public function issueAction()
     {
         $page=$this->getRequest()->get("page");
-        $issue = $this->model->issueAction($this->authentication['data'],$page);
+        $issue = $this->prior->issueAction($this->authentication['data'],$page);
         $this->getView()->assign("issue", $issue);
         $this->getView()->assign("title", '往期');
     }
 
-    public function waitPriorAction()
+    public function waitAction()
     {
         $page=$this->getRequest()->get("page");
-        $wait = $this->model->waitPriorAction($this->authentication['data'],$page);
+        $wait = $this->prior->waitAction($this->authentication['data'],$page);
         $this->getView()->assign("wait", $wait);
         $this->getView()->assign("title", '待培训');
     }
 
-    public function endPriorAction()
+    public function endAction()
     {
         $page=$this->getRequest()->get("page");
-        $end = $this->model->endPriorAction($this->authentication['data'],$page);
+        $end = $this->prior->endAction($this->authentication['data'],$page);
         $this->getView()->assign("end", $end);
         $this->getView()->assign("title", '已培训');
     }
 
-    public function addPriorAction()
+    public function addAction()
     {
-        $users = $this->model->phoneListsAction($this->authentication['data']['firm']);
+        $users = $this->prior->phoneListsAction($this->authentication['data']['firm']);
         $this->getView()->assign("users", $users);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("title", '添加');
     }
 
-    public function addPriorPostAction()
+    public function addPostAction()
     {
         if($this->getRequest()->isPost()){
             $content = $this->getRequest()->getPost();
@@ -103,11 +103,11 @@ class PriorController extends Controller
                 'introduction.max' => '培训内容不能超过255个字符',
             ]);
             if ($validate->check($content)) {
-                $data = $this->model->addPriorPostAction($content,$this->authentication['data']);
+                $data = $this->prior->addPostAction($content,$this->authentication['data']);
                 if(!empty($data['content'])){
                     $push['llid'] = $data['llid'];
                     $push['content'] = $data['content'];
-                    $send = $this->model->sendSmsAction($push);
+                    $send = $this->prior->sendSmsAction($push);
                     $this->bindipSend($send['push']);
                     unset($data['content']);
                 }
@@ -124,18 +124,18 @@ class PriorController extends Controller
         $this->returnApi($data,$code,$content);
     }
 
-    public function editPriorAction()
+    public function editAction()
     {
         $llid=$this->getRequest()->get("llid");
-        $prior = $this->model->editPriorAction($llid,$this->authentication['data']);
-        $users = $this->model->phoneListsAction($this->authentication['data']['firm']);
+        $prior = $this->prior->editAction($llid,$this->authentication['data']);
+        $users = $this->prior->phoneListsAction($this->authentication['data']['firm']);
         $this->getView()->assign("users", $users);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("prior", $prior);
         $this->getView()->assign("title", '修改');
     }
 
-    public function editPriorPostAction()
+    public function editPostAction()
     {
         if($this->getRequest()->isPost()){
             $content = $this->getRequest()->getPost();
@@ -177,11 +177,11 @@ class PriorController extends Controller
                 'introduction.max' => '培训内容不能超过255个字符',
             ]);
             if ($validate->check($content)) {
-                $data = $this->model->editPriorPostAction($content,$this->authentication['data']);
+                $data = $this->prior->editPostAction($content,$this->authentication['data']);
                 if(!empty($data['content'])){
                     $push['llid'] = $content['llid'];
                     $push['content'] = $data['content'];
-                    $send = $this->model->sendSmsAction($push);
+                    $send = $this->prior->sendSmsAction($push);
                     $this->bindipSend($send['push']);
                     unset($data['content']);
                 }
@@ -198,7 +198,7 @@ class PriorController extends Controller
         $this->returnApi($data,$code,$content);
     }
 
-    public function delPriorAction()
+    public function delAction()
     {
         if($this->getRequest()->isPost()){
             $content = $this->getRequest()->getPost();
@@ -213,7 +213,7 @@ class PriorController extends Controller
             ]);
             if ($validate->check($content)) {
                 $llid = $content['llid'];
-                $data = $this->model->delPriorAction($this->authentication['data'],$llid);
+                $data = $this->prior->delAction($this->authentication['data'],$llid);
                 $code = 200;
             }else{
                 $code = 400;
@@ -240,7 +240,7 @@ class PriorController extends Controller
                 'phone.between' => '手机号不在正常范围内',
             ]);
             if ($validate->check($content)) {
-                    $data = $this->model->addPhoneAction($this->authentication['data'],$content);
+                    $data = $this->prior->addPhoneAction($this->authentication['data'],$content);
                     $code = 200;
             }else{
                 $code = 400;
