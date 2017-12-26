@@ -1,0 +1,24 @@
+{
+  "name": "livetrain",
+  "version": "1.0.0",
+  "description": "'培训直播'",
+  "main": "gulpfile.js",
+  "dependencies": {
+    "gulp": "^3.9.1",
+    "gulp-autoprefixer": "^4.0.0",
+    "gulp-postcss": "^7.0.0",
+    "gulp-px3rem": "^0.3.0",
+    "gulp-rename": "^1.2.2",
+    "gulp-uglify": "^3.0.0"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@gitee.com:LiveStar/LiveTrain.git"
+  },
+  "author": "yingying",
+  "license": "ISC"
+}
