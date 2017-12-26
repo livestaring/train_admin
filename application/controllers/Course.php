@@ -12,7 +12,7 @@ class CourseController extends Controller
             $this->redirect('/');
             exit;
         }
-        $this->model = new ModelModel();
+        $this->course = new CourseModel();
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
@@ -20,7 +20,7 @@ class CourseController extends Controller
     {
         $page=$this->getRequest()->get("page");
         $user = $this->authentication['data'];
-        $prior = $this->model->priorListsAction($user,$page);
+        $prior = $this->course->priorListsAction($user,$page);
         $this->getView()->assign("prior", $prior);
         $this->getView()->assign("title", '预告');
     }
@@ -29,7 +29,7 @@ class CourseController extends Controller
     {
         $page=$this->getRequest()->get("page");
         $user = $this->authentication['data'];
-        $live = $this->model->liveListsAction($user,$page);
+        $live = $this->course->liveListsAction($user,$page);
         $this->getView()->assign("live", $live);
         $this->getView()->assign("title", '直播');
     }
@@ -38,7 +38,7 @@ class CourseController extends Controller
     {
         $page=$this->getRequest()->get("page");
         $user = $this->authentication['data'];
-        $back = $this->model->backListsAction($user,$page);
+        $back = $this->course->backListsAction($user,$page);
         $this->getView()->assign("back", $back);
         $this->getView()->assign("title", '回放');
     }
@@ -58,7 +58,7 @@ class CourseController extends Controller
             ]);
             if ($validate->check($content)) {
                 $user = $this->authentication['data'];
-                $data = $this->model->enrollAction($content['llid'],$user);
+                $data = $this->course->enrollAction($content['llid'],$user);
                 $code = 200;
             }else{
                 $code = 400;
