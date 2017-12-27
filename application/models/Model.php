@@ -6,8 +6,6 @@
  * Time: 17:24
  */
 
-Yaf_Loader::import(EXTEND_PATH.'/jpush/Client.php');
-
 class ModelModel
 {
     public function playAction($user,$llid)
