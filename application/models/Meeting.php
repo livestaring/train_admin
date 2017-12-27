@@ -25,7 +25,7 @@ class MeetingModel
     public function liveAction($user,$mid)
     {
         $data = Db::name('meeting')
-            ->field('m.id as mid,left(m.play_time, 16) as play_time,m.click,CONCAT(ud.nickname,"的视频会议") as name,ud.avatar')->alias('m')
+            ->field('m.id as mid,left(m.play_time, 16) as play_time,m.channel,m.click,CONCAT(ud.nickname,"的视频会议") as name,ud.avatar')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
             ->where(['m.firm'=>$user['firm'],'m.status'=>1,'m.id'=>$mid])
             ->order('m.id desc')
