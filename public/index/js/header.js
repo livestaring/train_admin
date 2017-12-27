@@ -362,7 +362,7 @@ $(function(){
 
         //提交评论
         var btn_com_send = $('.fd-wrap #btn-send');
-        var el_input_com = $('.comment-input');
+        var el_input_com = $('.forum-detail-wrap .comment-input');
         function commontCommit(){
             var sid = btn_com_send.attr('data-sid'),
                 avatar_src = btn_com_send.attr('data-avatar'),
