@@ -91,27 +91,11 @@
         return loginInfo;
     }
 
-    var my_swiper = new Swiper('.swiper-container', {
-        nextButton: '.swiper-button-next',
-        prevButton: '.swiper-button-prev',
-        pagination: '.swiper-pagination',
-        observer:true, //修改swiper自己或子元素时，自动初始化swiper
-        observeParents:true, //修改swiper的父元素时，自动初始化swiper
-//      autoplay:'1500',
-        loop:true,
-        paginationType: 'fraction',
-        onInit: function(swiper){
-        }
-    });
-
-    var password = "<?=$info['password']?>";
-
     sessionStorage.sharepassword = 2;
 
-    var play_time = "<?=$info['play']?>";
-    if(play_time!=''){
-        iService.showTiming(play_time,$('#live_time')[0]); //开播时间
-    }
+    iService.showTiming("<?=$info['play']?>",$('#live_time')[0]); //开播时间
+
+    var password = "<?=$info['password']?>";
         if(password!=0){
             $('#pass-in').show();
             function successFunc(data){
