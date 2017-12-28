@@ -36,8 +36,8 @@
             <div class="top-left-wrap">
                 <img class="host-avatar" src="<?=$info['avatar']?>"  onerror = "imgNoFind(this)">
                 <article class="info">
-                    <span class="host-name"><?=$info['nickname']?></span>
-                    <span class="fans-num"><?=$info['click']?></span>在线
+                    <span class="host-name"><?=$info['name']?></span>
+                    <span class="fans-num"><?=$info['click']?></span>人在线
                 </article>
             </div>
             <span class="host-sid">已开播：<i id="live_time"></i></span>
@@ -50,9 +50,6 @@
             </ul>
         </div>
         <span class="play-btn"></span>
-        <?php if($info['annex']):?>
-        <span class="icon-ppt icon-open"></span>
-        <?php endif;?>
         <!--底部聊天输入框-->
         <div class="footer">
             <div class="tool-wrap">
@@ -63,21 +60,6 @@
             </div>
         </div>
     </div>
-    <?php if($info['annex']):?>
-    <div class="swiper-out-wrap">
-        <div class="slide-wrap swiper-container swiper-container-horizontal">
-            <div class="swiper-wrapper">
-                <?php foreach($info['annex'] as $v):?>
-                <div class="swiper-slide swiper-slide-active" style="background: url('<?=$v?>') center no-repeat; background-size: contain;"></div>
-                <?php endforeach;?>
-            </div>
-                <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
-            <div class="swiper-button-next"></div>
-            <div class="swiper-button-prev"></div>
-        </div>
-    </div>
-    <?php endif;?>
-
     <!--弹窗-->
     <div id="pass-in" style=" display:none; width: 100%; height: 100%; line-height: 100%; text-align: center; vertical-align: middle; background: rgb(136, 136, 136); position: absolute;top: 0; left: 0; z-index: 1002;">
         <span style="position: absolute;top: 50%;left: 0;width: 100%; color: #fff;"></span>
@@ -161,7 +143,7 @@
                         var param = {
                             postData:'share/share/password',
                             data:{
-                                llid:"<?=$info['llid']?>",
+                                mid:"<?=$info['mid']?>",
                                 password:$('input[type=password]').val()
                             }
                         };
