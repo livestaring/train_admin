@@ -37,7 +37,7 @@ class MeetingController extends Controller
         $mid=$this->getRequest()->get("mid");
         $info = Db::name('meeting')
             ->field('m.id as mid,if(m.password,1,0) as password,m.status,m.play,m.viewing,m.click,m.channel,m.status,CONCAT(ud.nickname,"的视频会议") as name,ud.avatar')->alias('m')
-            ->join('users_detail ud','ll.udid = ud.id')
+            ->join('users_detail ud','m.udid = ud.id')
             ->where(['m.id'=>$mid])
             ->find();
         if($info['status'] != 1){
@@ -48,7 +48,7 @@ class MeetingController extends Controller
         $info['play'] = $play['play'];
         $url = $this->getPlayUrl($info['channel']);
         if(!$this->session->user){
-            Db::name('live_list')->where(['id'=>$info['llid']])->inc('click')->setInc('viewing');
+            Db::name('meeting')->where(['id'=>$info['mid']])->inc('click')->setInc('viewing');
             $user['sdkAppID'] = 1400043256;
             $user['accountType'] = 17845;
             $udid = mt_rand(100000000, 999999999);
