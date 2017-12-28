@@ -14,7 +14,7 @@ class LoginController extends Controller
     public function init()
     {
         $this->authentication = $this->authentication();
-        $this->model = new ModelModel();
+        $this->user = new UserModel();
         $this->session = Yaf_Session::getInstance();
     }
 
@@ -87,7 +87,7 @@ class LoginController extends Controller
                 $redis->del('Code-'.$content['phone']);
                 $code = 200;
                 $ip = $this->ip(1,true);
-                $data['data'] = $this->model->signInAction($content,$ip);
+                $data['data'] = $this->user->signInAction($content,$ip);
                 if($data['data']['status']){
                     $message = new Messages();
                     $message->account_import([(string)$data['data']['id'],$data['data']['nickname'],$data['data']['avatar']]);

@@ -16,7 +16,6 @@ class HomeController extends Controller
             $this->redirect('/');
             exit;
         }
-        $this->model = new ModelModel();
         $this->meeting = new MeetingModel();
         $this->question = new QuestionModel();
         $this->course = new CourseModel();
@@ -25,7 +24,7 @@ class HomeController extends Controller
 
     public function indexAction()
     {
-        $play = $this->model->liveAction($this->authentication['data']);
+        $play = $this->course->liveAction($this->authentication['data']);
         if($play){
             $video['sdkAppID'] = $this->sdkAppID;
             $video['accountType'] = $this->accountType;
@@ -43,7 +42,7 @@ class HomeController extends Controller
         $live = $this->course->liveListsAction($this->authentication['data'],1,4);
         $back = $this->course->backListsAction($this->authentication['data'],1,4);
         $excellent = $this->question->excellentAction($this->authentication['data']['firm'],1);
-        $gift = $this->model->giftListsAction();
+        $gift = $this->course->giftListsAction();
         $this->getView()->assign("meeting", $meeting['lists']);
         $this->getView()->assign("play", $play);
         $this->getView()->assign("prior", $prior['lists']);
@@ -57,7 +56,7 @@ class HomeController extends Controller
     public function liveAction()
     {
         $llid=$this->getRequest()->get("llid");
-        $play = $this->model->playAction($this->authentication['data'],$llid);
+        $play = $this->course->playAction($this->authentication['data'],$llid);
         if($play){
             $videos = new Videos();
             $video['url'] = $videos->getPlayUrl($play['channel']);
@@ -68,10 +67,10 @@ class HomeController extends Controller
             $video['avatar'] = $this->authentication['data']['avatar'];
             $video['tim'] = $this->authentication['tim'];
             $video['channel'] = $play['channel'];
-            $this->model->addWatchAction($llid,$this->authentication['data']['firm'],2);
+            $this->course->addWatchAction($llid,$this->authentication['data']['firm'],2);
             $this->getView()->assign("video", $video);
         }
-        $gift = $this->model->giftListsAction();
+        $gift = $this->course->giftListsAction();
         $this->getView()->assign("play", $play);
         $this->getView()->assign("gift", $gift);
         $this->getView()->assign("title", '直播');
@@ -80,7 +79,7 @@ class HomeController extends Controller
     public function backAction()
     {
         $llid=$this->getRequest()->get("llid");
-        $play = $this->model->backAction($this->authentication['data'],$llid);
+        $play = $this->course->backAction($this->authentication['data'],$llid);
         if($play){
             $videos = new Videos();
             $video['url'] = $videos->getVideoInfo($play['video']);
@@ -91,7 +90,7 @@ class HomeController extends Controller
             $video['avatar'] = $this->authentication['data']['avatar'];
             $video['tim'] = $this->authentication['tim'];
             $video['channel'] = $play['channel'];
-            $this->model->addWatchAction($llid,$this->authentication['data']['firm'],9);
+            $this->course->addWatchAction($llid,$this->authentication['data']['firm'],9);
             $this->getView()->assign("video", $video);
         }
         $this->getView()->assign("play", $play);
@@ -118,7 +117,7 @@ class HomeController extends Controller
                 'password.between' => '密码错误',
             ]);
             if ($validate->check($content)) {
-                $data = $this->model->passwordAction($content,$this->authentication['data']);
+                $data = $this->course->passwordAction($content,$this->authentication['data']);
                 if(!$data){
                     $code = 400;
                     $data['message'] = '密码错误';
