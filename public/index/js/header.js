@@ -86,7 +86,7 @@ $(function(){
         var llid = $(this).attr('data-llid');
         var li_this = $(this).parents('li');
         var param = {
-            url:'/Course/enroll',
+            url:'Course/enroll',
             data:{
                 llid:llid
             }
