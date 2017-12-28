@@ -32,8 +32,8 @@ class QuestionModel
             ->group('r.udid')
             ->order('correct desc , total desc')
             ->find();
-        $model = new ModelModel();
-        $Ranking['ranking'] = $model->rankingAction($data['firm'],$data['id']);
+        $user = new UserModel();
+        $Ranking['ranking'] = $user->rankingAction($data['firm'],$data['id']);
         $Ranking['record'] = Db::name('ranking')
             ->field('ll.id,ll.name')->alias('r')
             ->join('live_list ll','r.llid = ll.id')
