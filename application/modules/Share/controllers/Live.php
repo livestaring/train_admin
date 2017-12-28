@@ -82,7 +82,7 @@ class LiveController extends Controller
             $user['sdkAppID'] = 1400043256;
             $user['accountType'] = 17845;
             $udid = mt_rand(100000000, 999999999);
-            $user['nickname'] = '学员'.substr($udid,-3);
+            $user['nickname'] = '学员'.substr($udid,-4);
             $user['udid'] = $udid;
             $user['avatar'] = 'http://img.livestaring.com/log.png';
             $message = new Messages();
