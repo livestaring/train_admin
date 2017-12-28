@@ -93,7 +93,7 @@
 
             $('.score-no-wrap .score-submit').on('click',function(){
                 var param = {
-                    url:'score/addScore',
+                    url:'course/addScore',
                     data:{
                         llid: iService.getQueryString('llid'),
                         score: $('.score-no-wrap .score-icon-wrap span.active').attr('data-score'),
@@ -114,7 +114,7 @@
 
             $('.score-delete').on('click',function(){
                 var param = {
-                    url:'score/delScore',
+                    url:'course/delScore',
                     data:{
                         llid: iService.getQueryString('llid'),
                     }
