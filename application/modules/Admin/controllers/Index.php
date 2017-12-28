@@ -12,6 +12,6 @@ class IndexController extends Controller
 {
     public function indexAction()
     {
-        $this->getView()->assign("title", '管理后台首页');
+        $this->getView()->assign("title", '管理后台');
     }
 }
