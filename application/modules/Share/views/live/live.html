@@ -71,7 +71,7 @@
                 <div class="swiper-slide swiper-slide-active" style="background: url('<?=$v?>') center no-repeat; background-size: contain;"></div>
                 <?php endforeach;?>
             </div>
-                <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
+            <div class="swiper-pagination swiper-pagination-fraction"><span class="swiper-pagination-current"></span>/<span class="swiper-pagination-total"></span></div>
             <div class="swiper-button-next"></div>
             <div class="swiper-button-prev"></div>
         </div>
@@ -91,23 +91,9 @@
 <script src="/share/js/sdk/webim.js"></script>
 <script src="/share/js/sdk/json2.js"></script>
 <script src="/share/js/jrrpc.js"></script>
+<script src="/share/js/im_visit.js"></script>
 
 <script>
-
-    var avChatRoomId = "<?=$info['channel']?>";//群组ID
-    function getLogInfo (){
-        //调用后台接口得到用户im信息以及视频状态
-        var loginInfo = {
-            'sdkAppID': "<?=$user['sdkAppID']?>", //用户所属应用id,必填
-            'appIDAt3rd': "<?=$user['sdkAppID']?>", //用户所属应用id，必填
-            'accountType': "<?=$user['accountType']?>", //用户所属应用帐号类型，必填
-            'identifier': "<?=$user['udid']?>", //当前用户ID,必须是否字符串类型，选填
-            'identifierNick': "<?=$user['nickname']?>", //当前用户昵称，选填
-            'userSig': "<?=$user['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
-            'headurl': "<?=$user['avatar']?>", //当前用户默认头像，选填
-        };
-        return loginInfo;
-    }
 
     var my_swiper = new Swiper('.swiper-container', {
         nextButton: '.swiper-button-next',
@@ -121,6 +107,30 @@
         onInit: function(swiper){
         }
     });
+
+    var avChatRoomId = "<?=$info['channel']?>";//群组ID
+    function getLogInfo (){
+        //调用后台接口得到用户im信息以及视频状态
+        var loginInfo = {
+            'sdkAppID': "<?=$user['sdkAppID']?>",       //用户所属应用id,必填
+            'appIDAt3rd': "<?=$user['sdkAppID']?>",     //用户所属应用id，必填
+            'accountType': "<?=$user['accountType']?>", //用户所属应用帐号类型，必填
+            'identifier': "<?=$user['udid']?>",         //当前用户ID,必须是否字符串类型，选填
+            'identifierNick': "<?=$user['nickname']?>", //当前用户昵称，选填
+            'userSig': "<?=$user['tim']?>",         //当前用户身份凭证，必须是字符串类型，选填
+            'headurl': "<?=$user['avatar']?>",      //当前用户默认头像，选填
+            'llid': "<?=$info['llid']?>",
+            'avChatRoomId': "<?=$info['channel']?>",  //群组ID
+            'my_swiper':my_swiper
+        };
+        return loginInfo;
+    }
+    var loginInfo = getLogInfo();
+
+    function callbackIm(){
+        //    调用im的方法
+        // onSendMsg(1);
+    }
 
     var password = "<?=$info['password']?>";
 
@@ -142,7 +152,7 @@
                     $('#pass-in').hide();
                     if(live_status==2)
                     {
-                        $.getScript("/share/js/im_visit.js");
+                        imMsg(loginInfo,callbackIm);
                     }
                 }else
                 if(data.code == 400){
@@ -175,11 +185,9 @@
             checkPassword();
         }else {
             $('#pass-in').hide();
-            $.getScript("/share/js/im_visit.js");
+            imMsg(loginInfo,callbackIm);
         }
     }
-
-
 </script>
 <!--<script src="/share/js/im_visit.js"></script>-->
 <script>
@@ -187,31 +195,31 @@
         mui.init();
         var live_code = "<?=$info['status']?>"; // 2 直播，9.回放 ，5.结束
         var live_flag = true, //类型：直播还是回放
-                coverpic_src = "", //封面路径
-                live_url = '',    //移动端视频格式
-                live_flv_url = '',//PC端观看视频格式为MP4
-                shopping_wrap = $("#shopping-wrap"),//右侧广告
-                play_btn = $(".play-btn"),
-                tool_footer = $(".footer"),
-                icon_ppt = $(".icon-ppt"),
-                icon_open = $(".icon-open"),
-                icon_close = $(".icon-close"),
-                swiper_wrap = $(".swiper-out-wrap"),
-                btn_talk = $("#js-start-talk"), //聊天图标
-                talk_wrap = $("#js-talk-ipt-wrap"),//聊天容器
-                chat_input =  $("#js-talk-ipt"),//聊天input
-                tool_wrap = $(".tool-wrap"), //图标容器
-                btn_send = $("#js-send-talk-btn"), //发消息按钮
-                live_width = 0,
-                live_height = 0,
-                screen_height = window.screen.height,//屏幕高度
-                andr_height = screen_height - 20, //安卓手机视频高度设为满屏减去20
-                inner_height = window.innerHeight, //窗口的文档显示区的高度
-                video_height = inner_height,
-                u = navigator.userAgent,
-                isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1,
-                isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/),
-                play_wrap = '';
+            coverpic_src = "", //封面路径
+            live_url = '',    //移动端视频格式
+            live_flv_url = '',//PC端观看视频格式为MP4
+            shopping_wrap = $("#shopping-wrap"),//右侧广告
+            play_btn = $(".play-btn"),
+            tool_footer = $(".footer"),
+            icon_ppt = $(".icon-ppt"),
+            icon_open = $(".icon-open"),
+            icon_close = $(".icon-close"),
+            swiper_wrap = $(".swiper-out-wrap"),
+            btn_talk = $("#js-start-talk"), //聊天图标
+            talk_wrap = $("#js-talk-ipt-wrap"),//聊天容器
+            chat_input =  $("#js-talk-ipt"),//聊天input
+            tool_wrap = $(".tool-wrap"), //图标容器
+            btn_send = $("#js-send-talk-btn"), //发消息按钮
+            live_width = 0,
+            live_height = 0,
+            screen_height = window.screen.height,//屏幕高度
+            andr_height = screen_height - 20, //安卓手机视频高度设为满屏减去20
+            inner_height = window.innerHeight, //窗口的文档显示区的高度
+            video_height = inner_height,
+            u = navigator.userAgent,
+            isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1,
+            isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/),
+            play_wrap = '';
 
         var ppt_flag = "<?=$info['annex']?>";
 
@@ -226,7 +234,7 @@
             live_url = "<?=$url['transcodeList'][0]['url']?>";
             live_flv_url = "<?=$url['transcodeList'][1]['url']?>";
             str_control = '';
-                live_flag = false;
+            live_flag = false;
         }else{
             $('.playback-tips-wrap').show();
             live_url = "";
