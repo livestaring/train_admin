@@ -13,7 +13,7 @@
                 <i class="am-icon-file-text"></i><span class="justify" style="font-size: 16px;">我的文章</span>：<b><?=$myPosts['count']?></b>
                 <ol>
                     <?php foreach($myPosts['lists'] as$k=>$v):?>
-                    <li><a class="btn-font-all" href="/society/detail?sid=<?=$v['sid']?>"><?=$k+1?>、<?=$v['title']?></a></li>
+                    <li><a class="btn-font-all" href="/Society/detail?sid=<?=$v['sid']?>"><?=$k+1?>、<?=$v['title']?></a></li>
                     <?php endforeach;?>
                 </ol>
             </li>
@@ -22,7 +22,7 @@
     <div class="fr right-box">
         <div class="title">
             <b class="fl">论坛</b>
-            <a class="fr btn-forum-send" href="/society/send">发帖</a>
+            <a class="fr btn-forum-send" href="/Society/send">发帖</a>
             <a class="fr" href="javascript:void(0)">按发布日期排序 <i></i></a>
         </div>
         <ul class="forum-list-wrap">
@@ -38,7 +38,7 @@
                     <div class="fl forum-font-cover">
                         <p>
                             <span><?=$v['content']?></span>
-                            <a class="btn-font-all" href="/society/detail?sid=<?=$v['sid']?>">&nbsp;阅读原文&nbsp;<i class="layui-icon">&#xe61a;</i></a>
+                            <a class="btn-font-all" href="/Society/detail?sid=<?=$v['sid']?>">&nbsp;阅读原文&nbsp;<i class="layui-icon">&#xe61a;</i></a>
                         </p>
                         <div class="bot">
                             <span class="comment-wrap"><i class="am-icon-commenting-o"></i>&nbsp;&nbsp;<?=$v['comment']?></span>

@@ -12,7 +12,7 @@
                 <i class="am-icon-file-text"></i><span class="justify" style="font-size: 16px;">我的文章</span>：<b><?=$myPosts['count']?></b>
                 <ol>
                     <?php foreach($myPosts['lists'] as$k=>$v):?>
-                    <li><a class="btn-font-all" href="/society/detail?sid=<?=$v['sid']?>"><?=$k+1?>、<?=$v['title']?></a></li>
+                    <li><a class="btn-font-all" href="/Society/detail?sid=<?=$v['sid']?>"><?=$k+1?>、<?=$v['title']?></a></li>
                     <?php endforeach;?>
                 </ol>
             </li>

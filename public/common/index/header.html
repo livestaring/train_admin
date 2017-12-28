@@ -23,18 +23,18 @@
     <div id="nav-bar" class="clearfix">
         <img id="logo" class="fl" src="/index/img/logo.png" alt="">
         <ul class="layui-nav" lay-filter="">
-            <li class="layui-nav-item"><a href="/home/index">首&nbsp;&nbsp;页</a></li>
+            <li class="layui-nav-item"><a href="/Home/index">首&nbsp;&nbsp;页</a></li>
             <li class="layui-nav-item ">
                 <a href="javascript:void(0);">课程培训</a>
                 <dl class="layui-nav-child"> <!-- 二级菜单 -->
-                    <dd><a href="/course/live">正在直播</a></dd>
-                    <dd><a href="/course/prior">精彩预告</a></dd>
-                    <dd><a href="/course/back">往期培训</a></dd>
+                    <dd><a href="/Course/live">正在直播</a></dd>
+                    <dd><a href="/Course/prior">精彩预告</a></dd>
+                    <dd><a href="/Course/back">往期培训</a></dd>
                 </dl>
             </li>
-            <li class="layui-nav-item"><a href="/meeting/index">视频会议</a></li>
-            <li class="layui-nav-item"><a href="/question/index">优秀学员</a></li>
-            <li class="layui-nav-item"><a href="/society/index">论坛发帖</a></li>
+            <li class="layui-nav-item"><a href="/Meeting/index">视频会议</a></li>
+            <li class="layui-nav-item"><a href="/Question/index">优秀学员</a></li>
+            <li class="layui-nav-item"><a href="/Society/index">论坛发帖</a></li>
             <li class="layui-nav-item">
                 <a href="javascript:void(0)">培训发布</a>
                 <dl class="layui-nav-child"> <!-- 二级菜单 -->
@@ -43,7 +43,7 @@
                 </dl>
             </li>
             <li class="layui-nav-item fr" id="nav-user">
-                <a  href="/user/site"><img id="user-avatar" src="<?=$user['avatar']?>" alt="<?=$user['nickname']?>" onerror = "iService.imgNoFind(this)"></a>
+                <a  href="/User/site"><img id="user-avatar" src="<?=$user['avatar']?>" alt="<?=$user['nickname']?>" onerror = "iService.imgNoFind(this)"></a>
                 <div class="layui-nav-child user-info-wrap"> <!-- 二级菜单 -->
                     <div class="top">
                         <img src="<?=$user['avatar']?>" onerror = "iService.imgNoFind(this)">
@@ -53,14 +53,14 @@
                         </div>
                     </div>
                     <ul class="user-nav-bar clearfix">
-                        <li><a href="/user/site"><i class="am-icon-cog"></i>个人设置</a></li>
-                        <li><a href="/user/result"><i class="am-icon-calendar"></i>我的成绩</a></li>
-                        <li><a href="/prior/wait"><i class="layui-icon">&#xe658;</i>报名记录</a></li>
-                        <li><a href="/society/posts"><i class="am-icon-file-text-o"></i>我的发帖</a></li>
+                        <li><a href="/User/site"><i class="am-icon-cog"></i>个人设置</a></li>
+                        <li><a href="/User/result"><i class="am-icon-calendar"></i>我的成绩</a></li>
+                        <li><a href="/Prior/wait"><i class="layui-icon">&#xe658;</i>报名记录</a></li>
+                        <li><a href="/Society/posts"><i class="am-icon-file-text-o"></i>我的发帖</a></li>
                     </ul>
                     <div class="bot clearfix">
-                        <a class="fl" href="/login/signOut">安全退出</a>
-                        <a class="fr" href="/user/record">充值中心</a>
+                        <a class="fl" href="/Login/signOut">安全退出</a>
+                        <a class="fr" href="/User/record">充值中心</a>
                     </div>
                 </div>
             </li>
@@ -78,8 +78,4 @@
         </ul>
     </div>
 </div>
-<!--<script type="text/javascript" src="/index/js/jquery.min.js"></script>-->
-<!--<script type="text/javascript" src="/index/js/layui-master/src/layui.js"></script>-->
-<!--<script type="text/javascript" src="/index/js/jrrpc.js"></script>-->
-<!--<script type="text/javascript" src="/index/js/header.js"></script>-->
 <div class="scroll-wrap">

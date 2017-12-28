@@ -58,9 +58,9 @@
                         <p class="tips"><span><?=$play['name']?></span>讲师：<span class="host-name"><?=$play['nickname']?></span></p>
                         <p>
                             <?php if(!empty($play['volume'])):?>
-                            <a href="/question/answer?llid=<?=$play['llid']?>"><span class="icon-view-2">考试</span></a>
+                            <a href="/Question/answer?llid=<?=$play['llid']?>"><span class="icon-view-2">考试</span></a>
                             <?php endif;?>
-                            <a href="/course/score?llid=<?=$play['llid']?>">
+                            <a href="/Course/score?llid=<?=$play['llid']?>">
                                    <span class="icon-view-3 icon-view-4">
                                     <b>好评</b><i><?=$play['rate']?>%</i>
                                 </span>

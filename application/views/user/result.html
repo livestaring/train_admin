@@ -24,7 +24,7 @@
                 <span class="justify">考试记录</span>：
                 <ol>
                     <?php foreach($myRanking['record'] as $k=>$v):?>
-                    <li><a href="/question/results?llid=<?=$v['id']?>"><?=$k+1 .'、'.$v['name']?></a></li>
+                    <li><a href="/Question/results?llid=<?=$v['id']?>"><?=$k+1 .'、'.$v['name']?></a></li>
                     <?php endforeach;?>
                 </ol>
             </li>

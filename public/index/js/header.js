@@ -54,7 +54,7 @@ $(function(){
                     iService.placehoder($('#live-pw-wrap input'));
                     $('#live-pw-wrap .btn-modify').on('click',function(){
                         var param = {
-                            url:'home/password',
+                            url:'Home/password',
                             data:{
                                 llid: llid,
                                 password: $('input[name=pw-input]').val()
