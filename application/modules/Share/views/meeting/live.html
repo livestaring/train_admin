@@ -108,30 +108,22 @@
 
     sessionStorage.sharepassword = 2;
 
-    var live_status = "<?=$info['status']?>"; // 2 直播，9.回放 ，5.结束
-
     var play_time = "<?=$info['play']?>";
     if(play_time!=''){
         iService.showTiming(play_time,$('#live_time')[0]); //开播时间
     }
-
-    if(live_status==2||live_status==9){
         if(password!=0){
             $('#pass-in').show();
             function successFunc(data){
                 console.log(data);
                 if(data.code==200){
                     $('#pass-in').hide();
-                    if(live_status==2)
-                    {
-                        $.getScript("/share/js/im_visit.js");
-                    }
+                    $.getScript("/share/js/im_visit.js");
                 }else
                 if(data.code == 400){
                     mui.alert(data.data.message,' ',function(){
                         sessionStorage.sharepassword = '1'; //1代表由于密码错误而刷新
                         checkPassword();
-                        //window.location.href = location.href.split('&')[0]+'&time='+((new Date()).getTime());
                     });
                     return false;
                 }
@@ -141,7 +133,7 @@
                 mui.prompt('','请输入观看密码','请输入观看密码',['确认'],function(e){
                     if (e.index == 0) {
                         var param = {
-                            postData:'share/share/password',
+                            postData:'share/meeting/password',
                             data:{
                                 mid:"<?=$info['mid']?>",
                                 password:$('input[type=password]').val()
@@ -159,16 +151,12 @@
             $('#pass-in').hide();
             $.getScript("/share/js/im_visit.js");
         }
-    }
 
-
-</script>
-<!--<script src="/share/js/im_visit.js"></script>-->
-<script>
     $(function(){
         mui.init();
-        var live_code = "<?=$info['status']?>"; // 2 直播，9.回放 ，5.结束
+        var live_code = 1;
         var live_flag = true, //类型：直播还是回放
+                coverpic_src = "", //封面路径
                 coverpic_src = "", //封面路径
                 live_url = '',    //移动端视频格式
                 live_flv_url = '',//PC端观看视频格式为MP4
@@ -195,20 +183,11 @@
                 isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/),
                 play_wrap = '';
 
-        var ppt_flag = "<?=$info['annex']?>";
-
-        if(live_code==2){
+        if(live_code==1){
             $('#play_video').show();
             play_wrap = 'play_video';
             live_url = "<?=$url['2']?>";
             live_flv_url = "<?=$url['1']?>";
-        }else if(live_code==9){
-            $('#back_video').show();
-            play_wrap = 'back_video';
-            live_url = "<?=$url['transcodeList'][0]['url']?>";
-            live_flv_url = "<?=$url['transcodeList'][1]['url']?>";
-            str_control = '';
-                live_flag = false;
         }else{
             $('.playback-tips-wrap').show();
             live_url = "";
@@ -262,32 +241,6 @@
                 play_btn.off("touchend mousedown").on("touchend mousedown",function(){
                     player.play();
                 });
-
-                //显示隐藏底部元素
-                function playHide (){
-                    if(player.playing()){
-                        tool_footer.show();
-                        //存在课件的条件
-                        if(btn_talk.is(':hidden')){
-                            icon_ppt.hide();
-                        }else if(!btn_talk.is(':hidden')&&ppt_flag){
-                            icon_ppt.show();
-                        }
-                        /*if(isAndroid){
-                            player_vcp.attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
-                            player_video.attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
-                        }*/
-                    }else {
-                        swiper_wrap.hide();
-                        tool_footer.hide();
-                        icon_ppt.hide();
-                        /*if(isAndroid){
-                            player_vcp.attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
-                            player_video.attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
-                        }*/
-                    }
-                }
-                playHide();
             }
         });
 
