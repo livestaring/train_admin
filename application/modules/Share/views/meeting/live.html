@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="keywords" content="yaf,直播,视频,办公,在线">
     <meta name="description" content="北京天满星科技有限公司">
-    <meta name="author" content="Powerless,王莹莹">
+    <meta name="author" content="Powerless,Wakeup">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,minimum-scale=1.0, user-scalable=0">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -76,6 +76,7 @@
 <script src="/share/js/sdk/webim.js"></script>
 <script src="/share/js/sdk/json2.js"></script>
 <script src="/share/js/jrrpc.js"></script>
+<script src="/share/js/im_visit.js"></script>
 
 <script>
 
@@ -83,15 +84,24 @@
     function getLogInfo (){
         //调用后台接口得到用户im信息以及视频状态
         var loginInfo = {
-            'sdkAppID': "<?=$user['sdkAppID']?>", //用户所属应用id,必填
-            'appIDAt3rd': "<?=$user['sdkAppID']?>", //用户所属应用id，必填
+            'sdkAppID': "<?=$user['sdkAppID']?>",       //用户所属应用id,必填
+            'appIDAt3rd': "<?=$user['sdkAppID']?>",     //用户所属应用id，必填
             'accountType': "<?=$user['accountType']?>", //用户所属应用帐号类型，必填
-            'identifier': "<?=$user['udid']?>", //当前用户ID,必须是否字符串类型，选填
+            'identifier': "<?=$user['udid']?>",         //当前用户ID,必须是否字符串类型，选填
             'identifierNick': "<?=$user['nickname']?>", //当前用户昵称，选填
-            'userSig': "<?=$user['tim']?>", //当前用户身份凭证，必须是字符串类型，选填
-            'headurl': "<?=$user['avatar']?>", //当前用户默认头像，选填
+            'userSig': "<?=$user['tim']?>",         //当前用户身份凭证，必须是字符串类型，选填
+            'headurl': "<?=$user['avatar']?>",      //当前用户默认头像，选填
+            'llid': "<?=$info['llid']?>",
+            'avChatRoomId': "<?=$info['channel']?>",  //群组ID
         };
         return loginInfo;
+    }
+
+    var loginInfo = getLogInfo();
+
+    function callbackIm(){
+        // 调用im的方法
+        // onSendMsg(1);
     }
 
     sessionStorage.sharepassword = 2;
@@ -99,76 +109,76 @@
     iService.showTiming("<?=$info['play']?>",$('#live_time')[0]); //开播时间
 
     var password = "<?=$info['password']?>";
-        if(password!=0){
-            $('#pass-in').show();
-            function successFunc(data){
-                console.log(data);
-                if(data.code==200){
-                    $('#pass-in').hide();
-                    $.getScript("/share/js/im_visit.js");
-                }else
-                if(data.code == 400){
-                    mui.alert(data.data.message,' ',function(){
-                        sessionStorage.sharepassword = '1'; //1代表由于密码错误而刷新
-                        checkPassword();
-                    });
-                    return false;
-                }
+    if(password!=0){
+        $('#pass-in').show();
+        function successFunc(data){
+            console.log(data);
+            if(data.code==200){
+                $('#pass-in').hide();
+                imMsg(loginInfo,callbackIm);
+            }else
+            if(data.code == 400){
+                mui.alert(data.data.message,' ',function(){
+                    sessionStorage.sharepassword = '1'; //1代表由于密码错误而刷新
+                    checkPassword();
+                });
+                return false;
             }
-
-            function checkPassword(){
-                mui.prompt('','请输入观看密码','请输入观看密码',['确认'],function(e){
-                    if (e.index == 0) {
-                        var param = {
-                            postData:'share/meeting/password',
-                            data:{
-                                mid:"<?=$info['mid']?>",
-                                password:$('input[type=password]').val()
-                            }
-                        };
-                        $.JsonRpc(param, successFunc);
-                    }
-                },'div');
-                document.querySelector('.mui-popup-input input').autocomplete='new-password';
-                document.querySelector('.mui-popup-input input').type='password';
-                $(document.querySelector('.mui-popup-input input')).attr({maxlength:"6"});
-            }
-            checkPassword();
-        }else {
-            $('#pass-in').hide();
-            $.getScript("/share/js/im_visit.js");
         }
+
+        function checkPassword(){
+            mui.prompt('','请输入观看密码','请输入观看密码',['确认'],function(e){
+                if (e.index == 0) {
+                    var param = {
+                        postData:'share/meeting/password',
+                        data:{
+                            mid:"<?=$info['mid']?>",
+                            password:$('input[type=password]').val()
+                        }
+                    };
+                    $.JsonRpc(param, successFunc);
+                }
+            },'div');
+            document.querySelector('.mui-popup-input input').autocomplete='new-password';
+            document.querySelector('.mui-popup-input input').type='password';
+            $(document.querySelector('.mui-popup-input input')).attr({maxlength:"6"});
+        }
+        checkPassword();
+    }else {
+        $('#pass-in').hide();
+        imMsg(loginInfo,callbackIm);
+    }
 
     $(function(){
         mui.init();
         var live_code = 1;
         var live_flag = true, //类型：直播还是回放
-                coverpic_src = "", //封面路径
-                coverpic_src = "", //封面路径
-                live_url = '',    //移动端视频格式
-                live_flv_url = '',//PC端观看视频格式为MP4
-                shopping_wrap = $("#shopping-wrap"),//右侧广告
-                play_btn = $(".play-btn"),
-                tool_footer = $(".footer"),
-                icon_ppt = $(".icon-ppt"),
-                icon_open = $(".icon-open"),
-                icon_close = $(".icon-close"),
-                swiper_wrap = $(".swiper-out-wrap"),
-                btn_talk = $("#js-start-talk"), //聊天图标
-                talk_wrap = $("#js-talk-ipt-wrap"),//聊天容器
-                chat_input =  $("#js-talk-ipt"),//聊天input
-                tool_wrap = $(".tool-wrap"), //图标容器
-                btn_send = $("#js-send-talk-btn"), //发消息按钮
-                live_width = 0,
-                live_height = 0,
-                screen_height = window.screen.height,//屏幕高度
-                andr_height = screen_height - 20, //安卓手机视频高度设为满屏减去20
-                inner_height = window.innerHeight, //窗口的文档显示区的高度
-                video_height = inner_height,
-                u = navigator.userAgent,
-                isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1,
-                isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/),
-                play_wrap = '';
+            coverpic_src = "", //封面路径
+            coverpic_src = "", //封面路径
+            live_url = '',    //移动端视频格式
+            live_flv_url = '',//PC端观看视频格式为MP4
+            shopping_wrap = $("#shopping-wrap"),//右侧广告
+            play_btn = $(".play-btn"),
+            tool_footer = $(".footer"),
+            icon_ppt = $(".icon-ppt"),
+            icon_open = $(".icon-open"),
+            icon_close = $(".icon-close"),
+            swiper_wrap = $(".swiper-out-wrap"),
+            btn_talk = $("#js-start-talk"), //聊天图标
+            talk_wrap = $("#js-talk-ipt-wrap"),//聊天容器
+            chat_input =  $("#js-talk-ipt"),//聊天input
+            tool_wrap = $(".tool-wrap"), //图标容器
+            btn_send = $("#js-send-talk-btn"), //发消息按钮
+            live_width = 0,
+            live_height = 0,
+            screen_height = window.screen.height,//屏幕高度
+            andr_height = screen_height - 20, //安卓手机视频高度设为满屏减去20
+            inner_height = window.innerHeight, //窗口的文档显示区的高度
+            video_height = inner_height,
+            u = navigator.userAgent,
+            isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1,
+            isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/),
+            play_wrap = '';
 
         if(live_code==1){
             $('#play_video').show();
@@ -220,7 +230,9 @@
                 function playToggle (){
                     if(player.playing()){
                         play_btn.hide();
+                        tool_footer.show();
                     }else {
+                        tool_footer.hide();
                         play_btn.show();
                     }
                 }
@@ -228,6 +240,8 @@
                 play_btn.off("touchend mousedown").on("touchend mousedown",function(){
                     player.play();
                 });
+
+
             }
         });
 
