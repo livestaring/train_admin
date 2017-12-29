@@ -124,7 +124,8 @@
             'headurl': "<?=$user['avatar']?>",      //当前用户默认头像，选填
             'llid': "<?=$info['llid']?>",
             'avChatRoomId': "<?=$info['channel']?>",  //群组ID
-            'my_swiper':my_swiper
+            'my_swiper':my_swiper,
+            'roomId':'llid'
         };
         return loginInfo;
     }

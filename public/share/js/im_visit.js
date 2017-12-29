@@ -155,7 +155,7 @@
                 //群被解散
                 mui.alert('当前群组被解散，确定刷新页面', ' ', '确定', function(e) {
                     setTimeout(function(){
-                        window.location.href = location.href+'?time='+((new Date()).getTime());
+                        pageReload();
                     },500);
                 });
                 return false;
@@ -176,6 +176,10 @@
                 //显示收到的消息
                 showMsg(msg);
             }
+        }
+
+        function pageReload(){
+            window.location.href = 'index'+'?'+loginInfo.roomId+'='+loginInfo.llid+'&time='+((new Date()).getTime());
         }
 
         //显示消息（群普通+点赞+提示+红包）
@@ -335,7 +339,7 @@
                     break;
                 case MSG_TYPE.MSG_STAR_EXITLIVE:  //9
                     //主播正常关闭直播，离开直播间
-                    window.location.href = 'share/live/index'+'?llid='+loginInfo.llid+'&time='+((new Date()).getTime());
+                    pageReload();
                     break;
                 case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_SWIPER:  //10主播滑动轮播图
                     loginInfo.my_swiper.slideTo(parseInt(msg_test.msg)+1, 800, false);
@@ -515,7 +519,7 @@
             }, function (err) {
                 webim.Log.error("发消息失败:" + err.ErrorInfo);
                 console.log("========================发消息失败:" + err.ErrorInfo);
-                window.location.href = location.href+'?time='+((new Date()).getTime());
+                pageReload();
             });
         }
         //进入大群
@@ -570,10 +574,10 @@
                     if(err.ErrorCode==10010){
                         mui.alert('网络异常，确定刷新页面', ' ', '确定', function(e) {
                             setTimeout(function(){
-                                window.location.href = location.href.split('&')[0]+'&time='+((new Date()).getTime());
+                                pageReload();
                             },500);
                         });
-                        //window.location.href = location.href+'?time='+((new Date()).getTime());
+                        // pageReload();
                         //console.log("========================房间不存在，主播可能暂时离开房间");
                     }
                     console.log(err.ErrorInfo);

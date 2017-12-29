@@ -25,7 +25,7 @@
 
 <script>
     function imgNoFind(that){
-        that.setAttribute('src','http://img.livestaring.com/log.png');
+        that.setAttribute('src','/index/img/logo.png');
     }
 </script>
 <body>
@@ -93,6 +93,7 @@
             'headurl': "<?=$user['avatar']?>",      //当前用户默认头像，选填
             'llid': "<?=$info['llid']?>",
             'avChatRoomId': "<?=$info['channel']?>",  //群组ID
+            'roomId':'mid'
         };
         return loginInfo;
     }
