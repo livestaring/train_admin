@@ -13,6 +13,7 @@ class MeetingController extends Controller
 {
     protected $sdkAppID = 1400043256;
     protected $accountType = 17845;
+
     public function init()
     {
         $this->authentication = $this->authentication();
@@ -71,13 +72,12 @@ class MeetingController extends Controller
                 'password.between' => '密码错误',
             ]);
             if ($validate->check($content)) {
-                $data = $this->meeting->passwordAction($content,$this->authentication['data']);
-                if(!$data){
-                    $code = 400;
-                    $data['message'] = '密码错误';
-                }else{
+                if($this->meeting->passwordAction($content,$this->authentication['data'])){
                     $code = 200;
                     $data['message'] = '验证通过';
+                }else{
+                    $code = 400;
+                    $data['message'] = '密码错误';
                 }
             }else{
                 $code = 400;

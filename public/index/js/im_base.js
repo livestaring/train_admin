@@ -1,5 +1,5 @@
 
-var selSessHeadUrl = "http://img.livestaring.com/log.png"; //默认群组头像
+var selSessHeadUrl = "http://train.img.livestaring.com/log.png"; //默认群组头像
 
 
 /*

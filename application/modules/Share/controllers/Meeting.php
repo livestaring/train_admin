@@ -54,7 +54,7 @@ class MeetingController extends Controller
             $udid = mt_rand(100000000, 999999999);
             $user['nickname'] = '会议人员'.substr($udid,-4);
             $user['udid'] = $udid;
-            $user['avatar'] = 'http://img.livestaring.com/log.png';
+            $user['avatar'] = 'http://train.img.livestaring.com/log.png';
             $message = new Messages();
             $user['tim'] = $message->usrsig($user['udid']);
             $message->account_import([(string)$user['udid'],$user['nickname'],$user['avatar']]);

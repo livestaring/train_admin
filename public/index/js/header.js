@@ -25,17 +25,10 @@ $(function(){
         var pw = $(this).parent('li').attr('data-pw'),
             llid = $(this).parent('li').attr('data-llid'),
             live_href = $(this).parent('li').attr('data-href');
-        var data_ex,url='';
-        if($(this).parent('li').attr('data-url')){
-            url = $(this).parent('li').attr('data-url');
-            data_ex = {mid:llid};
-        }else {
-            data_ex = {llid:llid};
-            url = 'Home/password';
-        }
         if(pw=='0'){
             window.location.href = live_href;
         }else {
+
             layer.open({
                 type: 1,
                 title: false,
@@ -61,12 +54,12 @@ $(function(){
                     iService.placehoder($('#live-pw-wrap input'));
                     $('#live-pw-wrap .btn-modify').on('click',function(){
                         var param = {
-                            url:url,
+                            url:'Home/password',
                             data:{
+                                llid: llid,
                                 password: $('input[name=pw-input]').val()
                             }
                         };
-                        $.extend(param.data,data_ex);
                         function successFun(data){
                             console.log(data);
                             if(data.code==200){
