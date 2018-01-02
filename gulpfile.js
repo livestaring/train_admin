@@ -10,6 +10,7 @@ var postcss = require('gulp-postcss')
     ,px2rem = require('gulp-px3rem')
     ,autoprefixer = require('gulp-autoprefixer')
     ,rename = require('gulp-rename')
+    ,minifyCss = require('gulp-minify-css') //初始化css压缩
     ,uglify = require('gulp-uglify'); //压缩js
 
 gulp.task('jsmin', function () {
@@ -34,7 +35,8 @@ gulp.task('px2rem',function() {
             //        transform: rotate(45deg);
             remove:false //是否去掉不必要的前缀 默认：true
         }))
-        .pipe(rename('main_train.css'))
+        .pipe(rename('main_train.css'))  //文件重命名
+        .pipe(minifyCss()) //压缩css
         .pipe(gulp.dest('public/mobile/css'));
 });
 
