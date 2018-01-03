@@ -225,7 +225,10 @@
                 $.JsonRpc(param,function(data){
                     console.log(data);
                     if(data.code==200){
-                        if(data.content.volume == 1){
+                        if(data.content.question>0){
+                            location.href="/Question/preview?llid=<?=$prior['live']['llid']?>";
+                        }
+                        else if(data.content.volume == 1){
                             location.href="/Question/add?llid=<?=$prior['live']['llid']?>";
                         }else {
                             location.href = '/Prior/my';
