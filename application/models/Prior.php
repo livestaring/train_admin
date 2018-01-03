@@ -133,6 +133,9 @@ class PriorModel
             ->field('id as pid,phone')
             ->where(['id'=>['in',$data['live']['phone']]])
             ->select();
+        $data['question'] = Db::name('question')
+            ->where(['udid'=>$user['id'],'firm'=>$user['firm'],'llid'=>$llid,'status'=>1])
+            ->count();
         return $data;
     }
 
