@@ -286,6 +286,11 @@ class QuestionController extends Controller
     {
         $llid=$this->getRequest()->get("llid");
         $preview = $this->question->previewAction($llid,$this->authentication['data']);
+        if(!$preview)
+        {
+            $this->redirect('/Question/add?llid='.$llid);
+            exit;
+        }
         $this->getView()->assign("preview", $preview);
         $this->getView()->assign("title", '预览');
     }
