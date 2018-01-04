@@ -522,10 +522,37 @@ function showMsg(msg) {
             my_swiper.slideTo(parseInt(msg_test.msg)+1, 800, false);
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE:  //11邀请上麦
-
             //判断id是否是当前web端登陆的人员
-            onSendMsg(1,'web端暂不支持上麦，请扫码下载APP');
+            var tpl1 =
+                '<li class="clearfix">'+
+                '<img class="avatar fl" src="'+msg_test.headPic+'" onerror="iService.imgNoFind(this)">'+
+                '<div class="comment-info fl">'+
+                '<span class="nickname">'+msg_test.nickName+'：</span><p class="comment">'+msg_test.msg.split(',')[0]+'</p>'+
+                '</div>'+
+                '</li>';
+            $(tpl1).appendTo(ul);
+            //$(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
+            scrollAuto($(".comments-wrap"));
+
+            if(loginInfo.identifier==msg_test.msg.split(',')[1]){
+                //web端显示 web端暂不支持上麦，请扫码下载APP，app显示
+                onSendMsg(1,'web端暂不支持上麦');
+            }
             break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_OVER:  //12后台结束直播
+
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFFB:  //13下麦
+
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFFM:  //14下麦
+
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFF:  //15下麦
+
+            break;
+
+
         case webim.GROUP_MSG_SUB_TYPE.TIP:       //群提示消息
             contentSpan.innerHTML = "[群提示消息]" + convertMsgtoHtml(msg);
             break;
@@ -845,7 +872,7 @@ function smsPicClick() {
 }
 
 //发送消息(普通消息)
-function onSendMsg(msgtype,gift_msg) {
+function onSendMsg(msgtype,send_msg) {
     if (!loginInfo.identifier) {//未登录
         if (accountMode == 1) {//托管模式
             //将account_type保存到cookie中,有效期是1天
@@ -857,21 +884,13 @@ function onSendMsg(msgtype,gift_msg) {
         }
         return;
     }
-
     if (!selToID) {
         console.log("您还没有进入房间，暂不能聊天");
         $("#send_msg_text").val('');
         return;
     }
     //获取消息内容
-    var msgtosend;
-    if(msgtype==1){
-        msgtosend = $("#send_msg_text").val();
-    }else if(msgtype==8){
-        msgtosend = gift_msg;
-    }else if(msgtype==3){
-        msgtosend = "退出了直播间";
-    }
+    var msgtosend = send_msg;
     var msgLen = webim.Tool.getStrBytes(msgtosend);
     if (msgtosend.length < 1) {
         console.log("发送的消息不能为空!");
@@ -949,8 +968,9 @@ function onSendMsg(msgtype,gift_msg) {
     }
     //msg.elems[0].content.text = get_msg_string(msg.elems[0].content);
     webim.sendMsg(msg, function (resp) {
-        if (selType == webim.SESSION_TYPE.C2C) {//私聊时，在聊天窗口手动添加一条发的消息，群聊时，长轮询接口会返回自己发的消息
-            showMsg(msg);
+        if (selType == webim.SESSION_TYPE.C2C) {
+            //私聊时，在聊天窗口手动添加一条发的消息，群聊时，长轮询接口会返回自己发的消息
+            // showMsg(msg);
         }
         webim.Log.info("发消息成功");
         if(msgtype==1){
@@ -1091,7 +1111,7 @@ function quitBigGroup() {
     var options = {
         'GroupId': avChatRoomId//群id
     };
-    onSendMsg(3);
+    onSendMsg(3,退出了直播间);
     webim.quitBigGroup(
         options,
         function (resp) {

@@ -21,6 +21,12 @@
     <cross-domain-policy>
         <allow-access-from domain="*.qq.com" secure="false"/>
     </cross-domain-policy>
+
+    <style>
+        #video_sms_list li div.inline-bg{
+            background: rgba(255,255,255,0.2);
+        }
+    </style>
 </head>
 
 <script>
@@ -28,7 +34,7 @@
         that.setAttribute('src','/index/img/logo.png');
     }
 </script>
-<body>
+<body style="background: #000;">
 <div class="main">
     <!--直播wrap-->
     <div id="play_video" class="common-wrap" style="width:100%; overflow: hidden; display: none; ">
@@ -170,7 +176,7 @@
             chat_input =  $("#js-talk-ipt"),//聊天input
             tool_wrap = $(".tool-wrap"), //图标容器
             btn_send = $("#js-send-talk-btn"), //发消息按钮
-            live_width = 0,
+            live_width = window.screen.width,
             live_height = 0,
             screen_height = window.screen.height,//屏幕高度
             andr_height = screen_height - 20, //安卓手机视频高度设为满屏减去20
@@ -195,12 +201,13 @@
 
         var option = {
             "width" :  live_width,
-            "height" : andr_height
+            "height" : live_width
         };
 
         if(iService.getUserAgent().isPC){
             option.height = inner_height;
-            option.width = option.height*9/16;
+            option.width = inner_height;
+            // option.width = option.height*9/16;
             $(".main").width(option.width).css({"position":"relative","overflow":"hidden"});
         }else {
             live_flv_url = "";

@@ -5,7 +5,7 @@
 <div class="main-content">
     <!--直播-->
     <div class="home-live-content clearfix">
-        <div class="live-left-content ">
+        <!--<div class="live-left-content ">
             <div class="top">
                 <span class="btn-view-mini">会议开始时间</span>
                 <p class="train-time"><?=$live['play_time']?></p>
@@ -18,8 +18,8 @@
                     <a href="javascript:void(0);"><span class="am-icon-android">&nbsp;&nbsp;</span>Android下载</a>
                 </div>
             </div>
-        </div>
-        <div class="live-mid-content ">
+        </div>-->
+        <div class="live-mid-content " style="width: 750px; margin-left: 0;">
             <div class="top">
                 <img class="avatar" src="<?=$live['avatar']?>"  onerror = "iService.imgNoFind(this)"><div class="info">
                 <p class="tips"><span><?=$live['name']?></span></p>
@@ -62,7 +62,7 @@
                 </div>
                 <div class="comment-tool-wrap" style="bottom: 0;">
                     <input placeholder="和大家一起讨论吧" id="send_msg_text" class="comment-input" type="text" />
-                    <i class="fr" id="btn-send" onclick="onSendMsg(1);">发送</i>
+                    <i class="fr" id="btn-send">发送</i>
                 </div>
             </div>
         </div>
@@ -133,11 +133,15 @@
         if(play_time!=''){
             iService.showTiming(play_time,$('.time-tamp')[0]);
         }
-
-        $(".comment-input").keydown(function(e) {
+        var comment_input = $(".comment-input"),
+        btn_send = $('#btn-send');
+        comment_input.keydown(function(e) {
             if (e.keyCode == 13) {
-                onSendMsg(1);
+                onSendMsg(1,$("#send_msg_text").val());
             }
+        });
+        btn_send.on('click',function(){
+            onSendMsg(1,$("#send_msg_text").val());
         });
 //         scrollAuto();
 
@@ -185,7 +189,10 @@
             var play_url = "<?=$video['url'][2]?>",
                     flv_mp4 = "<?=$video['url'][1]?>",
                     live_height = 712,
-                    live_width = 400;
+                    live_width = 400,
+            live_height = 750,
+                    live_width = 750
+            ;
 
             if(!play_url){
                 $('.tips-wrap').html('直播已经结束，即将跳转回放列表').show();
