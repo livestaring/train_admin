@@ -135,7 +135,7 @@
             var options = {
                 'GroupId': loginInfo.avChatRoomId//群id
             };
-            onSendMsg(3);
+            onSendMsg(3,退出了房间);
             webim.quitBigGroup(
                 options,
                 function (resp) {
@@ -344,6 +344,50 @@
                 case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_SWIPER:  //10主播滑动轮播图
                     loginInfo.my_swiper.slideTo(parseInt(msg_test.msg)+1, 800, false);
                     break;
+                case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE:  //11邀请上麦
+                    var tpl1 =
+                        '<li>'+
+                        '<div class="inline-bg">'+
+                        '<span class="fans-name">'+msg_test.nickName+'</span>'+
+                        '<span class="comments_text">：'+msg_test.msg.split(',')[0]+'</span>'+
+                        '</div>'+
+                        '</li>';
+                    $(tpl1).appendTo(ul);
+                    $(".comments-wrap").scrollTop($(ul).height()-$(".comments-wrap").height());
+                    if(loginInfo.identifier==msg_test.msg.split(',')[1]){
+                        //web端显示 web端暂不支持上麦，请扫码下载APP，app显示
+                        onSendMsg(1,'web端暂不支持上麦');
+                    }
+                    break;
+                case webim.GROUP_MSG_SUB_TYPE.MSG_OVER:  //12后台结束直播
+
+                    break;
+                case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFFB:  //13下麦
+                    var tpl1 =
+                        '<li>'+
+                        '<div class="inline-bg">'+
+                        '<span class="fans-name">'+msg_test.nickName+'</span>'+
+                        '<span class="comments_text">：'+msg_test.msg.split(',')[0]+'</span>'+
+                        '</div>'+
+                        '</li>';
+                    $(tpl1).appendTo(ul);
+                    $(".comments-wrap").scrollTop($(ul).height()-$(".comments-wrap").height());
+                    break;
+                case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFFM:  //14下麦
+                    var tpl1 =
+                        '<li>'+
+                        '<div class="inline-bg">'+
+                        '<span class="fans-name">'+msg_test.nickName+'</span>'+
+                        '<span class="comments_text">：'+msg_test.msg.split(',')[0]+'</span>'+
+                        '</div>'+
+                        '</li>';
+                    $(tpl1).appendTo(ul);
+                    $(".comments-wrap").scrollTop($(ul).height()-$(".comments-wrap").height());
+                    break;
+                case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFF:  //15下麦
+
+                    break;
+
                 case webim.GROUP_MSG_SUB_TYPE.TIP://群提示消息
                     contentSpan.innerHTML = "[群提示消息]" + convertMsgtoHtml(msg);
                     break;
@@ -396,7 +440,7 @@
             btn_send = $("#js-send-talk-btn");
 
         //发送消息(普通消息)
-        function onSendMsg(msgtype,gift_msg) {
+        function onSendMsg(msgtype,send_msg) {
             if (!loginInfo.identifier) {
                 //未登录
                 if (accountMode == 1) {
@@ -418,14 +462,10 @@
                 return;
             }
             //获取消息内容
-            var msgtosend;
+            var msgtosend = send_msg;
             if(msgtype==1){
                 msgtosend = chat_input.val();
                 chat_input.val('').focus();
-            }else if(msgtype==8){
-                msgtosend = gift_msg;
-            }else if(msgtype==3){
-                msgtosend = "退出了房间";
             }
             var msgLen = webim.Tool.getStrBytes(msgtosend);
             if (msgtosend.length < 1) {
@@ -677,7 +717,7 @@
         btn_send.on("click",function(){
             var chat_val = chat_input.val();
             if(chat_val){
-                onSendMsg(1);
+                onSendMsg(1,chat_val);
             }
         });
     }

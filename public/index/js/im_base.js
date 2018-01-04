@@ -543,9 +543,27 @@ function showMsg(msg) {
 
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFFB:  //13下麦
+            var tpl1 =
+                '<li class="clearfix">'+
+                '<img class="avatar fl" src="'+msg_test.headPic+'" onerror="iService.imgNoFind(this)">'+
+                '<div class="comment-info fl">'+
+                '<span class="nickname">'+msg_test.nickName+'：</span><p class="comment">'+msg_test.msg+'</p>'+
+                '</div>'+
+                '</li>';
+            $(tpl1).appendTo(ul);
+            scrollAuto($(".comments-wrap"));
 
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFFM:  //14下麦
+            var tpl1 =
+                '<li class="clearfix">'+
+                '<img class="avatar fl" src="'+msg_test.headPic+'" onerror="iService.imgNoFind(this)">'+
+                '<div class="comment-info fl">'+
+                '<span class="nickname">'+msg_test.nickName+'：</span><p class="comment">'+msg_test.msg+'</p>'+
+                '</div>'+
+                '</li>';
+            $(tpl1).appendTo(ul);
+            scrollAuto($(".comments-wrap"));
 
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFF:  //15下麦

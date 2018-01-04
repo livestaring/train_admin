@@ -736,7 +736,12 @@ var webim = { // namespace object webim
         "MSG_STAR_RED_PACKAGE":7, //红包消息
         "MSG_FANS_GIFT":8,          //粉丝发送礼物消息
         "MSG_STAR_EXITLIVE":9,      //明星退出直播间
-        "MSG_STAR_SWIPER":10        //轮播图变化
+        "MSG_STAR_SWIPER":10,       //轮播图变化
+        "MSG_MIKE":11,    //邀请上麦
+        "MSG_OVER":12,     //志新结束
+        "MSG_MIKE_OFFB":13,     //大主播下麦
+        "MSG_MIKE_OFFM":14,     //小主播下麦
+        "MSG_MIKE_OFFS":15    //下麦
         /*
                 "COMMON": 0,//普通消息
                 "LOVEMSG": 1,//点赞消息
