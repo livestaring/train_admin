@@ -367,7 +367,7 @@
                         '<li>'+
                         '<div class="inline-bg">'+
                         '<span class="fans-name">'+msg_test.nickName+'</span>'+
-                        '<span class="comments_text">：'+msg_test.msg.split+'</span>'+
+                        '<span class="comments_text">：'+msg_test.msg.split(',')[0]+'</span>'+
                         '</div>'+
                         '</li>';
                     $(tpl1).appendTo(ul);
@@ -378,7 +378,7 @@
                         '<li>'+
                         '<div class="inline-bg">'+
                         '<span class="fans-name">'+msg_test.nickName+'</span>'+
-                        '<span class="comments_text">：'+msg_test.msg+'</span>'+
+                        '<span class="comments_text">：'+msg_test.msg.split(',')[0]+'</span>'+
                         '</div>'+
                         '</li>';
                     $(tpl1).appendTo(ul);

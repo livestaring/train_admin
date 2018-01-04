@@ -547,7 +547,7 @@ function showMsg(msg) {
                 '<li class="clearfix">'+
                 '<img class="avatar fl" src="'+msg_test.headPic+'" onerror="iService.imgNoFind(this)">'+
                 '<div class="comment-info fl">'+
-                '<span class="nickname">'+msg_test.nickName+'：</span><p class="comment">'+msg_test.msg+'</p>'+
+                '<span class="nickname">'+msg_test.nickName+'：</span><p class="comment">'+msg_test.msg.split(',')[0]+'</p>'+
                 '</div>'+
                 '</li>';
             $(tpl1).appendTo(ul);
@@ -559,7 +559,7 @@ function showMsg(msg) {
                 '<li class="clearfix">'+
                 '<img class="avatar fl" src="'+msg_test.headPic+'" onerror="iService.imgNoFind(this)">'+
                 '<div class="comment-info fl">'+
-                '<span class="nickname">'+msg_test.nickName+'：</span><p class="comment">'+msg_test.msg+'</p>'+
+                '<span class="nickname">'+msg_test.nickName+'：</span><p class="comment">'+msg_test.msg.split(',')[0]+'</p>'+
                 '</div>'+
                 '</li>';
             $(tpl1).appendTo(ul);
