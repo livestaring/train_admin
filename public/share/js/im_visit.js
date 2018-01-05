@@ -395,7 +395,6 @@
                 case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFF:  //15下麦
 
                     break;
-
                 case webim.GROUP_MSG_SUB_TYPE.TIP://群提示消息
                     contentSpan.innerHTML = "[群提示消息]" + convertMsgtoHtml(msg);
                     break;
