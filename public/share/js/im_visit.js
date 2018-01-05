@@ -345,31 +345,30 @@
                     loginInfo.my_swiper.slideTo(parseInt(msg_test.msg)+1, 800, false);
                     break;
                 case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE:  //11邀请上麦
-                    var tpl1 =
+                    var tpl2=
                         '<li>'+
                         '<div class="inline-bg">'+
                         '<span class="fans-name">'+msg_test.nickName+'</span>'+
                         '<span class="comments_text">：'+msg_test.msg.split(',')[0]+'</span>'+
                         '</div>'+
                         '</li>';
-                    $(tpl1).appendTo(ul);
+                    $(tpl2).appendTo(ul);
                     $(".comments-wrap").scrollTop($(ul).height()-$(".comments-wrap").height());
                     if(loginInfo.identifier==msg_test.msg.split(',')[1]){
                         //web端显示 web端暂不支持上麦，请扫码下载APP，app显示
                         onSendMsg(1,'web端暂不支持上麦');
-
                     }
                     break;
                 case webim.GROUP_MSG_SUB_TYPE.MSG_OVER:  //12后台结束直播
-                    var tpl1 =
-                        '<li class="clearfix">'+
-                        '<img class="avatar fl" src="'+msg_test.headPic+'" onerror="iService.imgNoFind(this)">'+
-                        '<div class="comment-info fl">'+
-                        '<span class="nickname">'+msg_test.nickName+'：</span><p class="comment">'+msg_test.msg.split(',')[0]+'</p>'+
+                    var tpl2=
+                        '<li>'+
+                        '<div class="inline-bg">'+
+                        '<span class="fans-name">'+msg_test.nickName+'</span>'+
+                        '<span class="comments_text">：'+msg_test.msg.split(',')[0]+'</span>'+
                         '</div>'+
                         '</li>';
-                    $(tpl1).appendTo(ul);
-                    scrollAuto($(".comments-wrap"));
+                    $(tpl2).appendTo(ul);
+                    $(".comments-wrap").scrollTop($(ul).height()-$(".comments-wrap").height());
                     break;
                 case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFFB:  //13下麦
                     var tpl1 =
