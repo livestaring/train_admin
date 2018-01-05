@@ -357,6 +357,7 @@
                     if(loginInfo.identifier==msg_test.msg.split(',')[1]){
                         //web端显示 web端暂不支持上麦，请扫码下载APP，app显示
                         onSendMsg(1,'web端暂不支持上麦');
+
                     }
                     break;
                 case webim.GROUP_MSG_SUB_TYPE.MSG_OVER:  //12后台结束直播
