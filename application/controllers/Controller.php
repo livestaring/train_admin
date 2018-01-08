@@ -6,6 +6,8 @@
  * Time: 10:15
  */
 
+Yaf_Loader::import(EXTEND_PATH.'/qsms/Sms.php');
+
 class Controller extends Yaf_Controller_Abstract
 {
     protected $key='Train-WWW';
@@ -18,7 +20,7 @@ class Controller extends Yaf_Controller_Abstract
         if(!empty($session->token)){
             $key = $this->passport_decrypt($session->token);
             $redis = Yaf_Registry::get('redis');
-            $jsToken = json_decode($redis->get('User-'.$key),true);
+            $jsToken = json_decode($redis->hget('User',$key),true);
             if($jsToken['token'] == $session->token) {
                 return $jsToken;
             }else{
@@ -55,7 +57,7 @@ class Controller extends Yaf_Controller_Abstract
             $token = $this->passport_encrypt($name);
             $redis = Yaf_Registry::get('redis');
             $content['token'] = $token;
-            $redis->set('User-'.$name, json_encode($content),15*24*60*60);
+            $redis->hset('User',$name, json_encode($content));
         }else{
             $token = NULL;
         }
@@ -139,14 +141,19 @@ class Controller extends Yaf_Controller_Abstract
     {
         $code = rand(1000,9999);
         $redis = Yaf_Registry::get('redis');
-        $redis->set('Code-'.$phone, $code,15*60);
-        $message['content'] = "提醒您本次操作的验证码是：$code 您不告诉别人验证码，也不会被打死哦。目前还没有客服热线【天满星科技】";
+        $redis->hset('Code',$phone, $code);
+        $message['content'] = '您本次操作的验证码是:'.$code.'您可千万不要不告诉任何人哦.目前还没有客服热线呐【天满星科技】';
         $message['phone'] = $phone;
         $send = $this->bindipSend($message);
-        if($send){
-          return true;
+        if(!$send['code']){
+            return true;
         }else{
-          return false;
+            $send = $this->qSms($message);
+            if(!$send['result']){
+                return true;
+            }else{
+                return false;
+            }
         }
     }
 
