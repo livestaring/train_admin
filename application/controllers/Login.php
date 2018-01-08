@@ -82,9 +82,9 @@ class LoginController extends Controller
                 'firm.exist' => '企业码不存在',
             ]);
             $redis = Yaf_Registry::get('redis');
-            $vCode = $redis->get('Code-'.$content['phone']);
+            $vCode = $redis->hget('Code',$content['phone']);
             if ($validate->check($content) && $vCode == $content['code']){
-                $redis->del('Code-'.$content['phone']);
+                $redis->hdel('Code',$content['phone']);
                 $code = 200;
                 $ip = $this->ip(1,true);
                 $data['data'] = $this->user->signInAction($content,$ip);
@@ -118,7 +118,7 @@ class LoginController extends Controller
     public function signOutAction()
     {
         $redis = Yaf_Registry::get('redis');
-        $out = $redis->del('User-'.$this->authentication['data']['phone']);
+        $out = $redis->hdel('User',$this->authentication['data']['phone']);
         if($out){
             $this->session->del('token');
         }

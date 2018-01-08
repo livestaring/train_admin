@@ -52,7 +52,7 @@ class UserModel
     public function rankingAction($firm,$udid)
     {
         $redis = Yaf_Registry::get('redis');
-        $lists = json_decode($redis->get('Ranking-'.$firm),true);
+        $lists = json_decode($redis->hget('Ranking',$firm),true);
         if(empty($lists)){
             $lists = Db::name('ranking')
                 ->field('sum(total) as total,sum(correct) as correct,count(llid) as number,udid')
@@ -60,7 +60,7 @@ class UserModel
                 ->group('udid')
                 ->order('correct desc , correct/total desc')
                 ->select();
-            $redis->set('Ranking-'.$firm, json_encode($lists));
+            $redis->hset('Ranking',$firm, json_encode($lists));
         }
         foreach ($lists as $k=>$v) {
             if($v['udid'] == $udid){
