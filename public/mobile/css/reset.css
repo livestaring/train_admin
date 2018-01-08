@@ -4,6 +4,7 @@ body, button, input, select, textarea { font-size:12px;line-height:1.5; font-fam
 html,body{
     background: #fff;
 }
+
 article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section, summary, time, mark, audio, video { display:block}
 h1, h2, h3, h4, h5, h6,button, input, select, textarea {font-size:100%}
 address, cite, dfn, em, var { font-style:normal }
