@@ -37,10 +37,15 @@ class HomeController extends Controller
             $video['channel'] = $play['channel'];
             $this->getView()->assign("video", $video);
         }
-        $meeting = $this->meeting->listsAction($this->authentication['data']['firm'],1,4);
-        $prior = $this->course->priorListsAction($this->authentication['data'],1,4);
-        $live = $this->course->liveListsAction($this->authentication['data'],1,4);
-        $back = $this->course->backListsAction($this->authentication['data'],1,4);
+        $meeting = $this->meeting->listsAction($this->authentication['data']['firm'],1,2);
+        $live = $this->course->liveListsAction($this->authentication['data'],1,2);
+        if($live['count'] || $meeting['count']){
+            $num = 4;
+        }else{
+            $num = 8;
+        }
+        $prior = $this->course->priorListsAction($this->authentication['data'],1,$num);
+        $back = $this->course->backListsAction($this->authentication['data'],1,$num);
         $excellent = $this->question->excellentAction($this->authentication['data']['firm'],1);
         $gift = $this->course->giftListsAction();
         $this->getView()->assign("meeting", $meeting['lists']);
