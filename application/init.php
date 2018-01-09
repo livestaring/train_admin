@@ -15,21 +15,6 @@ switch(ENV) {
         define('VERSION_LIVESTAR', 'v004');
         define('PAGE_NUMBER',  6);
         break;
-    case 'TEST':
-        $logPath = APP_PATH.'/runtime/php/'.date('Ym/');
-        if (!is_dir($logPath)) {
-            mkdir($logPath, 0755, true) ;
-        }
-        $logFile = $logPath.date('d').'.log';
-        ini_set('display_errors', 'off');
-        ini_set('log_errors', 'on');
-        ini_set('error_log', $logFile);
-        ini_set('display_errors', 'on');
-        define('HTTP_LIVESTAR',  'http://59.110.19.218:8030');
-        define('HTTP_WEB', 'http://59.110.19.218:8032/');
-        define('VERSION_LIVESTAR', 'v004');
-        define('IMG_LIVESTAR', APP_PATH.'/../LiveTrain-IMG/');
-        break;
     case 'PRODUCT':
         $logPath = APP_PATH.'/runtime/php/'.CUR_YEAR;
         if (!is_dir($logPath)) {
@@ -46,7 +31,7 @@ switch(ENV) {
         break;
 }
 
-define('IMG_LIVESTAR', APP_PATH.'/../trainimg_livestar/');
+define('IMG_LIVESTAR', APP_PATH.'/../img_livestar/');
 // 以下为需要 define 的常量
 define('LIB_PATH',     APP_PATH.'/application/library');
 define('START_TIME', microtime(true));
