@@ -64,7 +64,7 @@ class UserModel
         }
         foreach ($lists as $k=>$v) {
             if($v['udid'] == $udid){
-                $data['ranking'] = $k+1;
+                $data['ranking'] = '第'. $k+1 .'名';
                 break;
             }
         }
