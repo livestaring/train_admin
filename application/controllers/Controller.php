@@ -142,10 +142,10 @@ class Controller extends Yaf_Controller_Abstract
         $code = rand(1000,9999);
         $redis = Yaf_Registry::get('redis');
         $redis->hset('Code',$phone, $code);
-        $message['content'] = '您本次操作的验证码是:'.$code.'您可千万不要不告诉任何人哦.目前还没有客服热线呐【天满星科技】';
+        $message['content'] = '您本次操作的验证码是:'.$code.'您可千万不要不告诉任何人哦.目前还没有客服热线呐';
         $message['phone'] = $phone;
         $send = $this->bindipSend($message);
-        if(!$send['code']){
+        if(!empty($send['code'])){
             return true;
         }else{
             $send = $this->qSms($message);
@@ -155,6 +155,23 @@ class Controller extends Yaf_Controller_Abstract
                 return false;
             }
         }
+    }
+
+    /**
+     * 短信下发
+     */
+    public function qSms($data)
+    {
+        $qSms = new Sms();
+        $result = $qSms ->SingleSender($data['phone'],$data['content']);
+        if ($result) {
+            $json = json_decode($result, true);
+            if ($json['result']) {
+                return $json['errmsg'];
+            }
+            return $json;
+        }
+        return false;
     }
 
     /**
@@ -202,7 +219,7 @@ class Controller extends Yaf_Controller_Abstract
             'uid'=>1236,
             'passwd'=>'6fb643529d8aff2c9f86d1af722a0759',
             'phonelist'=>$data['phone'],
-            'content'=>$data['content']
+            'content'=>$data['content'].'【天满星科技】'
         ];
         $result = $this->httpPost('http://sms.bamikeji.com:8890/mtPort/mt/bindip/send', $data);
         if ($result) {
