@@ -95,8 +95,9 @@ class SocietyModel
             $file = explode(',',$file);
             if(count($path) && count($file)){
                 $filePath = [];
+                $model = new ModelModel();
                 foreach ($path as $k => $v){
-                    $filePath[$k] = $this->moveImg($v,$file[$k],2);
+                    $filePath[$k] = $model->moveImg($v,$file[$k],2);
                 }
                 $data['images'] = implode(',',$filePath);
             }

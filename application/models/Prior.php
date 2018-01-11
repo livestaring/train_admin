@@ -86,8 +86,9 @@ class PriorModel
                 $path = explode(',',$path);
                 $file = explode(',',$file);
                 if (count($path) && count($file)) {
+                    $model = new ModelModel();
                     foreach ($path as $k => $v) {
-                        $filePath[$k] = $this->moveImg($v, $file[$k], 3);
+                        $filePath[$k] = $model->moveImg($v, $file[$k], 3);
                     }
                 }
             }
@@ -169,10 +170,11 @@ class PriorModel
         }
         $del = array_diff($liveAnnex,$dataAnnex);
 
+        $model = new ModelModel();
         if(!empty($del)){
             foreach ($del as $v){
                 $url = parse_url($v);
-                $this->deleteImg($url['path']);
+                $model->deleteImg($url['path']);
             }
         }
         $filePath = array_intersect($liveAnnex,$dataAnnex);
@@ -183,7 +185,7 @@ class PriorModel
             $file = explode(',',$file);
             if(count($path) && count($file)){
                 foreach ($path as $k => $v){
-                    $filePath[] = $this->moveImg($v,$file[$k],3);
+                    $filePath[] = $model->moveImg($v,$file[$k],3);
                 }
             }
         }
