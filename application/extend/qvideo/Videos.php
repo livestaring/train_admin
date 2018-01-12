@@ -364,8 +364,8 @@ class Videos
         $livecode = $bizId.'_'.$streamId; //直播码
         $url = array(
             'rtmp://'.$bizId.'.liveplay.myqcloud.com/live/'.$livecode,
-            'http://'.$bizId.'.liveplay.myqcloud.com/live/'.$livecode.'.flv',
-            'http://'.$bizId.'.liveplay.myqcloud.com/live/'.$livecode.'.m3u8'
+            'https://'.$bizId.'.liveplay.myqcloud.com/live/'.$livecode.'.flv',
+            'https://'.$bizId.'.liveplay.myqcloud.com/live/'.$livecode.'.m3u8'
         );
         return $url;
     }
