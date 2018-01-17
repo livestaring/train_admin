@@ -82,8 +82,8 @@ class LoginController extends Controller
                 'firm.exist' => '企业码不存在',
             ]);
             $redis = Yaf_Registry::get('redis');
-            $vCode = $redis->hget('Code',$content['phone']);
-            if ($validate->check($content) && $vCode == $content['code']){
+            $vCode = json_decode($redis->hget('Code',$content['phone']),true);
+            if ($validate->check($content) && $vCode['code'] == $content['code']){
                 $redis->hdel('Code',$content['phone']);
                 $code = 200;
                 $ip = $this->ip(1,true);
