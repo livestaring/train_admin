@@ -11,7 +11,7 @@ define('ENV', strtoupper(ini_get('yaf.environ')));
 switch(ENV) {
     case 'DEV':
         ini_set('display_errors', 'on');
-        define('HTTP_WEB', 'http://192.168.1.111:8032/');
+        define('HTTP_WEB', 'http://192.168.1.111:8001/');
         define('VERSION_LIVESTAR', 'v005');
         define('PAGE_NUMBER',  6);
         break;
@@ -31,7 +31,7 @@ switch(ENV) {
         break;
 }
 
-define('IMG_LIVESTAR', APP_PATH.'/../img_livestar/');
+define('IMG_LIVESTAR', APP_PATH.'/../Live-IMG/');
 // 以下为需要 define 的常量
 define('LIB_PATH',     APP_PATH.'/application/library');
 define('START_TIME', microtime(true));
