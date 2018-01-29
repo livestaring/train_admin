@@ -207,6 +207,7 @@
                 $('input[name=correct-options]').attr('type','checkbox');
             }
             var option_arr = que_arr[que_cur].correct.split(',');
+            $('input[name=correct-options]').attr("checked",false);
             $.each(option_arr,function(e){
                 $('input[name=correct-options]').get(option_arr[e]-1).checked = true;
             });
