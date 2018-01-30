@@ -1,39 +1,17 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="keywords" content="yaf,直播,视频,办公,在线">
-    <meta name="description" content="北京天满星科技有限公司">
-    <meta name="author" content="Powerless,Wakeup">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,minimum-scale=1.0, user-scalable=0">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <meta name="format-detection" content="telephone=no">
-    <meta http-equiv="Cache-Control" content="no-cache">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="-1">
-    <title>LiveTraining<?=$title?></title>
+﻿<?php include COMMON_PATH.'/share/header.html' ?>
     <script src="/share/js/sdk/TcPlayer-2.2.1.js"></script>
     <script type="text/javascript" src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
     <link rel="stylesheet" href="/index/js/swiper/swiper.min.css">
-    <link rel="stylesheet" href="/share/css/mui.min.css">
     <link rel="stylesheet" href="/share/css/live.css">
     <cross-domain-policy>
         <allow-access-from domain="*.qq.com" secure="false"/>
     </cross-domain-policy>
-
     <style>
         #video_sms_list li div.inline-bg{
             background: rgba(255,255,255,0.2);
         }
     </style>
 </head>
-
-<script>
-    function imgNoFind(that){
-        that.setAttribute('src','/index/img/logo.png');
-    }
-</script>
 <body style="background: #000;">
 <div class="main">
     <!--直播wrap-->
