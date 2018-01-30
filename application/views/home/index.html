@@ -113,7 +113,34 @@
     <div class="left-box">
         <!--会议-->
         <div id="living-meeting">
-            <h1><span>视频会议</span><a class="fr" href="/Meeting/index">更多</a></h1>
+            <h1><span>即时培训</span><a class="fr" href="/Meeting/index">更多</a></h1>
+            <hr>
+            <ul class="live-list-wrap clearfix">
+                <?php foreach($meeting as $v):?>
+                <li class="fl" data-llid="<?=$v['mid']?>" data-pw="<?=$v['password']?>" data-url="meeting/password" data-href="/Meeting/live?mid=<?=$v['mid']?>">
+                    <a href="javascript:void(0);">
+                        <div class="pic-wrap">
+                            <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
+                            <p class="bot-description">
+                                <span class="fl"><?=$v['play_time']?></span>
+                                <span class="fr"><?=$v['click']?>人</span>
+                            </p>
+                            <div class="opacity-wrap">
+                                <i class="icon-play"></i>
+                            </div>
+                        </div>
+                        <div class="font-wrap">
+                            <p><?=$v['name']?></p>
+                        </div>
+                    </a>
+                </li>
+                <?php endforeach;?>
+            </ul>
+        </div>
+        <!--会议回放-->
+        <!--会议-->
+        <div id="living-meeting-back">
+            <h1><span>培训记录</span><a class="fr" href="/Meeting/back">更多</a></h1>
             <hr>
             <ul class="live-list-wrap clearfix">
                 <?php foreach($meeting as $v):?>
