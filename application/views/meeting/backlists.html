@@ -7,7 +7,7 @@
         <hr>
         <ul class="live-list-wrap clearfix">
             <?php foreach($back['lists'] as $v):?>
-            <li class="fl" data-llid="<?=$v['mid']?>" data-pw="<?=$v['password']?>"  data-href="/Meeting/back?mid=<?=$v['mid']?>">
+            <li class="fl" data-llid="<?=$v['mid']?>" data-pw="<?=$v['password']?>" data-url="Meeting/password"  data-href="/Meeting/back?mid=<?=$v['mid']?>">
                 <a href="javascript:void(0);">
                     <div class="pic-wrap">
                         <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
