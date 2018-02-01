@@ -14,6 +14,7 @@ switch(ENV) {
         define('HTTP_WEB', 'http://192.168.1.111:8001/');
         define('VERSION_LIVESTAR', 'v006');
         define('PAGE_NUMBER',  6);
+        define('BUCKET', 'test');
         break;
     case 'PRODUCT':
         $logPath = APP_PATH.'/runtime/php/'.CUR_YEAR;
@@ -28,6 +29,7 @@ switch(ENV) {
         define('HTTP_WEB', 'http://train.img.livestaring.com/');
         define('VERSION_LIVESTAR', 'v006');
         define('PAGE_NUMBER',  24);
+        define('BUCKET', 'livetrain');
         break;
 }
 
