@@ -31,7 +31,7 @@ $(function(){
             data_ex = {mid:llid};
         }else {
             data_ex = {llid:llid};
-            url = 'Home/password';
+            url = 'Course/password';
         }
         if(pw=='0'){
             window.location.href = live_href;
