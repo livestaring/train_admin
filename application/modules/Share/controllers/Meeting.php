@@ -21,7 +21,7 @@ class MeetingController extends Controller
     {
         $mid=$this->getRequest()->get("mid");
         $info = Db::name('meeting')
-            ->field('m.id as mid,if(m.password,1,0) as password,m.status,m.play,m.viewing,CONCAT(ud.nickname,"的即时培训") as name,ud.avatar')->alias('m')
+            ->field('m.id as mid,m.name,if(m.password,1,0) as password,m.status,m.play,m.viewing,ud.nickname,ud.avatar')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
             ->where(['m.id'=>$mid])
             ->find();
@@ -40,7 +40,7 @@ class MeetingController extends Controller
     {
         $mid=$this->getRequest()->get("mid");
         $info = Db::name('meeting')
-            ->field('m.id as mid,if(m.password,1,0) as password,m.status,m.play,m.viewing,m.click,m.channel,m.status,CONCAT(ud.nickname,"的即时培训") as name,ud.avatar')->alias('m')
+            ->field('m.id as mid,m.name,if(m.password,1,0) as password,m.status,m.play,m.viewing,m.click,m.channel,m.status,m.video,ud.nickname,ud.avatar')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
             ->where(['m.id'=>$mid])
             ->find();
@@ -59,7 +59,7 @@ class MeetingController extends Controller
     {
         $mid=$this->getRequest()->get("mid");
         $info = Db::name('meeting')
-            ->field('m.id as mid,if(m.password,1,0) as password,m.status,m.play,m.viewing,m.click,m.channel,m.status,CONCAT(ud.nickname,"的即时培训") as name,ud.avatar')->alias('m')
+            ->field('m.id as mid,m.name,if(m.password,1,0) as password,m.status,m.play,m.viewing,m.click,m.channel,m.status,ud.nickname,ud.avatar')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
             ->where(['m.id'=>$mid])
             ->find();
