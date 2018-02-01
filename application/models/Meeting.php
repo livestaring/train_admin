@@ -88,17 +88,11 @@ class MeetingModel
         $where['id'] =$mid;
         $where['firm'] =$user['firm'];
         $where['status'] =9;
-        if(!$user['type']){
-            $where['udid'] =$user['id'];
-        }
         $del = Db::name('meeting')->where($where)->update(['status'=>0]);
         if($del){
-            $msg['message'] = '会议删除成功';
-        }else{
-            $msg['message'] = '会议删除失败';
-            $msg['code'] = 400;
+            return true;
         }
-        return $msg;
+        return false;
     }
 }
 

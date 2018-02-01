@@ -25,7 +25,9 @@
                     <p><?=$v['name']?></p>
                     <p>
                         讲师：<?=$v['nickname']?>
+                        <?php if($user['type']):?>
                         <i class="fr icon iconfont icon-binkaobei" data-llid="<?=$v['mid']?>"></i>
+                        <?php endif;?>
                         <!--<span class="fr thumbs-num"><i class="am-icon-user"></i>&nbsp;<?=$v['viewing']?></span>-->
                     </p>
                 </div>

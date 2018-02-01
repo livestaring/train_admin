@@ -128,27 +128,25 @@ class MeetingController extends Controller
                 'mid' => 'require|number|egt:1|exist:meeting,id',
             ]);
             $validate->message([
-                'token.require' => 'token不能为空',
                 'mid.require' => '培训不能为空',
                 'mid.number' => '培训类型错误',
                 'mid.egt' => '培训错误',
                 'mid.exist' => '培训不存在',
             ]);
             if ($validate->check($content)) {
-                $user = $this->authentication($content['token']);
-                if($user){
-                    $meeting = new MeetingModel();
+                if($this->authentication['data']['type']){
                     $mid = $content['mid'];
-                    $data = $meeting->delAction($user,$mid);
-                    if(empty($data['code'])){
+                    $meeting = new MeetingModel();
+                    if($meeting->delAction($this->authentication['data'],$mid)){
                         $code = 200;
+                        $data['message'] = '会议删除成功';
                     }else{
                         $code = 400;
-                        unset($data['code']);
+                        $data['message'] = '会议删除失败';
                     }
                 }else{
-                    $code = 300;
-                    $data['message'] = '您的账户已在其他设备上登录';
+                    $code = 400;
+                    $data['message'] = '权限不足,只有管理员可操作';
                 }
             }else{
                 $code = 400;
