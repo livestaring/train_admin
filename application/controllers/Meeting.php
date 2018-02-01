@@ -26,11 +26,11 @@ class MeetingController extends Controller
         $this->getView()->assign("user", $this->authentication['data']);
     }
 
-    public function indexAction()
+    public function liveListsAction()
     {
         $page=$this->getRequest()->get("page");
         $user = $this->authentication['data'];
-        $meeting = $this->meeting->listsAction($user['firm'],$page);
+        $meeting = $this->meeting->liveListsAction($user['firm'],$page);
         $this->getView()->assign("meeting", $meeting);
         $this->getView()->assign("title", '会议列表');
     }
@@ -48,9 +48,38 @@ class MeetingController extends Controller
         $video['avatar'] = $this->authentication['data']['avatar'];
         $video['tim'] = $this->authentication['tim'];
         $video['channel'] = $live['channel'];
+        $this->meeting->addWatchAction($mid,$this->authentication['data']['firm'],1);
         $this->getView()->assign("video", $video);
         $this->getView()->assign("live", $live);
         $this->getView()->assign("title", '观看会议');
+    }
+
+    public function backListsAction()
+    {
+        $page=$this->getRequest()->get("page");
+        $user = $this->authentication['data'];
+        $back = $this->meeting->backListsAction($user['firm'],$page);
+        $this->getView()->assign("back", $back);
+        $this->getView()->assign("title", '往期培训');
+    }
+
+    public function backAction()
+    {
+        $mid=$this->getRequest()->get("mid");
+        $play = $this->meeting->backAction($this->authentication['data'],$mid);
+        $videos = new Videos();
+        $video['url'] = $videos->getVideoInfo($play['video']);
+        $video['sdkAppID'] = $this->sdkAppID;
+        $video['accountType'] = $this->accountType;
+        $video['nickname'] = $this->authentication['data']['nickname'];
+        $video['udid'] = $this->authentication['data']['id'];
+        $video['avatar'] = $this->authentication['data']['avatar'];
+        $video['tim'] = $this->authentication['tim'];
+        $video['channel'] = $play['channel'];
+        $this->meeting->addWatchAction($mid,$this->authentication['data']['firm'],9);
+        $this->getView()->assign("video", $video);
+        $this->getView()->assign("play", $play);
+        $this->getView()->assign("title", '回放');
     }
 
     public function passwordAction()

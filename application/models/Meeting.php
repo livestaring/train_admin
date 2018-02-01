@@ -8,10 +8,10 @@
 
 class MeetingModel
 {
-    public function listsAction($firm,$page,$number=PAGE_NUMBER)
+    public function liveListsAction($firm,$page,$number=PAGE_NUMBER)
     {
         $data['lists']  = Db::name('meeting')
-            ->field('m.id as mid,left(m.play_time, 16) as play_time,if(m.password,1,0) as password,m.click,CONCAT(ud.nickname,"的即时培训") as name,ud.avatar')->alias('m')
+            ->field('m.id as mid,m.name,left(m.play_time, 16) as play_time,if(m.password,1,0) as password,m.click,ud.nickname,ud.avatar')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
             ->where(['m.firm'=>$firm,'m.status'=>1])
             ->page($page,$number)
@@ -25,7 +25,7 @@ class MeetingModel
     public function liveAction($user,$mid)
     {
         $data = Db::name('meeting')
-            ->field('m.id as mid,left(m.play_time, 16) as play_time,m.channel,m.click,CONCAT(ud.nickname,"的即时培训") as name,ud.avatar')->alias('m')
+            ->field('m.id as mid,m.name,left(m.play_time, 16) as play_time,m.channel,m.click,ud.nickname,ud.avatar')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
             ->where(['m.firm'=>$user['firm'],'m.status'=>1,'m.id'=>$mid])
             ->order('m.id desc')
@@ -40,11 +40,46 @@ class MeetingModel
         return $data;
     }
 
+    public function backListsAction($firm,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists']  = Db::name('meeting')
+            ->field('m.id as mid,m.name,left(m.play_time, 16) as play_time,if(m.password,1,0) as password,m.click,ud.nickname,ud.avatar')->alias('m')
+            ->join('users_detail ud','m.udid = ud.id')
+            ->where(['m.firm'=>$firm,'m.status'=>9])
+            ->page($page,$number)
+            ->order('m.id desc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('meeting')->where(['firm'=>$firm,'status'=>9])->count();
+        return $data;
+    }
+
+    public function backAction($user,$mid)
+    {
+        $data = Db::name('meeting')
+            ->field('m.id as mid,m.name,left(m.play_time, 16) as play_time,m.channel,m.viewing,ud.nickname,ud.avatar')->alias('m')
+            ->join('users_detail ud','m.udid = ud.id')
+            ->where(['m.firm'=>$user['firm'],'m.status'=>9,'m.id'=>$mid])
+            ->order('m.id desc')
+            ->find();
+        return $data;
+    }
+
     public function passwordAction($content,$user)
     {
         $data = Db::name('meeting')
-            ->where(['id'=>$content['mid'],'password'=>$content['password'],'firm'=>$user['firm'],'status'=>1])
+            ->where(['id'=>$content['mid'],'password'=>$content['password'],'firm'=>$user['firm']])
             ->find();
         return $data;
+    }
+
+    public function addWatchAction($mid,$firm,$status)
+    {
+        if($status == 1){
+            Db::name('meeting')->where(['id'=>$mid,'firm'=>$firm,'status'=>1])->inc('click')->setInc('viewing');
+        }
+        if($status == 9){
+            Db::name('meeting')->where(['id'=>$mid,'firm'=>$firm,'status'=>9])->setInc('viewing');
+        }
     }
 }
