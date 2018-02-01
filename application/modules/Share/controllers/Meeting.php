@@ -110,7 +110,7 @@ class MeetingController extends Controller
                 'password.between' => '密码错误',
             ]);
             if ($validate->check($content)) {
-                if(!Db::name('meeting')->where(['id'=>$content['mid'],'password'=>$content['password'],'status'=>1])->find()){
+                if(!Db::name('meeting')->where(['id'=>$content['mid'],'password'=>$content['password']])->find()){
                     $code = 400;
                     $data['message'] = '密码错误';
                 }else{
