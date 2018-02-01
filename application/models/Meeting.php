@@ -57,7 +57,7 @@ class MeetingModel
     public function backAction($user,$mid)
     {
         $data = Db::name('meeting')
-            ->field('m.id as mid,m.name,left(m.play_time, 16) as play_time,m.channel,m.viewing,ud.nickname,ud.avatar')->alias('m')
+            ->field('m.id as mid,m.name,left(m.play_time, 16) as play_time,m.channel,m.viewing,m.video,ud.nickname,ud.avatar')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
             ->where(['m.firm'=>$user['firm'],'m.status'=>9,'m.id'=>$mid])
             ->order('m.id desc')
