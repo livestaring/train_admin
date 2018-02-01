@@ -88,6 +88,7 @@ class LoginController extends Controller
                 $code = 200;
                 $ip = $this->ip(1,true);
                 $data['data'] = $this->user->signInAction($content,$ip);
+                $data['share'] = $this->user->shareAction($data['data']['firm']);
                 if($data['data']['status']){
                     $message = new Messages();
                     $message->account_import([(string)$data['data']['id'],$data['data']['nickname'],$data['data']['avatar']]);

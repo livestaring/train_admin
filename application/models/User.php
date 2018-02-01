@@ -49,6 +49,15 @@ class UserModel
         return $database;
     }
 
+    public function shareAction($firm)
+    {
+        $data = Db::name('firm')
+            ->field('title,content,image')
+            ->where(['code'=>$firm])
+            ->find();
+        return $data;
+    }
+
     public function rankingAction($firm,$udid)
     {
         $redis = Yaf_Registry::get('redis');
