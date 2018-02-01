@@ -19,14 +19,16 @@
                             <i class="icon-play"></i>
                         </div>
                     </div>
-                    <div class="font-wrap">
-                        <p><?=$v['name']?></p>
-                        <p>
-                            讲师：<?=$v['nickname']?>
-                            <span class="fr thumbs-num"><i class="am-icon-user"></i>&nbsp;<?=$v['viewing']?></span>
-                        </p>
-                    </div>
+
                 </a>
+                <div class="font-wrap">
+                    <p><?=$v['name']?></p>
+                    <p>
+                        讲师：<?=$v['nickname']?>
+                        <i class="fr icon iconfont icon-binkaobei" data-llid="<?=$v['mid']?>"></i>
+                        <!--<span class="fr thumbs-num"><i class="am-icon-user"></i>&nbsp;<?=$v['viewing']?></span>-->
+                    </p>
+                </div>
             </li>
             <?php endforeach;?>
         </ul>
@@ -36,5 +38,53 @@
 <?php include COMMON_PATH.'/index/footer.html' ?>
 <script>
     navActive(2);
+    $(function(){
+        layui.use(['element','layer','form', 'laypage', 'laydate'], function(){
+            var layer = layui.layer //获得layer模块
+                ,laypage = layui.laypage //获得laypage模块
+                ,laydate = layui.laydate //获得laydate模块
+                ,form = layui.form //获得laydate模块
+                ,element = layui.element;
+
+            var $btn_del = $('.icon-binkaobei');
+            $btn_del.on('click', function () {
+                var el_li = $(this).parents('li');
+                var llid = $(this).attr('data-llid');
+                var layerDel = layer.open({
+                    type: 1,
+                    title: false,
+                    resize: false,
+                    shadeClose:false,
+                    closeBtn:false,
+                    content:'<div class="confirm-wrap" style="padding: 20px 30px">' +
+                    '<p style="margin:4px 0 20px 0; text-align: center; ">确定删除此条回放？</p>' +
+                    '<div style="display: inline-block">'+
+                    '<span class="layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">确定</span>'+
+                    '<span class="layui-btn layui-btn-primary" onclick="layer.closeAll();">取消</span>'+
+                    '</div></div>',
+                    success: function(layero, index){
+                        $('.btn-modify').off('click').on('click',function(){
+                            var param = {
+                                url:'Meeting/del',
+                                data:{
+                                    mid:llid
+                                }
+                            };
+                            function successFun(data){
+                                if(data.code==200){
+                                    el_li.remove();
+                                    layer.closeAll();
+                                }else {
+                                    layer.msg(data.data.message, {icon: 2,anim: 6,time:2*1000});
+                                    layer.close(layerDel);
+                                }
+                            }
+                            $.JsonRpc(param,successFun);
+                        });
+                    }
+                });
+            });
+        });
+    })
 </script>
 </html>
