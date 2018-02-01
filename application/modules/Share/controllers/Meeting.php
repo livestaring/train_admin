@@ -29,6 +29,29 @@ class MeetingController extends Controller
             $this->redirect('live?mid='.$mid);
             exit;
         }
+        if($info['status'] == 9){
+            $this->redirect('back?mid='.$mid);
+            exit;
+        }
+        $this->getView()->assign("info", $info);
+    }
+
+    public function backAction()
+    {
+        $mid=$this->getRequest()->get("mid");
+        $info = Db::name('meeting')
+            ->field('m.id as mid,if(m.password,1,0) as password,m.status,m.play,m.viewing,m.click,m.channel,m.status,CONCAT(ud.nickname,"的即时培训") as name,ud.avatar')->alias('m')
+            ->join('users_detail ud','m.udid = ud.id')
+            ->where(['m.id'=>$mid])
+            ->find();
+        Db::name('live_list')->where(['id'=>$mid])->setInc('viewing');
+        if($info['status'] != 9){
+            $this->redirect('index?mid='.$mid);
+            exit;
+        }
+        $video = new Videos();
+        $url = $video->getVideoInfo($info['video']);
+        $this->getView()->assign("url", $url);
         $this->getView()->assign("info", $info);
     }
 
