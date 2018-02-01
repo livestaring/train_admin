@@ -1,0 +1,37 @@
+<?php include COMMON_PATH.'/index/header.html' ?>
+<!--直播-->
+<div class="home-bot-wrap main-content cl-live-wrap clearfix">
+    <div class="left-box">
+        <h1><span>正在直播</span></h1>
+        <hr>
+        <ul class="live-list-wrap clearfix">
+            <?php foreach($live['lists'] as $v):?>
+            <li class="fl" data-pw="<?=$v['password']?>">
+                <a href="/Course/live?llid=<?=$v['llid']?>">
+                    <div class="pic-wrap">
+                        <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
+                        <p class="bot-description">
+                            <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
+                            <span class="fr"><?=$v['click']?>人</span>
+                        </p>
+                        <div class="opacity-wrap">
+                            <i class="icon-play"></i>
+                        </div>
+                    </div>
+                    <div class="font-wrap">
+                        <p><?=$v['name']?></p>
+                        <p>讲师：<?=$v['nickname']?></p>
+                    </div>
+                </a>
+            </li>
+            <?php endforeach;?>
+        </ul>
+        <div data-page-total="<?=$live['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
+    </div>
+</div>
+<?php include COMMON_PATH.'/index/footer.html' ?>
+<script type="text/javascript" src="/index/js/swiper/swiper.min.js"></script>
+<script>
+    navActive(1);
+</script>
+</html>

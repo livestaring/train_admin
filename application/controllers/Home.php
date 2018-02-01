@@ -2,7 +2,6 @@
 
 Yaf_Loader::import(CONTROLLERS_PATH.'Controller.php');
 Yaf_Loader::import(EXTEND_PATH.'/qvideo/Videos.php');
-Yaf_Loader::import(EXTEND_PATH.'/qmessage/Messages.php');
 
 class HomeController extends Controller
 {
@@ -37,9 +36,10 @@ class HomeController extends Controller
             $video['channel'] = $play['channel'];
             $this->getView()->assign("video", $video);
         }
-        $meeting = $this->meeting->listsAction($this->authentication['data']['firm'],1,2);
+        $meetingLive = $this->meeting->liveListsAction($this->authentication['data']['firm'],1,4);
+        $meetingBack = $this->meeting->backListsAction($this->authentication['data']['firm'],1,4);
         $live = $this->course->liveListsAction($this->authentication['data'],1,2);
-        if($live['count'] || $meeting['count']){
+        if($live['count'] || $meetingLive['count']){
             $num = 4;
         }else{
             $num = 8;
@@ -48,7 +48,8 @@ class HomeController extends Controller
         $back = $this->course->backListsAction($this->authentication['data'],1,$num);
         $excellent = $this->question->excellentAction($this->authentication['data']['firm'],1);
         $gift = $this->course->giftListsAction();
-        $this->getView()->assign("meeting", $meeting['lists']);
+        $this->getView()->assign("meetingLive", $meetingLive['lists']);
+        $this->getView()->assign("meetingBack", $meetingBack['lists']);
         $this->getView()->assign("play", $play);
         $this->getView()->assign("prior", $prior['lists']);
         $this->getView()->assign("live", $live['lists']);
@@ -56,89 +57,5 @@ class HomeController extends Controller
         $this->getView()->assign("excellent", $excellent['top']);
         $this->getView()->assign("gift", $gift);
         $this->getView()->assign("title", '首页');
-    }
-
-    public function liveAction()
-    {
-        $llid=$this->getRequest()->get("llid");
-        $play = $this->course->playAction($this->authentication['data'],$llid);
-        if($play){
-            $videos = new Videos();
-            $video['url'] = $videos->getPlayUrl($play['channel']);
-            $video['sdkAppID'] = $this->sdkAppID;
-            $video['accountType'] = $this->accountType;
-            $video['nickname'] = $this->authentication['data']['nickname'];
-            $video['udid'] = $this->authentication['data']['id'];
-            $video['avatar'] = $this->authentication['data']['avatar'];
-            $video['tim'] = $this->authentication['tim'];
-            $video['channel'] = $play['channel'];
-            $this->course->addWatchAction($llid,$this->authentication['data']['firm'],2);
-            $this->getView()->assign("video", $video);
-        }
-        $gift = $this->course->giftListsAction();
-        $this->getView()->assign("play", $play);
-        $this->getView()->assign("gift", $gift);
-        $this->getView()->assign("title", '直播');
-    }
-
-    public function backAction()
-    {
-        $llid=$this->getRequest()->get("llid");
-        $play = $this->course->backAction($this->authentication['data'],$llid);
-        if($play){
-            $videos = new Videos();
-            $video['url'] = $videos->getVideoInfo($play['video']);
-            $video['sdkAppID'] = $this->sdkAppID;
-            $video['accountType'] = $this->accountType;
-            $video['nickname'] = $this->authentication['data']['nickname'];
-            $video['udid'] = $this->authentication['data']['id'];
-            $video['avatar'] = $this->authentication['data']['avatar'];
-            $video['tim'] = $this->authentication['tim'];
-            $video['channel'] = $play['channel'];
-            $this->course->addWatchAction($llid,$this->authentication['data']['firm'],9);
-            $this->getView()->assign("video", $video);
-        }
-        $this->getView()->assign("play", $play);
-        $this->getView()->assign("title", '回放');
-    }
-
-
-    public function passwordAction()
-    {
-        if($this->getRequest()->isPost()){
-            $content = $this->getRequest()->getPost();
-            $validate = new Validate([
-                'llid' => 'require|number|egt:1|exist:live_list,id',
-                'password' => 'require|number|length:6|between:100000,999999',
-            ]);
-            $validate->message([
-                'llid.require' => '课程不能为空',
-                'llid.number' => '课程类型错误',
-                'llid.egt' => '课程错误',
-                'llid.exist' => '课程不存在',
-                'password.require' => '密码不能为空',
-                'password.number' => '密码错误',
-                'password.length' => '密码错误',
-                'password.between' => '密码错误',
-            ]);
-            if ($validate->check($content)) {
-                $data = $this->course->passwordAction($content,$this->authentication['data']);
-                if(!$data){
-                    $code = 400;
-                    $data['message'] = '密码错误';
-                }else{
-                    $code = 200;
-                    $data['message'] = '验证通过';
-                }
-            }else{
-                $code = 400;
-                $data['message'] = $validate->getError();
-            }
-        }else{
-            $code = 500;
-            $data['message'] = '请求错误';
-            $content = $this->getRequest()->getRequest();
-        }
-        $this->returnApi($data,$code,$content);
     }
 }

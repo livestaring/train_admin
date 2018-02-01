@@ -116,7 +116,7 @@
             <h1><span>即时培训</span><a class="fr" href="/Meeting/index">更多</a></h1>
             <hr>
             <ul class="live-list-wrap clearfix">
-                <?php foreach($meeting as $v):?>
+                <?php foreach($meetingLive as $v):?>
                 <li class="fl" data-llid="<?=$v['mid']?>" data-pw="<?=$v['password']?>" data-url="meeting/password" data-href="/Meeting/live?mid=<?=$v['mid']?>">
                     <a href="javascript:void(0);">
                         <div class="pic-wrap">
@@ -142,8 +142,8 @@
             <h1><span>培训记录</span><a class="fr" href="/Meeting/back">更多</a></h1>
             <hr>
             <ul class="live-list-wrap clearfix">
-                <?php foreach($back as $v):?>
-                <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/back?llid=<?=$v['llid']?>">
+                <?php foreach($meetingBack as $v):?>
+                <li class="fl" data-llid="<?=$v['mid']?>" data-pw="<?=$v['password']?>"  data-href="/Meeting/back?mid=<?=$v['mid']?>">
                     <a href="javascript:void(0);">
                         <div class="pic-wrap">
                             <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
@@ -173,7 +173,7 @@
             <hr>
             <ul class="live-list-wrap clearfix">
                 <?php foreach($live as $v):?>
-                <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/live?llid=<?=$v['llid']?>">
+                <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Course/live?llid=<?=$v['llid']?>">
                     <a href="javascript:void(0);">
                         <div class="pic-wrap">
                             <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
@@ -229,7 +229,7 @@
         <hr>
         <ul class="live-list-wrap clearfix">
             <?php foreach($back as $v):?>
-            <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Home/back?llid=<?=$v['llid']?>">
+            <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Course/back?llid=<?=$v['llid']?>">
             <a href="javascript:void(0);">
                     <div class="pic-wrap">
                         <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
