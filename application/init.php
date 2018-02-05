@@ -14,7 +14,7 @@ switch(ENV) {
         define('HTTP_WEB', 'http://192.168.1.111:8001/');
         define('VERSION_LIVESTAR', 'v006');
         define('PAGE_NUMBER',  6);
-        define('BUCKET', 'test');
+        define('BUCKET', 'img');
         break;
     case 'PRODUCT':
         $logPath = APP_PATH.'/runtime/php/'.CUR_YEAR;
