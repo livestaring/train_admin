@@ -11,7 +11,7 @@ define('ENV', strtoupper(ini_get('yaf.environ')));
 switch(ENV) {
     case 'DEV':
         ini_set('display_errors', 'on');
-        define('HTTP_WEB', 'http://192.168.1.111:8001/');
+        define('HTTP_WEB', 'http://img.livestaring.com/');
         define('VERSION_LIVESTAR', 'v006');
         define('PAGE_NUMBER',  6);
         define('BUCKET', 'img');
