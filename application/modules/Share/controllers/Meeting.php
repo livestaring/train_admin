@@ -59,7 +59,7 @@ class MeetingController extends Controller
     {
         $mid=$this->getRequest()->get("mid");
         $info = Db::name('meeting')
-            ->field('m.id as mid,m.name,if(m.password,1,0) as password,m.status,m.play,m.viewing,m.click,m.channel,m.status,ud.nickname,ud.avatar')->alias('m')
+            ->field('m.id as mid,m.udid,m.name,if(m.password,1,0) as password,m.status,m.play,m.viewing,m.click,m.channel,m.status,ud.nickname,ud.avatar')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
             ->where(['m.id'=>$mid])
             ->find();
@@ -69,7 +69,7 @@ class MeetingController extends Controller
         }
         $play = Db::name('meeting')->field('SEC_TO_TIME(TIMESTAMPDIFF(SECOND,play_time,NOW())) as play')->where(['id' => $mid])->find();
         $info['play'] = $play['play'];
-        $url = $this->getPlayUrl($info['channel']);
+        $url = $this->getPlayUrl($info['channel'].'_m_'.$info['udid']);
         if(!$this->session->user){
             Db::name('meeting')->where(['id'=>$info['mid']])->inc('click')->setInc('viewing');
             $user['sdkAppID'] = 1400043256;
