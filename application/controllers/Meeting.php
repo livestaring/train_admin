@@ -40,7 +40,7 @@ class MeetingController extends Controller
         $mid=$this->getRequest()->get("mid");
         $live = $this->meeting->liveAction($this->authentication['data'],$mid);
         $videos = new Videos();
-        $video['url'] = $videos->getPlayUrl($live['channel']);
+        $video['url'] = $videos->getPlayUrl($live['channel'].'_m_'.$live['udid']);
         $video['sdkAppID'] = $this->sdkAppID;
         $video['accountType'] = $this->accountType;
         $video['nickname'] = $this->authentication['data']['nickname'];
