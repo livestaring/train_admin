@@ -183,7 +183,7 @@
             if(!play_url){
                 $('.tips-wrap').html('直播已经结束，即将跳转会议列表').show();
                 setTimeout(function(){
-                    location.href = '/meeting/index';
+                    location.href = '/Meeting/backlists';
                 },2000);
                 return false;
             }
@@ -211,7 +211,7 @@
                         function count_down(time_total){
                             var time_rest = time_total - 1;
                             if(time_rest<=0){
-                                window.location.href = '/meeting/index';
+                                window.location.href = '/Meeting/backlists';
                             }else {
                                 setTimeout(function(){
                                     $('.tips-wrap').html('直播已结束,'+time_rest+'s后跳转到直播列表');
