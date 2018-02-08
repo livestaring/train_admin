@@ -110,7 +110,7 @@ function showGroupSystemMsg(type, typeCh, group_id, group_name, msg_content, msg
         //群被解散
         $('.tips-wrap').html('直播已经结束，即将跳转回放列表').show();
         setTimeout(function(){
-            location.href = '/course/back';
+            location.href = '/course/backlists';
         },2000);
 
         //location.reload();
