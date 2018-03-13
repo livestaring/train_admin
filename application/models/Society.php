@@ -72,6 +72,7 @@ class SocietyModel
         $data['content'] = $content['content'];
         $data['udid'] = $user['id'];
         $data['firm'] = $user['firm'];
+        $data['fid'] = $user['fid'];
         $data['status'] = 1;
         Db::name('comment')->insert($data);
         Db::name('society')->where(['id'=>$data['sid'],'firm'=>$user['firm']])->setInc('comment');
@@ -83,6 +84,7 @@ class SocietyModel
     {
         $data['udid'] = $user['id'];
         $data['firm'] = $user['firm'];
+        $data['fid'] = $user['fid'];
         $data['title'] = $content['title'];
         $data['content'] = $content['content'];
         $data['status'] = 1;
