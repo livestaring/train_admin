@@ -75,6 +75,7 @@ class PriorModel
     {
         $data['udid']=$user['id'];
         $data['firm']=$user['firm'];
+        $data['fid'] = $user['fid'];
         $data['channel']=$user['firm'].'-'.dechex(strtotime($data['date'].' '.$data['start_time']));
         $data['status']=1;
 
@@ -105,6 +106,7 @@ class PriorModel
             foreach ($userId as $k => $v){
                 $add[$k]['udid'] = $v;
                 $add[$k]['firm'] = $user['firm'];
+                $add[$k]['fid'] = $user['fid'];
                 $add[$k]['follow'] = $llid;
                 $add[$k]['status'] = 1;
             }
@@ -216,6 +218,7 @@ class PriorModel
             foreach ($diff as $k => $v){
                 $add[$k]['udid'] = $v;
                 $add[$k]['firm'] = $user['firm'];
+                $add[$k]['fid'] = $user['fid'];
                 $add[$k]['follow'] = $llid;
                 $add[$k]['status'] = 1;
             }
@@ -296,6 +299,7 @@ class PriorModel
             $msg['message'] = '手机号已存在';
         }else{
             $where['status'] = 1;
+            $where['fid'] = $user['fid'];
             $pid = Db::name('phones')->insertGetId($where);
             $msg['phone'] = ['pid'=>$pid,'phone'=>$where['phone']];
             $msg['message'] = '手机号加入成功';
