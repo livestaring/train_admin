@@ -87,7 +87,7 @@ class LoginController extends Controller
                 $redis->hdel('Code',$content['phone']);
                 $code = 200;
                 $ip = $this->ip(1,true);
-                $data['data'] = $this->user->signInAction($content,$ip);
+                $data = $this->user->signInAction($content,$ip);
                 if($data['data']['status']){
                     $message = new Messages();
                     $message->account_import([(string)$data['data']['id'],$data['data']['nickname'],$data['data']['avatar']]);
