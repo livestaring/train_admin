@@ -169,6 +169,7 @@ class CourseModel
                 $msg['message'] = '关注成功';
                 $msg['status'] = '1';
                 $where['status'] = 1;
+                $where['fid'] = $user['fid'];
                 $enroll->insert($where);
                 $liveList = Db::name('live_list');
                 $liveList->where('id',$llid)->setInc('enrol');
@@ -230,6 +231,7 @@ class CourseModel
             $score->where($data)->update(['comment'=>$content['comment'],'score'=>$content['score'],'status'=>1]);
         }else{
             $data['status'] = 1;
+            $data['fid'] = $user['fid'];
             $data['score'] = $content['score'];
             $data['comment'] = $content['comment'];
             $score->insert($data);
@@ -268,6 +270,7 @@ class CourseModel
         }else{
             $data['udid'] = $user['id'];
             $data['firm'] = $user['firm'];
+            $data['fid'] = $user['fid'];
             $data['llid'] = $content['llid'];
             $data['cid'] = $content['cid'];
             $data['receive'] = $live['udid'];
