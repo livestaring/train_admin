@@ -103,6 +103,7 @@ class QuestionModel
             $data[$k]['qid'] = $question['id'];
             $data[$k]['udid'] = $user['id'];
             $data[$k]['firm'] = $user['firm'];
+            $data[$k]['fid'] = $user['fid'];
             $data[$k]['llid'] = $content['llid'];
             $data[$k]['q_correct'] = $question['correct'];
             $data[$k]['m_correct'] = $v['correct'];
@@ -114,6 +115,7 @@ class QuestionModel
             Db::name('answer')->insertAll($data);
             $ranking['udid'] = $user['id'];
             $ranking['firm'] = $user['firm'];
+            $ranking['fid'] = $user['fid'];
             $ranking['llid'] = $content['llid'];
             $ranking['total'] = count($result);
             $ranking['correct'] = $correct;
@@ -129,6 +131,7 @@ class QuestionModel
         foreach ($content as $k=>$v){
             $data[$k]['udid']=$user['id'];
             $data[$k]['firm']=$user['firm'];
+            $data[$k]['fid'] = $user['fid'];
             $data[$k]['llid']=$llid;
             $data[$k]['topic']=$v['topic'];
             $data[$k]['option_a']=$v['option_a'];
