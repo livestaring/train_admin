@@ -59,7 +59,8 @@ $(function(){
                 '</form>',
                 success: function(layero, index){
                     iService.placehoder($('#live-pw-wrap input'));
-                    $('#live-pw-wrap .btn-modify').on('click',function(){
+                    var btn_modify_el = $('#live-pw-wrap .btn-modify');
+                    btn_modify_el.on('click',function(){
                         var param = {
                             url:url,
                             data:{
@@ -77,6 +78,7 @@ $(function(){
                         }
                         $.JsonRpc(param,successFun);
                     });
+                    btn_modify_el = null;
                 }
             });
         }

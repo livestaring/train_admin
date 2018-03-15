@@ -1137,7 +1137,7 @@ function quitBigGroup() {
     var options = {
         'GroupId': avChatRoomId//群id
     };
-    onSendMsg(3,退出了直播间);
+    onSendMsg(3,'退出了直播间');
     webim.quitBigGroup(
         options,
         function (resp) {
