@@ -114,7 +114,7 @@
 
     $(function () {
 //        课件可看条件 php-define  1可看，其它不可看
-        var flag = 1;
+        var flag = "<?=$play['view']?>";
         if (flag == 1) {
             var my_swiper = new Swiper('.slide-wrap', {
                 nextButton: '.swiper-button-next',
