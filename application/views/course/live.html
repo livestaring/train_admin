@@ -2,6 +2,7 @@
 <link rel="stylesheet" href="/index/js/swiper/swiper.min.css">
 <link href="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.css" rel="stylesheet" type="text/css"/>
 <link href="/index/css/live.css" rel="stylesheet" type="text/css"/>
+
 <div class="main-content">
     <!--直播-->
     <div class="home-live-content clearfix">
@@ -61,9 +62,10 @@
                         已开播：<i class="time-tamp"><?=$play['play']?></i>
                     </span>
                 </p>
-            </div>
+                </div>
             </div>
             <div id="video-train">
+                <?php if($video['url'][2]):?>
                 <span class="icon-fullscreen"></span>
                 <div class="tips-wrap"></div>
                 <ul id="gift-show-wrap">
@@ -77,6 +79,23 @@
                         <span class="gift-num">X2</span>
                     </li>
                 </ul>
+                <?php else:?>
+                <div class="playback-tips-wrap">
+                    <!--<img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)">
+                    <p class="teach"><?=$info['name']?>:<?=$info['nickname']?></p>-->
+                    <h3>直播已结束</h3>
+                    <div class="back-info-wrap">
+                        <div class="item">
+                            <p class="content">00:35</p>
+                            <p class="title">直播时长</p>
+                        </div>
+                        <div class="item">
+                            <p class="content">123</p>
+                            <p class="title">观看人数</p>
+                        </div>
+                    </div>
+                </div>
+                <?php endif;?>
             </div>
         </div>
         <div class="live-right-content">
@@ -146,7 +165,6 @@
 
 <script>
     navActive(1);
-
     var scroll_Init = function(){
         var content=$(".scroll-common-wrap"),autoScrollTimer=500,autoScrollTimerAdjust;
         content.mCustomScrollbar({

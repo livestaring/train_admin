@@ -21,19 +21,38 @@
             </div>
             </div>
             <div id="video-train">
-                <span class="icon-fullscreen"></span>
-                <div class="tips-wrap"></div>
-                <ul id="gift-show-wrap">
-                    <li>
-                        <img class="fans-avatar" src="flower_mark.png" alt="" />
-                        <div class="fans-info">
-                            <h3>Wakeup</h3>
-                            <p>送一个鲜花</p>
+                <?php if($video['url'][2]):?>
+                    <span class="icon-fullscreen"></span>
+                    <div class="tips-wrap"></div>
+                    <ul id="gift-show-wrap">
+                        <li>
+                            <img class="fans-avatar" src="flower_mark.png" alt="" />
+                            <div class="fans-info">
+                                <h3>Wakeup</h3>
+                                <p>送一个鲜花</p>
+                            </div>
+                            <img class="gift-img" src="flower_mark.png" alt="" />
+                            <span class="gift-num">X2</span>
+                        </li>
+                    </ul>
+                <?php else:?>
+                    <div class="playback-tips-wrap">
+                        <!--<img class="avatar" src="<?=$play['avatar']?>"  onerror = "iService.imgNoFind(this)">
+                        <p class="teach"><?=$info['name']?>:<?=$info['nickname']?></p>-->
+                        <h3>直播已结束</h3>
+                        <div class="back-info-wrap">
+                            <div class="item">
+                                <p class="content">00:35</p>
+                                <p class="title">直播时长</p>
+                            </div>
+                            <div class="item">
+                                <p class="content">123</p>
+                                <p class="title">观看人数</p>
+                            </div>
                         </div>
-                        <img class="gift-img" src="flower_mark.png" alt="" />
-                        <span class="gift-num">X2</span>
-                    </li>
-                </ul>
+                    </div>
+                <?php endif;?>
+
             </div>
         </div>
         <div class="live-right-content">

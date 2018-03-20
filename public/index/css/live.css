@@ -102,8 +102,62 @@ video,embed{
 }*/
 
 
+/*end live*/
+.playback-tips-wrap{
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+}
+.playback-tips-wrap .back-tips-text h1{
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    line-height: 30px;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    margin-top: -16px;
+    font-size: 16px;
+}
 
-
+.playback-tips-wrap p.teach{
+    text-align: center;
+}
+.playback-tips-wrap h3{
+    text-align: center;
+    margin: 180px auto 20px;
+    font-weight: 200;
+    font-size: 24px;
+}
+.playback-tips-wrap img{
+    width: 80px;
+    height: 80px;
+    border: 1px solid #bbb;
+    border-radius: 50%;
+    display: block;
+    margin: 80px auto 20px;
+}
+.playback-tips-wrap .back-info-wrap{
+    display: flex;
+    display: -webkit-flex;
+}
+.playback-tips-wrap .back-info-wrap div.item{
+    flex:1;
+    -webkit-flex:1;
+    width: 80px;
+    height: 80px;
+}
+.playback-tips-wrap .back-info-wrap div.item p.title{
+    font-size: 14px;
+    text-align: center;
+}
+.playback-tips-wrap .back-info-wrap div.item p.content{
+    font-size: 18px;
+    font-family: 'Arial';
+    text-align: center;
+    margin: 20px 0 8px;
+}
 
 
 
