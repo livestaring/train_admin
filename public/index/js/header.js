@@ -59,8 +59,10 @@ $(function(){
                 '</form>',
                 success: function(layero, index){
                     iService.placehoder($('#live-pw-wrap input'));
+                    var pw_input = $('input[name=pw-input]');
                     var btn_modify_el = $('#live-pw-wrap .btn-modify');
-                    btn_modify_el.on('click',function(){
+
+                    var pwValy = function(){
                         var param = {
                             url:url,
                             data:{
@@ -77,13 +79,22 @@ $(function(){
                             }
                         }
                         $.JsonRpc(param,successFun);
+                    };
+                    pw_input.on('keydown',function(event){
+                        if (event.keyCode == 13)
+                        {
+                            pwValy();
+                        }
                     });
+                    btn_modify_el.on('click',function(){
+                        pwValy();
+                    });
+                    pw_input = null;
                     btn_modify_el = null;
                 }
             });
         }
     });
-
 
     //确定取消预订
     $('.advance-list-wrap .pic-wrap').off('click').on('click','.btn-sure,.btn-cancel',function(){
