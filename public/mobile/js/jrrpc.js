@@ -17,8 +17,8 @@ jQuery.extend({
         var param_public = {
             //channel:'201314-59bf7148'
         };
-        //var url = 'http://192.168.1.111:8030/v005/'+param.postData;
-        var url = 'http://train.api.livestaring.com/v006/'+param.postData;
+        //var url = 'http://192.168.1.111:8030/v007/'+param.postData;
+        var url = 'http://train.api.livestaring.com/v007/'+param.postData;
         param = $.extend(param.data,param_public);
         $.ajax({
             type: "post",
