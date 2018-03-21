@@ -1,0 +1,56 @@
+<?php include COMMON_PATH.'/index/header.html' ?>
+<!--报名记录-->
+<div class="pt-wrap main-content pu-wrap clearfix">
+    <!--引入左侧导航-->
+    <?php include COMMON_PATH.'/index/left.html' ?>
+    <div class="fl right-box">
+        <div class="title">
+            <b>视频管理</b>
+        </div>
+        <div class="home-bot-wrap clearfix" style="width: 850px; padding:0 32px 0;">
+
+            <div class="layui-tab layui-tab-brief" id="booked-tab-content">
+                <ul class="layui-tab-title">
+                    <li class="layui-this"><a href="/User/live">课程培训</a></li>
+                    <li><a href="/User/meeting">即时会议</a></li>
+                </ul>
+                <div class="layui-tab-content" style="padding: 10px 0;">
+                    <div class="layui-tab-item layui-show">
+                        <ul class="live-list-wrap clearfix">
+                            <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Course/back?llid=<?=$v['llid']?>">
+                                <a href="javascript:void(0);">
+                                    <div class="pic-wrap">
+                                        <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
+                                        <p class="bot-description">
+                                            <span class="fl">时长：<?=$v['play']?></span>
+                                            <span class="fr"><?=$v['play_time']?></span>
+                                        </p>
+                                        <div class="opacity-wrap">
+                                            <i class="icon-play"></i>
+                                        </div>
+                                    </div>
+                                    <div class="font-wrap">
+                                        <p><?=$v['name']?></p>
+                                        <p>
+                                            讲师：<?=$v['nickname']?>
+                                            <span class="fr thumbs-num"><i class="am-icon-user"></i>&nbsp;<?=$v['viewing']?></span>
+                                        </p>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+                <div data-page-total="<?=$wait['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php include COMMON_PATH.'/index/footer.html' ?>
+<script>
+    navActive(6);
+    portalNavActive(4);
+    var url_pic = '<?=$imgPath?>';
+</script>
+</html>

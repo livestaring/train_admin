@@ -28,6 +28,17 @@ class UserController extends Controller
         $this->getView()->assign("title", '个人设置');
     }
 
+    public function liveAction()
+    {
+            $this->getView()->assign("title", '我的视频');
+
+    }
+    public function meetingAction()
+    {
+            $this->getView()->assign("title", '我的视频');
+
+    }
+
     public function sitePostAction()
     {
         if($this->getRequest()->isPost()){
