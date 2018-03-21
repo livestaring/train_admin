@@ -204,7 +204,44 @@ div.scroll-wrap {
     background: none;
     color: #1dddac;
 }
+
+#nav-sort div.layui-nav-child{
+    display: block!important;
+    width: 300px;
+    left: 50%;
+    margin-left: -150px;
+
+}
 /*user-nav-child-end*/
+/*sort-nav*/
+#nav-sort  ul{
+    padding: 10px;
+}
+#nav-sort  ul li{
+    float: left;
+    /*width: 128px;*/
+    height: 36px;
+    margin: 4px;
+    background: #f8fafc;
+}
+#nav-sort  ul li a{
+    color: #808080;
+    padding: 0 10px;
+}
+#nav-sort  ul li a i{
+    font-size: 18px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+.sort-nav-wrap{
+    padding-bottom: 6px;
+}
+.sort-nav-wrap li{
+    margin: 0 4px;
+}
+
+
+
 
 #logo{
     margin: 10px 40px 0 0;

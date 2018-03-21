@@ -1,5 +1,18 @@
-/** layui-v2.1.5 MIT License By http://www.layui.com */
-.layui-btn, .layui-inline, img {
+/** layui-v2.2.5 MIT License By https://www.layui.com */
+.layui-inline, img {
+    display: inline-block;
+    vertical-align: middle
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 400
+}
+
+.layui-edge, .layui-header, .layui-inline, .layui-main {
+    position: relative
+}
+
+.layui-btn, .layui-edge, .layui-inline, img {
     vertical-align: middle
 }
 
@@ -20,7 +33,6 @@ a:active, a:hover {
 }
 
 img {
-    display: inline-block;
     border: none
 }
 
@@ -33,14 +45,8 @@ table {
     border-spacing: 0
 }
 
-h1, h2, h3 {
-    font-size: 14px;
-    font-weight: 400
-}
-
 h4, h5, h6 {
-    font-size: 100%;
-    font-weight: 400
+    font-size: 100%
 }
 
 button, input, optgroup, option, select, textarea {
@@ -59,20 +65,6 @@ pre {
     word-wrap: break-word
 }
 
-@font-face {
-    font-family: layui-icon;
-    src: url(../font/iconfont.eot?v=213);
-    src: url(../font/iconfont.eot?v=213#iefix) format('embedded-opentype'), url(../font/iconfont.svg?v=213#iconfont) format('svg'), url(../font/iconfont.woff?v=213) format('woff'), url(../font/iconfont.ttf?v=213) format('truetype')
-}
-
-.layui-icon {
-    font-family: layui-icon !important;
-    font-size: 16px;
-    font-style: normal;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale
-}
-
 body {
     line-height: 24px;
     font: 14px Helvetica Neue, Helvetica, PingFang SC, \5FAE\8F6F\96C5\9ED1, Tahoma, Arial, sans-serif
@@ -82,7 +74,6 @@ hr {
     height: 1px;
     margin: 10px 0;
     border: 0;
-    background-color: #e2e2e2;
     clear: both
 }
 
@@ -122,19 +113,40 @@ a cite {
 }
 
 .layui-inline {
-    position: relative;
-    display: inline-block;
     *display: inline;
     *zoom: 1
 }
 
 .layui-edge {
-    position: absolute;
+    display: inline-block;
     width: 0;
     height: 0;
+    border-width: 6px;
     border-style: dashed;
     border-color: transparent;
     overflow: hidden
+}
+
+.layui-edge-top {
+    top: -4px;
+    border-bottom-color: #999;
+    border-bottom-style: solid
+}
+
+.layui-edge-right {
+    border-left-color: #999;
+    border-left-style: solid
+}
+
+.layui-edge-bottom {
+    top: 2px;
+    border-top-color: #999;
+    border-top-style: solid
+}
+
+.layui-edge-left {
+    border-right-color: #999;
+    border-right-style: solid
 }
 
 .layui-elip {
@@ -160,14 +172,594 @@ a cite {
     display: none !important
 }
 
+@font-face {
+    font-family: layui-icon;
+    src: url(../font/iconfont.eot?v=220);
+    src: url(../font/iconfont.eot?v=220#iefix) format('embedded-opentype'), url(../font/iconfont.svg?v=220#iconfont) format('svg'), url(../font/iconfont.woff?v=220) format('woff'), url(../font/iconfont.ttf?v=220) format('truetype')
+}
+
+.layui-icon {
+    font-family: layui-icon !important;
+    font-size: 16px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale
+}
+
+.layui-icon-duihua:before {
+    content: "\e611"
+}
+
+.layui-icon-shezhi:before {
+    content: "\e614"
+}
+
+.layui-icon-yinshenim:before {
+    content: "\e60f"
+}
+
+.layui-icon-search:before {
+    content: "\e615"
+}
+
+.layui-icon-fenxiang1:before {
+    content: "\e641"
+}
+
+.layui-icon-shezhi1:before {
+    content: "\e620"
+}
+
+.layui-icon-yinqing:before {
+    content: "\e628"
+}
+
+.layui-icon-yuejuancuohao:before {
+    content: "\1006"
+}
+
+.layui-icon-cuo:before {
+    content: "\1007"
+}
+
+.layui-icon-baobiao:before {
+    content: "\e629"
+}
+
+.layui-icon-star:before {
+    content: "\e600"
+}
+
+.layui-icon-yuandian:before {
+    content: "\e617"
+}
+
+.layui-icon-chat:before {
+    content: "\e606"
+}
+
+.layui-icon-logo:before {
+    content: "\e609"
+}
+
+.layui-icon-list:before {
+    content: "\e60a"
+}
+
+.layui-icon-tubiao:before {
+    content: "\e62c"
+}
+
+.layui-icon-right:before {
+    content: "\1005"
+}
+
+.layui-icon-huanfu2:before {
+    content: "\e61b"
+}
+
+.layui-icon-On-line:before {
+    content: "\e610"
+}
+
+.layui-icon-biaoge:before {
+    content: "\e62d"
+}
+
+.layui-icon-youyou:before {
+    content: "\e602"
+}
+
+.layui-icon-zuozuo:before {
+    content: "\e603"
+}
+
+.layui-icon-cart-simple:before {
+    content: "\e698"
+}
+
+.layui-icon-cry:before {
+    content: "\e69c"
+}
+
+.layui-icon-smile:before {
+    content: "\e6af"
+}
+
+.layui-icon-survey:before {
+    content: "\e6b2"
+}
+
+.layui-icon-tree:before {
+    content: "\e62e"
+}
+
+.layui-icon-iconfont17:before {
+    content: "\e62f"
+}
+
+.layui-icon-tianjia:before {
+    content: "\e61f"
+}
+
+.layui-icon-xiazai:before {
+    content: "\e601"
+}
+
+.layui-icon-xuanzemoban48:before {
+    content: "\e630"
+}
+
+.layui-icon-gongju:before {
+    content: "\e631"
+}
+
+.layui-icon-face-surprised:before {
+    content: "\e664"
+}
+
+.layui-icon-bianji:before {
+    content: "\e642"
+}
+
+.layui-icon-speaker:before {
+    content: "\e645"
+}
+
+.layui-icon-xiangxia:before {
+    content: "\e61a"
+}
+
+.layui-icon-wenjian:before {
+    content: "\e621"
+}
+
+.layui-icon-layouts:before {
+    content: "\e632"
+}
+
+.layui-icon-duigou:before {
+    content: "\e618"
+}
+
+.layui-icon-tianjia1:before {
+    content: "\e608"
+}
+
+.layui-icon-yaoyaozhibofanye:before {
+    content: "\e633"
+}
+
+.layui-icon-read:before {
+    content: "\e705"
+}
+
+.layui-icon-404:before {
+    content: "\e61c"
+}
+
+.layui-icon-lunbozutu:before {
+    content: "\e634"
+}
+
+.layui-icon-help:before {
+    content: "\e607"
+}
+
+.layui-icon-daima1:before {
+    content: "\e635"
+}
+
+.layui-icon-jinshui:before {
+    content: "\e636"
+}
+
+.layui-icon-find-fill:before {
+    content: "\e670"
+}
+
+.layui-icon-about:before {
+    content: "\e60b"
+}
+
+.layui-icon-location:before {
+    content: "\e715"
+}
+
+.layui-icon-xiangshang:before {
+    content: "\e619"
+}
+
+.layui-icon-pause:before {
+    content: "\e651"
+}
+
+.layui-icon-riqi:before {
+    content: "\e637"
+}
+
+.layui-icon-uploadfile:before {
+    content: "\e61d"
+}
+
+.layui-icon-delete:before {
+    content: "\e640"
+}
+
+.layui-icon-play:before {
+    content: "\e652"
+}
+
+.layui-icon-top:before {
+    content: "\e604"
+}
+
+.layui-icon-haoyouqingqiu:before {
+    content: "\e612"
+}
+
+.layui-icon-weibiaoti1:before {
+    content: "\e605"
+}
+
+.layui-icon-chuangkou:before {
+    content: "\e638"
+}
+
+.layui-icon-comiisbiaoqing:before {
+    content: "\e60c"
+}
+
+.layui-icon-zhengque:before {
+    content: "\e616"
+}
+
+.layui-icon-dollar:before {
+    content: "\e659"
+}
+
+.layui-icon-iconfontwodehaoyou:before {
+    content: "\e613"
+}
+
+.layui-icon-wenjianxiazai:before {
+    content: "\e61e"
+}
+
+.layui-icon-tupian:before {
+    content: "\e60d"
+}
+
+.layui-icon-lianjie:before {
+    content: "\e64c"
+}
+
+.layui-icon-diamond:before {
+    content: "\e735"
+}
+
+.layui-icon-jilu:before {
+    content: "\e60e"
+}
+
+.layui-icon-liucheng:before {
+    content: "\e622"
+}
+
+.layui-icon-fontstrikethrough:before {
+    content: "\e64f"
+}
+
+.layui-icon-unlink:before {
+    content: "\e64d"
+}
+
+.layui-icon-bianjiwenzi:before {
+    content: "\e639"
+}
+
+.layui-icon-sanjiao:before {
+    content: "\e623"
+}
+
+.layui-icon-danxuankuanghouxuan:before {
+    content: "\e63f"
+}
+
+.layui-icon-danxuankuangxuanzhong:before {
+    content: "\e643"
+}
+
+.layui-icon-juzhongduiqi:before {
+    content: "\e647"
+}
+
+.layui-icon-youduiqi:before {
+    content: "\e648"
+}
+
+.layui-icon-zuoduiqi:before {
+    content: "\e649"
+}
+
+.layui-icon-gongsisvgtubiaozongji22:before {
+    content: "\e626"
+}
+
+.layui-icon-gongsisvgtubiaozongji23:before {
+    content: "\e627"
+}
+
+.layui-icon-refresh-2:before {
+    content: "\1002"
+}
+
+.layui-icon-loading-1:before {
+    content: "\e63e"
+}
+
+.layui-icon-return:before {
+    content: "\e65c"
+}
+
+.layui-icon-jiacu:before {
+    content: "\e62b"
+}
+
+.layui-icon-uploading:before {
+    content: "\e67c"
+}
+
+.layui-icon-liaotianduihuaimgoutong:before {
+    content: "\e63a"
+}
+
+.layui-icon-video:before {
+    content: "\e6ed"
+}
+
+.layui-icon-headset:before {
+    content: "\e6fc"
+}
+
+.layui-icon-wenjianjiafan:before {
+    content: "\e624"
+}
+
+.layui-icon-shouji:before {
+    content: "\e63b"
+}
+
+.layui-icon-tianjia2:before {
+    content: "\e654"
+}
+
+.layui-icon-wenjianjia:before {
+    content: "\e7a0"
+}
+
+.layui-icon-biaoqing:before {
+    content: "\e650"
+}
+
+.layui-icon-html:before {
+    content: "\e64b"
+}
+
+.layui-icon-biaodan:before {
+    content: "\e63c"
+}
+
+.layui-icon-cart:before {
+    content: "\e657"
+}
+
+.layui-icon-camera-fill:before {
+    content: "\e65d"
+}
+
+.layui-icon-25:before {
+    content: "\e62a"
+}
+
+.layui-icon-emwdaima:before {
+    content: "\e64e"
+}
+
+.layui-icon-fire:before {
+    content: "\e756"
+}
+
+.layui-icon-set:before {
+    content: "\e716"
+}
+
+.layui-icon-zitixiahuaxian:before {
+    content: "\e646"
+}
+
+.layui-icon-sanjiao1:before {
+    content: "\e625"
+}
+
+.layui-icon-tips:before {
+    content: "\e702"
+}
+
+.layui-icon-tupian-copy-copy:before {
+    content: "\e64a"
+}
+
+.layui-icon-more-vertical:before {
+    content: "\e671"
+}
+
+.layui-icon-zhuti2:before {
+    content: "\e66c"
+}
+
+.layui-icon-loading:before {
+    content: "\e63d"
+}
+
+.layui-icon-xieti:before {
+    content: "\e644"
+}
+
+.layui-icon-refresh-1:before {
+    content: "\e666"
+}
+
+.layui-icon-rmb:before {
+    content: "\e65e"
+}
+
+.layui-icon-home:before {
+    content: "\e68e"
+}
+
+.layui-icon-user:before {
+    content: "\e770"
+}
+
+.layui-icon-notice:before {
+    content: "\e667"
+}
+
+.layui-icon-voice:before {
+    content: "\e688"
+}
+
+.layui-icon-download:before {
+    content: "\e681"
+}
+
+.layui-icon-snowflake:before {
+    content: "\e6b1"
+}
+
+.layui-icon-yemian1:before {
+    content: "\e655"
+}
+
+.layui-icon-template:before {
+    content: "\e663"
+}
+
+.layui-icon-auz:before {
+    content: "\e672"
+}
+
+.layui-icon-console:before {
+    content: "\e665"
+}
+
+.layui-icon-app:before {
+    content: "\e653"
+}
+
+.layui-icon-xiayiye:before {
+    content: "\e65a"
+}
+
+.layui-icon-website:before {
+    content: "\e7ae"
+}
+
+.layui-icon-xiayiye1:before {
+    content: "\e65b"
+}
+
+.layui-icon-component:before {
+    content: "\e857"
+}
+
+.layui-icon-more:before {
+    content: "\e65f"
+}
+
+.layui-icon-shrink-right:before {
+    content: "\e668"
+}
+
+.layui-icon-spread-left:before {
+    content: "\e66b"
+}
+
+.layui-icon-camera:before {
+    content: "\e660"
+}
+
+.layui-icon-note:before {
+    content: "\e66e"
+}
+
+.layui-icon-refresh:before {
+    content: "\e669"
+}
+
+.layui-icon-nv:before {
+    content: "\e661"
+}
+
+.layui-icon-nan:before {
+    content: "\e662"
+}
+
+.layui-icon-senior:before {
+    content: "\e674"
+}
+
+.layui-icon-theme:before {
+    content: "\e66a"
+}
+
+.layui-icon-tread:before {
+    content: "\e6c5"
+}
+
+.layui-icon-praise:before {
+    content: "\e6c6"
+}
+
+.layui-icon-star-fill:before {
+    content: "\e658"
+}
+
+.layui-icon-template-1:before {
+    content: "\e656"
+}
+
+.layui-icon-loading-2:before {
+    content: "\e66d"
+}
+
 .layui-main {
-    position: relative;
     width: 1140px;
     margin: 0 auto
 }
 
 .layui-header {
-    position: relative;
     z-index: 1000;
     height: 60px
 }
@@ -891,7 +1483,6 @@ a cite {
 }
 
 .layui-quote-nm {
-    border-color: #e2e2e2;
     border-style: solid;
     border-width: 1px 1px 1px 5px;
     background: 0 0
@@ -900,7 +1491,8 @@ a cite {
 .layui-elem-field {
     margin-bottom: 10px;
     padding: 0;
-    border: 1px solid #e2e2e2
+    border-width: 1px;
+    border-style: solid
 }
 
 .layui-elem-field legend {
@@ -912,8 +1504,7 @@ a cite {
 
 .layui-field-title {
     margin: 10px 0 20px;
-    border: none;
-    border-top: 1px solid #e2e2e2
+    border-width: 1px 0 0
 }
 
 .layui-field-box {
@@ -933,6 +1524,8 @@ a cite {
 
 .layui-progress-bar {
     position: absolute;
+    left: 0;
+    top: 0;
     width: 0;
     max-width: 100%;
     height: 6px;
@@ -950,7 +1543,7 @@ a cite {
 
 .layui-progress-text {
     position: relative;
-    top: -18px;
+    top: -20px;
     line-height: 18px;
     font-size: 12px;
     color: #666
@@ -963,12 +1556,14 @@ a cite {
 }
 
 .layui-collapse {
-    border: 1px solid #e2e2e2;
+    border-width: 1px;
+    border-style: solid;
     border-radius: 2px
 }
 
-.layui-colla-item {
-    border-top: 1px solid #e2e2e2
+.layui-colla-content, .layui-colla-item {
+    border-top-width: 1px;
+    border-top-style: solid
 }
 
 .layui-colla-item:first-child {
@@ -982,19 +1577,15 @@ a cite {
     padding: 0 15px 0 35px;
     color: #333;
     background-color: #f2f2f2;
-    cursor: pointer
+    cursor: pointer;
+    font-size: 14px
 }
 
 .layui-colla-content {
     display: none;
     padding: 10px 15px;
     line-height: 22px;
-    border-top: 1px solid #e2e2e2;
     color: #666
-}
-
-.layui-bg-black, .layui-bg-blue, .layui-bg-cyan, .layui-bg-green, .layui-bg-orange, .layui-bg-red {
-    color: #fff !important
 }
 
 .layui-colla-icon {
@@ -1002,6 +1593,56 @@ a cite {
     left: 15px;
     top: 0;
     font-size: 14px
+}
+
+.layui-card-body, .layui-card-header, .layui-form-label, .layui-form-mid, .layui-form-select, .layui-input-block, .layui-input-inline, .layui-textarea {
+    position: relative
+}
+
+.layui-card {
+    margin-bottom: 15px;
+    border-radius: 2px;
+    background-color: #fff;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .05)
+}
+
+.layui-card:last-child {
+    margin-bottom: 0
+}
+
+.layui-card-header {
+    height: 42px;
+    line-height: 42px;
+    padding: 0 15px;
+    border-bottom: 1px solid #f6f6f6;
+    color: #333;
+    border-radius: 2px 2px 0 0;
+    font-size: 14px
+}
+
+.layui-bg-black, .layui-bg-blue, .layui-bg-cyan, .layui-bg-green, .layui-bg-orange, .layui-bg-red {
+    color: #fff !important
+}
+
+.layui-card-body {
+    padding: 10px 15px;
+    line-height: 24px
+}
+
+.layui-card-body .layui-table {
+    margin: 5px 0
+}
+
+.layui-card .layui-tab {
+    margin: 0
+}
+
+.layui-panel-window {
+    position: relative;
+    padding: 15px;
+    border-radius: 0;
+    border-top: 5px solid #E6E6E6;
+    background-color: #fff
 }
 
 .layui-bg-red {
@@ -1033,6 +1674,14 @@ a cite {
     color: #666 !important
 }
 
+.layui-badge-rim, .layui-colla-content, .layui-colla-item, .layui-collapse, .layui-elem-field, .layui-form-pane .layui-form-item[pane], .layui-form-pane .layui-form-label, .layui-input, .layui-layedit, .layui-layedit-tool, .layui-quote-nm, .layui-select, .layui-tab-bar, .layui-tab-card, .layui-tab-title, .layui-tab-title .layui-this:after, .layui-textarea {
+    border-color: #e6e6e6
+}
+
+.layui-timeline-item:before, hr {
+    background-color: #e6e6e6
+}
+
 .layui-text {
     line-height: 22px;
     font-size: 14px;
@@ -1056,11 +1705,11 @@ a cite {
     font-size: 18px
 }
 
-.layui-text a {
+.layui-text a:not(.layui-btn) {
     color: #01AAED
 }
 
-.layui-text a:hover {
+.layui-text a:not(.layui-btn):hover {
     text-decoration: underline
 }
 
@@ -1108,6 +1757,23 @@ a cite {
     margin-left: 10px
 }
 
+.layui-btn-container {
+    font-size: 0
+}
+
+.layui-btn-container .layui-btn {
+    margin-right: 10px;
+    margin-bottom: 10px
+}
+
+.layui-btn-container .layui-btn + .layui-btn {
+    margin-left: 0
+}
+
+.layui-table .layui-btn-container .layui-btn {
+    margin-bottom: 9px
+}
+
 .layui-btn-radius {
     border-radius: 100px
 }
@@ -1150,32 +1816,49 @@ a cite {
     opacity: 1
 }
 
-.layui-btn-big {
+.layui-btn-lg {
     height: 44px;
     line-height: 44px;
     padding: 0 25px;
     font-size: 16px
 }
 
-.layui-btn-small {
+.layui-btn-sm {
     height: 30px;
     line-height: 30px;
     padding: 0 10px;
     font-size: 12px
 }
 
-.layui-btn-small i {
+.layui-btn-smm i {
     font-size: 16px !important
 }
+.layui-btn-smm {
+    height: 26px;
+    line-height: 26px;
+    padding: 0 10px;
+    font-size: 12px
+}
 
-.layui-btn-mini {
+.layui-btn-smm:hover{
+    border-color: #009688;
+    background: #009688;
+    color: #fff;
+}
+
+.layui-btn-sm i {
+    font-size: 14px !important
+}
+
+
+.layui-btn-xs {
     height: 22px;
     line-height: 22px;
     padding: 0 5px;
     font-size: 12px
 }
 
-.layui-btn-mini i {
+.layui-btn-xs i {
     font-size: 14px !important
 }
 
@@ -1222,22 +1905,22 @@ a cite {
     margin-left: 10px
 }
 
+.layui-btn-fluid {
+    width: 100%
+}
+
 .layui-input, .layui-select, .layui-textarea {
     height: 38px;
     line-height: 1.3;
     line-height: 38px \9;
-    border: 1px solid #e6e6e6;
+    border-width: 1px;
+    border-style: solid;
     background-color: #fff;
     border-radius: 2px
 }
 
 .layui-input::-webkit-input-placeholder, .layui-select::-webkit-input-placeholder, .layui-textarea::-webkit-input-placeholder {
     line-height: 1.3
-}
-
-.layui-form-label, .layui-form-mid, .layui-textarea {
-    line-height: 20px;
-    position: relative
 }
 
 .layui-input, .layui-textarea {
@@ -1257,6 +1940,7 @@ a cite {
 .layui-textarea {
     min-height: 100px;
     height: auto;
+    line-height: 20px;
     padding: 6px 10px;
     resize: vertical
 }
@@ -1267,6 +1951,10 @@ a cite {
 
 .layui-form input[type=checkbox], .layui-form input[type=radio], .layui-form select {
     display: none
+}
+
+.layui-form [lay-ignore] {
+    display: initial
 }
 
 .layui-form-item {
@@ -1289,16 +1977,21 @@ a cite {
     padding: 9px 15px;
     width: 80px;
     font-weight: 400;
+    line-height: 20px;
     text-align: right
+}
+
+.layui-form-label-col {
+    display: block;
+    float: none;
+    padding: 9px 0;
+    line-height: 20px;
+    text-align: left
 }
 
 .layui-form-item .layui-inline {
     margin-bottom: 5px;
     margin-right: 10px
-}
-
-.layui-input-block, .layui-input-inline {
-    position: relative
 }
 
 .layui-input-block {
@@ -1324,16 +2017,13 @@ a cite {
 .layui-form-mid {
     float: left;
     display: block;
-    padding: 8px 0 !important;
+    padding: 9px 0 !important;
+    line-height: 20px;
     margin-right: 10px
 }
 
 .layui-form-danger + .layui-form-select .layui-input, .layui-form-danger:focus {
-    border: 1px solid #FF5722 !important
-}
-
-.layui-form-select {
-    position: relative
+    border-color: #FF5722 !important
 }
 
 .layui-form-select .layui-input {
@@ -1414,7 +2104,7 @@ a cite {
     display: block
 }
 
-.layui-form-checkbox, .layui-form-checkbox *, .layui-form-radio, .layui-form-radio *, .layui-form-switch {
+.layui-form-checkbox, .layui-form-checkbox *, .layui-form-switch {
     display: inline-block;
     vertical-align: middle
 }
@@ -1555,7 +2245,8 @@ a cite {
 }
 
 .layui-checkbox-disbaled[lay-skin=primary] span {
-    background: 0 0 !important
+    background: 0 0 !important;
+    color: #c2c2c2
 }
 
 .layui-checkbox-disbaled[lay-skin=primary]:hover i {
@@ -1633,6 +2324,15 @@ a cite {
     color: #fff !important
 }
 
+[lay-radio] {
+    display: none
+}
+
+.layui-form-radio, .layui-form-radio * {
+    display: inline-block;
+    vertical-align: middle
+}
+
 .layui-form-radio {
     line-height: 28px;
     margin: 6px 10px 0 0;
@@ -1641,21 +2341,21 @@ a cite {
     font-size: 0
 }
 
-.layui-form-radio i {
+.layui-form-radio * {
+    font-size: 14px
+}
+
+.layui-form-radio > i {
     margin-right: 8px;
     font-size: 22px;
     color: #c2c2c2
 }
 
-.layui-form-radio span {
-    font-size: 14px
-}
-
-.layui-form-radio i:hover, .layui-form-radioed i {
+.layui-form-radio > i:hover, .layui-form-radioed > i {
     color: #5FB878
 }
 
-.layui-radio-disbaled i {
+.layui-radio-disbaled > i {
     color: #e2e2e2 !important
 }
 
@@ -1664,7 +2364,8 @@ a cite {
     padding: 8px 15px;
     height: 38px;
     line-height: 20px;
-    border: 1px solid #e6e6e6;
+    border-width: 1px;
+    border-style: solid;
     border-radius: 2px 0 0 2px;
     text-align: center;
     background-color: #FBFBFB;
@@ -1690,7 +2391,6 @@ a cite {
 .layui-form-pane .layui-form-text .layui-form-label {
     float: none;
     width: 100%;
-    border-right: 1px solid #e6e6e6;
     border-radius: 2px;
     box-sizing: border-box;
     text-align: left
@@ -1725,7 +2425,8 @@ a cite {
 
 .layui-form-pane .layui-form-item[pane] {
     position: relative;
-    border: 1px solid #e6e6e6
+    border-width: 1px;
+    border-style: solid
 }
 
 .layui-form-pane .layui-form-item[pane] .layui-form-label {
@@ -1782,13 +2483,15 @@ a cite {
 }
 
 .layui-layedit {
-    border: 1px solid #d2d2d2;
+    border-width: 1px;
+    border-style: solid;
     border-radius: 2px
 }
 
 .layui-layedit-tool {
     padding: 3px 5px;
-    border-bottom: 1px solid #e2e2e2;
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
     font-size: 0
 }
 
@@ -1990,7 +2693,6 @@ a cite {
 .layui-laypage button, .layui-laypage input {
     height: 30px;
     line-height: 30px;
-    border: 1px solid #e2e2e2;
     border-radius: 2px;
     vertical-align: top;
     background-color: #fff;
@@ -2013,6 +2715,10 @@ a cite {
     margin-left: 10px;
     padding: 0 10px;
     cursor: pointer
+}
+
+.layui-table, .layui-table-view {
+    margin: 10px 0
 }
 
 .layui-flow-more {
@@ -2051,8 +2757,8 @@ a cite {
 
 .layui-table {
     width: 100%;
-    margin: 10px 0;
-    background-color: #fff
+    background-color: #fff;
+    color: #666
 }
 
 .layui-table tr {
@@ -2060,17 +2766,19 @@ a cite {
     -webkit-transition: all .3s
 }
 
-.layui-table thead tr, .layui-table-fixed-l tr, .layui-table-header, .layui-table-mend, .layui-table-patch, .layui-table-tool {
-    background-color: #f2f2f2
-}
-
 .layui-table th {
     text-align: left;
     font-weight: 400
 }
 
-.layui-table td, .layui-table th, .layui-table-header, .layui-table-tool, .layui-table-view, .layui-table[lay-skin=row], .layui-table[lay-skin=line] {
-    border: 1px solid #e2e2e2
+.layui-table tbody tr:hover, .layui-table thead tr, .layui-table-click, .layui-table-header, .layui-table-hover, .layui-table-mend, .layui-table-patch, .layui-table-tool, .layui-table[lay-even] tr:nth-child(even) {
+    background-color: #f2f2f2
+}
+
+.layui-table td, .layui-table th, .layui-table-fixed-r, .layui-table-header, .layui-table-page, .layui-table-tips-main, .layui-table-tool, .layui-table-view, .layui-table[lay-skin=line], .layui-table[lay-skin=row] {
+    border-width: 1px;
+    border-style: solid;
+    border-color: #e6e6e6
 }
 
 .layui-table td, .layui-table th {
@@ -2079,18 +2787,6 @@ a cite {
     min-height: 20px;
     line-height: 20px;
     font-size: 14px
-}
-
-.layui-table[lay-even] tr:nth-child(even) {
-    background-color: #f8f8f8
-}
-
-.layui-table tbody tr:hover, .layui-table-hover {
-    background-color: #f2f2f2 !important
-}
-
-.layui-table-click {
-    background-color: #FFEEE8 !important
 }
 
 .layui-table[lay-skin=line] td, .layui-table[lay-skin=line] th {
@@ -2132,9 +2828,8 @@ a cite {
     display: none
 }
 
-.layui-table-view {
+.layui-table-box, .layui-table-view {
     position: relative;
-    margin: 10px 0;
     overflow: hidden
 }
 
@@ -2144,7 +2839,7 @@ a cite {
     margin: 0
 }
 
-.layui-table-body, .layui-table-header .layui-table, .layui-table-tool {
+.layui-table-body, .layui-table-header .layui-table, .layui-table-page {
     margin-bottom: -1px
 }
 
@@ -2177,13 +2872,14 @@ a cite {
 }
 
 .layui-table-sort {
-    width: 20px;
+    width: 10px;
     height: 20px;
     margin-left: 5px;
     cursor: pointer !important
 }
 
 .layui-table-sort .layui-edge {
+    position: absolute;
     left: 5px;
     border-width: 5px
 }
@@ -2229,16 +2925,16 @@ a cite {
     box-sizing: border-box
 }
 
-.layui-table-cell .layui-form-checkbox {
-    top: -1px
+.layui-table-cell .layui-form-checkbox[lay-skin=primary] {
+    top: -1px;
+    vertical-align: middle
 }
 
 .layui-table-cell .layui-table-link {
     color: #01AAED
 }
 
-.laytable-cell-space {
-    width: 15px;
+.laytable-cell-checkbox, .laytable-cell-numbers, .laytable-cell-space {
     padding: 0;
     text-align: center
 }
@@ -2265,11 +2961,15 @@ a cite {
     overflow: hidden
 }
 
+.layui-table-fixed-l {
+    box-shadow: 0 -1px 8px rgba(0, 0, 0, .08)
+}
+
 .layui-table-fixed-r {
     left: auto;
     right: -1px;
-    border-left: 1px solid #e2e2e2;
-    box-shadow: -1px 0 8px rgba(0, 0, 0, .1)
+    border-width: 0 0 0 1px;
+    box-shadow: -1px 0 8px rgba(0, 0, 0, .08)
 }
 
 .layui-table-fixed-r .layui-table-header {
@@ -2288,65 +2988,75 @@ a cite {
 .layui-table-tool {
     position: relative;
     width: 100%;
-    padding: 7px 10px 0 0;
-    border-width: 1px 0 0;
-    height: 41px;
-    font-size: 12px;
-    white-space: nowrap
-}
-
-.layui-table-tool:hover {
-    overflow-x: auto
+    height: 50px;
+    line-height: 30px;
+    padding: 10px 15px;
+    border-width: 0 0 1px
 }
 
 .layui-table-page {
+    position: relative;
+    width: 100%;
+    padding: 7px 7px 0;
+    border-width: 1px 0 0;
+    height: 41px;
+    font-size: 12px
+}
+
+.layui-table-page > div {
     height: 26px
 }
 
-.layui-table-tool .layui-laypage {
+.layui-table-page .layui-laypage {
     margin: 0
 }
 
-.layui-table-tool .layui-laypage a, .layui-table-tool .layui-laypage span {
+.layui-table-page .layui-laypage a, .layui-table-page .layui-laypage span {
     height: 26px;
     line-height: 26px;
+    margin-bottom: 10px;
     border: none;
-    background: 0 0;
+    background: 0 0
+}
+
+.layui-table-page .layui-laypage a, .layui-table-page .layui-laypage span.layui-laypage-curr {
     padding: 0 12px
 }
 
-.layui-table-tool .layui-laypage .layui-laypage-count, .layui-table-tool .layui-laypage .layui-laypage-limits, .layui-table-tool .layui-laypage .layui-laypage-skip {
+.layui-table-page .layui-laypage span {
     margin-left: 0;
     padding: 0
 }
 
-.layui-table-tool .layui-laypage .layui-laypage-total {
-    padding: 0 10px
+.layui-table-page .layui-laypage .layui-laypage-prev {
+    margin-left: -7px !important
 }
 
-.layui-table-tool .layui-laypage .layui-laypage-spr {
+.layui-table-page .layui-laypage .layui-laypage-curr .layui-laypage-em {
+    left: 0;
+    top: 0;
     padding: 0
 }
 
-.layui-table-tool .layui-laypage button, .layui-table-tool .layui-laypage input {
+.layui-table-page .layui-laypage button, .layui-table-page .layui-laypage input {
     height: 26px;
     line-height: 26px
 }
 
-.layui-table-tool .layui-laypage input {
+.layui-table-page .layui-laypage input {
     width: 40px
 }
 
-.layui-table-tool .layui-laypage button {
+.layui-table-page .layui-laypage button {
     padding: 0 10px
+}
+
+.layui-table-page select {
+    height: 18px
 }
 
 .layui-table-view select[lay-ignore] {
     display: inline-block
-}
-
-.layui-table-tool select {
-    height: 18px
 }
 
 .layui-table-patch .layui-table-cell {
@@ -2360,12 +3070,30 @@ a cite {
     top: 0;
     width: 100%;
     height: 100%;
-    padding: 0 15px 1px;
-    border: none
+    padding: 0 14px 1px;
+    border-radius: 0;
+    box-shadow: 1px 1px 20px rgba(0, 0, 0, .15)
 }
 
 .layui-table-edit:focus {
-    background-color: #F0F9F2
+    border-color: #5FB878 !important
+}
+
+select.layui-table-edit {
+    padding: 0 0 0 10px;
+    border-color: #C9C9C9
+}
+
+.layui-table-view .layui-form-checkbox, .layui-table-view .layui-form-radio, .layui-table-view .layui-form-switch {
+    top: 0;
+    margin: 0;
+    box-sizing: content-box
+}
+
+.layui-table-view .layui-form-checkbox {
+    top: -1px;
+    height: 26px;
+    line-height: 26px
 }
 
 body .layui-table-tips .layui-layer-content {
@@ -2381,8 +3109,7 @@ body .layui-table-tips .layui-layer-content {
     font-size: 14px;
     overflow-y: scroll;
     background-color: #fff;
-    color: #333;
-    border: 1px solid #e2e2e2
+    color: #333
 }
 
 .layui-code, .layui-upload-list {
@@ -2629,14 +3356,15 @@ body .layui-table-tips .layui-layer-content {
     transition: all .2s;
     -webkit-transition: all .2s;
     position: absolute;
-    top: 28px;
+    top: 50%;
     right: 3px;
+    margin-top: -3px;
     border-width: 6px;
     border-top-color: rgba(255, 255, 255, .7)
 }
 
 .layui-nav .layui-nav-mored, .layui-nav-itemed .layui-nav-more {
-    top: 22px;
+    margin-top: -9px;
     border-style: dashed dashed solid;
     border-color: transparent transparent #fff
 }
@@ -2692,6 +3420,7 @@ body .layui-table-tips .layui-layer-content {
 
 .layui-nav-tree .layui-nav-item a {
     height: 45px;
+    line-height: 45px;
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap
@@ -2742,7 +3471,8 @@ body .layui-table-tips .layui-layer-content {
 
 .layui-nav-tree .layui-nav-more {
     top: 20px;
-    right: 10px
+    right: 10px;
+    margin: 0
 }
 
 .layui-nav-itemed .layui-nav-more {
@@ -2781,26 +3511,26 @@ body .layui-table-tips .layui-layer-content {
     font-size: 0
 }
 
+.layui-breadcrumb > * {
+    font-size: 14px
+}
+
 .layui-breadcrumb a {
-    padding-right: 8px;
-    line-height: 22px;
-    font-size: 14px;
-    color: #333 !important
+    color: #999 !important
 }
 
 .layui-breadcrumb a:hover {
-    color: #01AAED !important
+    color: #5FB878 !important
 }
 
-.layui-breadcrumb a cite, .layui-breadcrumb a span {
+.layui-breadcrumb a cite {
     color: #666;
-    cursor: text;
     font-style: normal
 }
 
-.layui-breadcrumb a span {
-    padding-left: 8px;
-    font-family: Sim sun
+.layui-breadcrumb span[lay-separator] {
+    margin: 0 10px;
+    color: #999
 }
 
 .layui-tab {
@@ -2818,7 +3548,8 @@ body .layui-table-tips .layui-layer-content {
     height: 40px;
     white-space: nowrap;
     font-size: 0;
-    border-bottom: 1px solid #e2e2e2;
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
     transition: all .2s;
     -webkit-transition: all .2s
 }
@@ -2854,7 +3585,8 @@ body .layui-table-tips .layui-layer-content {
     content: '';
     width: 100%;
     height: 41px;
-    border: 1px solid #e2e2e2;
+    border-width: 1px;
+    border-style: solid;
     border-bottom-color: #fff;
     border-radius: 2px 2px 0 0;
     box-sizing: border-box;
@@ -2869,7 +3601,8 @@ body .layui-table-tips .layui-layer-content {
     width: 30px;
     height: 39px;
     line-height: 39px;
-    border: 1px solid #e2e2e2;
+    border-width: 1px;
+    border-style: solid;
     border-radius: 2px;
     text-align: center;
     background-color: #fff;
@@ -2950,7 +3683,8 @@ body .layui-table-tips .layui-layer-content {
 }
 
 .layui-tab-card {
-    border: 1px solid #e2e2e2;
+    border-width: 1px;
+    border-style: solid;
     border-radius: 2px;
     box-shadow: 0 2px 5px 0 rgba(0, 0, 0, .1)
 }
@@ -3026,8 +3760,7 @@ body .layui-table-tips .layui-layer-content {
     top: 0;
     z-index: 0;
     width: 1px;
-    height: 100%;
-    background-color: #e2e2e2
+    height: 100%
 }
 
 .layui-timeline-item:last-child:before {
@@ -3042,11 +3775,6 @@ body .layui-table-tips .layui-layer-content {
     padding-left: 25px
 }
 
-.layui-badge, .layui-badge-rim {
-    line-height: 18px;
-    padding: 0 5px
-}
-
 .layui-timeline-title {
     position: relative;
     margin-bottom: 10px
@@ -3055,28 +3783,31 @@ body .layui-table-tips .layui-layer-content {
 .layui-badge, .layui-badge-dot, .layui-badge-rim {
     position: relative;
     display: inline-block;
+    padding: 0 6px;
     font-size: 12px;
+    text-align: center;
     background-color: #FF5722;
-    color: #fff
+    color: #fff;
+    border-radius: 2px
 }
 
 .layui-badge {
-    min-width: 8px;
     height: 18px;
-    text-align: center;
-    border-radius: 9px
+    line-height: 18px
 }
 
 .layui-badge-dot {
     width: 8px;
     height: 8px;
+    padding: 0;
     border-radius: 50%
 }
 
 .layui-badge-rim {
     height: 18px;
-    border: 1px solid #e2e2e2;
-    border-radius: 3px;
+    line-height: 18px;
+    border-width: 1px;
+    border-style: solid;
     background-color: #fff;
     color: #666
 }
@@ -3088,7 +3819,7 @@ body .layui-table-tips .layui-layer-content {
 .layui-nav .layui-badge, .layui-nav .layui-badge-dot {
     position: absolute;
     top: 50%;
-    margin: -10px 6px 0
+    margin: -8px 6px 0
 }
 
 .layui-tab-title .layui-badge, .layui-tab-title .layui-badge-dot {
@@ -3100,7 +3831,7 @@ body .layui-table-tips .layui-layer-content {
     position: relative;
     left: 0;
     top: 0;
-    background-color: #f2f2f2
+    background-color: #f8f8f8
 }
 
 .layui-carousel > [carousel-item] {
@@ -3119,9 +3850,9 @@ body .layui-table-tips .layui-layer-content {
     line-height: 20px;
     margin: -10px 0 0 -50px;
     text-align: center;
-    color: #999;
+    color: #c2c2c2;
     font-family: layui-icon !important;
-    font-size: 20px;
+    font-size: 30px;
     font-style: normal;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale
@@ -3134,7 +3865,7 @@ body .layui-table-tips .layui-layer-content {
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: #f2f2f2;
+    background-color: #f8f8f8;
     transition-duration: .3s;
     -webkit-transition-duration: .3s
 }

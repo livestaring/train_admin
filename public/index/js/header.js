@@ -1,6 +1,6 @@
 
 function navActive(index){
-    $('.layui-nav').find('li').eq(index).addClass('layui-this')
+    $('.layui-nav').children('li').eq(index).addClass('layui-this')
 }
 
 function portalNavActive(index){
