@@ -49,7 +49,7 @@ class CourseController extends Controller
             $video['avatar'] = $this->authentication['data']['avatar'];
             $video['tim'] = $this->authentication['tim'];
             $video['channel'] = $play['channel'];
-            $this->course->addWatchAction($llid,$this->authentication['data']['firm'],2);
+            $this->course->addWatchAction($llid,$this->authentication['data'],2);
             $this->getView()->assign("video", $video);
         }
         $gift = $this->course->giftListsAction();
@@ -81,7 +81,7 @@ class CourseController extends Controller
             $video['avatar'] = $this->authentication['data']['avatar'];
             $video['tim'] = $this->authentication['tim'];
             $video['channel'] = $play['channel'];
-            $this->course->addWatchAction($llid,$this->authentication['data']['firm'],9);
+            $this->course->addWatchAction($llid,$this->authentication['data'],9);
             $this->getView()->assign("video", $video);
         }
         $this->getView()->assign("play", $play);

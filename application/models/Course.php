@@ -53,13 +53,20 @@ class CourseModel
         return $data;
     }
 
-    public function addWatchAction($llid,$firm,$status)
+    public function addWatchAction($llid,$user,$status)
     {
+        $liveList = Db::name('live_list')->field('vid')->where(['id'=>$llid,'firm'=>$user['firm']])->find();
         if($status == 2){
-            Db::name('live_list')->where(['id'=>$llid,'firm'=>$firm,'status'=>2])->inc('click')->setInc('viewing');
+            Db::name('live_list')->where(['id'=>$llid,'firm'=>$user['firm'],'status'=>2])->inc('click')->setInc('viewing');
+            if($liveList['vid']){
+                Db::name('video')->where(['id'=>$liveList['vid'],'fid'=>$user['fid'],'type'=>1])->inc('click')->setInc('viewing');
+            }
         }
         if($status == 9){
-            Db::name('live_list')->where(['id'=>$llid,'firm'=>$firm,'status'=>9])->setInc('viewing');
+            Db::name('live_list')->where(['id'=>$llid,'firm'=>$user['firm'],'status'=>9])->setInc('viewing');
+            if($liveList['vid']){
+                Db::name('video')->where(['id'=>$liveList['vid'],'fid'=>$user['fid'],'type'=>1])->setInc('viewing');
+            }
         }
     }
 

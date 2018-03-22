@@ -48,7 +48,7 @@ class MeetingController extends Controller
         $video['avatar'] = $this->authentication['data']['avatar'];
         $video['tim'] = $this->authentication['tim'];
         $video['channel'] = $live['channel'];
-        $this->meeting->addWatchAction($mid,$this->authentication['data']['firm'],1);
+        $this->meeting->addWatchAction($mid,$this->authentication['data'],1);
         $this->getView()->assign("video", $video);
         $this->getView()->assign("live", $live);
         $this->getView()->assign("title", '观看会议');
@@ -76,7 +76,7 @@ class MeetingController extends Controller
         $video['avatar'] = $this->authentication['data']['avatar'];
         $video['tim'] = $this->authentication['tim'];
         $video['channel'] = $play['channel'];
-        $this->meeting->addWatchAction($mid,$this->authentication['data']['firm'],9);
+        $this->meeting->addWatchAction($mid,$this->authentication['data'],9);
         $this->getView()->assign("video", $video);
         $this->getView()->assign("play", $play);
         $this->getView()->assign("title", '回放');
