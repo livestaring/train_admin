@@ -234,7 +234,8 @@ div.scroll-wrap {
     vertical-align: middle;
 }
 .sort-nav-wrap{
-    padding-bottom: 6px;
+    padding: 10px 0 6px;
+
 }
 .sort-nav-wrap li{
     margin: 0 4px;
@@ -1964,9 +1965,42 @@ form.pr-main-content .right-box{
     border-color: #D2D2D2 !important;
 }
 
+/*添加封面*/
+#pic-cover-pop{
+    padding: 8px;
+}
+#pic-cover-pop .layui-tab-title{
+    box-sizing: content-box;
 
-
-/*添加手机号input*/
+}
+#pic-cover-pop .layui-tab-content{
+    min-height: 340px;
+    padding: 0;
+    border: 1px solid #e6e6e6;
+    border-top: none;
+}
+#pic-cover-pop .layui-tab-item{
+    padding: 4px;
+}
+ul.pic-cover-wrap{
+    margin: 0 auto;
+}
+ul.pic-cover-wrap li{
+    float: left;
+    position: relative;
+    margin: 4px;
+}
+ul.pic-cover-wrap li img{
+    border: 1px solid #ddd;
+    width: 222px;
+    height: 114px;
+}
+ul.pic-cover-wrap li i{
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+    /*添加手机号input*/
 
 #tel-wrap{
 
@@ -2043,6 +2077,16 @@ form.pr-main-content .left-box .s-check-wrap{
     margin-right: 20px;
 }
 
+.pr-add-wrap .item-wrap div.pic-cd-wrap span.cover-choose{
+    color: #77c3af;
+    cursor: pointer;
+}
+.pr-add-wrap .item-wrap div.pic-cd-wrap img.pic-cd{
+    width: 222px;
+    height: 114px;
+    border: 1px solid #ddd;
+    display: block;
+}
 .btn-submit{
     display: inline-block;
     width: 88px;
@@ -2140,6 +2184,15 @@ form.pr-main-content #upload_btn_wrap{
     display: inline-block;
     vertical-align: middle;
 }
+.pic-list li .info-card p.ppt-name{
+    max-width: 110px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+
 .pic-list li img{
     width: 30px;
     height: 30px;

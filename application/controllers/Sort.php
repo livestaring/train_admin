@@ -23,7 +23,7 @@ class SortController extends Controller
     public function indexAction()
         {
 
-            $this->getView()->assign("title", '论坛');
+            $this->getView()->assign("title", '');
         }
 
 }
