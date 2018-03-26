@@ -872,6 +872,9 @@ i.icon-play{
     /*max-height: 610px;*/
     /*overflow: auto;*/
 }
+ul.good-list-wrap li img.icon-finish{
+    margin: 8px 30px 0 0;
+}
 ul.good-list-wrap li{
     border-bottom: 1px dashed #e6e6e6;
     height: 62px;
