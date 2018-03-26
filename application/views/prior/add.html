@@ -475,38 +475,57 @@
                     resize: false,
                     shadeClose:false,
                     close:false,
-                    area: ['486px', '486px'],
+                    area: ['510px', '600px'],
                     content:
                     '<div id="pic-cover-pop" class="layui-tab">'+
-                    '<ul class="layui-tab-title">'+
-                    '<li class="layui-this">默认图库</li>'+
-                    '<li>本地上传</li>'+
-                    '</ul>'+
-                    '<div class="layui-tab-content">'+
-                    '<div class="layui-tab-item layui-show">'+
-                    '<ul class="pic-cover-wrap clearfix">'+
-                        '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>'+
-                        '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>'+
-                        '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>'+
-                        '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>'+
-                    '</ul>'+
-                    '<div style="display: inline-block">'+
-                    '<span class="layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">确定</span>'+
-                    '<span class="layui-btn layui-btn-primary" onclick="layer.closeAll()">取消</span>'+
-                    '</div>'+
-                    '</div>'+
-                    '<div class="layui-tab-item">'+
-                    '<a href="javascript:void(0);" id="choose_btn_wrap" style="float: left; "><i class="icon iconfont icon-lianjie"></i>选择图片'+
-                    '<input id="choose_btn" multiple="multiple"  type="file" accept="image/jpg,image/jpeg,image/png">'+
-                    '</a>'+
-                    '<div class="pic-wrap">'+
+                        '<ul class="layui-tab-title">'+
+                        '<li class="layui-this">默认图库</li>'+
+                        '<li>本地上传</li>'+
+                        '</ul>'+
+                        '<div class="layui-tab-content">'+
+                            '<div class="layui-tab-item layui-show">'+
+                                '<ul class="pic-cover-wrap clearfix">'+
+                                    '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>'+
+                                    '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>'+
+                                    '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>'+
+                                    '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>'+
+                                    '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>'+
+                                '</ul>'+
+                                '<div class="cover-btn-wrap clearfix" >'+
+                                    '<span class="fr layui-btn layui-btn-primary" onclick="layer.closeAll()">取消</span>'+
+                                    '<span class="fr layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">确定</span>'+
+                                '</div>'+
+                            '</div>'+
+                            '<div class="layui-tab-item">'+
+                                '<a href="javascript:void(0);" id="choose_btn_wrap" class="ucb-wrap" style="float: left; "><i class="icon iconfont icon-lianjie"></i>选择图片'+
+                                    '<input id="choose_btn" class="ucb-input" multiple="multiple"  type="file" accept="image/jpg,image/jpeg,image/png">'+
+                                '</a>'+
+                                '<div class="pic-wrap">'+
 
-                    '</div>'+
-                    '</div>'+
-                    '</div>'+
+                                '</div>'+
+                                '<div class="cover-btn-wrap clearfix" >'+
+                                    '<span class="fr layui-btn layui-btn-primary" onclick="layer.closeAll()">取消</span>'+
+                                    '<span class="fr layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">确定</span>'+
+                                '</div>'+
+                            '</div>'+
+                        '</div>'+
                     '</div>',
                     success: function(layero, index){
                         var btn_modify_el = $('#live-pw-wrap .btn-modify');
+                        var li_el = $('.pic-cover-wrap li');
+                        li_el.hover(function(){
+                            if(!$(this).hasClass('active')) {
+                                $(this).find('.layui-icon').stop().fadeIn();
+                            }
+                        },function(){
+                            if(!$(this).hasClass('active')){
+                                $(this).find('.layui-icon').hide();
+                            }
+                        });
+                        li_el.on('click',function () {
+                            $(this).addClass('active').siblings('li').removeClass('active').find('.layui-icon').hide();
+                        });
+
                     }
                 });
             });

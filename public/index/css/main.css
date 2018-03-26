@@ -1967,6 +1967,7 @@ form.pr-main-content .right-box{
 
 /*添加封面*/
 #pic-cover-pop{
+    width: 486px;
     padding: 8px;
 }
 #pic-cover-pop .layui-tab-title{
@@ -1989,6 +1990,7 @@ ul.pic-cover-wrap li{
     float: left;
     position: relative;
     margin: 4px;
+    cursor: pointer;
 }
 ul.pic-cover-wrap li img{
     border: 1px solid #ddd;
@@ -1997,9 +1999,54 @@ ul.pic-cover-wrap li img{
 }
 ul.pic-cover-wrap li i{
     position: absolute;
-    top: 0;
-    right: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    color: #1e9fff;
+    font-size: 18px;
+    display: none;
 }
+ul.pic-cover-wrap li.active i{
+    display: block;
+}
+#pic-cover-pop .cover-btn-wrap{
+    padding: 6px 4px 16px;
+}
+#pic-cover-pop .pic-wrap{
+    clear: both;
+    width: 222px;
+    height: 114px;
+    border: 1px solid #ddd;
+    margin: 6px 4px 120px;
+
+}
+.ucb-wrap{
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    color: #77c3af;
+    cursor: pointer;
+}
+.ucb-wrap:hover{
+    color: #45c3bf;
+
+}
+input.ucb-input{
+    position: absolute;
+    height: 40px;
+    z-index: 2;
+    right: 0;
+    top: 0;
+    filter: alpha(opacity=0);
+    -moz-opacity: 0;
+    opacity: 0;
+    font-size: 16px;
+    cursor: pointer;
+}
+#choose_btn_wrap{
+    margin: 6px;
+}
+
     /*添加手机号input*/
 
 #tel-wrap{
