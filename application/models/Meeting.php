@@ -75,18 +75,11 @@ class MeetingModel
 
     public function addWatchAction($mid,$user,$status)
     {
-        $meeting = Db::name('meeting')->field('vid')->where(['id'=>$mid,'firm'=>$user['firm']])->find();
         if($status == 1){
             Db::name('meeting')->where(['id'=>$mid,'firm'=>$user['firm'],'status'=>1])->inc('click')->setInc('viewing');
-            if($meeting['vid']){
-                Db::name('video')->where(['id'=>$meeting['vid'],'fid'=>$user['fid'],'type'=>2])->inc('click')->setInc('viewing');
-            }
         }
         if($status == 9){
             Db::name('meeting')->where(['id'=>$mid,'firm'=>$user['firm'],'status'=>9])->setInc('viewing');
-            if($meeting['vid']){
-                Db::name('video')->where(['id'=>$meeting['vid'],'fid'=>$user['fid'],'type'=>2])->setInc('viewing');
-            }
         }
     }
 
