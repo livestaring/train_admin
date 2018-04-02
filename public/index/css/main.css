@@ -1968,6 +1968,59 @@ form.pr-main-content .right-box{
     border-color: #D2D2D2 !important;
 }
 
+/*搜索人员*/
+#add_search_form{
+    width: 360px;
+    border: 1px solid #ddd;
+    border-radius: 18px;
+    margin: 0px auto 10px;
+}
+#add_search_form .secrch_key{
+    width:296px;
+    height:36px;
+    border: none;
+    background: none;
+    margin-left: 14px;
+
+}
+
+#add_search_form .submit{
+    width:40px;
+    height:36px;
+    background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAWCAYAAADAQbwGAAAABGdBTUEAALGPC/xhBQAAAf5JREFUOBGtlDtrG0EUhbXbCJTCBJwUUaNGpUEEmzROZEhhcBOrUpVSEioE+ikGFULyDwiuTAg2dpFgKyRgUsRtUKMUSRM3LlSosOTvDHeW9WP1iD0wunPPnHPmzmpmgtQ9rVarvQUu09/Qs0b5Q+zR9zqdzmfD7oQgjmCUn0wmu2DFIAj6jI8ZD4yTA9sEy5OfMq5g3Le5KESG9Xr99Xg8/sjMBb0J+TBixQYsukW6Q18Ow/Bdu93+GptOOUNVBnjG6ufEUrfbvYyTbo+r1eoS2D5VFoiv4pWGIts2VdlMM/FtwRLDC9MKdi20P6BI1pxVmWlcMG6TpGgeDleFZUrvJ30zx0r4kUZaeXiKDHU0jjywaGTLOgnycE2GWcDflv9PGMjDC92f4pPHiDLUDcg9wExaebgmwx4fdtPyhYNpe14owz2+Yd5ugMfnitJIKw8vcDeFk3/CSi+YXJv3LOq2oPmB5i+aDW+oClNMVAjL9H27VoITm3G+YPbctBHXGdpd3GayoFWnbV9zcH7h8JL4hLgauTFwW/YA5BvPF/gRVfgzGj1fGA3Ac6a7In9PUR+U3zA0QgrjqQ9sJpP5ORwOT+CvmEamJUw/3WvojafFRqPxbDQa6eV2phh+w3DdfcNpwqS5Vqv1L51OayffMRsTD5K4C+O89k8XFs0ruAacMsAEnvAlCwAAAABJRU5ErkJggg==") no-repeat center center;
+    /*background-color: #07dd99;*/
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+#man-search-wrap{
+    padding: 10px;
+}
+#man-search-wrap ul.man-list{
+    width: 360px;
+    margin: 0 auto;
+    color: #333;
+    border-top: 1px solid #ddd;
+    height: 400px;
+    overflow: auto;
+
+}
+#man-search-wrap ul.man-list li{
+    height: 36px;
+    line-height: 36px;
+    border-bottom: 1px solid #ddd;
+    cursor: default;
+    padding: 0 10px;
+}
+#man-search-wrap ul.man-list i.layui-icon{
+    font-size: 20px;
+    color: #666;
+}
+#man-search-wrap ul.man-list i.layui-icon.active {
+    color: #26a5ff;
+
+}
+
 /*添加封面*/
 #pic-cover-pop{
     width: 486px;
@@ -2052,20 +2105,29 @@ input.ucb-input{
 
     /*添加手机号input*/
 
-#tel-wrap{
+#tel-wrap,#search-wrap{
 
     border-top: 1px solid #ededed;
     border-bottom: 1px solid #ededed;
     background: #fff;
 }
 
-#tel-wrap .tel-input{
+#search-wrap{
+    border: 1px solid #ededed;
+    border-radius: 18px;
+    margin: 6px 4px;
+}
+
+#search_submit{
+    cursor: pointer;
+}
+
+#tel-wrap .tel-input,#search-wrap .ser-input{
     width: 170px;
     height: 38px;
     line-height: 38px;
     padding: 0 8px;
     background: none;
-
 }
 
 form.pr-main-content .left-box .bot-title{
@@ -2073,6 +2135,7 @@ form.pr-main-content .left-box .bot-title{
     line-height: 36px;
     background: #fff;
     padding-left: 8px;
+    border-top: 1px solid #ededed;
     border-bottom: 1px solid #ededed;
 }
 .staff-member-wrap{
@@ -2101,6 +2164,7 @@ form.pr-main-content .left-box .s-check-wrap{
     line-height: 36px;
     padding-left: 20px;
     background: #fff;
+    border-bottom: 1px solid #ededed;
 }
 
 .pr-add-wrap .right-box{
