@@ -8,35 +8,102 @@
         <?php endforeach;?>
     </ul>
     <div class="left-box">
-        <!--回放-->
-        <!--<h1><span>往期培训</span></h1>-->
         <hr>
         <ul class="live-list-wrap clearfix">
-            <li class="fl" data-llid="<?=$v['mid']?>" data-pw="<?=$v['password']?>" data-url="Meeting/password"  data-href="/Meeting/back?mid=<?=$v['mid']?>">
-                <a href="javascript:void(0);">
-                    <div class="pic-wrap">
-                        <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
-                        <p class="bot-description">
-                            <span class="fl">时长：<?=$v['play']?></span>
-                            <span class="fr"><?=$v['play_time']?></span>
-                        </p>
-                        <div class="opacity-wrap">
-                            <i class="icon-play"></i>
+            <?php foreach($lists['lists'] as $v):?>
+                <?php if($v['status'] == 9):?>
+            <!--回放-->
+                    <li class="fl" data-llid="<?=$v['llid']?>" data-pw="<?=$v['password']?>"  data-href="/Course/back?llid=<?=$v['llid']?>">
+                        <a href="javascript:void(0);">
+                            <div class="pic-wrap">
+                                <img src="<?=$v['limage']?>" onerror = "iService.imgNoFind(this)">
+                                <p class="bot-description">
+                                    <span class="fl">时长：<?=$v['play']?></span>
+                                    <span class="fr"><?=$v['play_time']?></span>
+                                </p>
+                                <div class="opacity-wrap">
+                                    <i class="icon-play"></i>
+                                </div>
+                            </div>
+                            <div class="font-wrap">
+                                <p><?=$v['name']?></p>
+                                <p>
+                                    讲师：<?=$v['nickname']?>
+                                    <span class="fr thumbs-num"><i class="am-icon-user"></i>&nbsp;<?=$v['viewing']?></span>
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+                <?php elseif($v['status'] == 2):?>
+            <!--直播-->
+                    <li class="fl" data-pw="<?=$v['password']?>">
+                        <a href="/Course/live?llid=<?=$v['llid']?>">
+                            <div class="pic-wrap">
+                                <img src="<?=$v['bimage']?>" onerror = "iService.imgNoFind(this)">
+                                <p class="bot-description">
+                                    <span class="fl"><?=$v['start_time']?>-<?=$v['end_time']?></span>
+                                    <span class="fr"><?=$v['click']?>人</span>
+                                </p>
+                                <div class="opacity-wrap">
+                                    <i class="icon-play"></i>
+                                </div>
+                            </div>
+                            <div class="font-wrap">
+                                <p><?=$v['name']?></p>
+                                <p>讲师：<?=$v['nickname']?></p>
+                            </div>
+                        </a>
+                    </li>
+                <?php elseif($v['status'] == 1):?>
+            <!--预告-->
+                    <li class="fl">
+                        <div class="pic-wrap">
+                            <img src="<?=$v['bimage']?>" onerror = "iService.imgNoFind(this)">
+                            <p class="bot-description">
+                                <span class="fl"><?=$v['date']?></span>
+                                <span class="fr"><?=$v['start_time']?>-<?=$v['end_time']?></span>
+                            </p>
+                            <?php if($v['booked'] == 1):?>
+                            <span class="btn-cancel" data-llid="<?=$v['llid']?>" data-status="<?=$v['booked']?>"></span>
+                            <?php else:?>
+                            <span class="btn-sure" data-llid="<?=$v['llid']?>" data-status="<?=$v['booked']?>"></span>
+                            <?php endif;?>
                         </div>
-                    </div>
-                </a>
-                <div class="font-wrap">
-                    <p><?=$v['name']?></p>
-                    <p>
-                        讲师：<?=$v['nickname']?>
-                        <?php if($user['type']):?>
-                        <i class="fr icon iconfont icon-binkaobei" data-llid="<?=$v['mid']?>"></i>
-                        <?php endif;?>
-                    </p>
-                </div>
-            </li>
+                        <div class="font-wrap">
+                            <p><?=$v['name']?></p>
+                            <p>
+                                讲师：<?=$v['nickname']?>
+                                <a href="javascript:void(0);" class="fr user-num"><i class="am-icon-user"></i>&nbsp;<b class="focus-num"><?=$v['enrol']?></b></a>
+                            </p>
+                        </div>
+                    </li>
+                <?php else:?>
+                    <!--转码中-->
+                    <li class="fl">
+                        <div class="pic-wrap">
+                            <img src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
+                            <p class="bot-description">
+                                <span class="fl"><?=$v['date']?></span>
+                                <span class="fr"><?=$v['start_time']?>-<?=$v['end_time']?></span>
+                            </p>
+                            <?php if($v['booked'] == 1):?>
+                            <span class="btn-cancel" data-llid="<?=$v['llid']?>" data-status="<?=$v['booked']?>"></span>
+                            <?php else:?>
+                            <span class="btn-sure" data-llid="<?=$v['llid']?>" data-status="<?=$v['booked']?>"></span>
+                            <?php endif;?>
+                        </div>
+                        <div class="font-wrap">
+                            <p><?=$v['name']?></p>
+                            <p>
+                                讲师：<?=$v['nickname']?>
+                                <a href="javascript:void(0);" class="fr user-num"><i class="am-icon-user"></i>&nbsp;<b class="focus-num"><?=$v['enrol']?></b></a>
+                            </p>
+                        </div>
+                    </li>
+                <?php endif;?>
+            <?php endforeach;?>
         </ul>
-        <div data-page-total="<?=$back['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
+        <div data-page-total="<?=$group['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
     </div>
 </div>
 <?php include COMMON_PATH.'/index/footer.html' ?>
