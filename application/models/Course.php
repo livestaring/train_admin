@@ -21,7 +21,7 @@ class CourseModel
             ->order('ll.id desc')
             ->select();
         $data['page'] = $page;
-        $data['count'] = Db::name('live_list')->where(['fid'=>$user['fid'],'status'=>['in','1,3']])->count();
+        $data['count'] = Db::name('live_list')->where(['fid'=>$user['fid'],'status'=>['in','1,3']])->whereTime('date','>=','today')->count();
         return $data;
     }
 
