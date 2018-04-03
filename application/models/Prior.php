@@ -75,33 +75,35 @@ class PriorModel
     {
         $data['udid']=$user['id'];
         $data['firm']=$user['firm'];
-        $data['fid'] = $user['fid'];
+        $data['fid']=$user['fid'];
+        $data['vid'] = 0;
         $data['channel']=$user['firm'].'-'.dechex(strtotime($data['date'].' '.$data['start_time']));
         $data['status']=1;
-
+        $userId = explode(',',$data['notify']);
+        $data['enrol'] = count($userId);
         $filePath = [];
         if(!empty($data['path']) && !empty($data['file'])){
             $path = $data['path'];
             $file = $data['file'];
+            unset($data['path']);
+            unset($data['file']);
             if($path && $file) {
-                $path = explode(',',$path);
-                $file = explode(',',$file);
+                $path = json_decode($path,true);
+                $file = json_decode($file,true);
                 if (count($path) && count($file)) {
-                    $model = new ModelModel();
                     foreach ($path as $k => $v) {
+                        $model = new ModelModel;
                         $filePath[$k] = $model->moveImg($v, $file[$k], 3);
                     }
                 }
             }
         }
-        unset($data['path']);
-        unset($data['file']);
         $data['annex'] = json_encode($filePath);
+        unset($data['token']);
+        $data['phone']='';
         $llid = Db::name('live_list')->insertGetId($data);
 
-        $userId = explode(',',$data['notify']);
-        $inc = count($userId);
-        if($inc){
+        if(!empty($userId[0])){
             $add = [];
             foreach ($userId as $k => $v){
                 $add[$k]['udid'] = $v;
@@ -111,27 +113,49 @@ class PriorModel
                 $add[$k]['status'] = 1;
             }
             Db::name('enroll')->insertAll($add);
+            $msg['content'] ='Live training新培训通知！ 培训名称：'.$data['name'].'；培训时间：'.$data['date'].' '.substr($data['start_time'],0,5).'-'.substr($data['end_time'],0,5).'；请您准时参加！';
+            $time = strtotime($data['date'].' '.substr($data['start_time'],0,5)) - 1800;
+            $redis = Yaf_Registry::get('redis');
+            $redis->hset('Push',$time, json_encode(['users'=>$data['notify'],'llid'=>$llid]));
         }
-        $msg['content'] ='Live training新培训通知！ 培训名称：'.$data['name'].'；培训时间：'.$data['date'].' '.substr($data['start_time'],0,5).'-'.substr($data['end_time'],0,5).'；请您准时参加！';
-        $msg['llid'] = $llid;
-        $msg['message'] = '课程创建成功';
+        $msg['message'] = '创建成功';
         return $msg;
     }
 
     public function editAction($llid,$user)
     {
         $data['live'] = Db::name('live_list')
-            ->field('id as llid,name,date,left(start_time,5) as start_time,left(end_time,5) as end_time,password,section,notify,phone,number,share,view,volume,introduction,annex')
-            ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>['in','1,3']])
+            ->field('
+            ll.id as llid,
+            ll.name,
+            ll.date,
+            left(ll.start_time,5) as start_time,
+            left(ll.end_time,5) as end_time,
+            ll.password,
+            ll.share,
+            ll.view,
+            ll.section,
+            ll.notify,
+            ll.number,
+            ll.volume,
+            ll.introduction,
+            ll.gid,
+            ll.bid,
+            ll.annex,
+            ifnull(b.image,"") as bimage
+            ')->alias('ll')
+            ->join('backdrop b','ll.bid = b.id','LEFT')
+            ->where(['ll.id'=>$llid,'ll.udid'=>$user['id'],'ll.status'=>['in','1,3']])
             ->find();
-        $data['live']['annex']=json_decode($data['live']['annex'],true);
+        $annex = json_decode($data['live']['annex'],true);
+        if($annex){
+            $data['live']['annex']=array_slice($annex, 0, 9);
+        }else{
+            $data['live']['annex']=[];
+        }
         $data['users'] = Db::name('users_detail')
             ->field('id as udid,nickname,phone')
             ->where(['id'=>['in',$data['live']['notify']]])
-            ->select();
-        $data['phones'] = Db::name('phones')
-            ->field('id as pid,phone')
-            ->where(['id'=>['in',$data['live']['phone']]])
             ->select();
         $data['question'] = Db::name('question')
             ->where(['udid'=>$user['id'],'fid'=>$user['fid'],'llid'=>$llid,'status'=>1])
@@ -144,17 +168,17 @@ class PriorModel
         $llid = $data['llid'];
         unset($data['llid']);
         $live = Db::name('live_list')
-            ->field('notify,phone,annex')
+            ->field('notify,annex')
             ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>['in','1,3']])
             ->find();
         $userDec = explode(',',$live['notify']);
-        $dec = count($userDec);
-        $livePhone = explode(',',$live['phone']);
-        $phone = count($livePhone);
-        Db::name('live_list')
-            ->where('id',$llid)
-            ->setDec('enrol',$dec+$phone);
-        if($dec){
+        $userInc = explode(',',$data['notify']);
+        if($userDec[0]){
+            $decNotify = count($userDec);
+            Db::name('live_list')
+                ->where('id',$llid)
+                ->dec('number',$decNotify)
+                ->setDec('enrol',$decNotify);
             $where['udid'] = ['in',$live['notify']];
             $where['fid'] = $user['fid'];
             $where['follow'] = $llid;
@@ -162,50 +186,12 @@ class PriorModel
                 ->where($where)
                 ->setField('status', 2);
         }
-        $dataAnnex = $data['annex'];
-        $liveAnnex = json_decode($live['annex'],true);
-        if(!$dataAnnex){
-            $dataAnnex = [];
-        }
-        if(!$liveAnnex){
-            $liveAnnex = [];
-        }
-        $del = array_diff($liveAnnex,$dataAnnex);
-
-        $model = new ModelModel();
-        if(!empty($del)){
-            foreach ($del as $v){
-                $url = parse_url($v);
-                $model->deleteImg($url['path']);
-            }
-        }
-        $filePath = array_intersect($liveAnnex,$dataAnnex);
-        if(!empty($data['path']) && !empty($data['file'])){
-            $path = $data['path'];
-            $file = $data['file'];
-            $path = explode(',',$path);
-            $file = explode(',',$file);
-            if(count($path) && count($file)){
-                foreach ($path as $k => $v){
-                    $filePath[] = $model->moveImg($v,$file[$k],3);
-                }
-            }
-        }
-        unset($data['path']);
-        unset($data['file']);
-        $data['annex'] = json_encode(array_merge($filePath));
-
-        Db::name('live_list')
-            ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>['in','1,3']])
-            ->update($data);
-        $userInc = explode(',',$data['notify']);
-        $inc = count($userInc);
-        $phone = count(explode(',',$data['phone']));
-        Db::name('live_list')
-            ->where('id',$llid)
-            ->setInc('enrol',$inc+$phone);
-
-        if($inc){
+        if($userInc[0]){
+            $incNotify = count($userInc);
+            Db::name('live_list')
+                ->where('id',$llid)
+                ->inc('number',$incNotify)
+                ->setInc('enrol',$incNotify);
             $notify = implode(',',array_intersect($userDec,$userInc));
             $where['udid'] = ['in',$notify];
             $where['fid'] = $user['fid'];
@@ -224,8 +210,41 @@ class PriorModel
             }
             Db::name('enroll')->insertAll($add);
             $msg['content'] ='Live training新培训通知！ 培训名称：'.$data['name'].'；培训时间：'.$data['date'].' '.substr($data['start_time'],0,5).'-'.substr($data['end_time'],0,5).'；请您准时参加！';
+            $time = strtotime($data['date'].' '.substr($data['start_time'],0,5)) - 1800;
+            $redis = Yaf_Registry::get('redis');
+            $redis->hset('Push',$time, json_encode(['users'=>$data['notify'],'llid'=>$llid]));
         }
-        $msg['message'] = '课程修改成功';
+        $model = new ModelModel;
+        $dataAnnex = json_decode($data['annex'],true);
+        $liveAnnex = json_decode($live['annex'],true);
+        $del = array_diff($liveAnnex,$dataAnnex);
+        if($del){
+            foreach ($del as $v){
+                $url = parse_url($v);
+                $model->deleteImg($url['path']);
+            }
+        }
+        $filePath = array_intersect($liveAnnex,$dataAnnex);
+        if(!empty($data['path']) && !empty($data['file'])){
+            $path = $data['path'];
+            $file = $data['file'];
+            unset($data['path']);
+            unset($data['file']);
+            $path = json_decode($path,true);
+            $file = json_decode($file,true);
+            if(count($path) && count($file)){
+                foreach ($path as $k => $v){
+                    $filePath[] = $model->moveImg($v,$file[$k],3);
+                }
+            }
+        }
+        $data['annex'] = json_encode(array_merge($filePath));
+
+
+        Db::name('live_list')
+            ->where(['id'=>$llid,'udid'=>$user['id'],'status'=>['in','1,3']])
+            ->update($data);
+        $msg['message'] = '修改成功';
         return $msg;
     }
 
@@ -244,11 +263,6 @@ class PriorModel
 
     public function phoneListsAction($fid)
     {
-        $data['phone'] = Db::name('phones')
-            ->field('id as pid,phone')
-            ->where(['fid'=>$fid,'status'=>1])
-            ->order('id desc')
-            ->select();
         $data['user'] = Db::name('users_detail')
             ->field('id as udid,phone,nickname,section,duties')
             ->where(['fid'=>$fid,'status'=>1])
@@ -260,25 +274,16 @@ class PriorModel
     public function sendSmsAction($content)
     {
         $live = Db::name('live_list')
-            ->field('notify,phone')
+            ->field('notify')
             ->where(['id'=>$content['llid'],'status'=>['in','1,3']])
             ->find();
         $phone = [];
-        if($live['notify']){
+        if($live){
             $userPhones = Db::name('users_detail')
                 ->field('phone')
-                ->where(['id'=>['in',$live['notify']],'status'=>['in','1,3']])
+                ->where(['id'=>['in',$live['notify']],'status'=>1])
                 ->select();
             foreach ($userPhones as $v){
-                $phone[] = $v['phone'];
-            }
-        }
-        if($live['phone']){
-            $addphones = Db::name('phones')
-                ->field('phone')
-                ->where(['id'=>['in',$live['phone']],'status'=>1])
-                ->select();
-            foreach ($addphones as $v){
                 $phone[] = $v['phone'];
             }
         }
@@ -288,22 +293,4 @@ class PriorModel
         return $data;
     }
 
-    public function addPhoneAction($user,$data)
-    {
-        $where['udid'] = $user['id'];
-        $where['fid'] =$user['fid'];
-        $where['phone'] = $data['phone'];
-        $phone = Db::name('phones')->field('id as pid,phone')->where($where)->find();
-        if($phone){
-            $msg['phone'] = $phone;
-            $msg['message'] = '手机号已存在';
-        }else{
-            $where['status'] = 1;
-            $where['fid'] = $user['fid'];
-            $pid = Db::name('phones')->insertGetId($where);
-            $msg['phone'] = ['pid'=>$pid,'phone'=>$where['phone']];
-            $msg['message'] = '手机号加入成功';
-        }
-        return $msg;
-    }
 }

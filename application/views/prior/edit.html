@@ -11,19 +11,6 @@
             <div class="s-check-wrap">
                 <input type="checkbox" name="s-checkbox" lay-filter="s-checkbox" lay-skin="primary" title="全选">
             </div>
-
-            <div id="tel-wrap">
-                <div class="layui-inline">
-                    <input class="tel-input" type="text" placeholder="添加推送人员手机">
-                </div>
-                <span id="member-push-add" class="">添加</span>
-            </div>
-            <ul id="staff-user-add" class="staff-member-wrap" style="overflow: auto; max-height:280px">
-                <?php foreach($users['phone'] as $v):?>
-                <li data-pid="<?=$v['pid']?>" <?php foreach($prior['phones'] as $u):?><?php if($v['pid'] == $u['pid']):?>class="active"<?php endif;?><?php endforeach;?>><?=$v['phone']?></li>
-
-                <?php endforeach;?>
-            </ul>
             <h3 class="bot-title">企业人员列表</h3>
             <ul id="staff-company" class="staff-member-wrap" style="overflow: auto; height:360px">
                 <?php foreach($users['user'] as $v):?>
