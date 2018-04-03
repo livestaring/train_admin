@@ -22,10 +22,11 @@ class CourseController extends Controller
 
     public function groupAction()
     {
+        $gid=$this->getRequest()->get("gid");
         $page=$this->getRequest()->get("page");
         $user = $this->authentication['data'];
-        $prior = $this->course->priorListsAction($user,$page);
-        $this->getView()->assign("prior", $prior);
+        $lists = $this->group->grouplistsAction($user,['page'=>$page,'gid'=>$gid]);
+        $this->getView()->assign("lists", $lists);
         $this->getView()->assign("title", '分组');
     }
 
