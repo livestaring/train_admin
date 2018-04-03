@@ -3,10 +3,9 @@
 <div class="home-bot-wrap main-content cl-live-wrap clearfix">
 
     <ul class="sort-nav-wrap">
-        <li class="layui-inline"><a class="layui-btn layui-btn-primary layui-btn-radius  layui-btn-smm" href="">分类1分类1</a></li>
-        <li class="layui-inline"><a class="layui-btn layui-btn-primary layui-btn-radius layui-btn-smm" href="">分分类1类1</a></li>
-        <li class="layui-inline"><a class="layui-btn layui-btn-primary layui-btn-radius layui-btn-smm" href="">分类3</a></li>
-        <li class="layui-inline"><a class="layui-btn layui-btn-primary layui-btn-radius layui-btn-smm" href="">分分类1类4</a></li>
+        <?php foreach($group['lists'] as $v):?>
+        <li class="layui-inline"><a class="layui-btn layui-btn-primary layui-btn-radius  layui-btn-smm" href="/Course/group?gid=<?=$v['gid']?>"><?=$v['name']?></a></li>
+        <?php endforeach;?>
     </ul>
     <div class="left-box">
         <!--回放-->
@@ -33,7 +32,6 @@
                         <?php if($user['type']):?>
                         <i class="fr icon iconfont icon-binkaobei" data-llid="<?=$v['mid']?>"></i>
                         <?php endif;?>
-                        <!--<span class="fr thumbs-num"><i class="am-icon-user"></i>&nbsp;<?=$v['viewing']?></span>-->
                     </p>
                 </div>
             </li>
