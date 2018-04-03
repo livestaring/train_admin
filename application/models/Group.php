@@ -1,0 +1,50 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Administrator
+ * Date: 18/4/3
+ * Time: 14:51
+ */
+
+class GroupModel
+{
+    public function listsAction($user)
+    {
+        $data['lists'] = Db::name('group')
+            ->field('id as gid,name,image,status')
+            ->where(['fid'=>$user['fid']])
+            ->select();
+        return $data;
+    }
+
+    public function addAction($content,$user)
+    {
+        $data['udid']=$user['id'];
+        $data['fid']=$user['fid'];
+        $data['name'] = $content['name'];
+        $data['status'] = $content['status'];
+        if(!empty($content['path']) && !empty($content['file'])){
+            $model = new AboutModel;
+            $data['image'] = $model->moveImg($content['path'], $content['file'], 4);
+        }
+        Db::name('group')->insert($data);
+        $msg['message'] = '分组创建成功';
+        return $msg;
+    }
+
+    public function editAction($content)
+    {
+        if(!empty($content['path']) && !empty($content['file'])){
+            $image = Db::name('group')->field('image')->where(['id'=>$content['gid']])->find();
+            $imgUrl = parse_url($image['image']);
+            $model = new AboutModel;
+            $model->deleteImg($imgUrl['path']);
+            $data['image'] = $model->moveImg($content['path'], $content['file'], 4);
+        }
+        $data['name'] = $content['name'];
+        $data['status'] = $content['status'];
+        Db::name('group')->where(['id'=>$content['gid']])->update($data);
+        $msg['message'] = '分组修改成功';
+        return $msg;
+    }
+}
