@@ -40,17 +40,17 @@ class MeetingModel
         return $data;
     }
 
-    public function backListsAction($firm,$page,$number=PAGE_NUMBER)
+    public function backListsAction($fid,$page,$number=PAGE_NUMBER)
     {
         $data['lists']  = Db::name('meeting')
             ->field('m.id as mid,m.name,left(m.play_time, 16) as play_time,if(m.password,1,0) as password,m.click,ud.nickname,ud.avatar')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
-            ->where(['m.firm'=>$firm,'m.status'=>9])
+            ->where(['m.fid'=>$fid,'m.status'=>9])
             ->page($page,$number)
             ->order('m.id desc')
             ->select();
         $data['page'] = $page;
-        $data['count'] = Db::name('meeting')->where(['firm'=>$firm,'status'=>9])->count();
+        $data['count'] = Db::name('meeting')->where(['fid'=>$fid,'status'=>9])->count();
         return $data;
     }
 
@@ -59,7 +59,7 @@ class MeetingModel
         $data = Db::name('meeting')
             ->field('m.id as mid,m.name,left(m.play_time, 16) as play_time,m.channel,m.viewing,m.video,ud.nickname,ud.avatar')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
-            ->where(['m.firm'=>$user['firm'],'m.status'=>9,'m.id'=>$mid])
+            ->where(['m.fid'=>$user['fid'],'m.status'=>9,'m.id'=>$mid])
             ->order('m.id desc')
             ->find();
         return $data;
@@ -68,7 +68,7 @@ class MeetingModel
     public function passwordAction($content,$user)
     {
         $data = Db::name('meeting')
-            ->where(['id'=>$content['mid'],'password'=>$content['password'],'firm'=>$user['firm']])
+            ->where(['id'=>$content['mid'],'password'=>$content['password'],'fid'=>$user['fid']])
             ->find();
         return $data;
     }
@@ -76,17 +76,17 @@ class MeetingModel
     public function addWatchAction($mid,$user,$status)
     {
         if($status == 1){
-            Db::name('meeting')->where(['id'=>$mid,'firm'=>$user['firm'],'status'=>1])->inc('click')->setInc('viewing');
+            Db::name('meeting')->where(['id'=>$mid,'fid'=>$user['fid'],'status'=>1])->inc('click')->setInc('viewing');
         }
         if($status == 9){
-            Db::name('meeting')->where(['id'=>$mid,'firm'=>$user['firm'],'status'=>9])->setInc('viewing');
+            Db::name('meeting')->where(['id'=>$mid,'fid'=>$user['fid'],'status'=>9])->setInc('viewing');
         }
     }
 
     public function delAction($user,$mid)
     {
         $where['id'] =$mid;
-        $where['firm'] =$user['firm'];
+        $where['fid'] =$user['fid'];
         $where['status'] =9;
         $del = Db::name('meeting')->where($where)->update(['status'=>0]);
         if($del){
