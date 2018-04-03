@@ -56,7 +56,7 @@ class PriorController extends Controller
 
     public function addAction()
     {
-        $users = $this->prior->phoneListsAction($this->authentication['data']['fid']);
+        $users = $this->prior->listsAction($this->authentication['data']);
         $this->getView()->assign("users", $users);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("title", '添加');
@@ -128,7 +128,7 @@ class PriorController extends Controller
     {
         $llid=$this->getRequest()->get("llid");
         $prior = $this->prior->editAction($llid,$this->authentication['data']);
-        $users = $this->prior->phoneListsAction($this->authentication['data']['fid']);
+        $users = $this->prior->listsAction($this->authentication['data']);
         $this->getView()->assign("users", $users);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("prior", $prior);
@@ -214,6 +214,33 @@ class PriorController extends Controller
             if ($validate->check($content)) {
                 $llid = $content['llid'];
                 $data = $this->prior->delAction($this->authentication['data'],$llid);
+                $code = 200;
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $this->getRequest()->getRequest();
+        }
+        $this->returnApi($data,$code,$content);
+    }
+
+    public function searchAction()
+    {
+        if($this->getRequest()->isPost()){
+            $content = $this->getRequest()->getPost();
+            $validate = new Validate([
+                'keywords' => 'chsAlphaNum|max:16',
+            ]);
+            $validate->message([
+                'keywords.require' => '搜索内容不能为空',
+                'keywords.chsAlphaNum' => '搜索内容只能是汉字、字母和数字',
+                'keywords.max' => '搜索内容不可超过16个字符',
+            ]);
+            if ($validate->check($content)) {
+                $data = $this->prior->listsAction($this->authentication['data'],$content);
                 $code = 200;
             }else{
                 $code = 400;

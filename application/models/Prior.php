@@ -261,13 +261,26 @@ class PriorModel
         return$msg;
     }
 
-    public function phoneListsAction($fid)
+    public function listsAction($user,$content = [])
     {
-        $data['user'] = Db::name('users_detail')
-            ->field('id as udid,phone,nickname,section,duties')
-            ->where(['fid'=>$fid,'status'=>1])
-            ->order('id desc')
-            ->select();
+        if(empty($content['keywords'])){
+            $where['fid']=$user['fid'];
+            $where['status']=1;
+            $data['lists'] = Db::name('users_detail')
+                ->field('id as udid,phone,avatar,nickname,sex,section,duties')
+                ->where($where)
+                ->order('id desc')
+                ->select();
+        }else{
+            $keywords = '%'.$content['keywords'].'%';
+            $data['lists'] = Db::name('users_detail')
+                ->field('id as udid,phone,avatar,nickname,sex,section,duties')
+                ->where(['fid'=>$user['fid'],'phone|nickname|section|duties'=>['like',$keywords]])
+                ->order('section asc')
+                ->select();
+        }
+
+        $data['count'] = count($data['lists']);
         return $data;
     }
 

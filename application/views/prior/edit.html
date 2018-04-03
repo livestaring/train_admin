@@ -13,7 +13,7 @@
             </div>
             <h3 class="bot-title">企业人员列表</h3>
             <ul id="staff-company" class="staff-member-wrap" style="overflow: auto; height:360px">
-                <?php foreach($users['user'] as $v):?>
+                <?php foreach($users['lists'] as $v):?>
                 <li data-udid="<?=$v['udid']?>" <?php foreach($prior['users'] as $u):?><?php if($v['udid'] == $u['udid']):?>class="active"<?php endif;?><?php endforeach;?>><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
                 <?php endforeach;?>
             </ul>
