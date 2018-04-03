@@ -22,7 +22,7 @@
             <h3 class="bot-title">企业人员列表</h3>
             <ul id="staff-company" class="staff-member-wrap" style="overflow: auto; height:640px;">
                 <?php foreach($users['lists'] as $v):?>
-                    <li data-udid="<?=$v['udid']?>"><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
+                <li data-udid="<?=$v['udid']?>"><?=$v['nickname']?>&nbsp;&nbsp;<?=$v['section']?></li>
                 <?php endforeach;?>
             </ul>
         </div>
@@ -36,9 +36,9 @@
                 <div class="layui-block item">
                     <select class="layui-input" name="sort" lay-verify="">
                         <option value="">请选择一个分类</option>
-                        <option value="010">分类1</option>
-                        <option value="021">分类2</option>
-                        <option value="0571">分类3</option>
+                        <?php foreach($group['lists'] as $v):?>
+                        <option value="<?=$v['gid']?>" ><?=$v['name']?></option>
+                        <?php endforeach;?>
                     </select>
                 </div>
             </div>

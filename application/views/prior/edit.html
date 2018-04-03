@@ -24,6 +24,17 @@
                 <div class="layui-block item"><input class="layui-input" name="name" type="text" value="<?=$prior['live']['name']?>" placeholder="培训名称"></div>
             </div>
             <div class="clearfix item-wrap">
+                <b>课程分类：</b>
+                <div class="layui-block item">
+                    <select class="layui-input" name="sort" lay-verify="">
+                        <option value="">请选择一个分类</option>
+                        <?php foreach($group['lists'] as $v):?>
+                        <option value="<?=$v['gid']?>" <?php if($prior['live']['gid'] == $v['gid']):?>selected<?php endif;?> ><?=$v['name']?></option>
+                        <?php endforeach;?>
+                    </select>
+                </div>
+            </div>
+            <div class="clearfix item-wrap">
                 <b>开播日期：</b>
                 <div class="layui-inline item"><input class="layui-input" readonly="readonly" name="date" id="advance_date" placeholder="开播日期" type="text"></div>
             </div>
