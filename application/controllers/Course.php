@@ -19,6 +19,14 @@ class CourseController extends Controller
         $group = $this->group->listsAction($this->authentication['data']);
         $this->getView()->assign("group", $group);
     }
+
+    public function groupAction()
+    {
+        $page=$this->getRequest()->get("page");
+        $user = $this->authentication['data'];
+        $prior = $this->course->priorListsAction($user,$page);
+        $this->getView()->assign("prior", $prior);
+        $this->getView()->assign("title", '分组');
     }
 
     public function priorlistsAction()
