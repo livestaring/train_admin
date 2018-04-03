@@ -25,7 +25,7 @@ class QuestionController extends Controller
     public function indexAction()
     {
         $page=$this->getRequest()->get("page");
-        $excellent = $this->question->excellentAction($this->authentication['data']['firm'],$page);
+        $excellent = $this->question->excellentAction($this->authentication['data']['fid'],$page);
         $myRanking = $this->question->myRankingAction($this->authentication['data']);
         $this->getView()->assign("excellent", $excellent['top']);
         $this->getView()->assign("myRanking", $myRanking);

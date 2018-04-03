@@ -12,12 +12,12 @@ class PriorModel
     {
         $data['lists'] = Db::name('live_list')
             ->field('id as llid,name,date,left(start_time,5) as start_time,left(end_time,5) as end_time,volume,enrol')
-            ->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>['in','1,3']])
+            ->where(['fid'=>$user['fid'],'udid'=>$user['id'],'status'=>['in','1,3']])
             ->page($page,$number)
             ->order('id desc')
             ->select();
         $data['page'] = $page;
-        $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>['in','1,3']])->count();
+        $data['count'] = Db::name('live_list')->where(['fid'=>$user['fid'],'udid'=>$user['id'],'status'=>['in','1,3']])->count();
         return $data;
     }
 
@@ -26,12 +26,12 @@ class PriorModel
         $data['lists'] = Db::name('live_list')
             ->field('ll.id as llid,ll.name,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,if(ll.password,1,0) as password,ll.volume,ll.viewing,ll.enrol,ll.status,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
-            ->where(['ll.firm'=>$user['firm'],'ll.udid'=>$user['id'],'ll.status'=>['in','9']])
+            ->where(['ll.fid'=>$user['fid'],'ll.udid'=>$user['id'],'ll.status'=>['in','9']])
             ->page($page,$number)
             ->order('ll.id desc')
             ->select();
         $data['page'] = $page;
-        $data['count'] = Db::name('live_list')->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>['in','1,9']])->count();
+        $data['count'] = Db::name('live_list')->where(['fid'=>$user['fid'],'udid'=>$user['id'],'status'=>['in','1,9']])->count();
         return $data;
     }
 
@@ -41,14 +41,14 @@ class PriorModel
             ->field('ll.id as llid,ll.name,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.status,ll.volume,ll.click,ll.enrol,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->join('enroll e','ll.id = e.follow AND e.status = 1 AND e.udid = '.$user['id'])
-            ->where(['ll.firm'=>$user['firm'],'ll.status'=>['in','1,2']])
+            ->where(['ll.fid'=>$user['fid'],'ll.status'=>['in','1,2']])
             ->page($page,$number)
             ->order('ll.id desc')
             ->select();
         $data['page'] = $page;
         $data['count'] = Db::name('live_list')->alias('ll')
             ->join('enroll e','ll.id = e.follow AND e.status = 1 AND e.udid = '.$user['id'])
-            ->where(['ll.firm'=>$user['firm'],'ll.status'=>['in','1,2']])
+            ->where(['ll.fid'=>$user['fid'],'ll.status'=>['in','1,2']])
             ->count();
         return $data;
     }
@@ -59,14 +59,14 @@ class PriorModel
             ->field('ll.id as llid,ll.name,ll.date,left(ll.start_time,5) as start_time,left(ll.end_time,5) as end_time,ll.password,ll.volume,ll.viewing,100 as score,ud.nickname,ud.avatar')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->join('enroll e','ll.id = e.follow AND e.status = 1 AND e.udid = '.$user['id'])
-            ->where(['ll.firm'=>$user['firm'],'ll.status'=>9])
+            ->where(['ll.fid'=>$user['fid'],'ll.status'=>9])
             ->page($page,$number)
             ->order('ll.id desc')
             ->select();
         $data['page'] = $page;
         $data['count'] = Db::name('live_list')->alias('ll')
             ->join('enroll e','ll.id = e.follow AND e.status = 1 AND e.udid = '.$user['id'])
-            ->where(['ll.firm'=>$user['firm'],'ll.status'=>9])
+            ->where(['ll.fid'=>$user['fid'],'ll.status'=>9])
             ->count();
         return $data;
     }
@@ -134,7 +134,7 @@ class PriorModel
             ->where(['id'=>['in',$data['live']['phone']]])
             ->select();
         $data['question'] = Db::name('question')
-            ->where(['udid'=>$user['id'],'firm'=>$user['firm'],'llid'=>$llid,'status'=>1])
+            ->where(['udid'=>$user['id'],'fid'=>$user['fid'],'llid'=>$llid,'status'=>1])
             ->count();
         return $data;
     }
@@ -156,7 +156,7 @@ class PriorModel
             ->setDec('enrol',$dec+$phone);
         if($dec){
             $where['udid'] = ['in',$live['notify']];
-            $where['firm'] = $user['firm'];
+            $where['fid'] = $user['fid'];
             $where['follow'] = $llid;
             Db::name('enroll')
                 ->where($where)
@@ -208,7 +208,7 @@ class PriorModel
         if($inc){
             $notify = implode(',',array_intersect($userDec,$userInc));
             $where['udid'] = ['in',$notify];
-            $where['firm'] = $user['firm'];
+            $where['fid'] = $user['fid'];
             $where['follow'] = $llid;
             Db::name('enroll')
                 ->where($where)
@@ -232,7 +232,7 @@ class PriorModel
     public function delAction($user,$llid)
     {
         $where['id'] =$llid;
-        $where['firm'] =$user['firm'];
+        $where['fid'] =$user['fid'];
         $where['status'] =['in','1,9'];
         if(!$user['type']){
             $where['udid'] =$user['id'];
@@ -242,16 +242,16 @@ class PriorModel
         return$msg;
     }
 
-    public function phoneListsAction($firm)
+    public function phoneListsAction($fid)
     {
         $data['phone'] = Db::name('phones')
             ->field('id as pid,phone')
-            ->where(['firm'=>$firm,'status'=>1])
+            ->where(['fid'=>$fid,'status'=>1])
             ->order('id desc')
             ->select();
         $data['user'] = Db::name('users_detail')
             ->field('id as udid,phone,nickname,section,duties')
-            ->where(['firm'=>$firm,'status'=>1])
+            ->where(['fid'=>$fid,'status'=>1])
             ->order('id desc')
             ->select();
         return $data;
@@ -291,7 +291,7 @@ class PriorModel
     public function addPhoneAction($user,$data)
     {
         $where['udid'] = $user['id'];
-        $where['firm'] =$user['firm'];
+        $where['fid'] =$user['fid'];
         $where['phone'] = $data['phone'];
         $phone = Db::name('phones')->field('id as pid,phone')->where($where)->find();
         if($phone){

@@ -30,7 +30,7 @@ class MeetingController extends Controller
     {
         $page=$this->getRequest()->get("page");
         $user = $this->authentication['data'];
-        $meeting = $this->meeting->liveListsAction($user['firm'],$page);
+        $meeting = $this->meeting->liveListsAction($user['fid'],$page);
         $this->getView()->assign("meeting", $meeting);
         $this->getView()->assign("title", '会议列表');
     }
@@ -58,7 +58,7 @@ class MeetingController extends Controller
     {
         $page=$this->getRequest()->get("page");
         $user = $this->authentication['data'];
-        $back = $this->meeting->backListsAction($user['firm'],$page);
+        $back = $this->meeting->backListsAction($user['fid'],$page);
         $this->getView()->assign("back", $back);
         $this->getView()->assign("title", '往期培训');
     }

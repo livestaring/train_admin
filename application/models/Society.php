@@ -12,57 +12,57 @@ class SocietyModel
     {
         $data['lists'] = Db::name('society')
             ->field('id as sid,title')
-            ->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>1])
+            ->where(['fid'=>$user['fid'],'udid'=>$user['id'],'status'=>1])
             ->order('id desc')
             ->select();
-        $data['count'] = Db::name('society')->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>1])->count();
+        $data['count'] = Db::name('society')->where(['fid'=>$user['fid'],'udid'=>$user['id'],'status'=>1])->count();
         return $data;
     }
 
-    public function listsAction($firm,$page,$number=PAGE_NUMBER)
+    public function listsAction($fid,$page,$number=PAGE_NUMBER)
     {
         $data['lists'] = Db::name('society')
             ->field('s.id as sid,s.title,left(s.content,96) as content,s.images,s.comment,s.createtime,ud.nickname,ud.avatar')->alias('s')
             ->join('users_detail ud','s.udid = ud.id')
-            ->where(['s.firm'=>$firm,'s.status'=>1])
+            ->where(['s.fid'=>$fid,'s.status'=>1])
             ->page($page,$number)
             ->order('s.id desc')
             ->select();
         $data['page'] = $page;
-        $data['count'] = Db::name('society')->where(['firm'=>$firm,'status'=>1])->count();
+        $data['count'] = Db::name('society')->where(['fid'=>$fid,'status'=>1])->count();
         return $data;
     }
 
-    public function detailedAction($firm,$sid,$number=PAGE_NUMBER)
+    public function detailedAction($fid,$sid,$number=PAGE_NUMBER)
     {
         $data['society'] = Db::name('society')
             ->field('s.id as sid,s.title,s.images,s.content,s.createtime,s.comment,ud.nickname,ud.avatar,ud.section')->alias('s')
             ->join('users_detail ud','s.udid = ud.id')
-            ->where(['s.id'=>$sid,'s.firm'=>$firm,'s.status'=>1])
+            ->where(['s.id'=>$sid,'s.fid'=>$fid,'s.status'=>1])
             ->find();
         $data['comment'] = Db::name('comment')
             ->field('c.content,c.createtime,ud.nickname,ud.avatar')->alias('c')
             ->join('users_detail ud','c.udid = ud.id')
-            ->where(['c.sid'=>$sid,'c.firm'=>$firm,'c.status'=>1])
+            ->where(['c.sid'=>$sid,'c.fid'=>$fid,'c.status'=>1])
             ->order('c.id desc')
             ->page(1,$number)
             ->select();
         $data['page'] = 1;
-        $data['count'] = Db::name('comment')->where(['sid'=>$sid,'firm'=>$firm,'status'=>1])->count();
+        $data['count'] = Db::name('comment')->where(['sid'=>$sid,'fid'=>$fid,'status'=>1])->count();
         return $data;
     }
 
-    public function commentAction($firm,$content,$number=PAGE_NUMBER)
+    public function commentAction($fid,$content,$number=PAGE_NUMBER)
     {
         $data['lists'] = Db::name('comment')
             ->field('c.content,c.createtime,ud.nickname,ud.avatar')->alias('c')
             ->join('users_detail ud','c.udid = ud.id')
-            ->where(['c.sid'=>$content['sid'],'c.firm'=>$firm,'c.status'=>1])
+            ->where(['c.sid'=>$content['sid'],'c.fid'=>$fid,'c.status'=>1])
             ->order('c.id desc')
             ->page($content['page'],$number)
             ->select();
         $data['page'] = $content['page'];
-        $data['count'] = Db::name('comment')->where(['sid'=>$content['sid'],'firm'=>$firm,'status'=>1])->count();
+        $data['count'] = Db::name('comment')->where(['sid'=>$content['sid'],'fid'=>$fid,'status'=>1])->count();
         return $data;
     }
 
@@ -75,7 +75,7 @@ class SocietyModel
         $data['fid'] = $user['fid'];
         $data['status'] = 1;
         Db::name('comment')->insert($data);
-        Db::name('society')->where(['id'=>$data['sid'],'firm'=>$user['firm']])->setInc('comment');
+        Db::name('society')->where(['id'=>$data['sid'],'fid'=>$user['fid']])->setInc('comment');
         $msg['message'] = '评论发布成功';
         return $msg;
     }
@@ -114,12 +114,12 @@ class SocietyModel
         $data['lists'] = Db::name('society')
             ->field('s.id as sid,s.title,left(s.content,96) as content,s.images,s.comment,s.createtime,ud.nickname,ud.avatar')->alias('s')
             ->join('users_detail ud','s.udid = ud.id')
-            ->where(['s.firm'=>$user['firm'],'s.udid'=>$user['id'],'s.status'=>1])
+            ->where(['s.fid'=>$user['fid'],'s.udid'=>$user['id'],'s.status'=>1])
             ->page($page,$number)
             ->order('s.id desc')
             ->select();
         $data['page'] = $page;
-        $data['count'] = Db::name('society')->where(['firm'=>$user['firm'],'udid'=>$user['id'],'status'=>1])->count();
+        $data['count'] = Db::name('society')->where(['fid'=>$user['fid'],'udid'=>$user['id'],'status'=>1])->count();
         return $data;
     }
 }

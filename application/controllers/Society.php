@@ -21,7 +21,7 @@ class SocietyController extends Controller
     {
         $page=$this->getRequest()->get("page");
         $myPosts = $this->society->myPostsAction($this->authentication['data']);
-        $societyLists = $this->society->listsAction($this->authentication['data']['firm'],$page);
+        $societyLists = $this->society->listsAction($this->authentication['data']['fid'],$page);
         $this->getView()->assign("myPosts", $myPosts);
         $this->getView()->assign("societyLists", $societyLists);
         $this->getView()->assign("title", '论坛');
@@ -30,7 +30,7 @@ class SocietyController extends Controller
     public function detailAction()
     {
         $sid=$this->getRequest()->get("sid");
-        $detailed = $this->society->detailedAction($this->authentication['data']['firm'],$sid);
+        $detailed = $this->society->detailedAction($this->authentication['data']['fid'],$sid);
         $this->getView()->assign("detailed", $detailed);
         $this->getView()->assign("title", '详细');
     }
@@ -54,7 +54,7 @@ class SocietyController extends Controller
             ]);
             if ($validate->check($content)) {
                 $code = 200;
-                $data = $this->society->commentAction($this->authentication['data']['firm'],$content);
+                $data = $this->society->commentAction($this->authentication['data']['fid'],$content);
             }else{
                 $code = 400;
                 $data['message'] = $validate->getError();

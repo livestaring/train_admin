@@ -70,19 +70,21 @@ class UserModel
             ->find();
     }
 
-    public function rankingAction($firm,$udid)
+    public function rankingAction($data,$udid)
     {
         $redis = Yaf_Registry::get('redis');
-        $lists = json_decode($redis->hget('Ranking',$firm),true);
+        $lists = json_decode($redis->hget('Ranking',$data['firm']),true);
         if(empty($lists)){
             $lists = Db::name('ranking')
                 ->field('sum(total) as total,sum(correct) as correct,count(llid) as number,udid')
-                ->where(['firm'=>$firm])
+                ->where(['fid'=>$data['fid']])
                 ->group('udid')
                 ->order('correct desc , correct/total desc')
                 ->select();
-            $redis->hset('Ranking',$firm, json_encode($lists));
+            $redis->hset('Ranking',$data['firm'], json_encode($lists));
         }
+        $data['count'] = Db::name('question')->where(['firm'=>$data['firm']])->count();
+        unset($data);
         foreach ($lists as $k=>$v) {
             if($v['udid'] == $udid){
                 $data['ranking'] = '第 '. ($k + 1) .' 名';
@@ -93,7 +95,6 @@ class UserModel
             $data['ranking'] = '暂无排名';
         }
 
-        $data['count'] = Db::name('question')->where(['firm'=>$firm])->count();
         return $data;
     }
 
@@ -111,7 +112,7 @@ class UserModel
         }
         Db::name('users_detail')->where('id',$udid)->update($data);
         $msg['data'] =  $this->infoAction($udid);
-        $msg['data']['ranking'] = $this->rankingAction($msg['data']['firm'],$udid);
+        $msg['data']['ranking'] = $this->rankingAction($msg['data'],$udid);
         $msg['message'] = '资料修改成功';
         return $msg;
     }

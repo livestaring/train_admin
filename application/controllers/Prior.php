@@ -56,7 +56,7 @@ class PriorController extends Controller
 
     public function addAction()
     {
-        $users = $this->prior->phoneListsAction($this->authentication['data']['firm']);
+        $users = $this->prior->phoneListsAction($this->authentication['data']['fid']);
         $this->getView()->assign("users", $users);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("title", '添加');
@@ -128,7 +128,7 @@ class PriorController extends Controller
     {
         $llid=$this->getRequest()->get("llid");
         $prior = $this->prior->editAction($llid,$this->authentication['data']);
-        $users = $this->prior->phoneListsAction($this->authentication['data']['firm']);
+        $users = $this->prior->phoneListsAction($this->authentication['data']['fid']);
         $this->getView()->assign("users", $users);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("prior", $prior);
