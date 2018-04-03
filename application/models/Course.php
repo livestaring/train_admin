@@ -60,6 +60,19 @@ class CourseModel
         }
         if($status == 9){
             Db::name('live_list')->where(['id'=>$llid,'firm'=>$user['firm'],'status'=>9])->setInc('viewing');
+
+            if(Db::name('watch')->where(['llid'=>$llid,'udid'=>$user['id'],'fid'=>$user['fid']])->count()){
+                Db::name('watch')->where(['llid'=>$llid,'udid'=>$user['id'],'fid'=>$user['fid']])->setInc('hits');
+                $msg['message'] = '已观看过此培训';
+            }else{
+                $data['llid'] = $llid;
+                $data['udid'] = $user['id'];
+                $data['fid'] = $user['fid'];
+                $data['hits'] = 1;
+                Db::name('watch')->insert($data);
+                $msg['message'] = '已观看完此培训';
+            }
+            return $msg;
         }
     }
 
@@ -121,6 +134,17 @@ class CourseModel
             $data['annex'] = [];
         }
         $data['rate'] = $this->rateAction($user['firm'],$llid);
+        $data['watch'] = $this->watchListAction($user,['llid'=>$llid]);
+        return $data;
+    }
+
+    public function watchListAction($user,$content)
+    {
+        $data = Db::name('watch')
+            ->field('w.hits,ud.phone,ud.nickname,ud.section,ud.duties,ud.avatar')->alias('w')
+            ->join('users_detail ud','w.udid = ud.id')
+            ->where(['w.llid'=>$content['llid'],'w.fid'=>$user['fid']])
+            ->select();
         return $data;
     }
 

@@ -87,20 +87,18 @@
 
             <div class="scroll-common-wrap view-man-wrap">
                 <ul class="good-list-wrap">
+
+                    <?php foreach($play['watch'] as $k => $v ):?>
                     <li class="clearfix">
-                        <i class="rank-num"><?=$k+1?></i><img class="avatar" src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)"><div class="user-info">
-                        <p>王小丫</p>
-                        <p>人事部</p>
-                    </div>
+                        <i class="rank-num"><?=$k+1?></i><img class="avatar" src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)">
+                        <div class="user-info">
+                            <p><?=$v['nickname']?></p>
+                            <p><?=$v['section']?> - <?=$v['duties']?></p>
+                        </div>
                         <img style="margin: 8px 30px 0 0;" class="icon-finish fr" src="/index/img/icon-finish.png" alt="">
                     </li>
-                    <li class="clearfix">
-                        <i class="rank-num"><?=$k+1?></i><img class="avatar" src="<?=$v['avatar']?>" onerror = "iService.imgNoFind(this)"><div class="user-info">
-                        <p>王小丫</p>
-                        <p>人事部</p>
-                    </div>
-                        <img style="margin: 8px 30px 0 0;" class="icon-finish fr" src="/index/img/icon-finish.png" alt="">
-                    </li>
+                    <?php endforeach;?>
+
                 </ul>
             </div>
         </div>
