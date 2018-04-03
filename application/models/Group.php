@@ -37,7 +37,6 @@ class GroupModel
             left(ll.start_time,5) as start_time,
             left(ll.end_time,5) as end_time,
             ll.password,
-            ll.volume,
             ll.enrol,
             ll.click,
             ll.viewing,
