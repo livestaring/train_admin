@@ -24,6 +24,9 @@ class MeetingController extends Controller
         }
         $this->meeting = new MeetingModel();
         $this->getView()->assign("user", $this->authentication['data']);
+        $this->group = new GroupModel();
+        $group = $this->group->listsAction($this->authentication['data']);
+        $this->getView()->assign("group", $group);
     }
 
     public function liveListsAction()

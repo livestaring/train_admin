@@ -51,28 +51,10 @@
             <li class="layui-nav-item" id="nav-sort">
                 <a href="javascript:void(0)">培训分类</a>
                 <dl class="layui-nav-child">
-                    <dd><a href="/Sort/index">全分类</a></dd>
-                    <dd><a href="/Sort/index">全分类全分类全分类</a></dd>
-                    <dd><a href="/Sort/index">全分dfgh类</a></dd>
-                    <dd><a href="/Sort/index">全分类</a></dd>
-                    <dd><a href="/Sort/index">全分类全分类</a></dd>
-                    <dd><a href="/Sort/index">全分类</a></dd>
-                    <dd><a href="/Sort/index">全分类全分类</a></dd>
-                    <dd><a href="/Sort/index">全分类全分类全分类</a></dd>
-                    <dd><a href="/Sort/index">全分类</a></dd>
-                    <dd><a href="/Sort/index">全分类全分类</a></dd>
+                    <?php foreach($group['lists'] as $v):?>
+                        <dd><a href="/Course/group?gid=<?=$v['gid']?>"><?=$v['name']?></a></dd>
+                    <?php endforeach;?>
                 </dl>
-
-                <!--<div class="layui-nav-child">
-                    <ul  class="clearfix">
-                        <li><a href="/Sort/index">全部分类</a></li>
-                        <li><a href="/Sort/index">全分类</a></li>
-                        <li><a href="/Sort/index">全部类</a></li>
-                        <li><a href="/Sort/index">分类</a></li>
-                        <li><a href="/Sort/index">全部测试从是类</a></li>
-                    </ul>
-                    <a href="">全部分类</a>
-                </div>-->
             </li>
             <li class="layui-nav-item fr" id="nav-user">
                 <a  href="/User/site"><img id="user-avatar" src="<?=$user['avatar']?>" alt="<?=$user['nickname']?>" onerror = "iService.imgNoFind(this)"></a>

@@ -15,6 +15,9 @@ class SocietyController extends Controller
         }
         $this->society = new SocietyModel();
         $this->getView()->assign("user", $this->authentication['data']);
+        $this->group = new GroupModel();
+        $group = $this->group->listsAction($this->authentication['data']);
+        $this->getView()->assign("group", $group);
     }
 
     public function indexAction()
