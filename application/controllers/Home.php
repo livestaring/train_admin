@@ -18,10 +18,10 @@ class HomeController extends Controller
         $this->meeting = new MeetingModel();
         $this->question = new QuestionModel();
         $this->course = new CourseModel();
+        $this->getView()->assign("user", $this->authentication['data']);
         $this->group = new GroupModel();
         $group = $this->group->listsAction($this->authentication['data']);
         $this->getView()->assign("group", $group);
-        $this->getView()->assign("user", $this->authentication['data']);
     }
 
     public function indexAction()

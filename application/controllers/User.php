@@ -19,8 +19,8 @@ class UserController extends Controller
         }
         $this->question = new QuestionModel();
         $this->user = new UserModel();
-        $this->getView()->assign("user", $this->authentication['data']);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
+        $this->getView()->assign("user", $this->authentication['data']);
         $this->group = new GroupModel();
         $group = $this->group->listsAction($this->authentication['data']);
         $this->getView()->assign("group", $group);
