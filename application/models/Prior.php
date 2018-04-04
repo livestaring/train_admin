@@ -31,7 +31,7 @@ class PriorModel
             ->order('ll.id desc')
             ->select();
         $data['page'] = $page;
-        $data['count'] = Db::name('live_list')->where(['fid'=>$user['fid'],'udid'=>$user['id'],'status'=>['in','1,9']])->count();
+        $data['count'] = Db::name('live_list')->where(['fid'=>$user['fid'],'udid'=>$user['id'],'status'=>['in','9']])->count();
         return $data;
     }
 
