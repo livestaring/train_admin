@@ -144,15 +144,14 @@ class UserModel
             left(ifnull(v.play, "00:00:00"),5) as play,
             ud.nickname,
             ifnull(b.image,"") as bimage,
-            ifnull(v.image,"") as limage,
-            ifnull(v.turn, 2) as turn
+            ifnull(v.image,"") as limage
             ')->alias('ll')
             ->join('users_detail ud','ll.udid = ud.id')
             ->join('backdrop b','ll.bid = b.id','LEFT')
             ->join('video v','ll.vid = v.id','LEFT')
             ->where(['ll.fid'=>$user['fid'],'ll.udid'=>$user['id'],'ll.status'=>['in','7,8,9']])
             ->page($page,$number)
-            ->order('turn asc')
+            ->order('llid desc')
             ->select();
         $data['page'] = $page;
         $data['count'] = Db::name('live_list')->where(['fid'=>$user['fid'],'udid'=>$user['id'],'status'=>['in','7,8,9']])->count();
@@ -172,15 +171,14 @@ class UserModel
             left(ifnull(v.play, "00:00:00"),5) as play,
             ud.nickname,
             ifnull(b.image,"") as bimage,
-            ifnull(v.image,"") as limage,
-            ifnull(v.turn, 2) as turn
+            ifnull(v.image,"") as limage
             ')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
             ->join('backdrop b','m.bid = b.id','LEFT')
             ->join('video v','m.vid = v.id','LEFT')
             ->where(['m.fid'=>$user['fid'],'m.udid'=>$user['id'],'m.status'=>['in','7,8,9']])
             ->page($page,$number)
-            ->order('turn asc')
+            ->order('mid desc')
             ->select();
         $data['page'] = $page;
         $data['count'] = Db::name('meeting')->where(['fid'=>$user['fid'],'udid'=>$user['id'],'status'=>['in','7,8,9']])->count();
