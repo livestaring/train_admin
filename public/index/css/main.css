@@ -2012,6 +2012,18 @@ form.pr-main-content .right-box{
     cursor: default;
     padding: 0 10px;
 }
+#man-search-wrap ul.man-list li span.man-sec{
+    display: inline-block; width: 80px; white-space: nowrap;overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+#man-search-wrap ul.man-list li span.man-phone{
+    display: inline-block; width: 90px; white-space: nowrap;overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    margin: 0 6px;
+}
+
 #man-search-wrap ul.man-list i.layui-icon{
     font-size: 20px;
     color: #666;
