@@ -136,7 +136,7 @@
 </div>
 
 //图片输出
-<?php foreach($backdrop['lists'] as $v):?>
+<?php foreach($backdrop as $v):?>
 <img src="<?=$v['image']?>" alt="<?=$v['bid']?>" width="128">
 <?php endforeach;?>
 
@@ -146,6 +146,9 @@
 <script>
     navActive(5);
     var backdrop = '"<?=json_encode($backdrop)?>"';
+    console.log(backdrop);
+    backdrop = backdrop.slice(1,backdrop.length-1);
+    backdrop = JSON.parse(backdrop);
 
 </script>
 </html>
