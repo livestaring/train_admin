@@ -262,7 +262,6 @@ class PriorModel
         return$msg;
     }
 
-
     public function usersAction($user,$content = [])
     {
         if(empty($content['keywords'])){
@@ -308,4 +307,17 @@ class PriorModel
         return $data;
     }
 
+    public function backdropAction($user)
+    {
+        $where['fid']=$user['fid'];
+        $where['status']=1;
+        $data['lists'] = Db::name('backdrop')
+            ->field('id as bid,image')
+            ->where($where)
+            ->order('id desc')
+            ->select();
+
+        $data['count'] = count($data['lists']);
+        return $data;
+    }
 }

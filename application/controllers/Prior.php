@@ -60,7 +60,9 @@ class PriorController extends Controller
     public function addAction()
     {
         $users = $this->prior->usersAction($this->authentication['data']);
+        $backdrop = $this->prior->backdropAction($this->authentication['data']);
         $this->getView()->assign("users", $users);
+        $this->getView()->assign("backdrop", $backdrop);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("title", '添加');
     }

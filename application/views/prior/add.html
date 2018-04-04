@@ -135,10 +135,17 @@
     </form>
 </div>
 
+//图片输出
+<?php foreach($backdrop['lists'] as $v):?>
+<img src="<?=$v['image']?>" alt="<?=$v['bid']?>" width="128">
+<?php endforeach;?>
+
+
 <?php include COMMON_PATH.'/index/footer.html' ?>
 <script type="text/javascript" src="/index/js/prior_edit.js"></script>
 <script>
     navActive(5);
+    var backdrop = '"<?=json_encode($backdrop)?>"';
 
 </script>
 </html>
