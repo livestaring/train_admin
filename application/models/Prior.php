@@ -252,14 +252,16 @@ class PriorModel
     {
         $where['id'] =$llid;
         $where['fid'] =$user['fid'];
-        $where['status'] =['in','1,9'];
-        if(!$user['type']){
-            $where['udid'] =$user['id'];
+        $where['status'] =['in','1,3,9'];
+        $del = Db::name('live_list')->where($where)->update(['status'=>0]);
+        if($del){
+            $msg['message'] = '课程删除成功';
+        }else{
+            $msg['message'] = '课程删除失败';
         }
-        Db::name('live_list')->where($where)->update(['status'=>0]);
-        $msg['message'] = '课程删除成功';
         return$msg;
     }
+
 
     public function usersAction($user,$content = [])
     {

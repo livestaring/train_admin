@@ -139,14 +139,8 @@ class MeetingController extends Controller
             if ($validate->check($content)) {
                 if($this->authentication['data']['type']){
                     $mid = $content['mid'];
-                    $meeting = new MeetingModel();
-                    if($meeting->delAction($this->authentication['data'],$mid)){
-                        $code = 200;
-                        $data['message'] = '会议删除成功';
-                    }else{
-                        $code = 400;
-                        $data['message'] = '会议删除失败';
-                    }
+                    $data = $this->meeting->delAction($this->authentication['data'],$mid);
+                    $code = 200;
                 }else{
                     $code = 400;
                     $data['message'] = '权限不足,只有管理员可操作';

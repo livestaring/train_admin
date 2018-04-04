@@ -90,9 +90,11 @@ class MeetingModel
         $where['status'] =9;
         $del = Db::name('meeting')->where($where)->update(['status'=>0]);
         if($del){
-            return true;
+            $msg['message'] = '会议删除成功';
+        }else{
+            $msg['message'] = '会议删除失败';
         }
-        return false;
+        return $msg;
     }
 }
 

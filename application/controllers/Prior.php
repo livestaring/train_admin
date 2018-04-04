@@ -225,9 +225,14 @@ class PriorController extends Controller
                 'llid.exist' => '课程不存在',
             ]);
             if ($validate->check($content)) {
-                $llid = $content['llid'];
-                $data = $this->prior->delAction($this->authentication['data'],$llid);
-                $code = 200;
+                if($this->authentication['data']['type']){
+                    $llid = $content['llid'];
+                    $data = $this->prior->delAction($this->authentication['data'],$llid);
+                    $code = 200;
+                }else{
+                    $code = 400;
+                    $data['message'] = '权限不足,只有管理员可操作';
+                }
             }else{
                 $code = 400;
                 $data['message'] = $validate->getError();
