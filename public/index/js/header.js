@@ -177,7 +177,11 @@ $(function(){
             }()
             ,jump: function(obj, first){
                 if(!first){
-                    location.href = '?page='+obj.curr;
+                    if(location.search.match(/gid=(\d+)/)){
+                        location.href = location.search.split('&')[0]+'&page='+obj.curr;
+                    }else {
+                        location.href = '?page='+obj.curr;
+                    }
                 }
             }
         });

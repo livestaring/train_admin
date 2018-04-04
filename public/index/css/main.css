@@ -240,8 +240,12 @@ div.scroll-wrap {
 .sort-nav-wrap li{
     margin: 0 4px;
 }
-
-
+.sort-nav-wrap li.active a{
+    border-color: #009688;
+    background: #009688;
+    color: #fff;
+    opacity: .8;
+}
 
 
 #logo{
@@ -860,6 +864,33 @@ i.icon-play{
 .home-bot-wrap .right-box{
     float: right;
     width: 380px;
+}
+.home-bot-wrap .right-box .course-sort{
+    background: #fff;
+    margin-bottom: 24px;
+    padding: 4px 0;
+}
+.home-bot-wrap .right-box .course-sort li{
+    width: 25%;
+    text-align: center;
+    margin: 12px 0 14px 0;
+}
+.home-bot-wrap .right-box .course-sort li a{
+    padding: 6px 2px;
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+}
+.home-bot-wrap .right-box .course-sort li a:hover{
+    background: #f3f3f3;
+}
+.home-bot-wrap .right-box .course-sort li img{
+    width: 40px;
+    height: 40px;
+    margin-bottom: 12px;
+}
+.home-bot-wrap .right-box .course-sort li span{
+    color: #969696;
 }
 .home-bot-wrap .right-box .scroll-common-wrap{
     max-height: 610px;
@@ -2073,9 +2104,16 @@ ul.pic-cover-wrap li img{
 }
 ul.pic-cover-wrap li i{
     position: absolute;
-    top: 50%;
+   /* top: 50%;
     left: 50%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);*/
+    background: rgba(0,0,0,0.7);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    line-height: 110px;
     color: #1e9fff;
     font-size: 18px;
     display: none;
@@ -2089,7 +2127,7 @@ ul.pic-cover-wrap li.active i{
 #pic-cover-pop .pic-wrap{
     clear: both;
     width: 222px;
-    height: 114px;
+    min-height: 114px;
     border: 1px solid #ddd;
     margin: 6px 4px 120px;
 

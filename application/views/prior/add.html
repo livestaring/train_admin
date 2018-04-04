@@ -94,10 +94,10 @@
             <div class="clearfix item-wrap">
                 <b>课程封面：</b>
                 <div class="layui-block item pic-cd-wrap" style="margin-top: 0;">
-                    <span class="cover-choose">
+                    <span data-backdrop = '"<?=json_encode($backdrop)?>"' class="cover-choose">
                         <i class="icon iconfont icon-lianjie"></i>封面选择
                     </span>
-                    <img class="pic-cd" src="" alt="">
+                    <img class="pic-cd" src="<?=$backdrop[0]['image']?>" data-bid="<?=$backdrop[0]['bid']?>" alt="">
                 </div>
             </div>
 
@@ -131,30 +131,14 @@
             <span lay-submit lay-filter="submit" class="fr btn-submit">提交</span>
         </div>
 
-        <input class="prior_type"  type="hidden" value="1">
+        <input class="prior_type" data-imgsrc="<?=$imgPath?>"  type="hidden" value="1">
     </form>
 </div>
-
-//图片提交
-Backdrop/add
-参数
-file
-path
-status(请写2)
-//图片输出
-<?php foreach($backdrop as $v):?>
-<img src="<?=$v['image']?>" alt="<?=$v['bid']?>" width="128">
-<?php endforeach;?>
-
-
 <?php include COMMON_PATH.'/index/footer.html' ?>
 <script type="text/javascript" src="/index/js/prior_edit.js"></script>
 <script>
     navActive(5);
     var backdrop = '"<?=json_encode($backdrop)?>"';
-    console.log(backdrop);
-    backdrop = backdrop.slice(1,backdrop.length-1);
-    backdrop = JSON.parse(backdrop);
 
 </script>
 </html>

@@ -2,6 +2,7 @@ $(function () {
     var type_el = $('input.prior_type'),
         prior_type = type_el.val(), //1代表add 2代表edit
         data_start = type_el.attr('data-start'),
+        img_src = type_el.attr('data-imgsrc'),
         time_start = type_el.attr('data-timestart'),
         time_end = type_el.attr('data-timeend');
     var time_cur = String(iService.CurentTime()).split(' ');
@@ -10,7 +11,6 @@ $(function () {
         time_start = time_cur[1].slice(0,5);
         time_end = iService.AddTimeUtil(new Date(),30).slice(0,5);
     }
-
 
 
     layui.use(['element', 'layer', 'form', 'laypage', 'laydate'], function () {
@@ -77,6 +77,7 @@ $(function () {
             var form_field = data.field;
             form_field.notify = $('#staff-obj').attr('data-notify');
             form_field.phone = $('#staff-obj').attr('data-phone');
+            form_field.bid = $('.pic-cd').attr('data-bid');
 
             var path = '', file = '';
             if (upload_num.html != 0) {
@@ -336,9 +337,10 @@ $(function () {
                         } else {
                             file_form = null;
                             upload_num.html(parseInt(upload_num.html()) + 1);
+
                             $(
                                 '<li class="new" data-path="' + data.data.path + '" data-file="' + data.data.file + '">' +
-                                '<img src="<?=$imgPath?>' + data.data.path + data.data.file + '" alt="">' +
+                                '<img src="'+img_src+data.data.path+data.data.file+'" alt="">' +
                                 '<div class="info-card">' +
                                 '<p class="ppt-name">' + img_name + '</p>' +
                                 '<p><span class="pic-size">' + bytesToSize(img_size) + '</span> <i style="cursor: pointer;" class="pic-del">删除</i></p>' +
@@ -376,274 +378,351 @@ $(function () {
 
 
         // 上传封面
-        var pic_cbtn = $('.cover-choose');
-        pic_cbtn.on('click', function () {
-            layer.open({
-                type: 1,
-                title: '选择图片',
-                resize: false,
-                shadeClose: false,
-                close: false,
-                area: ['510px', '600px'],
-                content:
-                '<div id="pic-cover-pop" class="layui-tab">' +
-                '<ul class="layui-tab-title">' +
-                '<li class="layui-this">默认图库</li>' +
-                '<li>本地上传</li>' +
-                '</ul>' +
-                '<div class="layui-tab-content">' +
-                '<div class="layui-tab-item layui-show">' +
-                '<ul class="pic-cover-wrap clearfix">' +
-                '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>' +
-                '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>' +
-                '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>' +
-                '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>' +
-                '<li><img src="" alt=""> <i class="layui-icon ">&#xe616;</i></li>' +
-                '</ul>' +
-                '<div class="cover-btn-wrap clearfix" >' +
-                '<span class="fr layui-btn layui-btn-primary" onclick="layer.closeAll()">取消</span>' +
-                '<span class="fr layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">确定</span>' +
-                '</div>' +
-                '</div>' +
-                '<div class="layui-tab-item">' +
-                '<a href="javascript:void(0);" id="choose_btn_wrap" class="ucb-wrap" style="float: left; "><i class="icon iconfont icon-lianjie"></i>选择图片' +
-                '<input id="choose_btn" class="ucb-input" multiple="multiple"  type="file" accept="image/jpg,image/jpeg,image/png">' +
-                '</a>' +
-                '<div class="pic-wrap">' +
+        (function(){
+            var pic_cbtn = $('.cover-choose');
+            pic_cbtn.on('click', function () {
+                var backdrop = $(this).attr('data-backdrop') ;
+                backdrop = backdrop.slice(1,backdrop.length-1);
+                backdrop = JSON.parse(backdrop);
+                console.log(backdrop);
 
-                '</div>' +
-                '<div class="cover-btn-wrap clearfix" >' +
-                '<span class="fr layui-btn layui-btn-primary" onclick="layer.closeAll()">取消</span>' +
-                '<span class="fr layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">确定</span>' +
-                '</div>' +
-                '</div>' +
-                '</div>' +
-                '</div>',
-                success: function (layero, index) {
-                    var btn_modify_el = $('#live-pw-wrap .btn-modify');
-                    var li_el = $('.pic-cover-wrap li');
-                    li_el.hover(function () {
-                        if (!$(this).hasClass('active')) {
-                            $(this).find('.layui-icon').stop().fadeIn();
-                        }
-                    }, function () {
-                        if (!$(this).hasClass('active')) {
-                            $(this).find('.layui-icon').hide();
-                        }
-                    });
-                    li_el.on('click', function () {
-                        $(this).addClass('active').siblings('li').removeClass('active').find('.layui-icon').hide();
-                    });
-
-                }
-            });
-        });
-        // pic_cbtn.trigger('click');
-
-        pic_cbtn = null;
-
-
-        //搜索员工并且添加
-        function openSearchLayer(val_search) {
-            layer.open({
-                type: 1,
-                title: '搜索员工',
-                resize: false,
-                shadeClose: false,
-                close: false,
-                area: ['520px', '600px'],
-                content:
-                '<div id="man-search-wrap" class="layui-tab">' +
-
-                '<form id="add_search_form" action="" class="clearfix" onsubmit="return false;">' +
-                '<input class="secrch_key fl" type="search" value="" maxlength="16" name="search" autocomplete="off" id="J_search" placeholder="搜索" value="">' +
-                '<input type="submit" class="submit fr" value="">' +
-                '</form>' +
-                '<ul class="man-list">' +
-                '<li class="clearfix">' +
-                '<span class="man-info">12134545 测试测试测试 哈哈</span>' +
-                '<i class="layui-icon fr">&#xe616;</i>' +
-                '</li>' +
-                '<li class="clearfix">' +
-                '<span class="man-info">12134545 测试测试测试 哈哈</span>' +
-                '<i class="layui-icon fr">&#xe616;</i>' +
-                '</li>' +
-                '</ul>' +
-                '<div class="cover-btn-wrap clearfix" style="margin-top: 6px;">' +
-                '<span class="fr layui-btn layui-btn-primary" onclick="layer.closeAll();">取消</span>' +
-                '<span class="fr layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">确定</span>' +
-                '</div>' +
-                '</div>',
-                success: function (layero, index) {
-                    var btn_modify_el = $('#man-search-wrap .btn-modify');
-                    var ul_el = $('.man-list');
-                    ul_el.on('click', 'li', function () {
-                        const i_el = $(this).find('i');
-                        if (i_el.hasClass('active')) {
-                            i_el.removeClass('active');
-                        } else {
-                            i_el.addClass('active');
-                        }
-                    });
-                    ul_el = null;
-                    const input_el = $('.secrch_key');
-                    var req = null;
-                    input_el.bind('input propertychange', function () {
-                        var sear_keywords = $(this).val();
-                        function search_req(param) {
-                            var staff_choose = $('#staff-company li.active');
-                            var staff_coose_array = [];
-                            $.each(staff_choose, function (e) {
-                                staff_coose_array.push($(staff_choose[e]).attr('data-udid'));
-                            });
-                            var jquerAjax = $.ajax({
-                                type: "post",
-                                url: '/Prior/search',
-                                datatype: "JSON",
-                                data: {
-                                    keywords: param
-                                },
-                                async: true,
-                                success: function (obj) {
-                                    if (typeof(obj) == "object") {
-                                        successFunc(obj);
-                                        //    更新搜索出来的列表
-                                    } else {
-                                        try {
-                                            //window.location.href = urll;
-                                            var response = $.parseJSON(obj);
-                                            var re_code = response.code;
-                                            if (re_code == 300) {
-                                                //清除浏览器缓存数据 跳转登录页面，
-                                                /*$.cookie("delete", {
-                                                    name: 'login'
-                                                });
-                                                var login_flag = $.cookie("exist", {
-                                                    name: 'login_flag'
-                                                });
-                                                if(login_flag){
-                                                    $.cookie("delete", {
-                                                        name: 'login_flag'
-                                                    });
-                                                }
-                                                localStorage.clear();*/
-                                                window.location.href = "../../view/index.html";
-                                                return false;
-                                            } else if (re_code == 400) {
-                                                layer.msg(response.data.message, {
-                                                    icon: 2,
-                                                    anim: 6,
-                                                    time: 2 * 1000
-                                                });
-                                            } else if (re_code == 500) {
-                                                layer.msg('服务器错误，请刷新重试！', {icon: 2, anim: 6, time: 2 * 1000});
-                                                return false;
-                                            } else if (re_code == 200) {
-                                                if (response.data.count > 0) {
-                                                    var ul_list = response.data.lists;
-                                                    var tpl = '<li class="clearfix title">' +
-                                                        '<span class="man-sec">部门</span>' + '<span class="man-phone">手机</span>' + '<span class="man-nickname">昵称</span>' +
-                                                        '</li>';
-
-                                                    var flag = 1;
-                                                    $.each(ul_list, function (e) {
-                                                        if ($.inArray(String(ul_list[e].udid), staff_coose_array) < 0) {
-                                                            flag = 2;
-                                                            var man_sec = ul_list[e].section;
-                                                            if (man_sec == '') {
-                                                                man_sec = '未填写';
-                                                            }
-                                                            tpl +=
-                                                                '<li class="clearfix item">' +
-                                                                '<span class="man-sec">' + man_sec + '</span>' +
-                                                                '<span class="man-phone">' + ul_list[e].phone + '</span>' +
-                                                                '<span class="man-nickname">' + ul_list[e].nickname + '</span>' +
-                                                                '<i data-udid = ' + ul_list[e].udid + ' class="layui-icon fr">&#xe616;</i>' +
-                                                                '</li>';
-                                                        }
-                                                    });
-                                                    (flag == 1 ? tpl = '<li style="text-align: center; border: none; padding-top: 40px;" class="clearfix">没有搜索到相关信息</li>' : tpl);
-                                                    $('.man-list').html(tpl);
-                                                } else {
-                                                    $('.man-list').html(
-                                                        '<li style="text-align: center; border: none; padding-top: 40px;" class="clearfix">没有搜索到相关信息</li>'
-                                                    );
-                                                }
-                                            }
-
-                                        } catch (err) {
-                                            console.log(err);
-                                        }
-                                    }
-                                },
-                                error: function (e) {
-                                    console.log("error: " + e.statusText)
-                                }
-                            });
-                            return jquerAjax;
-                        }
-
-                        if (req != null) {
-                            req.abort();
-                            req = search_req(sear_keywords);
-
-
-                        } else {
-                            req = search_req(sear_keywords)
-                        }
-                    });
-                    input_el.focus().val(val_search);
-                    input_el.trigger('input');
-                    input_el.trigger('propertychange');
-                    btn_modify_el[0].onclick = function () {
-                        var li_choosed = $('.man-list').find('.layui-icon.active');
-                        var choosed_arr = [];
-                        $.each(li_choosed, function (i) {
-                            const udid = $(li_choosed[i]).attr('data-udid');
-                            choosed_arr.push(udid);
-                        });
-
-                        var staff_li_el = $('#staff-company li');
-                        $.each(staff_li_el, function (e) {
-                            const udid = $(this).attr('data-udid');
-                            if ($.inArray(String(udid), choosed_arr) >= 0) {
-                                $(staff_li_el[e]).addClass('active');
+                var li_str = '';
+                var pic_cover_el = $('.pic-cd');
+                var bid_def = pic_cover_el.attr('data-bid');
+                $.each(backdrop,function(e){
+                    var li_class = '';
+                    if(bid_def==backdrop[e].bid){
+                        li_class = 'active';
+                    }
+                    li_str += '<li class="'+li_class+'" data-src="'+backdrop[e].image+'" data-status="'+backdrop[e].status+'" data-bid="'+backdrop[e].bid+'" ><img src="'+backdrop[e].image+'" alt=""> <i class="layui-icon">&#xe616;</i></li>';
+                });
+                layer.open({
+                    type: 1,
+                    title: '选择图片',
+                    resize: false,
+                    shadeClose: false,
+                    close: false,
+                    area: ['510px', '600px'],
+                    content:
+                    '<div id="pic-cover-pop" class="layui-tab">' +
+                    '<ul class="layui-tab-title">' +
+                    '<li class="layui-this">默认图库</li>' +
+                    '<li>本地上传</li>' +
+                    '</ul>' +
+                    '<div class="layui-tab-content">' +
+                    '<div class="layui-tab-item layui-show">' +
+                    '<ul class="pic-cover-wrap clearfix">' +
+                    li_str +
+                    '</ul>' +
+                    '<div class="cover-btn-wrap clearfix" >' +
+                    '<span class="fr layui-btn layui-btn-primary" onclick="layer.closeAll()">取消</span>' +
+                    '<span class="fr layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">确定</span>' +
+                    '</div>' +
+                    '</div>' +
+                    '<div class="layui-tab-item">' +
+                    '<a href="javascript:void(0);" id="choose_btn_wrap" class="ucb-wrap" style="float: left; "><i class="icon iconfont icon-lianjie"></i>选择图片' +
+                    '<input id="choose_btn" class="ucb-input" multiple="multiple"  type="file" accept="image/jpg,image/jpeg,image/png">' +
+                    '</a>' +
+                    '<div class="pic-wrap">' +
+                    '</div>' +
+                    '<div class="cover-btn-wrap clearfix" >' +
+                    '<span class="fr layui-btn layui-btn-primary" onclick="layer.closeAll()">取消</span>' +
+                    '<span class="fr layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">确定</span>' +
+                    '</div>' +
+                    '</div>' +
+                    '</div>' +
+                    '</div>',
+                    success: function (layero, index) {
+                        var btn_modify_el = $('#live-pw-wrap .btn-modify');
+                        var li_el = $('.pic-cover-wrap li');
+                        li_el.hover(function () {
+                            if (!$(this).hasClass('active')) {
+                                $(this).find('.layui-icon').stop().fadeIn();
+                            }
+                        }, function () {
+                            if (!$(this).hasClass('active')) {
+                                $(this).find('.layui-icon').hide();
                             }
                         });
-                        layer.closeAll();
+                        li_el.on('click', function () {
+                            $(this).addClass('active').siblings('li').removeClass('active').find('.layui-icon').hide();
+                        });
+                        $('.btn-modify').eq(0).on('click',function(){
+                            var li_active = $('.pic-cover-wrap').children('li.active');
+                            var bid_cur = li_active.attr('data-bid');
+                            pic_cover_el.attr({'data-bid':bid_cur,'src':li_active.attr('data-src')});
+                            layer.closeAll();
+                        });
+                        $('#choose_btn').off('change').on('change',function(){
+                            var file_arr = $("#choose_btn")[0].files[0];
 
-                    };
+                            if (file_arr.length == 0) {
+                                //没有选择图片
+                                return false;
+                            }
+                            var file_form = new FormData();
+                            file_form.append('img', file_arr);    //单独传一个图片
+
+                            // var file_form = new FormData($('#user-pic-form')[0]); //提交表单所有数据
+
+                            $.ajax({
+                                type: "post",
+                                url: "/about/upload",
+                                data: file_form,
+                                processData: false,
+                                contentType: false,
+                                async: true,
+                                datatype: "JSON",
+                                success: function (obj) {
+                                    var data = $.parseJSON(obj);
+                                    console.log(data);
+                                    if (data.code != 200) {
+                                        layer.msg(data.data.message, {icon: 2, anim: 6, time: 2 * 1000});
+                                        return false;
+                                    } else {
+                                        file_form = null;
+                                        $('.pic-wrap').html('<img data-path="'+data.data.path+'"  data-file="'+data.data.file+'"  src="'+img_src+data.data.path+data.data.file+'" alt="">');
+                                    }
+                                },
+                                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                    console.log(XMLHttpRequest.readyState);
+                                }
+                            })
+                        });
+
+                        $('.btn-modify').eq(1).on('click',function(){
+                            if($('.pic-wrap').html()!=''){
+                                var img_local = $('.pic-wrap').children('img');
+
+                                var param = {
+                                    url:'Backdrop/add',
+                                    data:{
+                                        file:img_local.attr('data-file'),
+                                        path:img_local.attr('data-path'),
+                                        status:2
+                                    }
+                                };
+                                function successFun(data){
+                                    if(data.code==200){
+                                        console.log(data);
+                                        pic_cover_el.attr({'data-bid':data.data.bid,'src':img_local.attr('src')});
+                                        layer.closeAll();
+                                    }else {
+                                        layer.msg(data.data.message, {icon: 2, anim: 6, time: 2 * 1000});
+                                    }
+                                }
+                                $.JsonRpc(param,successFun);
+                            }else {
+                                layer.msg('请先选择图片！', {icon: 2, anim: 6, time: 2 * 1000});
+                            }
+
+                        });
+
+                    }
+                });
+            });
+            // pic_cbtn.trigger('click');
+            pic_cbtn = null;
+        })();
+
+        //搜索员工并且添加
+        (function(){
+            function openSearchLayer(val_search) {
+                layer.open({
+                    type: 1,
+                    title: '搜索员工',
+                    resize: false,
+                    shadeClose: false,
+                    close: false,
+                    area: ['520px', '600px'],
+                    content:
+                    '<div id="man-search-wrap" class="layui-tab">' +
+
+                    '<form id="add_search_form" action="" class="clearfix" onsubmit="return false;">' +
+                    '<input class="secrch_key fl" type="search" value="" maxlength="16" name="search" autocomplete="off" id="J_search" placeholder="搜索" value="">' +
+                    '<input type="submit" class="submit fr" value="">' +
+                    '</form>' +
+                    '<ul class="man-list">' +
+                    '<li class="clearfix">' +
+                    '<span class="man-info">12134545 测试测试测试 哈哈</span>' +
+                    '<i class="layui-icon fr">&#xe616;</i>' +
+                    '</li>' +
+                    '<li class="clearfix">' +
+                    '<span class="man-info">12134545 测试测试测试 哈哈</span>' +
+                    '<i class="layui-icon fr">&#xe616;</i>' +
+                    '</li>' +
+                    '</ul>' +
+                    '<div class="cover-btn-wrap clearfix" style="margin-top: 6px;">' +
+                    '<span class="fr layui-btn layui-btn-primary" onclick="layer.closeAll();">取消</span>' +
+                    '<span class="fr layui-btn layui-btn-normal btn-modify" style="margin-right: 10px;">确定</span>' +
+                    '</div>' +
+                    '</div>',
+                    success: function (layero, index) {
+                        var btn_modify_el = $('#man-search-wrap .btn-modify');
+                        var ul_el = $('.man-list');
+                        ul_el.on('click', 'li', function () {
+                            const i_el = $(this).find('i');
+                            if (i_el.hasClass('active')) {
+                                i_el.removeClass('active');
+                            } else {
+                                i_el.addClass('active');
+                            }
+                        });
+                        ul_el = null;
+                        const input_el = $('.secrch_key');
+                        var req = null;
+                        input_el.bind('input propertychange', function () {
+                            var sear_keywords = $(this).val();
+                            function search_req(param) {
+                                var staff_choose = $('#staff-company li.active');
+                                var staff_coose_array = [];
+                                $.each(staff_choose, function (e) {
+                                    staff_coose_array.push($(staff_choose[e]).attr('data-udid'));
+                                });
+                                var jquerAjax = $.ajax({
+                                    type: "post",
+                                    url: '/Prior/search',
+                                    datatype: "JSON",
+                                    data: {
+                                        keywords: param
+                                    },
+                                    async: true,
+                                    success: function (obj) {
+                                        if (typeof(obj) == "object") {
+                                            successFunc(obj);
+                                            //    更新搜索出来的列表
+                                        } else {
+                                            try {
+                                                //window.location.href = urll;
+                                                var response = $.parseJSON(obj);
+                                                var re_code = response.code;
+                                                if (re_code == 300) {
+                                                    //清除浏览器缓存数据 跳转登录页面，
+                                                    /*$.cookie("delete", {
+                                                        name: 'login'
+                                                    });
+                                                    var login_flag = $.cookie("exist", {
+                                                        name: 'login_flag'
+                                                    });
+                                                    if(login_flag){
+                                                        $.cookie("delete", {
+                                                            name: 'login_flag'
+                                                        });
+                                                    }
+                                                    localStorage.clear();*/
+                                                    window.location.href = "../../view/index.html";
+                                                    return false;
+                                                } else if (re_code == 400) {
+                                                    layer.msg(response.data.message, {
+                                                        icon: 2,
+                                                        anim: 6,
+                                                        time: 2 * 1000
+                                                    });
+                                                } else if (re_code == 500) {
+                                                    layer.msg('服务器错误，请刷新重试！', {icon: 2, anim: 6, time: 2 * 1000});
+                                                    return false;
+                                                } else if (re_code == 200) {
+                                                    if (response.data.count > 0) {
+                                                        var ul_list = response.data.lists;
+                                                        var tpl = '<li class="clearfix title">' +
+                                                            '<span class="man-sec">部门</span>' + '<span class="man-phone">手机</span>' + '<span class="man-nickname">昵称</span>' +
+                                                            '</li>';
+
+                                                        var flag = 1;
+                                                        $.each(ul_list, function (e) {
+                                                            if ($.inArray(String(ul_list[e].udid), staff_coose_array) < 0) {
+                                                                flag = 2;
+                                                                var man_sec = ul_list[e].section;
+                                                                if (man_sec == '') {
+                                                                    man_sec = '未填写';
+                                                                }
+                                                                tpl +=
+                                                                    '<li class="clearfix item">' +
+                                                                    '<span class="man-sec">' + man_sec + '</span>' +
+                                                                    '<span class="man-phone">' + ul_list[e].phone + '</span>' +
+                                                                    '<span class="man-nickname">' + ul_list[e].nickname + '</span>' +
+                                                                    '<i data-udid = ' + ul_list[e].udid + ' class="layui-icon fr">&#xe616;</i>' +
+                                                                    '</li>';
+                                                            }
+                                                        });
+                                                        (flag == 1 ? tpl = '<li style="text-align: center; border: none; padding-top: 40px;" class="clearfix">没有搜索到相关信息</li>' : tpl);
+                                                        $('.man-list').html(tpl);
+                                                    } else {
+                                                        $('.man-list').html(
+                                                            '<li style="text-align: center; border: none; padding-top: 40px;" class="clearfix">没有搜索到相关信息</li>'
+                                                        );
+                                                    }
+                                                }
+
+                                            } catch (err) {
+                                                console.log(err);
+                                            }
+                                        }
+                                    },
+                                    error: function (e) {
+                                        console.log("error: " + e.statusText)
+                                    }
+                                });
+                                return jquerAjax;
+                            }
+
+                            if (req != null) {
+                                req.abort();
+                                req = search_req(sear_keywords);
 
 
+                            } else {
+                                req = search_req(sear_keywords)
+                            }
+                        });
+                        input_el.focus().val(val_search);
+                        input_el.trigger('input');
+                        input_el.trigger('propertychange');
+                        btn_modify_el[0].onclick = function () {
+                            var li_choosed = $('.man-list').find('.layui-icon.active');
+                            var choosed_arr = [];
+                            $.each(li_choosed, function (i) {
+                                const udid = $(li_choosed[i]).attr('data-udid');
+                                choosed_arr.push(udid);
+                            });
+
+                            var staff_li_el = $('#staff-company li');
+                            $.each(staff_li_el, function (e) {
+                                const udid = $(this).attr('data-udid');
+                                if ($.inArray(String(udid), choosed_arr) >= 0) {
+                                    $(staff_li_el[e]).addClass('active');
+                                }
+                            });
+                            layer.closeAll();
+
+                        };
+
+
+                    }
+                });
+            }
+            var input_se_el = $('.ser-input');
+            var ser_sub = $('#search_submit');
+            input_se_el.bind('input propertychange', function () {
+                if ($(this).val()) {
+                    $(this).blur();
+                    var val_search = $(this).val();
+                    $(this).val('');
+                    openSearchLayer(val_search);
                 }
             });
-        }
-
-        var input_se_el = $('.ser-input');
-        var ser_sub = $('#search_submit');
-
-        input_se_el.bind('input propertychange', function () {
-            if ($(this).val()) {
-                $(this).blur();
-                var val_search = $(this).val();
-                $(this).val('');
-                openSearchLayer(val_search);
-            }
-        });
-        ser_sub.on('click', function () {
-            var val_search = $('.ser-input').val();
-            if (val_search) {
-                $(this).blur();
-                openSearchLayer(val_search);
-                $(this).val('');
-            } else if (val_search == '') {
-                layer.msg('搜索内容不能为空！', {icon: 2, anim: 6, time: 2 * 1000});
-            }
-        });
-        input_se_el = null;
-        ser_sub = null;
-
-
+            ser_sub.on('click', function () {
+                var val_search = $('.ser-input').val();
+                if (val_search) {
+                    $(this).blur();
+                    openSearchLayer(val_search);
+                    $(this).val('');
+                } else if (val_search == '') {
+                    layer.msg('搜索内容不能为空！', {icon: 2, anim: 6, time: 2 * 1000});
+                }
+            });
+            input_se_el = null;
+            ser_sub = null;
+        })();
     });
-
-})
+});

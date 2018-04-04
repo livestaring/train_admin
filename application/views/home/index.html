@@ -110,9 +110,7 @@
 <?php endif;?>
 
 
-<?php foreach($group['lists'] as $v):?>
-<a href="/Course/group?gid=<?=$v['gid']?>"><img src="<?=$v['image']?>" title="<?=$v['name']?>" width="32"> </a>
-<?php endforeach;?>
+
 
 
 <!--列表部分-->
@@ -262,6 +260,17 @@
 
     </div>
     <div class="right-box">
+        <h1><span>培训分类</span></h1>
+        <hr>
+
+        <ul class="course-sort clearfix">
+            <?php foreach($group['lists'] as $v):?>
+            <li class="fl"  style="width: 25%;"><a href="/Course/group?gid=<?=$v['gid']?>"><img src="<?=$v['image']?>" title="<?=$v['name']?>" width="32"> <br/><span><?=$v['name']?></span></a></li>
+            <?php endforeach;?>
+
+        </ul>
+
+
         <h1><span>优秀学员</span><b class="fr">2018年度总榜</b></h1>
         <hr>
         <div class="scroll-common-wrap">
