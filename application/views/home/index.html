@@ -108,6 +108,13 @@
     </div>
 </div>
 <?php endif;?>
+
+
+<?php foreach($group['lists'] as $v):?>
+<a href="/Course/group?gid=<?=$v['gid']?>"><img src="<?=$v['image']?>" title="<?=$v['name']?>" width="32"> </a>
+<?php endforeach;?>
+
+
 <!--列表部分-->
 <div class="home-bot-wrap main-content">
     <div class="left-box">
@@ -272,6 +279,7 @@
         </div>
 
     </div>
+
 </div>
 <?php include COMMON_PATH.'/index/footer.html' ?>
 <script src="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.js"></script>
