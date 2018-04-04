@@ -20,7 +20,7 @@
                             <?php foreach($meeting['lists'] as $v):?>
                             <?php if($v['status'] == 9):?>
                             <!--回放-->
-                            <li class="fl" data-llid="<?=$v['llid']?>"data-pw="<?=$v['password']?>"  data-href="/Course/back?llid=<?=$v['llid']?>">
+                            <li class="fl" data-llid="<?=$v['mid']?>"data-pw="<?=$v['password']?>"  data-href="/Meeting/back?mid=<?=$v['mid']?>">
                                 <a href="javascript:void(0);">
                                     <div class="pic-wrap">
                                         <img src="<?=$v['limage']?>" onerror = "iService.imgNoFind(this)">

@@ -137,7 +137,7 @@ class UserModel
             ->field('
             ll.id as llid,
             ll.name,
-            ll.password,
+            ifnull(ll.password,"0") as password,
             ll.viewing,
             ll.status,
             left(ifnull(v.play_time, "0000-00-00 00:00:00"),10) as play_time,
@@ -165,6 +165,7 @@ class UserModel
             ->field('
             m.id as mid,
             m.name,
+            ifnull(m.password,"0") as password,
             m.viewing,
             m.status,
             left(ifnull(v.play_time, "0000-00-00 00:00:00"),10) as play_time,
