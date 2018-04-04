@@ -261,7 +261,7 @@ class PriorModel
         return$msg;
     }
 
-    public function listsAction($user,$content = [])
+    public function usersAction($user,$content = [])
     {
         if(empty($content['keywords'])){
             $where['fid']=$user['fid'];

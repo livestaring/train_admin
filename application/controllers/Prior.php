@@ -59,7 +59,7 @@ class PriorController extends Controller
 
     public function addAction()
     {
-        $users = $this->prior->listsAction($this->authentication['data']);
+        $users = $this->prior->usersAction($this->authentication['data']);
         $this->getView()->assign("users", $users);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("title", '添加');
@@ -136,7 +136,7 @@ class PriorController extends Controller
     {
         $llid=$this->getRequest()->get("llid");
         $prior = $this->prior->editAction($llid,$this->authentication['data']);
-        $users = $this->prior->listsAction($this->authentication['data']);
+        $users = $this->prior->usersAction($this->authentication['data']);
         $this->getView()->assign("users", $users);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("prior", $prior);
@@ -253,7 +253,7 @@ class PriorController extends Controller
                 'keywords.max' => '搜索内容不可超过16个字符',
             ]);
             if ($validate->check($content)) {
-                $data = $this->prior->listsAction($this->authentication['data'],$content);
+                $data = $this->prior->usersAction($this->authentication['data'],$content);
                 $code = 200;
             }else{
                 $code = 400;
