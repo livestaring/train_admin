@@ -306,15 +306,4 @@ class PriorModel
         $data['message'] = '短信已下发';
         return $data;
     }
-
-    public function backdropAction($user)
-    {
-        $where['fid']=$user['fid'];
-        $where['status']=1;
-        return Db::name('backdrop')
-            ->field('id as bid,image')
-            ->where($where)
-            ->order('id desc')
-            ->select();
-    }
 }

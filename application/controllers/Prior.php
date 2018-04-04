@@ -19,6 +19,7 @@ class PriorController extends Controller
             exit;
         }
         $this->prior = new PriorModel();
+        $this->backdrop = new BackdropModel();
         $this->getView()->assign("user", $this->authentication['data']);
         $this->group = new GroupModel();
         $group = $this->group->listsAction($this->authentication['data']);
@@ -60,9 +61,9 @@ class PriorController extends Controller
     public function addAction()
     {
         $users = $this->prior->usersAction($this->authentication['data']);
-        $backdrop = $this->prior->backdropAction($this->authentication['data']);
+        $backdrop = $this->backdrop->listsAction($this->authentication['data']);
         $this->getView()->assign("users", $users);
-        $this->getView()->assign("backdrop", $backdrop);
+        $this->getView()->assign("backdrop", $backdrop['lists']);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("title", '添加');
     }
@@ -73,6 +74,7 @@ class PriorController extends Controller
             $content = $this->getRequest()->getPost();
             $validate = new Validate([
                 'gid' => 'require|number|egt:1|exist:group,id',
+                'bid' => 'require|number|egt:1|exist:backdrop,id',
                 'name' => 'require|chsSymbol|min:2|max:16',
                 'date' => 'require|date|after:-1day',
                 'start_time' => 'require|dateFormat:H:i:s',
@@ -88,6 +90,10 @@ class PriorController extends Controller
                 'gid.number' => '分组ID只能是数字',
                 'gid.egt' => '分组ID错误',
                 'gid.exist' => '分组ID不存在',
+                'bid.require' => '图片ID不能为空',
+                'bid.number' => '图片ID只能是数字',
+                'bid.egt' => '图片ID错误',
+                'bid.exist' => '图片ID不存在',
                 'name.require' => '课程名称不能为空',
                 'name.chsSymbol' => '课程名称只允许汉字、字母、数字和全角标点符号',
                 'name.min' => '课程名称不能小于2个字符',
@@ -139,7 +145,9 @@ class PriorController extends Controller
         $llid=$this->getRequest()->get("llid");
         $prior = $this->prior->editAction($llid,$this->authentication['data']);
         $users = $this->prior->usersAction($this->authentication['data']);
+        $backdrop = $this->backdrop->listsAction($this->authentication['data']);
         $this->getView()->assign("users", $users);
+        $this->getView()->assign("backdrop", $backdrop['lists']);
         $this->getView()->assign("imgPath", HTTP_WEB.VERSION_LIVESTAR.'/Default/');
         $this->getView()->assign("prior", $prior);
         $this->getView()->assign("title", '修改');
@@ -152,6 +160,7 @@ class PriorController extends Controller
             $validate = new Validate([
                 'llid' => 'require|number|egt:1|exist:live_list,id',
                 'gid' => 'require|number|egt:1|exist:group,id',
+                'bid' => 'require|number|egt:1|exist:backdrop,id',
                 'name' => 'require|chsSymbol|min:2|max:16',
                 'date' => 'require|date|after:-1day',
                 'start_time' => 'require|dateFormat:H:i:s',
@@ -170,6 +179,10 @@ class PriorController extends Controller
                 'gid.number' => '分组ID只能是数字',
                 'gid.egt' => '分组ID错误',
                 'gid.exist' => '分组ID不存在',
+                'bid.require' => '图片ID不能为空',
+                'bid.number' => '图片ID只能是数字',
+                'bid.egt' => '图片ID错误',
+                'bid.exist' => '图片ID不存在',
                 'name.require' => '课程名称不能为空',
                 'name.chsSymbol' => '课程名称只允许汉字、字母、数字和全角标点符号',
                 'name.min' => '课程名称不能小于2个字符',
