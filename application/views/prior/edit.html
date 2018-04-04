@@ -29,7 +29,7 @@
         <div class="right-box fr">
             <div class="clearfix item-wrap">
                 <b>课程名称：<input type="hidden" value="<?=$prior['live']['llid']?>" name="llid"></b>
-                <div class="layui-block item"><input class="layui-input" name="name" type="text"
+                <div class="layui-block item"><input class="layui-input" name="gid" type="text"
                                                      value="<?=$prior['live']['name']?>" placeholder="培训名称"></div>
             </div>
             <div class="clearfix item-wrap">
@@ -121,6 +121,18 @@
                 </div>
 
             </div>
+
+            <div class="clearfix item-wrap">
+                <b>课程封面：</b>
+                <div class="layui-block item pic-cd-wrap" style="margin-top: 0;">
+                    <span class="cover-choose">
+                        <i class="icon iconfont icon-lianjie"></i>封面选择
+                    </span>
+                    <img class="pic-cd" src="" alt="">
+                </div>
+            </div>
+
+
             <div class="clearfix item-wrap">
                 <b>课后考卷：</b>
                 <div class="layui-block item">

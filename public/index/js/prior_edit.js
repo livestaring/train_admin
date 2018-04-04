@@ -3,18 +3,15 @@ $(function () {
         prior_type = type_el.val(), //1代表add 2代表edit
         data_start = type_el.attr('data-start'),
         time_start = type_el.attr('data-timestart'),
-        time_end = type_el.attr('data-timeend')
-
-
-
-    ;
-
+        time_end = type_el.attr('data-timeend');
     var time_cur = String(iService.CurentTime()).split(' ');
     if(prior_type==1){
         data_start = time_cur[0];
         time_start = time_cur[1].slice(0,5);
         time_end = iService.AddTimeUtil(new Date(),30).slice(0,5);
     }
+
+
 
     layui.use(['element', 'layer', 'form', 'laypage', 'laydate'], function () {
         var layer = layui.layer //获得layer模块
