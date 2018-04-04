@@ -1162,6 +1162,9 @@ form.staff-select input{
     padding: 20px 20px 20px;
     margin: 0 auto;
 }
+.pt-wrap{
+
+}
 .pt-wrap .left-box{
     width: 216px;
     height: 823px;
@@ -2339,6 +2342,7 @@ form.pr-main-content .left-box .s-check-wrap{
     margin-left:20px;
     cursor: pointer;
 }
+
 .prior-list-wrap li span,.prior-list-wrap li .iconfont{
     vertical-align: middle;
 }
@@ -2383,6 +2387,7 @@ i.loopNone{
 }
 .icon-binkaobei{
     cursor: pointer;
+    margin-left: 10px;
 }
 
 .middle-content{
