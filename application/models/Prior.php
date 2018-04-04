@@ -311,13 +311,10 @@ class PriorModel
     {
         $where['fid']=$user['fid'];
         $where['status']=1;
-        $data['lists'] = Db::name('backdrop')
+        return Db::name('backdrop')
             ->field('id as bid,image')
             ->where($where)
             ->order('id desc')
             ->select();
-
-        $data['count'] = count($data['lists']);
-        return $data;
     }
 }
