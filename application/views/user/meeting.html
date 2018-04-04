@@ -16,10 +16,60 @@
                 </ul>
                 <div class="layui-tab-content" style="padding: 10px 0;">
                     <div class="layui-tab-item layui-show">
-
+                        <ul class="live-list-wrap clearfix">
+                            <?php foreach($meeting['lists'] as $v):?>
+                            <?php if($v['status'] == 9):?>
+                            <!--回放-->
+                            <li class="fl" data-llid="<?=$v['llid']?>"data-pw="<?=$v['password']?>"  data-href="/Course/back?llid=<?=$v['llid']?>">
+                                <a href="javascript:void(0);">
+                                    <div class="pic-wrap">
+                                        <img src="<?=$v['limage']?>" onerror = "iService.imgNoFind(this)">
+                                        <p class="bot-description">
+                                            <span class="fl">时长：<?=$v['play']?></span>
+                                            <span class="fr"><?=$v['play_time']?></span>
+                                        </p>
+                                        <div class="opacity-wrap">
+                                            <i class="icon-play"></i>
+                                        </div>
+                                    </div>
+                                    <div class="font-wrap">
+                                        <p><?=$v['name']?></p>
+                                        <p>
+                                            讲师：<?=$v['nickname']?>
+                                            <span class="fr thumbs-num"><i class="am-icon-user"></i>&nbsp;<?=$v['viewing']?></span>
+                                        </p>
+                                    </div>
+                                </a>
+                            </li>
+                            <?php else:?>
+                            <!--转码中-->
+                            <li class="fl">
+                                <div class="pic-wrap">
+                                    <img src="<?=$v['bimage']?>" onerror = "iService.imgNoFind(this)">
+                                    <p class="bot-description">
+                                        <span class="fl">时长：<?=$v['play']?></span>
+                                        <span class="fr"><?=$v['play_time']?></span>
+                                    </p>
+                                    <div class="opacity-wrap">
+                                        <i class="icon-play"></i>
+                                    </div>
+                                </div>
+                                <div class="font-wrap">
+                                    <p><?=$v['name']?></p>
+                                    <p>
+                                        讲师：<?=$v['nickname']?>
+                                        <span class="fr thumbs-num"><i class="am-icon-user"></i>&nbsp;<?=$v['viewing']?></span>
+                                    </p>
+                                </div>
+                            </li>
+                            <?php endif;?>
+                            <?php endforeach;?>
+                        </ul>
                     </div>
                 </div>
-                <div data-page-total="<?=$wait['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
+                删除地址/user/delMeeting
+                需要参数mid
+                <div data-page-total="<?=$meeting['count']?>" data-page-per="<?=PAGE_NUMBER?>"  id="live-page-wrap"></div>
             </div>
         </div>
     </div>

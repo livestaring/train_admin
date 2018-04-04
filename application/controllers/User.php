@@ -33,13 +33,90 @@ class UserController extends Controller
 
     public function liveAction()
     {
-            $this->getView()->assign("title", '我的视频');
+        $page=$this->getRequest()->get("page");
+        $live = $this->user->liveAction($this->authentication['data'],$page);
+        $this->getView()->assign("live", $live);
+        $this->getView()->assign("title", '视频');
 
     }
+
+    public function delLiveAction()
+    {
+        if($this->getRequest()->isPost()){
+            $content = $this->getRequest()->getPost();
+            $validate = new Validate([
+                'llid' => 'require|number|egt:1|exist:live_list,id',
+            ]);
+            $validate->message([
+                'llid.require' => '培训不能为空',
+                'llid.number' => '培训类型错误',
+                'llid.egt' => '培训错误',
+                'llid.exist' => '培训不存在',
+            ]);
+            if ($validate->check($content)) {
+                $llid = $content['llid'];
+                $meeting = new MeetingModel();
+                if($meeting->delLiveAction($this->authentication['data'],$llid)){
+                    $code = 200;
+                    $data['message'] = '会议删除成功';
+                }else{
+                    $code = 400;
+                    $data['message'] = '会议删除失败';
+                }
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $this->getRequest()->getRequest();
+        }
+        $this->returnApi($data,$code,$content);
+    }
+
     public function meetingAction()
     {
-            $this->getView()->assign("title", '我的视频');
+        $page=$this->getRequest()->get("page");
+        $meeting = $this->user->meetingAction($this->authentication['data'],$page);
+        $this->getView()->assign("meeting", $meeting);
+        $this->getView()->assign("title", '会议');
 
+    }
+
+    public function delMeetingAction()
+    {
+        if($this->getRequest()->isPost()){
+            $content = $this->getRequest()->getPost();
+            $validate = new Validate([
+                'mid' => 'require|number|egt:1|exist:meeting,id',
+            ]);
+            $validate->message([
+                'mid.require' => '培训不能为空',
+                'mid.number' => '培训类型错误',
+                'mid.egt' => '培训错误',
+                'mid.exist' => '培训不存在',
+            ]);
+            if ($validate->check($content)) {
+                $mid = $content['mid'];
+                $meeting = new MeetingModel();
+                if($meeting->delMeetingAction($this->authentication['data'],$mid)){
+                    $code = 200;
+                    $data['message'] = '会议删除成功';
+                }else{
+                    $code = 400;
+                    $data['message'] = '会议删除失败';
+                }
+            }else{
+                $code = 400;
+                $data['message'] = $validate->getError();
+            }
+        }else{
+            $code = 500;
+            $data['message'] = '请求错误';
+            $content = $this->getRequest()->getRequest();
+        }
+        $this->returnApi($data,$code,$content);
     }
 
     public function sitePostAction()

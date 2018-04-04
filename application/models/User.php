@@ -130,4 +130,90 @@ class UserModel
         $data['count'] = Db::name('order')->where('udid',$udid)->count();
         return $data;
     }
+
+    public function liveAction($user,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists'] = Db::name('live_list')
+            ->field('
+            ll.id as llid,
+            ll.name,
+            ll.password,
+            ll.viewing,
+            ll.status,
+            left(ifnull(v.play_time, "0000-00-00 00:00:00"),10) as play_time,
+            left(ifnull(v.play, "00:00:00"),5) as play,
+            ud.nickname,
+            ifnull(b.image,"") as bimage,
+            ifnull(v.image,"") as limage,
+            ifnull(v.turn, 2) as turn
+            ')->alias('ll')
+            ->join('users_detail ud','ll.udid = ud.id')
+            ->join('backdrop b','ll.bid = b.id','LEFT')
+            ->join('video v','ll.vid = v.id','LEFT')
+            ->where(['ll.fid'=>$user['fid'],'ll.udid'=>$user['id'],'ll.status'=>['in','7,8,9']])
+            ->page($page,$number)
+            ->order('turn asc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('live_list')->where(['fid'=>$user['fid'],'udid'=>$user['id'],'status'=>['in','7,8,9']])->count();
+        return $data;
+    }
+
+
+    public function meetingAction($user,$page,$number=PAGE_NUMBER)
+    {
+        $data['lists'] = Db::name('meeting')
+            ->field('
+            m.id as mid,
+            m.name,
+            m.viewing,
+            m.status,
+            left(ifnull(v.play_time, "0000-00-00 00:00:00"),10) as play_time,
+            left(ifnull(v.play, "00:00:00"),5) as play,
+            ud.nickname,
+            ifnull(b.image,"") as bimage,
+            ifnull(v.image,"") as limage,
+            ifnull(v.turn, 2) as turn
+            ')->alias('m')
+            ->join('users_detail ud','m.udid = ud.id')
+            ->join('backdrop b','m.bid = b.id','LEFT')
+            ->join('video v','m.vid = v.id','LEFT')
+            ->where(['m.fid'=>$user['fid'],'m.udid'=>$user['id'],'m.status'=>['in','7,8,9']])
+            ->page($page,$number)
+            ->order('turn asc')
+            ->select();
+        $data['page'] = $page;
+        $data['count'] = Db::name('meeting')->where(['fid'=>$user['fid'],'udid'=>$user['id'],'status'=>['in','7,8,9']])->count();
+        return $data;
+    }
+
+    public function delMeetingAction($user,$mid)
+    {
+        $where['id'] =$mid;
+        $where['fid'] =$user['fid'];
+        $where['udid'] =$user['id'];
+        $where['status'] =9;
+        $del = Db::name('meeting')->where($where)->update(['status'=>0]);
+        if($del){
+            $msg['message'] = '会议删除成功';
+        }else{
+            $msg['message'] = '会议删除失败';
+        }
+        return $msg;
+    }
+
+    public function delLiveAction($user,$llid)
+    {
+        $where['id'] =$llid;
+        $where['fid'] =$user['fid'];
+        $where['status'] =['in','1,3,9'];
+        $where['udid'] =$user['id'];
+        $del = Db::name('live_list')->where($where)->update(['status'=>0]);
+        if($del){
+            $msg['message'] = '课程删除成功';
+        }else{
+            $msg['message'] = '课程删除失败';
+        }
+        return$msg;
+    }
 }
