@@ -2024,6 +2024,12 @@ form.pr-main-content .right-box{
     margin: 0 6px;
 }
 
+#man-search-wrap ul.man-list li span.man-nickname{
+    display: inline-block; width: 80px; white-space: nowrap;overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
 #man-search-wrap ul.man-list i.layui-icon{
     font-size: 20px;
     color: #666;
@@ -2161,6 +2167,12 @@ form.pr-main-content .left-box .bot-title{
     cursor: pointer;
     background: #f5f5f5;
     border-bottom: 1px solid #ededed;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 4px;
+
+
 }
 /*.staff-member-wrap li:hover{
     background: #caf0e9;

@@ -173,6 +173,13 @@ var iService = function(){
         return String(time).slice(0,16).replace(/-/g,".").replace(/ /,"-");
     }
 
+    //时间加分钟
+    function AddTimeUtil(time,minute){
+        var new_time = new Date(time.setTime(time.getTime()+minute*60*1000));
+        var end_time = new_time.getHours()+':'+new_time.getMinutes()+':'+new_time.getSeconds();
+        return end_time;
+    }
+
     /**
      * 描述：将日期格式化
      * @author zhou zheng
@@ -374,7 +381,8 @@ var iService = function(){
         imgNoFind:imgNoFind,
         placehoder:placehoder,
         CurentTime:CurentTime,
-        showTiming:showTiming
+        showTiming:showTiming,
+        AddTimeUtil:AddTimeUtil
     }
 }();
 
