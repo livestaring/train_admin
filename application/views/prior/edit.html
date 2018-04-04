@@ -172,6 +172,17 @@
     </form>
 </div>
 
+//图片提交
+Backdrop/add
+参数
+file
+path
+status(请写2)
+//图片输出
+<?php foreach($backdrop as $v):?>
+<img src="<?=$v['image']?>" alt="<?=$v['bid']?>" width="128">
+<?php endforeach;?>
+
 <?php include COMMON_PATH.'/index/footer.html' ?>
 <script type="text/javascript" src="/index/js/prior_edit.js"></script>
 <script>
