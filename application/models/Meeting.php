@@ -6,6 +6,7 @@
  * Time: 11:12
  */
 
+
 class MeetingModel
 {
     public function liveListsAction($fid,$page,$number=PAGE_NUMBER)
@@ -37,6 +38,13 @@ class MeetingModel
                 ->find();
             $data['play'] = $play['play'];
         }
+
+        $where['mid'] = $data['mid'];
+        $where['status']=2;
+        $where['fid']=$data['fid'];
+        $mikes = Db::name('mike')->field('udid')->where($where)->select();
+        $data['mikes'] = $mikes;
+
         return $data;
     }
 
@@ -95,6 +103,18 @@ class MeetingModel
             $msg['message'] = '会议删除失败';
         }
         return $msg;
+    }
+
+
+    public function usersAction($udid,$mid)
+    {
+        $users = Db::name('users_detail')
+            ->field('ud.id as udid,ud.phone,ud.nickname,ud.section,ud.duties,ud.avatar,ifnull(m.status,0) as status')->alias('ud')
+            ->join('mike m','m.udid = ud.id AND mid = '.$mid,'LEFT')
+            ->where(['ud.id'=>['in',$udid],'m.status'=>['in','1,2']])
+            ->order('ud.nickname ASC')
+            ->select();
+        return $users;
     }
 }
 

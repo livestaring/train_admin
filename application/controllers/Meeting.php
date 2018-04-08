@@ -8,6 +8,7 @@
 
 Yaf_Loader::import(CONTROLLERS_PATH.'Controller.php');
 Yaf_Loader::import(EXTEND_PATH.'/qvideo/Videos.php');
+Yaf_Loader::import(EXTEND_PATH.'/qmessage/Messages.php');
 
 class MeetingController extends Controller
 {
@@ -51,6 +52,10 @@ class MeetingController extends Controller
         $video['avatar'] = $this->authentication['data']['avatar'];
         $video['tim'] = $this->authentication['tim'];
         $video['channel'] = $live['channel'];
+        $message = new Messages();
+        $info = $message->get_group_member_info([$live['channel']]);
+        $online = $this->onlineAction($mid,$info);
+        $this->getView()->assign("online", $online);
         $this->meeting->addWatchAction($mid,$this->authentication['data'],1);
         $this->getView()->assign("video", $video);
         $this->getView()->assign("live", $live);
@@ -155,5 +160,41 @@ class MeetingController extends Controller
             $content = $this->getRequest()->getRequest();
         }
         $this->returnApi($data,$code,$content);
+    }
+
+    private function onlineAction($mid,$info,$number=PAGE_NUMBER)
+    {
+        $user['lists'] = [];
+        $user['page'] = 0;
+        $user['count'] = 0;
+        if(!empty($info['MemberNum'])){
+            $users = $member = [];
+            $detail = false;
+            $i=$j=0;
+            foreach ($info['MemberList'] as$k=> $v){
+                if($v['Member_Account'] < 100000000){
+                    if($i>=$number){
+                        $j++;
+                        $i=0;
+                    }
+                    $udid[$j][] = $v['Member_Account'];
+                    $detail = true;
+                    $i++;
+                }else{
+                    $member[$k]['udid']=$v['Member_Account'];
+                    $member[$k]['nickname']='学员';
+                    $member[$k]['avatar']='http://train.img.livestaring.com/log.png';
+                }
+            }
+            if($detail){
+                foreach ($udid as $v){
+                    $user = $this->meeting->usersAction($v,$mid);
+                    $users = array_merge($users,$user);
+                }
+            }
+            $user['lists'] = array_merge($member,$users);
+            $user['count'] = $info['MemberNum'];
+        }
+        return $user;
     }
 }

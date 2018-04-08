@@ -79,29 +79,20 @@
                 <div class="layui-tab-item layui-show">
                     <div class="">
                         <ul class="online-list-wrap clearfix">
+                            <?php foreach($online['lists'] as $v):?>
                             <li class="clearfix">
-                                <img class="avatar" src="http://train.img.livestaring.com/v003/User/2017/12/dc1f65b6d91.jpg" onerror="iService.imgNoFind(this)">
+                                <img class="avatar" src="<?=$v['avatar']?>" onerror="iService.imgNoFind(this)">
                                 <div class="user-info">
-                                    <p>测试账号5</p>
-                                    <p>测试部 - 测谁谁死</p>
+                                    <p><?=$v['nickname']?></p>
+                                    <p><?=$v['section']?> - <?=$v['duties']?></p>
                                 </div>
+                                <?php if($v['status'] == 2):?>
                                 <span class="on-phone">连麦</span>
-                            </li>
-                            <li class="clearfix">
-                                <img class="avatar" src="http://train.img.livestaring.com/v003/User/2017/12/dc1f65b6d91.jpg" onerror="iService.imgNoFind(this)">
-                                <div class="user-info">
-                                    <p>测试账号5</p>
-                                    <p>测试部 - 测谁谁死</p>
-                                </div>
+                                <?php elseif($v['status'] == 1):?>
                                 <span class="wait-phone">麦序</span>
+                                <?php endif;?>
                             </li>
-                            <li class="clearfix">
-                                <img class="avatar" src="http://train.img.livestaring.com/v003/User/2017/12/dc1f65b6d91.jpg" onerror="iService.imgNoFind(this)">
-                                <div class="user-info">
-                                    <p>测试账号5</p>
-                                    <p>测试部 - 测谁谁死</p>
-                                </div>
-                            </li>
+                            <?php endforeach;?>
                         </ul>
                     </div>
                 </div>
@@ -110,6 +101,10 @@
         </div>
     </div>
 </div>
+低延迟推流
+第一个是主播
+<?=var_dump($video['allurl'])?>
+
 <?php include COMMON_PATH.'/index/footer.html' ?>
 <script src="/index/js/libs/scroll-bar/jquery.mCustomScrollbar.js"></script>
 <script type="text/javascript" src="/index/js/swiper/swiper.min.js"></script>
