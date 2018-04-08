@@ -8,7 +8,6 @@
 
 Yaf_Loader::import(CONTROLLERS_PATH.'Controller.php');
 Yaf_Loader::import(EXTEND_PATH.'/qvideo/Videos.php');
-Yaf_Loader::import(EXTEND_PATH.'/qlive/Lives.php');
 Yaf_Loader::import(EXTEND_PATH.'/qmessage/Messages.php');
 
 class MeetingController extends Controller
@@ -45,20 +44,6 @@ class MeetingController extends Controller
         $mid=$this->getRequest()->get("mid");
         $live = $this->meeting->liveAction($this->authentication['data'],$mid);
         if($live){
-            $lives = new Lives();
-            $time = strtotime(date('Y-m-d H:i'))+300;
-            $i = 0;
-            $allurl[$i]['url'] = $lives->rtmpLivePlay($live['channel'].'_m_'.$live['udid'], $time);//低延迟流
-            $allurl[$i]['udid'] = $live['udid'];
-            foreach ($live['mikes'] as $v){
-                if($live['udid'] != $v['udid']){
-                    $i++;
-                    $allurl[$i]['url'] = $lives->rtmpLivePlay($live['channel'].'_s_'.$v['udid'], $time);//低延迟流
-                    $allurl[$i]['udid'] = $v['udid'];
-                }
-            }
-            $video['allurl'] = $allurl;
-
             $videos = new Videos();
             $video['url'] = $videos->getPlayUrl($live['channel'].'_m_'.$live['udid']);
             $video['sdkAppID'] = $this->sdkAppID;
