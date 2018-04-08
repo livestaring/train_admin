@@ -55,13 +55,11 @@ class UserController extends Controller
             ]);
             if ($validate->check($content)) {
                 $llid = $content['llid'];
-                $meeting = new MeetingModel();
-                if($meeting->delLiveAction($this->authentication['data'],$llid)){
-                    $code = 200;
-                    $data['message'] = '会议删除成功';
-                }else{
-                    $code = 400;
-                    $data['message'] = '会议删除失败';
+                $code = 200;
+                $data = $this->user->delLiveAction($this->authentication['data'],$llid);
+                if(!empty($data['code'])){
+                    $code = $data['code'];
+                    unset($data['code']);
                 }
             }else{
                 $code = 400;
@@ -99,13 +97,11 @@ class UserController extends Controller
             ]);
             if ($validate->check($content)) {
                 $mid = $content['mid'];
-                $meeting = new MeetingModel();
-                if($meeting->delMeetingAction($this->authentication['data'],$mid)){
-                    $code = 200;
-                    $data['message'] = '会议删除成功';
-                }else{
-                    $code = 400;
-                    $data['message'] = '会议删除失败';
+                $code = 200;
+                $data = $this->user->delMeetingAction($this->authentication['data'],$mid);
+                if(!empty($data['code'])){
+                    $code = $data['code'];
+                    unset($data['code']);
                 }
             }else{
                 $code = 400;

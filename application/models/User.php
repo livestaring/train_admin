@@ -196,7 +196,8 @@ class UserModel
         if($del){
             $msg['message'] = '会议删除成功';
         }else{
-            $msg['message'] = '会议删除失败';
+            $msg['message'] = '回放生成中不可删除';
+            $msg['code'] = 400;
         }
         return $msg;
     }
@@ -205,13 +206,14 @@ class UserModel
     {
         $where['id'] =$llid;
         $where['fid'] =$user['fid'];
-        $where['status'] =['in','1,3,9'];
+        $where['status'] =9;
         $where['udid'] =$user['id'];
         $del = Db::name('live_list')->where($where)->update(['status'=>0]);
         if($del){
             $msg['message'] = '课程删除成功';
         }else{
-            $msg['message'] = '课程删除失败';
+            $msg['message'] = '回放生成中不可删除';
+            $msg['code'] = 400;
         }
         return$msg;
     }
