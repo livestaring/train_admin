@@ -85,8 +85,6 @@ class PriorModel
         if(!empty($data['path']) && !empty($data['file'])){
             $path = $data['path'];
             $file = $data['file'];
-            unset($data['path']);
-            unset($data['file']);
             if($path && $file) {
                 $path = json_decode($path,true);
                 $file = json_decode($file,true);
@@ -98,6 +96,8 @@ class PriorModel
                 }
             }
         }
+        unset($data['path']);
+        unset($data['file']);
         $data['annex'] = json_encode($filePath);
         unset($data['token']);
         $data['phone']='';
@@ -228,8 +228,6 @@ class PriorModel
         if(!empty($data['path']) && !empty($data['file'])){
             $path = $data['path'];
             $file = $data['file'];
-            unset($data['path']);
-            unset($data['file']);
             $path = json_decode($path,true);
             $file = json_decode($file,true);
             if(count($path) && count($file)){
@@ -238,6 +236,8 @@ class PriorModel
                 }
             }
         }
+        unset($data['path']);
+        unset($data['file']);
         $data['annex'] = json_encode(array_merge($filePath));
 
 
