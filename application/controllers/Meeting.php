@@ -94,17 +94,21 @@ class MeetingController extends Controller
     {
         $mid=$this->getRequest()->get("mid");
         $play = $this->meeting->backAction($this->authentication['data'],$mid);
-        $videos = new Videos();
-        $video['url'] = $videos->getVideoInfo($play['video']);
-        $video['sdkAppID'] = $this->sdkAppID;
-        $video['accountType'] = $this->accountType;
-        $video['nickname'] = $this->authentication['data']['nickname'];
-        $video['udid'] = $this->authentication['data']['id'];
-        $video['avatar'] = $this->authentication['data']['avatar'];
-        $video['tim'] = $this->authentication['tim'];
-        $video['channel'] = $play['channel'];
-        $this->meeting->addWatchAction($mid,$this->authentication['data'],9);
-        $this->getView()->assign("video", $video);
+        if($play){
+            $videos = new Videos();
+            $video['url'] = $videos->getVideoInfo($play['video']);
+            $video['sdkAppID'] = $this->sdkAppID;
+            $video['accountType'] = $this->accountType;
+            $video['nickname'] = $this->authentication['data']['nickname'];
+            $video['udid'] = $this->authentication['data']['id'];
+            $video['avatar'] = $this->authentication['data']['avatar'];
+            $video['tim'] = $this->authentication['tim'];
+            $video['channel'] = $play['channel'];
+            $this->meeting->addWatchAction($mid,$this->authentication['data'],9);
+            $this->getView()->assign("video", $video);
+        }else{
+            $this->redirect('/Meeting/livelists');
+        }
         $this->getView()->assign("play", $play);
         $this->getView()->assign("title", '回放');
     }

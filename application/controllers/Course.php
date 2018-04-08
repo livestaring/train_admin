@@ -98,6 +98,8 @@ class CourseController extends Controller
             $video['channel'] = $play['channel'];
             $this->course->addWatchAction($llid,$this->authentication['data'],9);
             $this->getView()->assign("video", $video);
+        }else{
+            $this->redirect('/Course/livelists');
         }
         $this->getView()->assign("play", $play);
         $this->getView()->assign("title", '回放');
