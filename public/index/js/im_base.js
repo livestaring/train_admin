@@ -574,10 +574,15 @@ function showMsg(msg) {
             scrollAuto($(".comments-wrap"));
 
             break;
-        case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFF:  //15下麦
+        case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_ON:  //15 小主播上麦 返回小主播地址
 
             break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_TRAFFIC_OUT:  //16 没流量退出房间
 
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_LIST:  //17 加入移除麦序
+
+            break;
 
         case webim.GROUP_MSG_SUB_TYPE.TIP:       //群提示消息
             contentSpan.innerHTML = "[群提示消息]" + convertMsgtoHtml(msg);

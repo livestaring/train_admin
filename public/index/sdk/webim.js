@@ -741,9 +741,11 @@ var webim = { // namespace object webim
         "MSG_OVER":12,     //志新结束
         "MSG_MIKE_OFFB":13,     //大主播下麦
         "MSG_MIKE_OFFM":14,     //小主播下麦
-        "MSG_MIKE_OFFS":15    //下麦
-/*
-        "COMMON": 0,//普通消息
+        "MSG_MIKE_ON":15,       //小主播上麦  返回小主播地址
+        "MSG_TRAFFIC_OUT":16,   //没流量退出房间  后台发送
+        "MSG_MIKE_LIST":17      //加入移除麦序
+
+        /*"COMMON": 0,//普通消息
         "LOVEMSG": 1,//点赞消息
         "TIP": 2,//提示消息
         "REDPACKET": 3//红包消息*/
