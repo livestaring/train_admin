@@ -694,7 +694,7 @@ $(function () {
                                 }
                             });
                             layer.closeAll();
-
+                            checkStaff();
                         };
 
 
