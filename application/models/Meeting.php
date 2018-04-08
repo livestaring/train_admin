@@ -37,11 +37,12 @@ class MeetingModel
                 ->where(['id' => $data['mid'], 'fid' => $user['fid']])
                 ->find();
             $data['play'] = $play['play'];
-        $where['mid'] = $data['mid'];
-        $where['status']=2;
-        $where['fid']=$data['fid'];
-        $mikes = Db::name('mike')->field('udid')->where($where)->select();
-        $data['mikes'] = $mikes;
+            
+            $where['mid'] = $data['mid'];
+            $where['status']=2;
+            $where['fid']=$data['fid'];
+            $mikes = Db::name('mike')->field('udid')->where($where)->select();
+            $data['mikes'] = $mikes;
         }
         return $data;
     }
