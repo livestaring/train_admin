@@ -44,36 +44,39 @@ class MeetingController extends Controller
     {
         $mid=$this->getRequest()->get("mid");
         $live = $this->meeting->liveAction($this->authentication['data'],$mid);
-
-        $lives = new Lives();
-        $time = strtotime(date('Y-m-d H:i'))+300;
-        $i = 0;
-        $allurl[$i]['url'] = $lives->rtmpLivePlay($live['channel'].'_m_'.$live['udid'], $time);//低延迟流
-        $allurl[$i]['udid'] = $live['udid'];
-        foreach ($live['mikes'] as $v){
-            if($live['udid'] != $v['udid']){
-                $i++;
-                $allurl[$i]['url'] = $lives->rtmpLivePlay($live['channel'].'_s_'.$v['udid'], $time);//低延迟流
-                $allurl[$i]['udid'] = $v['udid'];
+        if($live){
+            $lives = new Lives();
+            $time = strtotime(date('Y-m-d H:i'))+300;
+            $i = 0;
+            $allurl[$i]['url'] = $lives->rtmpLivePlay($live['channel'].'_m_'.$live['udid'], $time);//低延迟流
+            $allurl[$i]['udid'] = $live['udid'];
+            foreach ($live['mikes'] as $v){
+                if($live['udid'] != $v['udid']){
+                    $i++;
+                    $allurl[$i]['url'] = $lives->rtmpLivePlay($live['channel'].'_s_'.$v['udid'], $time);//低延迟流
+                    $allurl[$i]['udid'] = $v['udid'];
+                }
             }
-        }
-        $video['allurl'] = $allurl;
+            $video['allurl'] = $allurl;
 
-        $videos = new Videos();
-        $video['url'] = $videos->getPlayUrl($live['channel'].'_m_'.$live['udid']);
-        $video['sdkAppID'] = $this->sdkAppID;
-        $video['accountType'] = $this->accountType;
-        $video['nickname'] = $this->authentication['data']['nickname'];
-        $video['udid'] = $this->authentication['data']['id'];
-        $video['avatar'] = $this->authentication['data']['avatar'];
-        $video['tim'] = $this->authentication['tim'];
-        $video['channel'] = $live['channel'];
-        $message = new Messages();
-        $info = $message->get_group_member_info([$live['channel']]);
-        $online = $this->onlineAction($mid,$info);
-        $this->getView()->assign("online", $online);
-        $this->meeting->addWatchAction($mid,$this->authentication['data'],1);
-        $this->getView()->assign("video", $video);
+            $videos = new Videos();
+            $video['url'] = $videos->getPlayUrl($live['channel'].'_m_'.$live['udid']);
+            $video['sdkAppID'] = $this->sdkAppID;
+            $video['accountType'] = $this->accountType;
+            $video['nickname'] = $this->authentication['data']['nickname'];
+            $video['udid'] = $this->authentication['data']['id'];
+            $video['avatar'] = $this->authentication['data']['avatar'];
+            $video['tim'] = $this->authentication['tim'];
+            $video['channel'] = $live['channel'];
+            $message = new Messages();
+            $info = $message->get_group_member_info([$live['channel']]);
+            $online = $this->onlineAction($mid,$info);
+            $this->getView()->assign("online", $online);
+            $this->meeting->addWatchAction($mid,$this->authentication['data'],1);
+            $this->getView()->assign("video", $video);
+        }else{
+            $this->redirect('/Meeting/livelists');
+        }
         $this->getView()->assign("live", $live);
         $this->getView()->assign("title", '观看会议');
     }
