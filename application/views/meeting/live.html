@@ -59,17 +59,54 @@
             <div class="top">
                 <p>分享到微信：<a href="javascript:void(0)" class="am-icon-weixin"></a></p>
             </div>
-            <div class="comment-out-wrap">
-                <div class="comment-wrap scroll-common-wrap" style="height: 640px;">
-                    <ul class="comment-list-wrap clearfix">
 
-                    </ul>
+            <div class="layui-tab-content">
+                <!--聊天室-->
+                <div class="layui-tab-item layui-show">
+                    <div class="comment-out-wrap">
+                        <div class="comment-wrap scroll-common-wrap" style="height: 640px;">
+                            <ul class="comment-list-wrap clearfix">
+
+                            </ul>
+                        </div>
+                        <div class="comment-tool-wrap" style="bottom: 0;">
+                            <input placeholder="和大家一起讨论吧" id="send_msg_text" class="comment-input" type="text" />
+                            <i class="fr" id="btn-send">发送</i>
+                        </div>
+                    </div>
                 </div>
-                <div class="comment-tool-wrap" style="bottom: 0;">
-                    <input placeholder="和大家一起讨论吧" id="send_msg_text" class="comment-input" type="text" />
-                    <i class="fr" id="btn-send">发送</i>
+                <!--在线人员-->
+                <div class="layui-tab-item layui-show">
+                    <div class="">
+                        <ul class="online-list-wrap clearfix">
+                            <li class="clearfix">
+                                <img class="avatar" src="http://train.img.livestaring.com/v003/User/2017/12/dc1f65b6d91.jpg" onerror="iService.imgNoFind(this)">
+                                <div class="user-info">
+                                    <p>测试账号5</p>
+                                    <p>测试部 - 测谁谁死</p>
+                                </div>
+                                <span class="on-phone">连麦</span>
+                            </li>
+                            <li class="clearfix">
+                                <img class="avatar" src="http://train.img.livestaring.com/v003/User/2017/12/dc1f65b6d91.jpg" onerror="iService.imgNoFind(this)">
+                                <div class="user-info">
+                                    <p>测试账号5</p>
+                                    <p>测试部 - 测谁谁死</p>
+                                </div>
+                                <span class="wait-phone">麦序</span>
+                            </li>
+                            <li class="clearfix">
+                                <img class="avatar" src="http://train.img.livestaring.com/v003/User/2017/12/dc1f65b6d91.jpg" onerror="iService.imgNoFind(this)">
+                                <div class="user-info">
+                                    <p>测试账号5</p>
+                                    <p>测试部 - 测谁谁死</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
+
         </div>
     </div>
 </div>
