@@ -99,7 +99,7 @@ class CourseController extends Controller
             $this->course->addWatchAction($llid,$this->authentication['data'],9);
             $this->getView()->assign("video", $video);
         }else{
-            $this->redirect('/Course/livelists');
+            $this->redirect('/Course/backlists');
         }
         $this->getView()->assign("play", $play);
         $this->getView()->assign("title", '回放');

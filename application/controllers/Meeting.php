@@ -107,7 +107,7 @@ class MeetingController extends Controller
             $this->meeting->addWatchAction($mid,$this->authentication['data'],9);
             $this->getView()->assign("video", $video);
         }else{
-            $this->redirect('/Meeting/livelists');
+            $this->redirect('/Meeting/backlists');
         }
         $this->getView()->assign("play", $play);
         $this->getView()->assign("title", '回放');
