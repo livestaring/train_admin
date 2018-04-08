@@ -14,7 +14,7 @@ class MeetingModel
         $data['lists']  = Db::name('meeting')
             ->field('m.id as mid,m.name,left(m.play_time, 16) as play_time,if(m.password,1,0) as password,m.click,ud.nickname,ud.avatar')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
-            ->where(['m.fid'=>$fid,'m.status'=>1])
+            ->where(['m.fid'=>$fid,'m.status'=>2])
             ->page($page,$number)
             ->order('m.id desc')
             ->select();
@@ -28,7 +28,7 @@ class MeetingModel
         $data = Db::name('meeting')
             ->field('m.id as mid,m.udid,m.name,left(m.play_time, 16) as play_time,m.channel,m.click,ud.nickname,ud.avatar')->alias('m')
             ->join('users_detail ud','m.udid = ud.id')
-            ->where(['m.fid'=>$user['fid'],'m.status'=>1,'m.id'=>$mid])
+            ->where(['m.fid'=>$user['fid'],'m.status'=>2,'m.id'=>$mid])
             ->order('m.id desc')
             ->find();
         if($data) {
