@@ -156,28 +156,16 @@
 
 <script>
     navActive(2);
-
-    var allUrl = "<?=var_dump($video['allurl'])?>",optionMax={},optionMin={};
-
-    var liveNum = 1;
-    if(1){
-        optionMax.play_url = "";
-        optionMax.flv_mp4 = "";
-    }else if(2){
-        liveNum = 2;
-        optionMin.play_url = "";
-        optionMin.flv_mp4 = "";
-    }
-
     var scroll_Init = function(){
         var content=$(".scroll-common-wrap"),autoScrollTimer=500,autoScrollTimerAdjust;
         content.mCustomScrollbar({
             scrollButtons:{enable:false},
             callbacks:{
                 whileScrolling:function(){
-//                    autoScrollTimerAdjust=autoScrollTimer*this.mcs.topPct/100;
+                    //autoScrollTimerAdjust=autoScrollTimer*this.mcs.topPct/100;
                 },
                 onScroll:function(){
+
                 }
             }
         });
@@ -188,7 +176,7 @@
         $(now_wrap).mCustomScrollbar("scrollTo","bottom",{scrollInertia:500,scrollEasing:"easeInOutSmooth"});
     };
 
-    // $(function(){
+    $(function(){
         var play_time = "<?=$live['play']?>";
         if(play_time!=''){
             iService.showTiming(play_time,$('.time-tamp')[0]);
@@ -246,15 +234,13 @@
             });
 
             var play_url = "<?=$video['url'][2]?>",
-                    flv_mp4 = "<?=$video['url'][1]?>",
+                flv_mp4 = "<?=$video['url'][1]?>",
                     live_height = 712,
                     live_width = 400
                 /*,
                     live_height = 750,
                     live_width = 750*/
             ;
-
-
 
             if(!play_url){
                 $('.tips-wrap').html('直播已经结束，即将跳转会议列表').show();
@@ -263,122 +249,6 @@
                 },2000);
                 return false;
             }
-
-           /* function  videoInit(optionMax,optionMin){
-
-                $('#video-train').empty();
-
-                var player =  new TcPlayer('video-train', {
-                    rtmp: "",
-                    "m3u8": optionMax.play_url,
-                    "flv":  optionMax.flv_mp4, //增加了一个flv的播放地址，用于PC平台的播放
-                    "autoplay" : true,      //iOS下safari浏览器是不开放这个能力的
-                    "flash": false,
-                    "coverpic" : {"style": "cover", "src": "/index/img/cover.png"},
-                    "width" :  live_width,//视频的显示宽度，请尽量使用视频分辨率宽度
-                    "height" : live_height, //视频的显示高度，请尽量使用视频分辨率高度
-                    "controls":"no",
-                    "live": true,
-                    wording: {
-                        2032: '请求视频失败，请检查网络',
-                        2048: '请求m3u8文件失败，可能是网络错误或者跨域问题'
-                    },
-                    listener: function (msg) {
-                        console.log(msg);
-                        if(msg.type=='ended'){
-                            $('.vcp-poster,.vcp-bigplay').hide();
-                            $('.tips-wrap').html('直播已结束,2s后跳转到直播列表').show();
-                            var time_total = 2;
-                            function count_down(time_total){
-                                var time_rest = time_total - 1;
-                                if(time_rest<=0){
-                                    window.location.href = '/Meeting/backlists';
-                                }else {
-                                    setTimeout(function(){
-                                        $('.tips-wrap').html('直播已结束,'+time_rest+'s后跳转到直播列表');
-                                        count_down(time_rest);
-                                    },1000);
-                                }
-                            }
-                            count_down(time_total);
-                        }
-//                    var play_btn = $(".play-btn");
-                        function showPlayBtn (){
-                            if(player.playing()){
-                                play_btn.hide();
-                            }else {
-                                play_btn.show();
-                                play_btn.on("click",function(){
-                                    player.play();
-                                    showPlayBtn();
-                                });
-                            }
-                        }
-//                    showPlayBtn();
-
-                        var fullscreenBtn = $('.icon-fullscreen');
-                        if(player.playing()){
-                            fullscreenBtn.show();
-                        }else {
-                            fullscreenBtn.hide();
-                        }
-                        if(msg.type=="load"){
-                            fullscreenBtn.off("lclick").on("click",function(){
-                                if(!player.playing()){
-                                    return false;
-                                }
-                                player.fullscreen(true);
-                            });
-                        }
-                    }
-                });
-
-                $('#video-train .vcp-player').html('<div id="video-train-little"  style="width: 90px; height: 160px; position: absolute; bottom: 10px; right: 10px;"></div>');
-
-
-                var playerMin =  new TcPlayer('video-train-little', {
-                    rtmp: "",
-                    "m3u8": optionMin.play_url,
-                    "flv":  optionMin.play_url, //增加了一个flv的播放地址，用于PC平台的播放
-                    "autoplay" : true,      //iOS下safari浏览器是不开放这个能力的
-                    "flash": false,
-                    "coverpic" : {"style": "cover", "src": "/index/img/cover.png"},
-                    "width" :  '90',//视频的显示宽度，请尽量使用视频分辨率宽度
-                    "height" : '160', //视频的显示高度，请尽量使用视频分辨率高度
-                    "controls":"no",
-                    "live": true,
-                    wording: {
-                        2032: '请求视频失败，请检查网络',
-                        2048: '请求m3u8文件失败，可能是网络错误或者跨域问题'
-                    },
-                    listener: function (msg) {
-                        console.log(msg);
-
-                        var play_btn = $(".play-btn");
-                        function showPlayBtn (){
-                            if(player.playing()){
-                                play_btn.hide();
-                            }else {
-                                play_btn.show();
-                                play_btn.on("click",function(){
-                                    player.play();
-                                    showPlayBtn();
-                                });
-                            }
-                        }
-                        showPlayBtn();
-                    }
-                });
-            }
-            videoInit(optionMax,optionMin);
-            $('#video-train').on('click','#video-train-little',function () {
-                var temp = optionMax;
-                optionMax = optionMin;
-                optionMin = temp;
-                videoInit(optionMax,optionMin);
-            });*/
-
-
             var player =  new TcPlayer('video-train', {
                 rtmp: "",
                 "m3u8": play_url,
@@ -446,7 +316,7 @@
             });
 
         });
-    // });
+    });
 </script>
 
 <script type="text/javascript" src="/index/sdk/webim.js?v=1"></script>

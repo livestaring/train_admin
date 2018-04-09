@@ -428,6 +428,36 @@ function showMsg(msg) {
 
     var fansInNum = $(".fans-num");
 
+
+    function mikeListUpdate(handle_type,udid,msg){
+        //handle_type 1连麦改为麦序 2麦序改为连麦 3增加麦序人员 4减少麦序人员
+        //加入麦序
+        if(handle_type==3){
+            $('<li class="clearfix">'+
+                '<img class="avatar" src="" onerror="iService.imgNoFind(this)">'+
+                '<div class="user-info">'+
+                '<p>'+msg.nickName+'</p>'+
+                '</div>'+
+                '<span data-udid="" class="wait-phone">麦序</span>'+
+                '</li>').prependTo('.online-list-wrap');
+        }else {
+            var wait_phone = $('.wait-phone');
+            $.each(wait_phone,function () {
+                if($(this).attr('data-udid')==udid){
+                    if(handle_type==4){
+                        $(this).parents('li').remove();
+                    }else if(handle_type==1){
+                        $(this).removeClass('on-phone').addClass('wait-phone');
+                    }else if(handle_type==2){
+                        $(this).removeClass('wait-phone').addClass('onwait-phone');
+                    }
+                }
+            });
+        }
+
+
+    }
+
     switch (subType) {
         case webim.GROUP_MSG_SUB_TYPE.MSG_NONE:     //0
 
@@ -562,7 +592,7 @@ function showMsg(msg) {
             scrollAuto($(".comments-wrap"));
 
             break;
-        case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFFM:  //14下麦
+        case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_OFFM:  //14   小主播下麦
             var tpl1 =
                 '<li class="clearfix">'+
                 '<img class="avatar fl" src="'+msg_test.headPic+'" onerror="iService.imgNoFind(this)">'+
@@ -572,18 +602,22 @@ function showMsg(msg) {
                 '</li>';
             $(tpl1).appendTo(ul);
             scrollAuto($(".comments-wrap"));
-
+            mikeListUpdate(1,msg_test.userId);
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_ON:  //15 小主播上麦 返回小主播地址
-
+            mikeListUpdate(2,msg_test.userId);
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_TRAFFIC_OUT:  //16 没流量退出房间
-
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_MIKE_LIST:  //17 加入移除麦序
-
+            var msg_arr = msg_test.msg.split(',');
+            var add_del = msg_arr[msg_arr.length-1];
+            if(add_del==1){
+                mikeListUpdate(3,msg_test.userId,msg_test);
+            }else if(add_del==4){
+                mikeListUpdate(4,msg_test.userId);
+            }
             break;
-
         case webim.GROUP_MSG_SUB_TYPE.TIP:       //群提示消息
             contentSpan.innerHTML = "[群提示消息]" + convertMsgtoHtml(msg);
             break;

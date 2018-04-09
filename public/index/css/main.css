@@ -556,7 +556,23 @@ div.scroll-wrap {
 .live-right-content #live-tab{
     margin: 0;
 }
+.live-right-content #live-tab .layui-tab-content{
+    padding: 0;
+    user-select: unset;
+    -webkit-user-select: unset;
+    -moz-user-select: unset;
+    -ms-user-select: unset;
+}
+.live-right-content #live-tab ul.layui-tab-title{
+    margin-bottom: 10px;
+}
+.live-right-content #live-tab .online-list-wrap{
+    background: #f6f6f6;
+    padding-bottom: 10px;
+    height: 660px;
+    overflow: auto;
 
+}
 #video-train{
     width: 100%;
     height: 710px;
