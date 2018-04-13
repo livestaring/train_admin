@@ -11,7 +11,7 @@ define('ENV', strtoupper(ini_get('yaf.environ')));
 switch(ENV) {
     case 'DEV':
         ini_set('display_errors', 'on');
-        define('HTTP_WEB', 'http://img.livestaring.com/');
+        define('HTTP_WEB', 'https://img.livestaring.com/');
         define('VERSION_LIVESTAR', 'v006');
         define('PAGE_NUMBER',  6);
         define('BUCKET', 'img');
@@ -26,7 +26,7 @@ switch(ENV) {
         ini_set('log_errors', 'on');
         ini_set('error_log', $logFile);
 
-        define('HTTP_WEB', 'http://train.img.livestaring.com/');
+        define('HTTP_WEB', 'https://train.img.livestaring.com/');
         define('VERSION_LIVESTAR', 'v006');
         define('PAGE_NUMBER',  24);
         define('BUCKET', 'livetrain');
